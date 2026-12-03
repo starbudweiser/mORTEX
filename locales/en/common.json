@@ -771,5 +771,13 @@
   "Sign in to Nexus Mods again": "Sign in to Nexus Mods again",
   "mORTEX now signs in with your personal Nexus Mods API key. Please sign in again to keep downloading.": "mORTEX now signs in with your personal Nexus Mods API key. Please sign in again to keep downloading.",
   "Sign in": "Sign in",
-  "Save": "Save"
+  "Save": "Save",
+  "Sign in to Nexus Mods": "Sign in to Nexus Mods",
+  "mORTEX signs in with the personal API key of your Nexus Mods account.": "mORTEX signs in with the personal API key of your Nexus Mods account.",
+  "Sign in to Nexus Mods if the site asks you to.": "Sign in to Nexus Mods if the site asks you to.",
+  "Paste your personal key": "Paste your personal key",
+  "Copy the key on the page, then paste it here.": "Copy the key on the page, then paste it here.",
+  "Check that you copied the whole key, without spaces, then try again.": "Check that you copied the whole key, without spaces, then try again.",
+  "Checking…": "Checking…",
+  "Paste": "Paste"
 }

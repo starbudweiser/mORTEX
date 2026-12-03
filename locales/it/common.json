@@ -4227,5 +4227,12 @@
   "Check that you copied the whole key, without spaces, from the API keys page, then try again.": "Controlla di aver copiato la chiave per intero, senza spazi, dalla pagina delle chiavi API, poi riprova.",
   "Sign in to Nexus Mods again": "Accedi di nuovo a Nexus Mods",
   "mORTEX now signs in with your personal Nexus Mods API key. Please sign in again to keep downloading.": "mORTEX ora accede con la tua chiave API personale di Nexus Mods. Accedi di nuovo per continuare a scaricare.",
-  "Sign in": "Accedi"
+  "Sign in": "Accedi",
+  "Sign in to Nexus Mods": "Accedi a Nexus Mods",
+  "mORTEX signs in with the personal API key of your Nexus Mods account.": "mORTEX accede con la chiave API personale del tuo account Nexus Mods.",
+  "Sign in to Nexus Mods if the site asks you to.": "Accedi a Nexus Mods se il sito lo chiede.",
+  "Paste your personal key": "Incolla la tua chiave personale",
+  "Copy the key on the page, then paste it here.": "Copia la chiave dalla pagina e incollala qui.",
+  "Check that you copied the whole key, without spaces, then try again.": "Controlla di aver copiato la chiave per intero, senza spazi, poi riprova.",
+  "Checking…": "Verifica…"
 }

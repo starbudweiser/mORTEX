@@ -1,12 +1,9 @@
 import * as React from "react";
-import { FormControl, FormGroup } from "react-bootstrap";
 import type { WithTranslation } from "react-i18next";
 
 import { ComponentEx, translate } from "../../../controls/ComponentEx";
 import Icon from "../../../controls/Icon";
 import Modal from "../../../controls/Modal";
-import Spinner from "../../../controls/Spinner";
-import { Button, IconButton } from "../../../controls/TooltipControls";
 import { log } from "../../../util/log";
 import opn from "../../../util/opn";
 import { API_KEYS_URL } from "../constants";
@@ -67,40 +64,55 @@ class LoginDialog extends ComponentEx<IBaseProps, ILoginDialogState> {
     return (
       <Modal backdrop="static" id="login-dialog" show={visible} onHide={this.close}>
         <Modal.Body>
-          <IconButton
-            className="close-button"
-            id="btn-close-login"
-            onClick={this.close}
-            tooltip={t("Close")}
-            icon="close"
-          />
-          <div className="login-content">
-            <Icon
-              className="nexus-header"
-              name="nexus-header"
-              svgStyle="#login-dialog path { fill: black }"
-            />
-            <h2>{t("Sign in with your personal API key")}</h2>
-            <p>
-              {t(
-                "mORTEX connects to Nexus Mods with the personal API key of your account, which you will find on the API keys page of the site.",
-              )}
-            </p>
+          <div className="login-apikey">
+            <div className="login-apikey-head">
+              <div className="login-apikey-logo">
+                <Icon name="nexus" />
+              </div>
+              <h2>{t("Sign in to Nexus Mods")}</h2>
+              <button
+                type="button"
+                id="btn-close-login"
+                className="login-apikey-close"
+                title={t("Close")}
+                onClick={this.close}
+              >
+                <Icon name="close" />
+              </button>
+            </div>
 
-            <ol className="login-apikey-steps">
-              <li>
-                <p>{t("Open the API keys page and sign in to Nexus Mods if asked.")}</p>
-                <Button tooltip={t("Open the API keys page")} onClick={this.openApiKeysPage}>
-                  {t("Open the API keys page")}
-                </Button>
-              </li>
-              <li>
-                <p>{t("Copy your personal API key, paste it below, then click Save.")}</p>
-                <form onSubmit={this.submit}>
-                  <FormGroup validationState={error !== undefined ? "error" : null}>
-                    <FormControl
+            <form className="login-apikey-body" onSubmit={this.submit}>
+              <p className="login-apikey-intro">
+                {t("mORTEX signs in with the personal API key of your Nexus Mods account.")}
+              </p>
+
+              <div className="login-apikey-step">
+                <div className="login-apikey-num">1</div>
+                <div className="login-apikey-step-content">
+                  <p className="login-apikey-step-title">{t("Open the API keys page")}</p>
+                  <p className="login-apikey-hint">
+                    {t("Sign in to Nexus Mods if the site asks you to.")}
+                  </p>
+                  <button type="button" className="login-apikey-btn" onClick={this.openApiKeysPage}>
+                    {t("Open the API keys page")} ↗
+                  </button>
+                </div>
+              </div>
+
+              <div className="login-apikey-step">
+                <div className="login-apikey-num">2</div>
+                <div className="login-apikey-step-content">
+                  <p className="login-apikey-step-title">{t("Paste your personal key")}</p>
+                  <p className="login-apikey-hint">
+                    {t("Copy the key on the page, then paste it here.")}
+                  </p>
+                  <div className="login-apikey-field">
+                    <input
                       id="login-apikey-input"
-                      className="login-apikey-input"
+                      className={
+                        "login-apikey-input" +
+                        (error !== undefined ? " login-apikey-input-error" : "")
+                      }
                       type="password"
                       autoComplete="off"
                       spellCheck={false}
@@ -110,47 +122,52 @@ class LoginDialog extends ComponentEx<IBaseProps, ILoginDialogState> {
                       onKeyDown={this.onKeyDown}
                       disabled={checking}
                     />
-                    <Button
+                    <button
+                      type="button"
                       id="btn-login-apikey-paste"
-                      className="login-apikey-paste"
-                      tooltip={t("Paste")}
+                      className="login-apikey-btn"
                       onClick={this.pasteFromClipboard}
                       disabled={checking}
                     >
                       {t("Paste")}
-                    </Button>
-                  </FormGroup>
-                </form>
-              </li>
-            </ol>
+                    </button>
+                  </div>
+                  {error !== undefined ? (
+                    <div className="login-apikey-error">
+                      <strong>
+                        {error === "network"
+                          ? t("Nexus Mods could not be reached.")
+                          : t("Nexus Mods did not accept this API key.")}
+                      </strong>
+                      {error === "network"
+                        ? t("Check your internet connection, then try again.")
+                        : t("Check that you copied the whole key, without spaces, then try again.")}
+                    </div>
+                  ) : null}
+                </div>
+              </div>
 
-            <Button
-              id="btn-login-apikey-save"
-              tooltip={t("Save")}
-              onClick={this.save}
-              disabled={!canSave}
-            >
-              {checking ? <Spinner /> : null}
-              {t("Save")}
-            </Button>
-
-            <div
-              className="login-invalid-key-group"
-              style={{ visibility: error !== undefined ? "visible" : "hidden" }}
-            >
-              <p className="login-invalid-key-danger">
-                {error === "network"
-                  ? t("Nexus Mods could not be reached.")
-                  : t("Nexus Mods did not accept this API key.")}
-              </p>
-              <p className="login-invalid-key-details">
-                {error === "network"
-                  ? t("Check your internet connection, then try again.")
-                  : t(
-                      "Check that you copied the whole key, without spaces, from the API keys page, then try again.",
-                    )}
-              </p>
-            </div>
+              <div className="login-apikey-foot">
+                <button
+                  type="button"
+                  className="login-apikey-btn login-apikey-btn-ghost"
+                  onClick={this.close}
+                >
+                  {t("Cancel")}
+                </button>
+                <button
+                  type="submit"
+                  id="btn-login-apikey-save"
+                  className={
+                    "login-apikey-btn login-apikey-btn-primary" + (checking ? " is-checking" : "")
+                  }
+                  disabled={!canSave}
+                >
+                  {checking ? <span className="login-apikey-spin" /> : null}
+                  {checking ? t("Checking…") : t("Save")}
+                </button>
+              </div>
+            </form>
           </div>
         </Modal.Body>
       </Modal>

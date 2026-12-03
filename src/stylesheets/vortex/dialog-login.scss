@@ -23,19 +23,6 @@
         min-height: 250px;
     }
 
-    .login-apikey-steps {
-        text-align: left;
-    }
-
-    .login-apikey-input {
-        border: 1px solid $text-color;
-        padding: 6px;
-    }
-
-    .login-apikey-paste {
-        margin-top: 6px;
-    }
-
     .token-paste-textarea {
         background-color: $brand-bg;
         padding: 6px;
@@ -110,5 +97,255 @@
         font-size: 2em;
         font-family: $font-family-headings;
         margin: $gutter-width 0;
+    }
+}
+
+// Connexion par clé API (maquette validée : maquettes/connexion-cle-api.html)
+#login-dialog {
+    .modal-dialog {
+        width: 520px;
+    }
+
+    .modal-content {
+        background: #232327;
+        border: 1px solid #303035;
+        border-radius: 12px;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+        overflow: hidden;
+    }
+
+    .modal-body {
+        padding: 0;
+    }
+
+    .login-apikey {
+        color: #f5f5f7;
+        font-size: 13px;
+        line-height: 1.45;
+        text-align: left;
+
+        p {
+            margin: 0;
+        }
+    }
+
+    .login-apikey-head {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 18px 20px 14px;
+        border-bottom: 1px solid #303035;
+
+        h2 {
+            flex: 1;
+            margin: 0;
+            font-size: 15px;
+            font-weight: 600;
+            color: #ffffff;
+        }
+    }
+
+    .login-apikey-logo {
+        width: 28px;
+        height: 28px;
+        border-radius: 6px;
+        background: #d98f40;
+        display: grid;
+        place-items: center;
+
+        .icon {
+            width: 18px;
+            height: 18px;
+            fill: #1c1c1f;
+            color: #1c1c1f;
+        }
+    }
+
+    .login-apikey-close {
+        width: 24px;
+        height: 24px;
+        border: none;
+        border-radius: 6px;
+        background: transparent;
+        color: #98989f;
+        display: grid;
+        place-items: center;
+        padding: 0;
+
+        .icon {
+            width: 12px;
+            height: 12px;
+            fill: #98989f;
+        }
+
+        &:hover {
+            background: #2c2c31;
+        }
+    }
+
+    .login-apikey-body {
+        padding: 16px 20px 0;
+    }
+
+    .login-apikey-intro {
+        margin: 0 0 16px;
+        color: #98989f;
+    }
+
+    .login-apikey-step {
+        display: flex;
+        gap: 12px;
+        padding: 14px;
+        background: #1c1c1f;
+        border: 1px solid #303035;
+        border-radius: 10px;
+        margin-bottom: 10px;
+    }
+
+    .login-apikey-num {
+        flex: none;
+        width: 22px;
+        height: 22px;
+        border-radius: 50%;
+        background: #2c2c31;
+        color: #f5f5f7;
+        font-weight: 600;
+        font-size: 12px;
+        display: grid;
+        place-items: center;
+    }
+
+    .login-apikey-step-content {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .login-apikey-step-title {
+        font-weight: 600;
+        color: #ffffff;
+        margin: 1px 0 2px;
+    }
+
+    .login-apikey-hint {
+        color: #98989f;
+        margin: 0 0 10px;
+    }
+
+    .login-apikey-btn {
+        height: 28px;
+        padding: 0 12px;
+        border-radius: 7px;
+        border: 1px solid #404046;
+        background: #2c2c31;
+        color: #f5f5f7;
+        font: inherit;
+        font-weight: 500;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        cursor: default;
+
+        &:hover:not([disabled]) {
+            background: #35353a;
+        }
+
+        &[disabled] {
+            opacity: 0.45;
+        }
+    }
+
+    .login-apikey-btn-primary {
+        background: #0369a1;
+        border-color: #0369a1;
+        color: #ffffff;
+
+        &:hover:not([disabled]) {
+            background: #075985;
+            border-color: #075985;
+        }
+
+        &.is-checking[disabled] {
+            opacity: 1;
+        }
+    }
+
+    .login-apikey-btn-ghost {
+        background: transparent;
+        border-color: transparent;
+        color: #98989f;
+
+        &:hover:not([disabled]) {
+            background: #2c2c31;
+        }
+    }
+
+    .login-apikey-field {
+        display: flex;
+        gap: 8px;
+    }
+
+    .login-apikey-input {
+        flex: 1;
+        min-width: 0;
+        height: 30px;
+        border-radius: 7px;
+        border: 1px solid #7a7a82;
+        background: #131316;
+        color: #f5f5f7;
+        padding: 0 10px;
+        font-family: ui-monospace, "SF Mono", monospace;
+        letter-spacing: 1px;
+        outline: none;
+
+        &::placeholder {
+            color: #8a8a92;
+            font-family: -apple-system, "SF Pro Text", system-ui, sans-serif;
+            letter-spacing: 0;
+        }
+
+        &:focus {
+            border-color: #0a84ff;
+        }
+    }
+
+    .login-apikey-input-error,
+    .login-apikey-input-error:focus {
+        border-color: #ef4444;
+    }
+
+    .login-apikey-error {
+        margin: 8px 0 0;
+        padding: 8px 10px;
+        border-radius: 7px;
+        background: #4a1c1c;
+        color: #fecaca;
+
+        strong {
+            display: block;
+            color: #ffffff;
+            font-weight: 600;
+        }
+    }
+
+    .login-apikey-foot {
+        display: flex;
+        justify-content: flex-end;
+        gap: 8px;
+        padding: 12px 0 16px;
+    }
+
+    .login-apikey-spin {
+        width: 12px;
+        height: 12px;
+        border: 2px solid rgba(255, 255, 255, 0.35);
+        border-top-color: #ffffff;
+        border-radius: 50%;
+        animation: login-apikey-spin 0.8s linear infinite;
+    }
+}
+
+@keyframes login-apikey-spin {
+    to {
+        transform: rotate(360deg);
     }
 }

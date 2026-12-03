@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="fr">
+    <head>
+        <meta charset="utf-8" />
+        <title>mORTEX · maquette connexion Nexus Mods par clé API</title>
+        <style>
+            :root {
+                --bg: #131316;
+                --surface: #1c1c1f;
+                --surface-raised: #232327;
+                --surface-hover: #2c2c31;
+                --border: #303035;
+                --border-strong: #404046;
+                --border-control: #7a7a82;
+                --text-strong: #ffffff;
+                --text: #f5f5f7;
+                --text-muted: #98989f;
+                --text-subtle: #8a8a92;
+                --accent-fill: #0369a1;
+                --accent-fill-hover: #075985;
+                --accent-text: #409cff;
+                --danger: #ff453a;
+                --danger-bg: #4a1c1c;
+                --danger-border: #ef4444;
+                --orange: #f59e0b;
+                --nexus: #d98f40;
+            }
+            * {
+                box-sizing: border-box;
+            }
+            body {
+                margin: 0;
+                background: var(--bg);
+                color: var(--text);
+                font:
+                    13px/1.45 -apple-system,
+                    "SF Pro Text",
+                    system-ui,
+                    sans-serif;
+                padding: 32px;
+            }
+            h1.page {
+                font-size: 15px;
+                font-weight: 600;
+                color: var(--text-muted);
+                margin: 0 0 20px;
+            }
+            .row {
+                display: flex;
+                gap: 32px;
+                flex-wrap: wrap;
+                align-items: flex-start;
+            }
+            .caption {
+                color: var(--text-subtle);
+                font-size: 12px;
+                margin: 0 0 8px;
+            }
+            .m {
+                color: var(--orange);
+            }
+
+            .modal {
+                width: 520px;
+                background: var(--surface-raised);
+                border: 1px solid var(--border);
+                border-radius: 12px;
+                box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+            }
+            .head {
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                padding: 18px 20px 14px;
+                border-bottom: 1px solid var(--border);
+            }
+            .logo {
+                width: 28px;
+                height: 28px;
+                border-radius: 6px;
+                background: var(--nexus);
+                display: grid;
+                place-items: center;
+                color: #1c1c1f;
+                font-weight: 800;
+                font-size: 14px;
+            }
+            .head h2 {
+                margin: 0;
+                font-size: 15px;
+                font-weight: 600;
+                color: var(--text-strong);
+                flex: 1;
+            }
+            .close {
+                width: 24px;
+                height: 24px;
+                border-radius: 6px;
+                display: grid;
+                place-items: center;
+                color: var(--text-muted);
+            }
+            .close:hover {
+                background: var(--surface-hover);
+            }
+            .body {
+                padding: 16px 20px 4px;
+            }
+            .intro {
+                margin: 0 0 16px;
+                color: var(--text-muted);
+            }
+            .step {
+                display: flex;
+                gap: 12px;
+                padding: 14px;
+                background: var(--surface);
+                border: 1px solid var(--border);
+                border-radius: 10px;
+                margin-bottom: 10px;
+            }
+            .num {
+                flex: none;
+                width: 22px;
+                height: 22px;
+                border-radius: 50%;
+                background: var(--surface-hover);
+                color: var(--text);
+                font-weight: 600;
+                font-size: 12px;
+                display: grid;
+                place-items: center;
+            }
+            .step .content {
+                flex: 1;
+                min-width: 0;
+            }
+            .step .title {
+                font-weight: 600;
+                color: var(--text-strong);
+                margin: 1px 0 2px;
+            }
+            .step .hint {
+                color: var(--text-muted);
+                margin: 0 0 10px;
+            }
+            .btn {
+                height: 28px;
+                padding: 0 12px;
+                border-radius: 7px;
+                border: 1px solid var(--border-strong);
+                background: var(--surface-hover);
+                color: var(--text);
+                font: inherit;
+                font-weight: 500;
+                display: inline-flex;
+                align-items: center;
+                gap: 6px;
+                cursor: default;
+            }
+            .btn.primary {
+                background: var(--accent-fill);
+                border-color: var(--accent-fill);
+                color: #fff;
+            }
+            .btn.primary[disabled] {
+                opacity: 0.45;
+            }
+            .btn.ghost {
+                background: transparent;
+                border-color: transparent;
+                color: var(--text-muted);
+            }
+            .field {
+                display: flex;
+                gap: 8px;
+            }
+            .input {
+                flex: 1;
+                height: 30px;
+                border-radius: 7px;
+                border: 1px solid var(--border-control);
+                background: var(--bg);
+                color: var(--text);
+                padding: 0 10px;
+                display: flex;
+                align-items: center;
+                font-family: ui-monospace, "SF Mono", monospace;
+                letter-spacing: 1px;
+            }
+            .input.placeholder {
+                color: var(--text-subtle);
+                font-family: inherit;
+                letter-spacing: 0;
+                font-style: normal;
+            }
+            .input.error {
+                border-color: var(--danger-border);
+            }
+            .err {
+                margin: 8px 0 0;
+                padding: 8px 10px;
+                border-radius: 7px;
+                background: var(--danger-bg);
+                color: #fecaca;
+            }
+            .err strong {
+                color: #fff;
+                display: block;
+                font-weight: 600;
+            }
+            .foot {
+                display: flex;
+                justify-content: flex-end;
+                gap: 8px;
+                padding: 12px 20px 16px;
+            }
+            .spin {
+                width: 12px;
+                height: 12px;
+                border: 2px solid rgba(255, 255, 255, 0.35);
+                border-top-color: #fff;
+                border-radius: 50%;
+            }
+            .notes {
+                margin-top: 28px;
+                max-width: 1100px;
+                color: var(--text-muted);
+            }
+            .notes li {
+                margin-bottom: 4px;
+            }
+        </style>
+    </head>
+    <body>
+        <h1 class="page">
+            Maquette : connexion à Nexus Mods par clé API (thème sombre de
+            <span class="m">m</span>ORTEX)
+        </h1>
+
+        <div class="row">
+            <div>
+                <p class="caption">1. À l'ouverture</p>
+                <div class="modal">
+                    <div class="head">
+                        <div class="logo">N</div>
+                        <h2>Se connecter à Nexus Mods</h2>
+                        <div class="close">✕</div>
+                    </div>
+                    <div class="body">
+                        <p class="intro">
+                            <span class="m">m</span>ORTEX se connecte avec la clé API personnelle de
+                            votre compte Nexus Mods.
+                        </p>
+                        <div class="step">
+                            <div class="num">1</div>
+                            <div class="content">
+                                <p class="title">Ouvrez la page des clés API</p>
+                                <p class="hint">
+                                    Connectez-vous à Nexus Mods si le site le demande.
+                                </p>
+                                <span class="btn">Ouvrir la page des clés API ↗</span>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <div class="num">2</div>
+                            <div class="content">
+                                <p class="title">Collez votre clé personnelle</p>
+                                <p class="hint">Copiez la clé sur la page, puis collez-la ici.</p>
+                                <div class="field">
+                                    <div class="input placeholder">Clé API personnelle</div>
+                                    <span class="btn">Coller</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="foot">
+                        <span class="btn ghost">Annuler</span
+                        ><button class="btn primary" disabled>Enregistrer</button>
+                    </div>
+                </div>
+            </div>
+
+            <div>
+                <p class="caption">2. Clé collée, vérification en cours</p>
+                <div class="modal">
+                    <div class="head">
+                        <div class="logo">N</div>
+                        <h2>Se connecter à Nexus Mods</h2>
+                        <div class="close">✕</div>
+                    </div>
+                    <div class="body">
+                        <p class="intro">
+                            <span class="m">m</span>ORTEX se connecte avec la clé API personnelle de
+                            votre compte Nexus Mods.
+                        </p>
+                        <div class="step">
+                            <div class="num">1</div>
+                            <div class="content">
+                                <p class="title">Ouvrez la page des clés API</p>
+                                <p class="hint">
+                                    Connectez-vous à Nexus Mods si le site le demande.
+                                </p>
+                                <span class="btn">Ouvrir la page des clés API ↗</span>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <div class="num">2</div>
+                            <div class="content">
+                                <p class="title">Collez votre clé personnelle</p>
+                                <p class="hint">Copiez la clé sur la page, puis collez-la ici.</p>
+                                <div class="field">
+                                    <div class="input">••••••••••••••••••••••••••</div>
+                                    <span class="btn">Coller</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="foot">
+                        <span class="btn ghost">Annuler</span
+                        ><span class="btn primary"><span class="spin"></span>Vérification…</span>
+                    </div>
+                </div>
+            </div>
+
+            <div>
+                <p class="caption">3. Clé refusée</p>
+                <div class="modal">
+                    <div class="head">
+                        <div class="logo">N</div>
+                        <h2>Se connecter à Nexus Mods</h2>
+                        <div class="close">✕</div>
+                    </div>
+                    <div class="body">
+                        <p class="intro">
+                            <span class="m">m</span>ORTEX se connecte avec la clé API personnelle de
+                            votre compte Nexus Mods.
+                        </p>
+                        <div class="step">
+                            <div class="num">1</div>
+                            <div class="content">
+                                <p class="title">Ouvrez la page des clés API</p>
+                                <p class="hint">
+                                    Connectez-vous à Nexus Mods si le site le demande.
+                                </p>
+                                <span class="btn">Ouvrir la page des clés API ↗</span>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <div class="num">2</div>
+                            <div class="content">
+                                <p class="title">Collez votre clé personnelle</p>
+                                <p class="hint">Copiez la clé sur la page, puis collez-la ici.</p>
+                                <div class="field">
+                                    <div class="input error">••••••••••••••••••••••••••</div>
+                                    <span class="btn">Coller</span>
+                                </div>
+                                <div class="err">
+                                    <strong>Nexus Mods a refusé cette clé API.</strong>Vérifiez que
+                                    vous avez copié la clé en entier, sans espace, puis réessayez.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="foot">
+                        <span class="btn ghost">Annuler</span
+                        ><span class="btn primary">Enregistrer</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <ul class="notes">
+            <li>
+                Le logo Nexus en long (bandeau actuel) devient une petite pastille à côté du titre ;
+                le bouton fermer passe en haut à droite, discret.
+            </li>
+            <li>
+                Deux étapes numérotées dans des cartes, champ et bouton « Coller » sur la même ligne
+                (⌘V marche aussi), « Enregistrer » en bouton principal en bas à droite avec «
+                Annuler ».
+            </li>
+            <li>La clé est masquée par des points. Entrée valide le formulaire.</li>
+        </ul>
+    </body>
+</html>
