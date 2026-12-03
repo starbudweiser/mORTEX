@@ -29,7 +29,7 @@ export default function useCategoryTree() {
     onRemoveCategory: selection.onRemoveCategory,
     onSetCategory: selection.onSetCategory,
     onSetCategoryOrder: selection.onSetCategoryOrder,
-    OAuthCredentials: selection.OAuthCredentials,
+    APIKey: selection.APIKey,
     isFetching: state.isFetching,
     isFetchError: state.isFetchError,
     setIsFetchError: state.setIsFetchError,

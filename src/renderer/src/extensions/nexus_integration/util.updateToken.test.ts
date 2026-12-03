@@ -7,7 +7,14 @@ import type { IHarnessFixtures } from "@/test-utils/harnessTest";
 import { test } from "@/test-utils/harnessTest";
 import { ProcessCanceled } from "@/util/CustomErrors";
 
+import type * as constantsModule from "./constants";
 import { MEMBERSHIP_ROLE, updateToken } from "./util";
+
+// mORTEX has no OAuth client of its own yet; run the dormant OAuth path against a made-up one
+vi.mock("./constants", async (importOriginal) => ({
+  ...(await importOriginal<typeof constantsModule>()),
+  OAUTH_CLIENT_ID: "test-client",
+}));
 
 /**
  * An access token as the site issues it. Only the payload matters here: nothing verifies the

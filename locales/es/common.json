@@ -4214,5 +4214,18 @@
   "Witcher 3 Data": "Datos de Witcher 3",
   "Witcher 3 Merged Data": "Datos combinados de Witcher 3",
   "Checking the bottle…": "Comprobando la botella…",
-  "No bottle found: select a game installed in a CrossOver or Whisky bottle.": "No se encontró ninguna botella: elige un juego instalado en una botella de CrossOver o Whisky."
+  "No bottle found: select a game installed in a CrossOver or Whisky bottle.": "No se encontró ninguna botella: elige un juego instalado en una botella de CrossOver o Whisky.",
+  "Sign in with your personal API key": "Inicia sesión con tu clave API personal",
+  "mORTEX connects to Nexus Mods with the personal API key of your account, which you will find on the API keys page of the site.": "mORTEX se conecta a Nexus Mods con la clave API personal de tu cuenta, que encontrarás en la página de claves API del sitio.",
+  "Open the API keys page and sign in to Nexus Mods if asked.": "Abre la página de claves API e inicia sesión en Nexus Mods si el sitio te lo pide.",
+  "Open the API keys page": "Abrir la página de claves API",
+  "Copy your personal API key, paste it below, then click Save.": "Copia tu clave API personal, pégala abajo y haz clic en Guardar.",
+  "Personal API key": "Clave API personal",
+  "Nexus Mods could not be reached.": "No se puede contactar con Nexus Mods.",
+  "Nexus Mods did not accept this API key.": "Nexus Mods ha rechazado esta clave API.",
+  "Check your internet connection, then try again.": "Comprueba tu conexión a Internet y vuelve a intentarlo.",
+  "Check that you copied the whole key, without spaces, from the API keys page, then try again.": "Comprueba que has copiado la clave entera, sin espacios, desde la página de claves API, y vuelve a intentarlo.",
+  "Sign in to Nexus Mods again": "Vuelve a iniciar sesión en Nexus Mods",
+  "mORTEX now signs in with your personal Nexus Mods API key. Please sign in again to keep downloading.": "mORTEX ahora inicia sesión con tu clave API personal de Nexus Mods. Vuelve a iniciar sesión para seguir descargando.",
+  "Sign in": "Iniciar sesión"
 }

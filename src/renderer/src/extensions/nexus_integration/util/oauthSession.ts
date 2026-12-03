@@ -6,6 +6,7 @@ import type { IExtensionApi } from "@/types/IExtensionContext";
 
 import { clearOAuthCredentials, setOAuthCredentials } from "../actions/account";
 import { setUserInfo } from "../actions/persistent";
+import { OAUTH_CLIENT_ID } from "../constants";
 import { accessTokenSchema } from "../types/IJWTAccessToken";
 import { requestTokenRefresh } from "./oauth";
 
@@ -31,6 +32,11 @@ const REFUSED_OAUTH_CODES = ["invalid_grant"];
 let inFlight: Promise<string | undefined> | undefined;
 
 function credentialsFromState(api: IExtensionApi): IOAuthCredentials | undefined {
+  if (OAUTH_CLIENT_ID === undefined) {
+    // no OAuth client of our own: a session left in state was made with someone else's client
+    // and is never sent or refreshed (the startup migration removes it)
+    return undefined;
+  }
   return api.getState().confidential.account?.["nexus"]?.["OAuthCredentials"];
 }
 

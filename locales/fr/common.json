@@ -4214,5 +4214,18 @@
   "Witcher 3 Merged Data": "Données fusionnées de Witcher 3",
   "Notifications": "Notifications",
   "Checking the bottle…": "Vérification de la bouteille…",
-  "No bottle found: select a game installed in a CrossOver or Whisky bottle.": "Aucune bouteille trouvée : choisissez un jeu installé dans une bouteille CrossOver ou Whisky."
+  "No bottle found: select a game installed in a CrossOver or Whisky bottle.": "Aucune bouteille trouvée : choisissez un jeu installé dans une bouteille CrossOver ou Whisky.",
+  "Sign in with your personal API key": "Se connecter avec votre clé API personnelle",
+  "mORTEX connects to Nexus Mods with the personal API key of your account, which you will find on the API keys page of the site.": "mORTEX se connecte à Nexus Mods avec la clé API personnelle de votre compte, que vous trouverez sur la page des clés API du site.",
+  "Open the API keys page and sign in to Nexus Mods if asked.": "Ouvrez la page des clés API et connectez-vous à Nexus Mods si le site le demande.",
+  "Open the API keys page": "Ouvrir la page des clés API",
+  "Copy your personal API key, paste it below, then click Save.": "Copiez votre clé API personnelle, collez-la ci-dessous, puis cliquez sur Enregistrer.",
+  "Personal API key": "Clé API personnelle",
+  "Nexus Mods could not be reached.": "Nexus Mods est injoignable.",
+  "Nexus Mods did not accept this API key.": "Nexus Mods a refusé cette clé API.",
+  "Check your internet connection, then try again.": "Vérifiez votre connexion Internet, puis réessayez.",
+  "Check that you copied the whole key, without spaces, from the API keys page, then try again.": "Vérifiez que vous avez copié la clé en entier, sans espace, depuis la page des clés API, puis réessayez.",
+  "Sign in to Nexus Mods again": "Reconnectez-vous à Nexus Mods",
+  "mORTEX now signs in with your personal Nexus Mods API key. Please sign in again to keep downloading.": "mORTEX se connecte désormais avec votre clé API Nexus Mods personnelle. Reconnectez-vous pour continuer à télécharger.",
+  "Sign in": "Se connecter"
 }

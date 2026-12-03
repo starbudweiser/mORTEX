@@ -13,6 +13,7 @@ import Icon from "../../../controls/Icon";
 import Image from "../../../controls/Image";
 import * as tooltip from "../../../controls/TooltipControls";
 import type { IState } from "../../../types/IState";
+import { UserCanceled } from "../../../util/CustomErrors";
 import getVortexPath from "../../../util/getVortexPath";
 import { showError } from "../../../util/message";
 import opn from "../../../util/opn";
@@ -20,7 +21,7 @@ import { truthy } from "../../../util/util";
 import { clearOAuthCredentials, setUserAPIKey } from "../actions/account";
 import { setUserInfo } from "../actions/persistent";
 import { setOauthPending } from "../actions/session";
-import { FALLBACK_AVATAR, NEXUS_BASE_URL, OAUTH_URL } from "../constants";
+import { FALLBACK_AVATAR, NEXUS_BASE_URL } from "../constants";
 import { isLoggedIn } from "../selectors";
 import type { IMembership, IValidateKeyDataV2 } from "../types/IValidateKeyData";
 
@@ -157,7 +158,7 @@ class LoginIcon extends ComponentEx<IProps, {}> {
 
   private launchNexusOauth = () => {
     this.context.api.events.emit("request-nexus-login", (err: Error) => {
-      if (err !== null) {
+      if (err !== null && !(err instanceof UserCanceled)) {
         this.props.onShowError("Login Failed", err);
         this.hideLoginLayer();
       }

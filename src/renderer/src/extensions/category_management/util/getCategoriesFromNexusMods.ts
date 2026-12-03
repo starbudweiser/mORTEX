@@ -8,7 +8,7 @@ const GameV1URL = (domainName: string) => `https://api.nexusmods.com/v1/games/${
 
 export default async function getGameCategories(
   domainName: string,
-  token: string,
+  apiKey: string,
 ): Promise<IModCategory[] | undefined> {
   // This could be outsourced to a library, but it's unclear how
   try {
@@ -17,7 +17,7 @@ export default async function getGameCategories(
       Accept: "application/json",
       "Application-Name": "mORTEX",
       "Application-Version": getApplication().version,
-      Authorization: `Bearer ${token}`,
+      APIKEY: apiKey,
     };
     const res = await fetch(url, { headers });
     if (!res.ok) throw new Error(`Server responded with HTTP ${res.status}`);

@@ -28,7 +28,7 @@ import { refreshMembership, scheduleMembershipRefresh } from "./membership";
 import NXMUrl from "./NXMUrl";
 import { isRateLimited, notifyRateLimited } from "./rateLimit";
 import { isPremium, userInfo } from "./selectors";
-import { bringToFront, ensureLoggedIn, getInfoGraphQL, oauthCallback, startDownload } from "./util";
+import { bringToFront, ensureLoggedIn, getInfoGraphQL, startDownload } from "./util";
 import { findLatestUpdate } from "./util/checkModsVersion";
 import { nxmPageId } from "./util/convertGameId";
 
@@ -206,7 +206,10 @@ export class NxmProtocol {
       const state = this.#api.getState();
 
       if (nxmUrl.type === "oauth") {
-        return oauthCallback(this.#api, nxmUrl.oauthCode, nxmUrl.oauthState);
+        // mORTEX signs in with a personal API key and runs no OAuth flow; a callback link is
+        // left alone
+        log("info", "ignoring an nxm oauth callback, mORTEX signs in with an API key");
+        return false;
       } else if (nxmUrl.type === "premium") {
         log("info", "nxm premium link, re-reading the membership");
         scheduleMembershipRefresh(this.#api);

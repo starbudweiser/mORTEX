@@ -4214,5 +4214,18 @@
   "Witcher 3 Data": "Dati di Witcher 3",
   "Witcher 3 Merged Data": "Dati uniti di Witcher 3",
   "Checking the bottle…": "Controllo della bottiglia…",
-  "No bottle found: select a game installed in a CrossOver or Whisky bottle.": "Nessuna bottiglia trovata: scegli un gioco installato in una bottiglia CrossOver o Whisky."
+  "No bottle found: select a game installed in a CrossOver or Whisky bottle.": "Nessuna bottiglia trovata: scegli un gioco installato in una bottiglia CrossOver o Whisky.",
+  "Sign in with your personal API key": "Accedi con la tua chiave API personale",
+  "mORTEX connects to Nexus Mods with the personal API key of your account, which you will find on the API keys page of the site.": "mORTEX si collega a Nexus Mods con la chiave API personale del tuo account, che trovi nella pagina delle chiavi API del sito.",
+  "Open the API keys page and sign in to Nexus Mods if asked.": "Apri la pagina delle chiavi API e accedi a Nexus Mods se il sito lo chiede.",
+  "Open the API keys page": "Apri la pagina delle chiavi API",
+  "Copy your personal API key, paste it below, then click Save.": "Copia la tua chiave API personale, incollala qui sotto e fai clic su Salva.",
+  "Personal API key": "Chiave API personale",
+  "Nexus Mods could not be reached.": "Impossibile raggiungere Nexus Mods.",
+  "Nexus Mods did not accept this API key.": "Nexus Mods ha rifiutato questa chiave API.",
+  "Check your internet connection, then try again.": "Controlla la connessione a Internet e riprova.",
+  "Check that you copied the whole key, without spaces, from the API keys page, then try again.": "Controlla di aver copiato la chiave per intero, senza spazi, dalla pagina delle chiavi API, poi riprova.",
+  "Sign in to Nexus Mods again": "Accedi di nuovo a Nexus Mods",
+  "mORTEX now signs in with your personal Nexus Mods API key. Please sign in again to keep downloading.": "mORTEX ora accede con la tua chiave API personale di Nexus Mods. Accedi di nuovo per continuare a scaricare.",
+  "Sign in": "Accedi"
 }

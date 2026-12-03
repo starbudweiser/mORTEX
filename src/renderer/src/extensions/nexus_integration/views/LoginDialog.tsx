@@ -1,147 +1,72 @@
-import type { TFunction } from "i18next";
 import * as React from "react";
-import type { ModalBody } from "react-bootstrap";
-import { Alert, ControlLabel, FormControl, FormGroup, InputGroup } from "react-bootstrap";
-import { findDOMNode } from "react-dom";
+import { FormControl, FormGroup } from "react-bootstrap";
 import type { WithTranslation } from "react-i18next";
-import type * as Redux from "redux";
-import type { ThunkDispatch } from "redux-thunk";
 
-import { showDialog } from "../../../actions/notifications";
-import { ComponentEx, connect, translate } from "../../../controls/ComponentEx";
-import ContextMenu from "../../../controls/ContextMenu";
-import CopyClipboardInput from "../../../controls/CopyClipboardInput";
-import FormFeedback from "../../../controls/FormFeedback";
+import { ComponentEx, translate } from "../../../controls/ComponentEx";
 import Icon from "../../../controls/Icon";
 import Modal from "../../../controls/Modal";
-import PlaceholderTextArea from "../../../controls/PlaceholderTextArea";
 import Spinner from "../../../controls/Spinner";
 import { Button, IconButton } from "../../../controls/TooltipControls";
-import { UserCanceled } from "../../../util/CustomErrors";
 import { log } from "../../../util/log";
 import opn from "../../../util/opn";
-import { setUserAPIKey } from "../actions/account";
-import { setLoginId, setOauthPending } from "../actions/session";
-import { NEXUS_BASE_URL } from "../constants";
-import { OAUTH_URL } from "../constants";
-import type { IValidateKeyData } from "../types/IValidateKeyData";
-import { getPageURL } from "../util/sso";
+import { API_KEYS_URL } from "../constants";
 
-const API_ACCESS_URL = `${NEXUS_BASE_URL}/users/myaccount?tab=api+access`;
-
+/**
+ * Sign in to Nexus Mods with the user's personal API key. mORTEX has no OAuth client of its own,
+ * so the dialog never starts an OAuth flow: the user copies their key from the API keys page of
+ * their Nexus Mods account and pastes it here.
+ */
 export interface IBaseProps extends WithTranslation {
   visible: boolean;
-  onReceiveCode: (code: string, state?: string) => Promise<void>;
   onHide: () => void;
   onCancelLogin: () => void;
+  /** Validates the key with Nexus Mods and signs in. Rejects when the key is refused. */
+  onSubmitKey: (key: string) => Promise<unknown>;
 }
-
-interface IConnectedProps {
-  userInfo: IValidateKeyData;
-  loginId: string;
-  loginError: string;
-  oauthPending: string;
-}
-
-interface IActionProps {
-  onSetAPIKey: (APIKey: string) => void;
-  onShowLoginError: (message: string) => void;
-  onResetLoginId: () => void;
-  onResetOauthPending: () => void;
-}
-
-interface ILoginInProgressProps {
-  t: TFunction;
-  loginId: string;
-  onCopyToClipboard: () => void;
-}
-
-function LoginInProgress(props: ILoginInProgressProps) {
-  const { t, loginId, onCopyToClipboard } = props;
-  return (
-    <form>
-      <FormGroup>
-        <ControlLabel>
-          {t(
-            "mORTEX should have opened the following url in your default browser. " +
-              "If that failed, please copy the url into your browser manually.",
-          )}
-        </ControlLabel>
-        <InputGroup>
-          <FormControl type="text" value={getPageURL(loginId)} disabled={true} />
-          <InputGroup.Addon>
-            <IconButton
-              className="btn-embed"
-              icon="clipboard"
-              tooltip={t("Copy to clipboard")}
-              onClick={onCopyToClipboard}
-            />
-          </InputGroup.Addon>
-        </InputGroup>
-      </FormGroup>
-    </form>
-  );
-}
-
-function nop() {
-  // nop
-}
-
-type IProps = IBaseProps & IConnectedProps & IActionProps;
 
 interface ILoginDialogState {
-  troubleshoot: boolean;
   apiKeyInput: string;
-  requested: boolean;
-  context: { x: number; y: number };
-  showElement: boolean;
-  invalidToken: boolean;
+  checking: boolean;
+  error: "refused" | "network" | undefined;
 }
 
-class LoginDialog extends ComponentEx<IProps, ILoginDialogState> {
-  // private mKeyValidation = /^[a-zA-Z0-9\-]*$/;
-  private mKeyValidation = /^[a-zA-Z0-9\-=]*$/;
-  private mModalRef = React.createRef<ModalBody>();
+// Personal API keys are long base64-like strings; anything shorter is a bad paste.
+const MIN_KEY_LENGTH = 20;
 
-  constructor(props: IProps) {
+function errorKind(err: unknown): "refused" | "network" {
+  const status = (err as { statusCode?: number })?.statusCode;
+  const code = (err as { code?: string })?.code;
+  if (status === 401 || status === 403 || status === 404) {
+    return "refused";
+  }
+  if (status === undefined && code !== undefined) {
+    return "network";
+  }
+  return status !== undefined && status >= 500 ? "network" : "refused";
+}
+
+class LoginDialog extends ComponentEx<IBaseProps, ILoginDialogState> {
+  constructor(props: IBaseProps) {
     super(props);
-
-    this.initState({
-      troubleshoot: false,
-      apiKeyInput: "",
-      requested: false,
-      context: undefined,
-      showElement: false,
-      invalidToken: false,
-    });
+    this.initState({ apiKeyInput: "", checking: false, error: undefined });
   }
 
-  public UNSAFE_componentWillReceiveProps(newProps: IProps) {
+  public UNSAFE_componentWillReceiveProps(newProps: IBaseProps) {
     if (newProps.visible && !this.props.visible) {
-      this.nextState.troubleshoot = false;
       this.nextState.apiKeyInput = "";
-    }
-    if (newProps.loginId !== this.props.loginId && this.props.loginId === undefined) {
-      this.nextState.troubleshoot = false;
-      this.nextState.apiKeyInput = "";
-    }
-    if (newProps.loginError !== this.props.loginError) {
-      this.nextState.troubleshoot = true;
+      this.nextState.error = undefined;
+      this.nextState.checking = false;
     }
   }
 
   public render(): JSX.Element {
-    const { troubleshoot } = this.state;
-    const { t, loginId, visible, oauthPending } = this.props;
+    const { t, visible } = this.props;
+    const { apiKeyInput, checking, error } = this.state;
+    const canSave = apiKeyInput.trim().length >= MIN_KEY_LENGTH && !checking;
 
     return (
-      <Modal
-        backdrop="static"
-        id="login-dialog"
-        show={visible || oauthPending !== undefined}
-        onHide={this.hide}
-      >
-        <Modal.Body ref={this.mModalRef}>
+      <Modal backdrop="static" id="login-dialog" show={visible} onHide={this.close}>
+        <Modal.Body>
           <IconButton
             className="close-button"
             id="btn-close-login"
@@ -149,284 +74,130 @@ class LoginDialog extends ComponentEx<IProps, ILoginDialogState> {
             tooltip={t("Close")}
             icon="close"
           />
-          {troubleshoot ? this.renderTroubleshoot() : this.renderRegular()}
+          <div className="login-content">
+            <Icon
+              className="nexus-header"
+              name="nexus-header"
+              svgStyle="#login-dialog path { fill: black }"
+            />
+            <h2>{t("Sign in with your personal API key")}</h2>
+            <p>
+              {t(
+                "mORTEX connects to Nexus Mods with the personal API key of your account, which you will find on the API keys page of the site.",
+              )}
+            </p>
+
+            <ol className="login-apikey-steps">
+              <li>
+                <p>{t("Open the API keys page and sign in to Nexus Mods if asked.")}</p>
+                <Button tooltip={t("Open the API keys page")} onClick={this.openApiKeysPage}>
+                  {t("Open the API keys page")}
+                </Button>
+              </li>
+              <li>
+                <p>{t("Copy your personal API key, paste it below, then click Save.")}</p>
+                <form onSubmit={this.submit}>
+                  <FormGroup validationState={error !== undefined ? "error" : null}>
+                    <FormControl
+                      id="login-apikey-input"
+                      className="login-apikey-input"
+                      type="password"
+                      autoComplete="off"
+                      spellCheck={false}
+                      placeholder={t("Personal API key")}
+                      value={apiKeyInput}
+                      onChange={this.updateAPIKey}
+                      disabled={checking}
+                    />
+                  </FormGroup>
+                </form>
+              </li>
+            </ol>
+
+            <Button
+              id="btn-login-apikey-save"
+              tooltip={t("Save")}
+              onClick={this.save}
+              disabled={!canSave}
+            >
+              {checking ? <Spinner /> : null}
+              {t("Save")}
+            </Button>
+
+            <div
+              className="login-invalid-key-group"
+              style={{ visibility: error !== undefined ? "visible" : "hidden" }}
+            >
+              <p className="login-invalid-key-danger">
+                {error === "network"
+                  ? t("Nexus Mods could not be reached.")
+                  : t("Nexus Mods did not accept this API key.")}
+              </p>
+              <p className="login-invalid-key-details">
+                {error === "network"
+                  ? t("Check your internet connection, then try again.")
+                  : t(
+                      "Check that you copied the whole key, without spaces, from the API keys page, then try again.",
+                    )}
+              </p>
+            </div>
+          </div>
         </Modal.Body>
       </Modal>
     );
   }
 
-  private renderRegular(): JSX.Element {
-    const { t, loginId, oauthPending, visible } = this.props;
-    const { requested, showElement } = this.state;
-
-    return (
-      <div className="login-content">
-        <Icon
-          className="nexus-header"
-          name="nexus-header"
-          svgStyle="#login-dialog path { fill: black }"
-        />
-        {visible && oauthPending === undefined ? (
-          <div>
-            <h2>{t("Log in or register on the Nexus Mods website")}</h2>
-            <p>{t("To access this content, please login to the Nexus Mods website.")}</p>
-            <p>{t("Click the button below to start the login/registration process.")}</p>
-            <Button tooltip={t("Start login")} onClick={this.login}>
-              {t("Login")}
-            </Button>
-          </div>
-        ) : loginId !== undefined ? (
-          [
-            <LoginInProgress
-              key="login-in-progress"
-              t={t}
-              loginId={loginId}
-              onCopyToClipboard={() => this.copyToClipboard(oauthPending)}
-            />,
-            <Button
-              key="login-press-authorise"
-              onClick={nop}
-              tooltip={t('Please click "Authorise" on the website')}
-              disabled={true}
-            >
-              <div>
-                <Spinner />
-                {t('Please click "Authorise" on the website')}
-              </div>
-            </Button>,
-            <a key="troubleshoot-button" onClick={this.troubleshoot}>
-              {t("Not working? Try manual login.")}
-            </a>,
-          ]
-        ) : (
-          <div>
-            <h2>{t("Log in or register on the Nexus Mods website")}</h2>
-
-            <p>{t("Look out for a browser window opening and log in/register if required.")}</p>
-
-            <div className="login-please-click">
-              <Spinner />
-              <h4>{t('Please click "authorise" on the website')}</h4>
-            </div>
-
-            <h3>{t("Website didn't open?")}</h3>
-
-            <p>
-              {t(
-                "Copy the following address into your browser window. We support Chrome, Safari, Firefox and Edge.",
-              )}
-            </p>
-
-            <CopyClipboardInput inputValue={oauthPending} />
-
-            <p>
-              {t("Still not working?")}{" "}
-              <a key="troubleshoot-button" onClick={this.troubleshoot}>
-                {t("Log in with token")}
-              </a>
-            </p>
-          </div>
-        )}
-      </div>
+  private updateAPIKey = (evt: React.FormEvent<any>) => {
+    this.nextState.apiKeyInput = String((evt.target as HTMLInputElement).value ?? "").replace(
+      /\s/g,
+      "",
     );
-  }
+    this.nextState.error = undefined;
+  };
 
-  private renderTroubleshoot() {
-    const { apiKeyInput, context, invalidToken } = this.state;
-    const { t, oauthPending } = this.props;
+  private submit = (evt: React.FormEvent<any>) => {
+    evt.preventDefault();
+    this.save();
+  };
 
-    const keyValid = this.mKeyValidation.test(apiKeyInput);
-
-    return (
-      <div className="login-content">
-        <Icon
-          className="nexus-header"
-          name="nexus-header"
-          svgStyle="#login-dialog path { fill: black }"
-        />
-
-        <h2>{t("Log in with token")}</h2>
-
-        <ol style={{ textAlign: "left" }}>
-          <li>
-            <p>
-              {t(
-                "Copy the following address into your browser and log in/register if required (skip this step if you already have the token). We support Chrome, Safari, Firefox and Edge.",
-              )}
-            </p>
-
-            <CopyClipboardInput inputValue={oauthPending} />
-          </li>
-          <li>
-            <p>
-              {t(
-                'Click "Authorise" on the website and you will be given a token, copy and paste the token below and click save.',
-              )}
-            </p>
-
-            <PlaceholderTextArea
-              t={t}
-              mModalRef={this.mModalRef}
-              className="token-paste-textarea"
-              onChange={this.updateAPIKey}
-            />
-          </li>
-        </ol>
-
-        <Button
-          tooltip={t("Save")}
-          onClick={this.applyKey}
-          // disabled={!keyValid}
-        >
-          {t("Save")}
-        </Button>
-
-        <div
-          className="login-invalid-key-group"
-          style={{ visibility: invalidToken ? "visible" : "hidden" }}
-        >
-          <p className="login-invalid-key-danger">{t("Your token was not recognised.")}</p>
-          <p className="login-invalid-key-details">
-            {t("Please try again. Copy the token using the button on the website.")}
-          </p>
-        </div>
-      </div>
-    );
-  }
-
-  private decodeB64(input: string): string {
-    return Buffer.from(input, "base64").toString();
-  }
-
-  private applyKey = async () => {
-    try {
-      const decoded = JSON.parse(this.decodeB64(this.state.apiKeyInput));
-      await this.props.onReceiveCode(decoded.authorization_code, decoded.state);
-      this.nextState.invalidToken = false;
-      this.props.onHide();
-    } catch (err) {
-      this.nextState.invalidToken = true;
-      this.context.api.showErrorNotification("Invalid token", err, {
-        allowReport: false,
-      });
+  private save = () => {
+    const { onHide, onSubmitKey } = this.props;
+    const key = this.state.apiKeyInput.trim();
+    if (key.length < MIN_KEY_LENGTH || this.state.checking) {
+      return;
     }
+    this.nextState.checking = true;
+    this.nextState.error = undefined;
+    onSubmitKey(key)
+      .then(() => {
+        this.nextState.checking = false;
+        this.nextState.apiKeyInput = "";
+        onHide();
+      })
+      .catch((err: unknown) => {
+        // never log the key itself
+        log("info", "API key sign-in failed", {
+          statusCode: (err as { statusCode?: number })?.statusCode,
+          code: (err as { code?: string })?.code,
+        });
+        this.nextState.checking = false;
+        this.nextState.error = errorKind(err);
+      });
   };
 
-  private onShowContext = (event: React.MouseEvent<any>) => {
-    const modalDom = findDOMNode(this.mModalRef.current) as Element;
-    const rect: DOMRect = modalDom.getBoundingClientRect() as DOMRect;
-    this.nextState.context = {
-      x: event.clientX - rect.x,
-      y: event.clientY - rect.y,
-    };
-  };
-
-  private onHideContext = () => {
-    this.nextState.context = undefined;
-  };
-
-  private storeKey(key: string) {
-    this.nextState.apiKeyInput = key.replace(/\s/g, "");
-  }
-
-  private renderConfirmDialog() {
-    return this.context.api.showDialog(
-      "question",
-      "Login incomplete",
-      {
-        text: "mORTEX is not logged in yet, are you sure you wish to abort the login process?",
-      },
-      [
-        { label: "Cancel" },
-        {
-          label: "Abort Login",
-          action: () => {
-            this.hide();
-          },
-        },
-      ],
-    );
-  }
-
-  private openApiAccess = () => {
-    opn(API_ACCESS_URL).catch(() => null);
-  };
-
-  private hide = () => {
-    const { onCancelLogin, onHide } = this.props;
-    onCancelLogin();
-    onHide();
-  };
-
-  private updateAPIKey = (evt: any) => {
-    this.storeKey(evt.target.value);
+  private openApiKeysPage = () => {
+    opn(API_KEYS_URL).catch(() => null);
   };
 
   private close = () => {
-    const { onResetOauthPending } = this.props;
-
-    this.nextState.invalidToken = false;
-
-    // wipe the redux state
-    onResetOauthPending();
-
-    this.hide();
-  };
-
-  private troubleshoot = () => {
-    this.nextState.troubleshoot = true;
-  };
-
-  private copyToClipboard(text: string) {
-    window.api.clipboard
-      .writeText(text)
-      .then(() => {
-        // show the clipboard message, turn it off again 3 seconds later
-        this.nextState.showElement = true;
-        setTimeout(() => (this.nextState.showElement = false), 3000);
-      })
-      .catch((err) => {
-        this.context.api.showErrorNotification("Failed to access clipboard", err, {
-          allowReport: false,
-        });
-      });
-  }
-
-  private login = () => {
-    const { onHide } = this.props;
-    this.nextState.requested = true;
-    this.context.api.events.emit("request-nexus-login", (err: Error) => {
-      this.nextState.requested = false;
-      if (err !== null && !(err instanceof UserCanceled)) {
-        this.context.api.showErrorNotification("Failed to get access key", err, {
-          id: "failed-get-nexus-key",
-          allowReport: false,
-        });
-      }
-      onHide();
-    });
+    const { onCancelLogin, onHide } = this.props;
+    this.nextState.apiKeyInput = "";
+    this.nextState.error = undefined;
+    onCancelLogin();
+    onHide();
   };
 }
 
-function mapStateToProps(state: any): IConnectedProps {
-  return {
-    userInfo: state.persistent.nexus.userInfo,
-    loginId: state.session.nexus.loginId || undefined,
-    loginError: state.session.nexus.loginError || undefined,
-    oauthPending: state.session.nexus.oauthPending || undefined,
-  };
-}
-
-function mapDispatchToProps(dispatch: ThunkDispatch<any, null, Redux.Action>): IActionProps {
-  return {
-    onSetAPIKey: (APIKey: string) => dispatch(setUserAPIKey(APIKey)),
-    onShowLoginError: (message: string) =>
-      dispatch(showDialog("error", "Error", { message }, [{ label: "Close" }])),
-    onResetLoginId: () => dispatch(setLoginId(undefined)),
-    onResetOauthPending: () => dispatch(setOauthPending(undefined)),
-  };
-}
-
-export default translate(["common"])(
-  connect(mapStateToProps, mapDispatchToProps)(LoginDialog),
-) as React.ComponentClass<IBaseProps>;
+export default translate(["common"])(LoginDialog) as React.ComponentClass<
+  Omit<IBaseProps, keyof WithTranslation>
+>;

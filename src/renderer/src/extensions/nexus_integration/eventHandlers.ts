@@ -1279,10 +1279,16 @@ export function onGetTrendingMods(api: IExtensionApi, nexus: Nexus) {
 
 export function onAPIKeyChanged(api: IExtensionApi, nexus: Nexus): StateChangeCallback {
   return (oldValue: string, newValue: string) => {
-    api.store.dispatch(setUserInfo(undefined));
-    if (newValue !== undefined) {
-      updateKey(api, nexus, newValue);
+    if (newValue === undefined) {
+      api.store.dispatch(setUserInfo(undefined));
+      return;
     }
+    if (nexus.getValidationResult()?.key === newValue) {
+      // the login dialog already validated this key and stored the account
+      return;
+    }
+    api.store.dispatch(setUserInfo(undefined));
+    updateKey(api, nexus, newValue);
   };
 }
 

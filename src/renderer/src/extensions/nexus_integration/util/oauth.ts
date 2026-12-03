@@ -21,6 +21,24 @@ import NEXUSMODS_LOGO from "./nexusmodslogo";
 
 type TokenType = "Bearer";
 
+/**
+ * mORTEX may only speak OAuth with a client id Nexus Mods issued to it. Until then there is none,
+ * and every request that would reach the OAuth server stops here.
+ */
+export class OAuthUnavailable extends Error {
+  constructor() {
+    super("mORTEX has no OAuth client id of its own; sign in with a personal API key instead.");
+    this.name = "OAuthUnavailable";
+  }
+}
+
+export function requireOAuthClientId(): string {
+  if (OAUTH_CLIENT_ID === undefined || OAUTH_CLIENT_ID === "") {
+    throw new OAuthUnavailable();
+  }
+  return OAUTH_CLIENT_ID;
+}
+
 // see https://www.oauth.com/oauth2-servers/access-tokens/access-token-response/
 type TokenErrorType =
   | "invalid_request"
@@ -142,9 +160,10 @@ async function postRequest(tokenUrl: string, request: any): Promise<string> {
 
 /** Trade a refresh token for a new token pair (RFC 6749 §6). */
 export async function requestTokenRefresh(refreshToken: string): Promise<ITokenReply> {
+  const clientId = requireOAuthClientId();
   const reply = await postRequest(`${OAUTH_URL}/token`, {
     grant_type: "refresh_token",
-    client_id: OAUTH_CLIENT_ID,
+    client_id: clientId,
     refresh_token: refreshToken,
   });
   return JSON.parse(reply);
@@ -173,6 +192,7 @@ class OAuth {
     onToken: (err: Error, token: ITokenReply) => void,
     onOpenPage: (url: string) => void,
   ): Promise<void> {
+    requireOAuthClientId();
     const state = uuidv1();
     this.mStates[state] = onToken;
 
@@ -332,6 +352,7 @@ class OAuth {
   }
 
   private async sentAuthorizeToken(code: string): Promise<ITokenReply> {
+    requireOAuthClientId();
     const request = {
       grant_type: "authorization_code",
       client_id: this.mServerSettings.clientId,

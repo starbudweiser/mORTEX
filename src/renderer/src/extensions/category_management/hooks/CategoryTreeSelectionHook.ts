@@ -10,25 +10,23 @@ import type { ICategory } from "../types/ICategoryDictionary";
 
 type IStateWithCreds = IState & {
   confidential: {
-    account: { nexus?: { OAuthCredentials?: { token: string; refreshToken: string } } };
+    account: { nexus?: { APIKey?: string } };
   };
 };
 
 export default function useCategoryTreeSelection() {
-  const { categories, mods, gameId, domainName, OAuthCredentials } = useSelector(
-    (state: IStateWithCreds) => {
-      const gameId = activeGameId(state);
-      const game = getGame(gameId);
-      const domainName = nexusGameId(game);
-      return {
-        OAuthCredentials: state.confidential.account.nexus?.OAuthCredentials,
-        gameId,
-        domainName,
-        mods: state.persistent.mods[gameId],
-        categories: state.persistent.categories?.[gameId] || {},
-      };
-    },
-  );
+  const { categories, mods, gameId, domainName, APIKey } = useSelector((state: IStateWithCreds) => {
+    const gameId = activeGameId(state);
+    const game = getGame(gameId);
+    const domainName = nexusGameId(game);
+    return {
+      APIKey: state.confidential.account.nexus?.APIKey,
+      gameId,
+      domainName,
+      mods: state.persistent.mods[gameId],
+      categories: state.persistent.categories?.[gameId] || {},
+    };
+  });
 
   const modsByCategory = useMemo(() => {
     return Object.keys(mods || {}).reduce(
@@ -79,7 +77,7 @@ export default function useCategoryTreeSelection() {
     modsByCategory,
     gameId,
     domainName,
-    OAuthCredentials,
+    APIKey,
     onSetCategoryOrder,
     onRemoveCategory,
     onRenameCategory,

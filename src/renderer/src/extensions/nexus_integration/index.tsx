@@ -62,7 +62,8 @@ import type { IGameStored } from "../gamemode_management/types/IGameStored";
 import { getGame } from "../gamemode_management/util/getGame";
 import type { IMod, IModRepoId } from "../mod_management/types/IMod";
 import { isDownloadIdValid, isIdValid } from "../mod_management/util/modUpdateState";
-import { setNewestVersion } from "./actions/persistent";
+import { clearOAuthCredentials } from "./actions/account";
+import { setNewestVersion, setUserInfo } from "./actions/persistent";
 import { setAssociatedWithNXMURLs } from "./actions/settings";
 import {
   genCollectionIdAttribute,
@@ -100,12 +101,13 @@ import {
   getInfo,
   nexusGames,
   nexusGamesProm,
-  oauthCallback,
+  loginWithAPIKey,
   onCancelLoginImpl,
   processErrorMessage,
   requestLogin,
   retrieveNexusGames,
-  updateToken,
+  updateKey,
+  userInfoFromKeyValidation,
 } from "./util";
 import { checkModVersion } from "./util/checkModsVersion";
 import { nexusGameId } from "./util/convertGameId";
@@ -284,6 +286,7 @@ class Disableable {
 
         return prom.then((userInfo) => {
           if (truthy(userInfo)) {
+            that.mApi.store.dispatch(setUserInfo(userInfoFromKeyValidation(userInfo)));
             that.mApi.events.emit("did-login", null);
           }
           return obj[prop](...args);
@@ -1064,19 +1067,40 @@ function once(api: IExtensionApi, callbacks: Array<(nexus: NexusT) => void>) {
       // set flag so we don't do this everytime
       api.store.dispatch(setForcedLogout(false));
     } else {
-      // check to see if we have oauth credentials in state, if so, then we need to update nexus-node
       if (oauthCred !== undefined) {
-        log("info", "OAuth credentials found in state. updating nexus-node credentials");
-        // hand the login's account read to the membership module, so the freshness checks further
-        // down this function share it
+        // A session from an older mORTEX, signed in through an OAuth client that wasn't ours.
+        // It is dropped without being refreshed or sent, and the user is asked to sign in again
+        // with their personal API key.
+        log("info", "dropping a stored OAuth session, mORTEX signs in with an API key");
+        api.store.dispatch(clearOAuthCredentials(null));
+        if (apiKey === undefined) {
+          api.store.dispatch(setUserInfo(undefined));
+          api.sendNotification({
+            id: "nexus-login-api-key",
+            type: "warning",
+            title: "Sign in to Nexus Mods again",
+            message:
+              "mORTEX now signs in with your personal Nexus Mods API key. Please sign in again to keep downloading.",
+            actions: [
+              {
+                title: "Sign in",
+                action: (dismiss) => {
+                  dismiss();
+                  ensureLoggedIn(api).catch(() => undefined);
+                },
+              },
+            ],
+          });
+        }
+      }
+      if (apiKey !== undefined) {
+        log("info", "API key found in state, validating it");
         adoptMembershipRead(
-          Promise.resolve(updateToken(api, nexus, oauthCred)).then(
+          Promise.resolve(updateKey(api, nexus, apiKey)).then(
             (loggedIn): UserInfoRead => (loggedIn ? "updated" : "failed"),
             (): UserInfoRead => "failed",
           ),
         );
-      } else {
-        //updateKey(api, nexus, apiKey);
       }
     }
 
@@ -1515,7 +1539,7 @@ function init(context: IExtensionContext): boolean {
 
   context.registerDialog("login-dialog", LoginDialog, () => ({
     onCancelLogin,
-    onReceiveCode: (code: string, state: string) => oauthCallback(context.api, code, state),
+    onSubmitKey: (key: string) => loginWithAPIKey(context.api, nexus, key),
   }));
 
   context.registerDialog("free-user-download", FreeUserDLDialog, () => ({

@@ -9,14 +9,13 @@ import { ProcessCanceled, UserCanceled } from "@/util/CustomErrors";
 
 import { SITE_ID } from "../gamemode_management/constants";
 import type * as nexusUtil from "./util";
-import { bringToFront, ensureLoggedIn, getInfoGraphQL, oauthCallback, startDownload } from "./util";
+import { bringToFront, ensureLoggedIn, getInfoGraphQL, startDownload } from "./util";
 
 vi.mock("./util", async (importOriginal) => ({
   ...(await importOriginal<typeof nexusUtil>()),
   bringToFront: vi.fn(),
   ensureLoggedIn: vi.fn(() => PromiseBB.resolve()),
   getInfoGraphQL: vi.fn(),
-  oauthCallback: vi.fn(),
   startDownload: vi.fn(() => PromiseBB.resolve("dl-1")),
 }));
 
@@ -28,7 +27,6 @@ const beginDownload = vi.mocked(startDownload);
 const logIn = vi.mocked(ensureLoggedIn);
 const modInfoQuery = vi.mocked(getInfoGraphQL);
 const focusWindow = vi.mocked(bringToFront);
-const finishOAuth = vi.mocked(oauthCallback);
 
 describe("nxm link callback", () => {
   beforeEach(() => {
@@ -50,12 +48,12 @@ describe("nxm link callback", () => {
       .filter((action) => action.type === "SET_DOWNLOAD_MODINFO")
       .map((action) => action.payload as { key: string; value: unknown });
 
-  test("hands an oauth callback url to the login flow", ({ makeNxm }) => {
-    const { harness, handleLink } = arrangeLink(makeNxm());
+  test("ignores an oauth callback url, mORTEX runs no OAuth flow", async ({ makeNxm }) => {
+    const { handleLink } = arrangeLink(makeNxm());
 
-    handleLink("nxm://oauth/callback?code=the-code&state=the-state", false);
-
-    expect(finishOAuth).toHaveBeenCalledWith(harness.api, "the-code", "the-state");
+    await expect(
+      handleLink("nxm://oauth/callback?code=the-code&state=the-state", false),
+    ).resolves.toBe(false);
     expect(beginDownload).not.toHaveBeenCalled();
   });
 

@@ -28,7 +28,15 @@ export const getOAuthRedirectUrl = (port: number) => `${OAUTH_REDIRECT_BASE}:${p
 // Deprecated: Use getOAuthRedirectUrl() instead
 export const OAUTH_REDIRECT_URL = "http://127.0.0.1:PORT";
 
-export const OAUTH_CLIENT_ID = "vortex_loopback";
+/**
+ * mORTEX has no OAuth client of its own on Nexus Mods yet, and must never borrow another
+ * application's. Until Nexus Mods issues one, sign-in goes through the user's personal API key
+ * and every OAuth entry point refuses to run.
+ */
+export const OAUTH_CLIENT_ID: string | undefined = undefined;
+
+/** Where a user creates or copies their personal API key. */
+export const API_KEYS_URL = `${NEXUS_BASE_URL}/settings/api-keys`;
 export const NEXUS_PUBLIC_KEY =
   "-----BEGIN PUBLIC KEY-----\n" +
   "MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQDhKHxCWOeUy38S3UOBOB11SNd/\n" +

@@ -23,7 +23,7 @@ interface ICategoryTreeActionsProps {
   onSetCategory: (gameId: string, categoryId: string, category: ICategory) => void;
   onRemoveCategory: (categoryId: string) => void;
   onSetCategoryOrder: (gameId: string, categoryIds: string[]) => void;
-  OAuthCredentials?: { token: string };
+  APIKey?: string;
   isFetching: boolean;
   isFetchError: boolean;
   setIsFetchError: (isError: boolean) => void;
@@ -34,7 +34,7 @@ interface ICategoryTreeActionsProps {
 }
 export default function useCategoryTreeActions(props: ICategoryTreeActionsProps) {
   const {
-    OAuthCredentials,
+    APIKey,
     categories,
     modsByCategory,
     onSetCategory,
@@ -57,8 +57,8 @@ export default function useCategoryTreeActions(props: ICategoryTreeActionsProps)
       setIsFetching(true);
       setIsFetchError(false);
       try {
-        if (!OAuthCredentials?.token) throw new Error("You must be logged in to use this feature.");
-        const apiCategories = await getGameCategories(domainName, OAuthCredentials.token);
+        if (!APIKey) throw new Error("You must be logged in to use this feature.");
+        const apiCategories = await getGameCategories(domainName, APIKey);
         const categoryMap = createDictionaryFromList(apiCategories);
         if (!replaceAll) {
           // Try and preserve existing custom categories.
@@ -80,7 +80,7 @@ export default function useCategoryTreeActions(props: ICategoryTreeActionsProps)
       }
     },
     [
-      OAuthCredentials,
+      APIKey,
       domainName,
       gameId,
       categories,

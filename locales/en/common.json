@@ -757,5 +757,19 @@
   "Dock and menu bar": "Dock and menu bar",
   "In the menu bar, closing the window hides mORTEX and keeps it running. Click the icon to show or hide the window, right-click it for the menu. Quit from the menu or with ⌘Q.": "In the menu bar, closing the window hides mORTEX and keeps it running. Click the icon to show or hide the window, right-click it for the menu. Quit from the menu or with ⌘Q.",
   "Checking the bottle…": "Checking the bottle…",
-  "No bottle found: select a game installed in a CrossOver or Whisky bottle.": "No bottle found: select a game installed in a CrossOver or Whisky bottle."
+  "No bottle found: select a game installed in a CrossOver or Whisky bottle.": "No bottle found: select a game installed in a CrossOver or Whisky bottle.",
+  "Sign in with your personal API key": "Sign in with your personal API key",
+  "mORTEX connects to Nexus Mods with the personal API key of your account, which you will find on the API keys page of the site.": "mORTEX connects to Nexus Mods with the personal API key of your account, which you will find on the API keys page of the site.",
+  "Open the API keys page and sign in to Nexus Mods if asked.": "Open the API keys page and sign in to Nexus Mods if asked.",
+  "Open the API keys page": "Open the API keys page",
+  "Copy your personal API key, paste it below, then click Save.": "Copy your personal API key, paste it below, then click Save.",
+  "Personal API key": "Personal API key",
+  "Nexus Mods could not be reached.": "Nexus Mods could not be reached.",
+  "Nexus Mods did not accept this API key.": "Nexus Mods did not accept this API key.",
+  "Check your internet connection, then try again.": "Check your internet connection, then try again.",
+  "Check that you copied the whole key, without spaces, from the API keys page, then try again.": "Check that you copied the whole key, without spaces, from the API keys page, then try again.",
+  "Sign in to Nexus Mods again": "Sign in to Nexus Mods again",
+  "mORTEX now signs in with your personal Nexus Mods API key. Please sign in again to keep downloading.": "mORTEX now signs in with your personal Nexus Mods API key. Please sign in again to keep downloading.",
+  "Sign in": "Sign in",
+  "Save": "Save"
 }

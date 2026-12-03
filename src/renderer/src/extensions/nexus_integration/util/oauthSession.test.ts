@@ -6,6 +6,7 @@ import type { IHarnessFixtures } from "@/test-utils/harnessTest";
 import { test } from "@/test-utils/harnessTest";
 
 import { clearOAuthCredentials, setOAuthCredentials } from "../actions/account";
+import type * as constantsModule from "../constants";
 import type * as oauthModule from "./oauth";
 import { requestTokenRefresh } from "./oauth";
 import { getAccessToken } from "./oauthSession";
@@ -14,6 +15,13 @@ import { getAccessToken } from "./oauthSession";
 vi.mock("./oauth", async (importOriginal) => ({
   ...(await importOriginal<typeof oauthModule>()),
   requestTokenRefresh: vi.fn(),
+}));
+
+// mORTEX has no OAuth client of its own yet; these tests run the dormant session code against
+// a made-up one, so it is ready the day Nexus Mods issues mORTEX its own client id
+vi.mock("../constants", async (importOriginal) => ({
+  ...(await importOriginal<typeof constantsModule>()),
+  OAUTH_CLIENT_ID: "test-client",
 }));
 
 const refreshMock = vi.mocked(requestTokenRefresh);
