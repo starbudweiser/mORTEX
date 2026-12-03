@@ -107,8 +107,18 @@ class LoginDialog extends ComponentEx<IBaseProps, ILoginDialogState> {
                       placeholder={t("Personal API key")}
                       value={apiKeyInput}
                       onChange={this.updateAPIKey}
+                      onKeyDown={this.onKeyDown}
                       disabled={checking}
                     />
+                    <Button
+                      id="btn-login-apikey-paste"
+                      className="login-apikey-paste"
+                      tooltip={t("Paste")}
+                      onClick={this.pasteFromClipboard}
+                      disabled={checking}
+                    >
+                      {t("Paste")}
+                    </Button>
                   </FormGroup>
                 </form>
               </li>
@@ -153,6 +163,24 @@ class LoginDialog extends ComponentEx<IBaseProps, ILoginDialogState> {
       "",
     );
     this.nextState.error = undefined;
+  };
+
+  // mORTEX has no native Edit menu, so ⌘V never reaches the field: read the clipboard ourselves
+  private pasteFromClipboard = () => {
+    window.api.clipboard
+      .readText()
+      .then((text: string) => {
+        this.nextState.apiKeyInput = String(text ?? "").replace(/\s/g, "");
+        this.nextState.error = undefined;
+      })
+      .catch(() => undefined);
+  };
+
+  private onKeyDown = (evt: React.KeyboardEvent<any>) => {
+    if ((evt.metaKey || evt.ctrlKey) && evt.key.toLowerCase() === "v") {
+      evt.preventDefault();
+      this.pasteFromClipboard();
+    }
   };
 
   private submit = (evt: React.FormEvent<any>) => {

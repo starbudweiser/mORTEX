@@ -23,6 +23,19 @@
         min-height: 250px;
     }
 
+    .login-apikey-steps {
+        text-align: left;
+    }
+
+    .login-apikey-input {
+        border: 1px solid $text-color;
+        padding: 6px;
+    }
+
+    .login-apikey-paste {
+        margin-top: 6px;
+    }
+
     .token-paste-textarea {
         background-color: $brand-bg;
         padding: 6px;
