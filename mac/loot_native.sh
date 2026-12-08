@@ -26,7 +26,10 @@ if [ ! -f "$OUT/libloot.0.dylib" ]; then
   install_name_tool -id @rpath/libloot.0.dylib "$OUT/libloot.0.dylib"
 fi
 
-PKG="$(ls -d "$APP_DIR"/node_modules/.pnpm/loot@*/node_modules/loot | head -1)"
+# la version que le renderer résout (le lockfile) ; après une mise à jour, l'ancienne copie peut
+# rester dans le magasin pnpm et passerait avant
+PKG="$(cd "$APP_DIR/src/renderer/node_modules/loot" 2>/dev/null && pwd -P)"
+[ -n "$PKG" ] || PKG="$(ls -d "$APP_DIR"/node_modules/.pnpm/loot@*/node_modules/loot | head -1)"
 echo "addon N-API : $PKG"
 cp "$OUT/libloot.0.dylib" "$PKG/loot_api/"
 cp "$APP_DIR/mac/loot/binding.darwin.gyp" "$PKG/binding.gyp"
