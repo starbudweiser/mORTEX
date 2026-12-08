@@ -82,15 +82,15 @@ mkdir -p "$PLUGIN_DIR"
 /Volumes/SKYRIM/TOOLS/MAC/_tools/sign_app.sh "$APP_DIR/mORTEX.app"
 # sign_app.sh signe en profondeur avec l'identifiant de l'appli : chaque extension reprend le sien
 # et ses droits (bac à sable obligatoire), puis l'appli est rescellée sans --deep.
-SIGN_HASH="$(security find-identity -p codesigning | { grep '"sKYCRASH Local Signing"' || true; } | awk '{print $2}' | head -1)"
+# TOUT passe par sign_app.sh, donc par la même identité (Developer ID par défaut) : mêler le certificat local
+# au Developer ID (programme principal d'un côté, modules internes de l'autre) donnait deux Team ID dans la
+# même appli, et macOS redemandait l'accès aux volumes amovibles à chaque lancement (fenêtres en rafale).
 for APPEX in "$EXT_DIR"/*.appex "$PLUGIN_DIR"/*.appex; do
   NAME="$(basename "$APPEX" .appex)"
-  codesign --force --sign "${SIGN_HASH:--}" \
-    --identifier "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$APPEX/Contents/Info.plist")" \
-    --entitlements "$APP_DIR/mac/swift/$NAME/Entitlements.plist" "$APPEX"
+  SIGN_NO_DEEP=1 SIGN_ENTITLEMENTS="$APP_DIR/mac/swift/$NAME/Entitlements.plist" \
+    /Volumes/SKYRIM/TOOLS/MAC/_tools/sign_app.sh "$APPEX"
 done
-codesign --force --sign "${SIGN_HASH:--}" --identifier fr.stephan.mortex \
-  --preserve-metadata=entitlements,requirements,flags,runtime "$APP_DIR/mORTEX.app"
+SIGN_NO_DEEP=1 /Volumes/SKYRIM/TOOLS/MAC/_tools/sign_app.sh "$APP_DIR/mORTEX.app"
 codesign --verify --deep --strict "$APP_DIR/mORTEX.app"
 # Lancé seul : installe dans ~/Applications/Skyrim Tools (build_all.sh, qui pose NO_OPEN, s'en charge lui-même).
 if [ -z "${NO_OPEN:-}" ]; then
