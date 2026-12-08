@@ -5,5 +5,12 @@
   "Stop Managing": "Dejar de gestionar",
   "This profile has its own save games": "Este perfil tiene sus propias partidas",
   "This profile has its own game settings": "Este perfil tiene sus propios ajustes del juego",
-  "Drag to another profile to transfer settings.": "Arrastra a otro perfil para transferir los ajustes."
+  "Drag to another profile to transfer settings.": "Arrastra a otro perfil para transferir los ajustes.",
+  "tierZero": {
+    "title": "Compatibilidad experimental con el juego",
+    "warning": "Añadir un juego de nivel 0 es experimental y no admite todas las funciones. Puedes instalar mods, pero no descargar ni instalar colecciones.",
+    "dontAskAgain": "No volver a preguntarme",
+    "cancel": "Cancelar",
+    "manage": "Gestionar"
+  }
 }

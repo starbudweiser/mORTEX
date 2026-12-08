@@ -59,3 +59,4 @@ import {} from "./test_runner";
 import {} from "./time_machine";
 import {} from "./tool_variables_base";
 import {} from "./updater";
+import {} from "./vortex_benchmarks";

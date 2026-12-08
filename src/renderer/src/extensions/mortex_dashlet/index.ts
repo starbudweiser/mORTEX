@@ -8,6 +8,13 @@ import BottleSetupDashlet from "./BottleSetupDashlet";
 import { menuOrderReducers } from "./menuOrder";
 import MortexStatusDashlet from "./MortexStatusDashlet";
 
+declare module "@/types/IState" {
+  interface ISettings {
+    /** mORTEX */
+    mortex: { [key: string]: any };
+  }
+}
+
 const DASHLET_ID = "mORTEX";
 const BOTTLE_DASHLET_ID = "mORTEX bottle setup";
 

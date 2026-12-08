@@ -80,7 +80,7 @@ pagination/
 ## Tools & Resources
 
 - **Migration Guide:** `docs/I18N_MIGRATION_GUIDE.md`
-- **Example File:** `src/renderer/src/extensions/browse_nexus/views/BrowseNexusPage.tsx`
+- **Example File:** `src/renderer/src/extensions/browse_nexus/components/browse_collections/BrowseCollections.tsx`
 - **Namespace Files:** `locales/en/*.json`
 - **i18n Config:** `src/renderer/src/util/i18n.ts` (the `ns` array registers namespaces)
 

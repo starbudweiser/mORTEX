@@ -1,6 +1,5 @@
-import update from "immutability-helper";
-
-import type { IReducerSpec } from "@/types/IExtensionContext";
+import { actionsToPartialReducerSpec, setField } from "@/reducers/builder";
+import type { ISettingsInterface } from "@/types/IState";
 
 import * as actions from "../actions/interface";
 
@@ -24,34 +23,12 @@ function systemLanguage(): string {
 
 /**
  * reducer for changes to interface settings
+ *
+ * settings.interface is shared: the dashboard owns the layout and dashlet settings, the starter
+ * dashlet the tools and primary tool, so this reducer supplies defaults only for its own fields.
  */
-const settingsReducer: IReducerSpec = {
-  reducers: {
-    [actions.setLanguage as any]: (state, payload) =>
-      update(state, { language: { $set: payload } }),
-    [actions.setAdvancedMode as any]: (state, payload) =>
-      update(state, { advanced: { $set: payload.advanced } }),
-    [actions.setProfilesVisible as any]: (state, payload) =>
-      update(state, { profilesVisible: { $set: payload.visible } }),
-    [actions.setDesktopNotifications as any]: (state, payload) =>
-      update(state, { desktopNotifications: { $set: payload } }),
-    [actions.setHideTopLevelCategory as any]: (state, payload) =>
-      update(state, { hideTopLevelCategory: { $set: payload.hide } }),
-    [actions.showUsageInstruction as any]: (state, payload) =>
-      update(state, { usage: { [payload.usageId]: { $set: payload.show } } }),
-    [actions.setRelativeTimes as any]: (state, payload) =>
-      update(state, { relativeTimes: { $set: payload } }),
-    [actions.setForegroundDL as any]: (state, payload) =>
-      update(state, { foregroundDL: { $set: payload } }),
-    [actions.setAlwaysCompactHeaders as any]: (state, payload) =>
-      update(state, { alwaysCompactHeaders: { $set: payload } }),
-    // Deliberately absent from the defaults below: unset means "follow the OS".
-    [actions.setReduceMotion as any]: (state, payload) =>
-      update(state, { reduceMotion: { $set: payload } }),
-    [actions.setPresence as any]: (state, payload) =>
-      update(state, { presence: { $set: payload } }),
-  },
-  defaults: {
+const settingsReducer = actionsToPartialReducerSpec<ISettingsInterface, typeof actions>(
+  {
     language: systemLanguage(),
     advanced: false,
     profilesVisible: true,
@@ -62,8 +39,45 @@ const settingsReducer: IReducerSpec = {
     alwaysCompactHeaders: false,
     // mORTEX (macOS) : barre de menus seulement
     presence: "menubar",
+    // mORTEX : fond uni de Socle par défaut, l'illustration du jeu reste au choix
+    showGameArt: false,
     usage: {},
   },
-};
+  actions,
+  {
+    setLanguage: (state, payload) => setField(state, "language", payload),
+    setAdvancedMode: (state, payload) => setField(state, "advanced", payload.advanced),
+    setProfilesVisible: (state, payload) => setField(state, "profilesVisible", payload.visible),
+    setDesktopNotifications: (state, payload) => setField(state, "desktopNotifications", payload),
+    setHideTopLevelCategory: (state, payload) =>
+      setField(state, "hideTopLevelCategory", payload.hide),
+    showUsageInstruction: (state, payload) =>
+      state.usage !== undefined &&
+      setField(state.usage, payload.usageId, payload.show) === state.usage
+        ? state
+        : { ...state, usage: { ...state.usage, [payload.usageId]: payload.show } },
+    setRelativeTimes: (state, payload) => setField(state, "relativeTimes", payload),
+    setForegroundDL: (state, payload) => setField(state, "foregroundDL", payload),
+    setAlwaysCompactHeaders: (state, payload) => setField(state, "alwaysCompactHeaders", payload),
+    setShowGameArt: (state, payload) => setField(state, "showGameArt", payload),
+    // Deliberately absent from the defaults above: unset means "follow the OS".
+    setReduceMotion: (state, payload) => setField(state, "reduceMotion", payload),
+    setPresence: (state, payload) => setField(state, "presence", payload),
+    setLastPage: (state, { pageId, gameId }) => {
+      const { lastPages } = state;
+      if (gameId === undefined) {
+        return lastPages?.home === pageId
+          ? state
+          : { ...state, lastPages: { ...lastPages, home: pageId } };
+      }
+      return lastPages?.games?.[gameId] === pageId
+        ? state
+        : {
+            ...state,
+            lastPages: { ...lastPages, games: { ...lastPages?.games, [gameId]: pageId } },
+          };
+    },
+  },
+);
 
 export default settingsReducer;

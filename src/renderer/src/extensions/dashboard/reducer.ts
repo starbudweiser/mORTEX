@@ -1,49 +1,61 @@
-import type { IReducerSpec } from "../../types/IExtensionContext";
-import { setSafe } from "../../util/storeHelper";
+import { actionsToPartialReducerSpec } from "@/reducers/builder";
+import type { IDashletSettings, ISettingsInterface } from "@/types/IState";
+
 import * as actions from "./actions";
+
+function updateDashlet(
+  state: ISettingsInterface,
+  widgetId: string,
+  changes: Partial<IDashletSettings>,
+): ISettingsInterface {
+  return {
+    ...state,
+    dashletSettings: {
+      ...state.dashletSettings,
+      [widgetId]: { ...state.dashletSettings?.[widgetId], ...changes },
+    },
+  };
+}
 
 /**
  * reducer for changes to interface settings
+ *
+ * settings.interface is shared with settings_interface and the starter dashlet; this reducer owns
+ * only the dashboard layout and the per-dashlet settings.
  */
-const settingsReducer: IReducerSpec = {
-  reducers: {
-    [actions.setLayout as any]: (state, payload) => setSafe(state, ["dashboardLayout"], payload),
-    [actions.setDashletEnabled as any]: (state, payload) => {
-      let newState = setSafe(
-        state,
-        ["dashletSettings", payload.widgetId, "enabled"],
-        payload.enabled,
-      );
+const settingsReducer = actionsToPartialReducerSpec<ISettingsInterface, typeof actions>(
+  {
+    dashboardLayout: [],
+    dashboardGrid: {},
+    dashboardCustomized: false,
+    dashletSettings: {},
+  },
+  actions,
+  {
+    setLayout: (state, payload) => ({ ...state, dashboardLayout: payload }),
+    setDashletEnabled: (state, payload) => {
+      let newState = updateDashlet(state, payload.widgetId, { enabled: payload.enabled });
       // When disabling, eagerly remove from layout so a re-enabled dashlet
       // appends to the end instead of reclaiming a position now occupied by
       // another dashlet.
       if (!payload.enabled) {
         const layout: string[] = newState.dashboardLayout ?? [];
         if (layout.includes(payload.widgetId)) {
-          newState = setSafe(
-            newState,
-            ["dashboardLayout"],
-            layout.filter((id) => id !== payload.widgetId),
-          );
+          newState = {
+            ...newState,
+            dashboardLayout: layout.filter((id) => id !== payload.widgetId),
+          };
         }
       }
       return newState;
     },
-    [actions.setDashboardGrid as any]: (state, payload) =>
-      setSafe(state, ["dashboardGrid"], payload),
-    [actions.setDashboardCustomized as any]: (state, payload) =>
-      setSafe(state, ["dashboardCustomized"], payload),
-    [actions.setDashletWidth as any]: (state, payload) =>
-      setSafe(state, ["dashletSettings", payload.widgetId, "width"], payload.width),
-    [actions.setDashletHeight as any]: (state, payload) =>
-      setSafe(state, ["dashletSettings", payload.widgetId, "height"], payload.height),
+    setDashboardGrid: (state, payload) => ({ ...state, dashboardGrid: payload }),
+    setDashboardCustomized: (state, payload) => ({ ...state, dashboardCustomized: payload }),
+    setDashletWidth: (state, payload) =>
+      updateDashlet(state, payload.widgetId, { width: payload.width }),
+    setDashletHeight: (state, payload) =>
+      updateDashlet(state, payload.widgetId, { height: payload.height }),
   },
-  defaults: {
-    dashboardLayout: [],
-    dashboardGrid: {},
-    dashboardCustomized: false,
-    dashletSettings: {},
-  },
-};
+);
 
 export default settingsReducer;

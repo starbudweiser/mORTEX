@@ -5,5 +5,12 @@
   "Stop Managing": "Smetti di gestire",
   "This profile has its own save games": "Questo profilo ha i propri salvataggi",
   "This profile has its own game settings": "Questo profilo ha le proprie impostazioni del gioco",
-  "Drag to another profile to transfer settings.": "Trascina su un altro profilo per trasferire le impostazioni."
+  "Drag to another profile to transfer settings.": "Trascina su un altro profilo per trasferire le impostazioni.",
+  "tierZero": {
+    "title": "Supporto sperimentale del gioco",
+    "warning": "L'aggiunta di un gioco di livello 0 è sperimentale e non supporta tutte le funzioni. Puoi installare mod, ma non scaricare né installare collezioni.",
+    "dontAskAgain": "Non chiedermelo più",
+    "cancel": "Annulla",
+    "manage": "Gestisci"
+  }
 }

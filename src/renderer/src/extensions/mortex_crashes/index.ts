@@ -6,6 +6,13 @@ import { activeGameId } from "../profile_management/selectors";
 import CrashesDashlet from "./CrashesDashlet";
 import { setCrashApi } from "./crashStore";
 
+declare module "@/types/IState" {
+  interface ISettings {
+    /** mORTEX */
+    mortexCrashes: { [key: string]: any };
+  }
+}
+
 const DASHLET_ID = "mORTEX crashes";
 const STATUS_DASHLET_ID = "mORTEX";
 

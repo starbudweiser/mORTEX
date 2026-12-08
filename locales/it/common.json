@@ -4234,5 +4234,7 @@
   "Paste your personal key": "Incolla la tua chiave personale",
   "Copy the key on the page, then paste it here.": "Copia la chiave dalla pagina e incollala qui.",
   "Check that you copied the whole key, without spaces, then try again.": "Controlla di aver copiato la chiave per intero, senza spazi, poi riprova.",
-  "Checking…": "Verifica…"
+  "Checking…": "Verifica…",
+  "Show game artwork": "Mostra l'illustrazione del gioco",
+  "Show the open game's artwork behind mORTEX.": "Mostra l'illustrazione del gioco aperto dietro mORTEX."
 }

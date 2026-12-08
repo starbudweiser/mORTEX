@@ -23,5 +23,268 @@
   "History": "Cronologia",
   "Mod removed": "Mod rimossa",
   "Mods deployed": "Mod distribuite",
-  "Mod(s) removed": "Mod rimosse"
+  "Mod(s) removed": "Mod rimosse",
+  "manualInstaller": {
+    "title": "Scegli la cartella di installazione",
+    "intro": "Scegli la cartella del gioco in cui installare {{modName}}.",
+    "modFiles": "File della mod",
+    "gameFolder": "Cartella del gioco",
+    "gameFolderTree": "Installa in",
+    "noGameFolder": "La cartella del gioco non è stata trovata. Puoi comunque installare nella cartella del gioco stessa o in una nuova cartella.",
+    "gameFolderFailed": "Impossibile leggere la cartella del gioco.",
+    "directoryFailed": "Impossibile leggere la cartella.",
+    "newFolder": "Nuova cartella",
+    "renameFolder": "Rinomina",
+    "deleteFolder": "Elimina",
+    "folderName": "Nome della cartella",
+    "folderNameEmpty": "Inserisci un nome per la cartella.",
+    "folderNameDot": "Una cartella non può chiamarsi «.» o «..».",
+    "folderNameTrailingDot": "Il nome di una cartella non può terminare con un punto.",
+    "folderNameInvalidCharacter": "Il nome di una cartella non può contenere nessuno di questi caratteri: \\ / : * ? \" < > |",
+    "folderNameTaken": "Qui esiste già una cartella o un file con questo nome.",
+    "skipTopFolder": "Salta la cartella principale ({{folder}})",
+    "selectDirectory": "Scegli una cartella in cui installare, non un file.",
+    "result": "I file verranno installati in:",
+    "checking": "Ricerca dei file che verrebbero sostituiti…",
+    "statusIncomplete": "Alcuni file del gioco non sono stati verificati: un file che ne sostituisce un altro o è in conflitto con una mod potrebbe apparire come nuovo.",
+    "statusNew": "Nuovo",
+    "statusReplacesGameFile": "Sostituisce un file del gioco",
+    "statusReplacesOwnFile": "Sostituisce un file di questa mod",
+    "statusConflictsWithMod": "In conflitto con {{mod}}",
+    "useAsDefault": "Usa questa cartella per le prossime mod di questo gioco",
+    "dontAskAgain": "Non chiedere più",
+    "useForAll": "Usa questa cartella per la mod rimanente ({{count}} in più)",
+    "useForAll_plural": "Usa questa cartella per tutte le mod rimanenti ({{count}} in più)",
+    "cancel": "Annulla",
+    "install": "Installa"
+  },
+  "modsTable": {
+    "label": "Mod",
+    "noResults": "Nessuna mod corrisponde alla ricerca",
+    "columns": {
+      "name": "Nome",
+      "actions": "Azioni",
+      "status": "Stato",
+      "version": "Versione",
+      "author": "Autore",
+      "archiveName": "Nome dell'archivio",
+      "modSize": "Dimensione della mod",
+      "category": "Categoria",
+      "modType": "Tipo di mod",
+      "source": "Origine",
+      "collection": "Collezione",
+      "installTime": "Data di installazione",
+      "enabledTime": "Data di attivazione",
+      "downloadTime": "Data di download"
+    },
+    "values": {
+      "unknown": "Sconosciuto",
+      "notInstalled": "Non installata",
+      "never": "Mai"
+    },
+    "groups": {
+      "neverInstalled": "Mai installate",
+      "uninstalled": "Disinstallate",
+      "installing": "In installazione",
+      "enabled": "Attivate",
+      "disabled": "Disattivate",
+      "updateAvailable": "Aggiornamento disponibile",
+      "upToDate": "Aggiornate",
+      "noCollection": "Nessuna collezione",
+      "noAuthor": "Nessun autore",
+      "noArchiveName": "Nessun nome di archivio",
+      "noCategory": "Nessuna categoria",
+      "noModType": "Nessun tipo di mod",
+      "noSource": "Nessuna origine",
+      "noValue": "Nessun valore"
+    },
+    "views": {
+      "all": "Tutte le mod",
+      "status": "Stato",
+      "updates": "Aggiornamenti",
+      "categories": "Categorie",
+      "collections": "Collezioni"
+    },
+    "toolbar": {
+      "views": "Viste",
+      "giveFeedback": "Invia un parere",
+      "viewOptions": "Opzioni di visualizzazione",
+      "search": "Cerca",
+      "editViewOptions": "Modifica le opzioni di visualizzazione"
+    },
+    "displayOptions": {
+      "groupBy": "Raggruppa per",
+      "noGrouping": "Nessuno",
+      "toggleColumns": "Mostra colonne"
+    },
+    "selection": {
+      "count": "{{count}} elemento selezionato",
+      "count_plural": "{{count}} elementi selezionati",
+      "enabled": "Mod selezionate attivate",
+      "actions": "Azioni sulle mod selezionate"
+    },
+    "version": {
+      "defaultVariant": "predefinita",
+      "switchVersion": "Cambia versione o variante",
+      "versions": "Versioni",
+      "removeVersion": "Rimuovi la versione"
+    },
+    "update": {
+      "updateTo": "Aggiorna a {{version}}",
+      "sourceUnknown": {
+        "title": "Origine della mod sconosciuta",
+        "body": "mORTEX non sa da dove proviene questa mod, quindi non può cercare aggiornamenti."
+      },
+      "notIdentified": {
+        "title": "Mod non identificata",
+        "body": "mORTEX non riesce a identificare questa mod: alcune funzioni, tra cui la ricerca di aggiornamenti e l'aggiunta a una collezione, non funzioneranno."
+      },
+      "chooseFile": {
+        "title": "Scegli il file di aggiornamento",
+        "body": "mORTEX non riesce a determinare da solo l'aggiornamento giusto."
+      }
+    },
+    "collectionRevision": {
+      "updateTo": "Aggiorna a {{revision}}"
+    },
+    "changelog": {
+      "view": "Vedi le novità",
+      "title": "Novità",
+      "newestVersion": "Versione più recente",
+      "loading": "Caricamento delle novità",
+      "loadFailed": "Impossibile caricare le novità",
+      "noneForRevision": "Nessuna nota per questa revisione"
+    },
+    "rowActions": {
+      "installDescription": "Installa la mod nel gioco, dove può essere attivata o disattivata.",
+      "installing": "Installazione…",
+      "uninstalling": "Disinstallazione…",
+      "installMod": "Installa {{name}}",
+      "enabled": "{{name}} attivata",
+      "menu": "Azioni di {{name}}"
+    },
+    "cancel": "Annulla",
+    "actions": {
+      "addToCollection": "Aggiungi a una collezione",
+      "removeFromCollection": "Rimuovi dalla collezione",
+      "install": "Installa",
+      "unpack": "Estrai (così com'è)",
+      "reinstall": "Reinstalla",
+      "uninstall": "Disinstalla",
+      "removeRelated": "Rimuovi gli elementi collegati",
+      "remove": "Rimuovi",
+      "checkForUpdates": "Cerca aggiornamenti",
+      "applyCollectionRules": "Applica le regole della collezione",
+      "editCollection": "Modifica la collezione",
+      "manageFileConflicts": "Gestisci i conflitti tra file",
+      "installRecommendations": "Installa i consigli",
+      "openInFileManager": "Apri nel Finder",
+      "openArchive": "Apri l'archivio",
+      "openOnNexusMods": "Apri su Nexus Mods",
+      "combine": "Combina",
+      "track": "Segui",
+      "untrack": "Non seguire più",
+      "refreshContent": "Aggiorna il contenuto",
+      "fixMissingIds": "Correggi gli ID mancanti",
+      "generateModReport": "Genera un rapporto della mod"
+    },
+    "collectionGroup": {
+      "view": "Vedi la collezione",
+      "remove": "Rimuovi"
+    },
+    "collectionHoverCard": {
+      "modCount": "{{count}} mod",
+      "modCount_plural": "{{count}} mod"
+    },
+    "disableShared": {
+      "title": "Disattivare le mod?",
+      "shared": "{{count}} mod è condivisa con: {{collections}}",
+      "shared_plural": "{{count}} mod sono condivise con: {{collections}}",
+      "caution": "Disattivarle può compromettere quelle collezioni. Tieni attive le mod condivise per evitare problemi.",
+      "keepShared": "Tieni attive le mod condivise",
+      "disableAll": "Disattiva tutte le mod"
+    },
+    "deleteView": {
+      "body": "Eliminare «{{name}}»? Nessuna mod viene eliminata, ma la vista e le sue impostazioni vengono rimosse definitivamente."
+    },
+    "viewName": {
+      "createIntro": "Dai un nome alla vista. Conserva i filtri, l'ordinamento, il raggruppamento e le colonne visibili ora, e salva ciò che cambi in seguito.",
+      "renameIntro": "Dai un nuovo nome alla vista. Colonne, raggruppamento e filtri restano invariati.",
+      "placeholder": "es. Vista per autore"
+    },
+    "properties": {
+      "label": "Proprietà",
+      "general": "Generale",
+      "advanced": "Avanzate",
+      "toggle": "Proprietà",
+      "manageCategories": "Gestisci le categorie",
+      "open": "Proprietà",
+      "noSelection": "Seleziona una mod per vederne le proprietà",
+      "count": "{{count}} mod selezionata",
+      "count_plural": "{{count}} mod selezionate",
+      "byAuthor": "di {{author}}",
+      "adult": "Per adulti",
+      "showDescription": "Mostra la descrizione",
+      "copy": "Copia {{label}}",
+      "copied": "Copiato negli appunti",
+      "copyFailed": "Impossibile copiare negli appunti",
+      "category": "Categoria",
+      "categoryHint": "Cambia la categoria di questa mod per organizzare meglio l'elenco. La sua categoria sul sito non cambia.",
+      "categoryHint_plural": "Cambia la categoria di queste mod per organizzare meglio l'elenco. La loro categoria sul sito non cambia.",
+      "notes": "Note",
+      "notesHint": "Aggiungi note personali a questa mod per tenere traccia delle informazioni importanti. Le vedi solo tu.",
+      "notesHint_plural": "Aggiungi note personali a queste mod per tenere traccia delle informazioni importanti. Le vedi solo tu.",
+      "source": "Origine",
+      "sourceHint": "Da dove hai preso questa mod. mORTEX cerca lì i suoi aggiornamenti.",
+      "sourceHint_plural": "Da dove hai preso queste mod. mORTEX cerca lì i loro aggiornamenti.",
+      "website": "Sito web",
+      "websiteInvalid": "Inserisci un indirizzo completo, come https://example.com",
+      "invalid": "Inserisci un valore valido",
+      "openWebsite": "Apri nel browser",
+      "various": "Vari",
+      "none": "Nessuno",
+      "modType": "Tipo di mod",
+      "modTypeHint": "Decide dove e come viene distribuita la mod. Lascia «Predefinito» a meno che tu non sappia che la mod ne richiede un altro.",
+      "modTypeDefault": "Predefinito",
+      "deploysTo": "Distribuita in",
+      "modTypeId": "ID del tipo di mod",
+      "gameSection": "Sezione del gioco",
+      "gameSectionHint": "Il gioco di Nexus Mods da cui proviene questa mod. Cambialo solo se l'hai scaricata dalla sezione di un altro gioco, così mORTEX ne trova gli aggiornamenti.",
+      "version": "Versione",
+      "installTime": "Installata",
+      "downloadTime": "Scaricata",
+      "enabledTime": "Attivata",
+      "nexusModId": "ID Nexus Mods",
+      "nexusCollectionId": "ID della collezione Nexus Mods",
+      "notPublished": "Non pubblicata",
+      "collections": "Collezioni",
+      "archiveName": "Nome dell'archivio",
+      "variant": "Variante",
+      "nexusFileId": "ID del file Nexus Mods"
+    },
+    "filters": {
+      "filter": "Filtra",
+      "status": "Stato",
+      "enabled": "Attivate",
+      "disabled": "Disattivate",
+      "uninstalled": "Disinstallate",
+      "comingSoon": "Altri filtri in arrivo…",
+      "resetCount": "Ripristina {{count}} filtro predefinito",
+      "resetCount_plural": "Ripristina {{count}} filtri predefiniti",
+      "resetStatus": "Ripristina lo stato predefinito",
+      "clearStatus": "Rimuovi il filtro di stato",
+      "statusCount": "{{count}} tipo di stato",
+      "statusCount_plural": "{{count}} tipi di stato",
+      "noResults": "Nessuna mod corrisponde ai filtri"
+    },
+    "editedView": {
+      "resetHint": "Annulla le modifiche e riporta questa vista alle impostazioni predefinite.",
+      "saveHint": "Salva filtri, ordinamento, raggruppamento e colonne attuali come una vista a cui tornare."
+    }
+  },
+  "modsDropTarget": {
+    "title": "Rilascia i file per aggiungere mod",
+    "archives": "Gli archivi (.zip, .rar, .7z) vengono aggiunti come mod all'elenco.",
+    "files": "I singoli file e cartelle vengono impacchettati in mod prima di essere aggiunti."
+  }
 }

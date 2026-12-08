@@ -105,7 +105,8 @@ test("a removal failing for one mod type holds the next removal until its other 
   const next = removeMods(game, ["Next"]);
   await slowReached;
   await settle(100);
-  const preparedBeforeRelease = [...preparedPaths];
+  // mod types prepare concurrently, so their order is not fixed
+  const preparedBeforeRelease = [...preparedPaths].sort();
   releaseSlow();
   await Promise.all([failing, next]);
 

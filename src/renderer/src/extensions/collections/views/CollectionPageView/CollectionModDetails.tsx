@@ -1,12 +1,14 @@
 import type { ICollectionRevisionMod } from "@nexusmods/nexus-api";
-import * as React from "react";
+import { NexusGameDomain } from "@vortex/shared";
+import React, { useCallback, useMemo } from "react";
 
-import bbcodeToReact from "../../../../controls/bbcode";
+import { BBCode } from "@/ui/components/prose/bbcode/BBCode";
+
 import { getGame } from "../../../../extensions/gamemode_management/util/getGame";
 import renderModName from "../../../../extensions/mod_management/util/modName";
 import { nexusGameId } from "../../../../extensions/nexus_integration/util/convertGameId";
+import { nexusModPageUrl } from "../../../../extensions/nexus_integration/util/nexus_urls/nexusUrls";
 import type { TFunction } from "../../../../util/i18n";
-import opn from "../../../../util/opn";
 import { AUTHOR_UNKNOWN, NEXUS_BASE_URL } from "../../constants";
 import type { IModEx } from "../../types/IModEx";
 
@@ -29,18 +31,31 @@ function CollectionModDetails(props: ICollectionModDetails) {
   const version = local?.attributes?.version ?? remote?.file?.version ?? "???";
   const description = local?.attributes?.shortDescription ?? remote?.file?.mod?.summary ?? "";
   const image = local?.attributes?.pictureUrl ?? remote?.file?.mod?.pictureUrl;
+  const isFromAdultContent = local?.attributes?.adultContent ?? remote?.file?.mod?.adultContent;
 
-  const domainName =
-    remote?.file?.game?.domainName ?? nexusGameId(getGame(local?.attributes?.gameId ?? gameId));
+  const remoteDomain = remote?.file?.game?.domainName;
+  const vortexGameId = local?.attributes?.gameId ?? gameId;
+  const domainName = remoteDomain
+    ? NexusGameDomain(remoteDomain)
+    : nexusGameId(getGame(vortexGameId), vortexGameId);
   const modId = local?.attributes?.modId ?? remote?.file?.modId;
 
-  const visitUploader = React.useCallback(() => {
-    opn(`${NEXUS_BASE_URL}/users/${uploaderId}`);
+  const visitUploader = useCallback(() => {
+    window.api.shell.openUrl(`${NEXUS_BASE_URL}/users/${uploaderId}`);
   }, [uploaderId]);
 
-  const visitPage = React.useCallback(() => {
-    opn(`${NEXUS_BASE_URL}/${domainName}/mods/${modId}`);
-  }, [domainName, modId]);
+  const modPageUrl = modId !== undefined ? nexusModPageUrl(domainName, modId) : undefined;
+
+  const visitPage = useCallback(() => {
+    window.api.shell.openUrl(modPageUrl);
+  }, [modPageUrl]);
+
+  // Images from outside Nexus Mods point to the mod's page, where they're shown; without one,
+  // they're left out.
+  const externalImagePlaceholders = useMemo(
+    () => (modPageUrl !== undefined ? { websiteUrl: modPageUrl } : undefined),
+    [modPageUrl],
+  );
 
   return (
     <div className="collection-mod-hero">
@@ -52,7 +67,14 @@ function CollectionModDetails(props: ICollectionModDetails) {
         <div className="installing-mod-title">{modTitle}</div>
 
         {description ? (
-          <div className="collection-description">{bbcodeToReact(description)}</div>
+          <div className="collection-description">
+            <BBCode
+              bbcode={description}
+              externalImagePlaceholders={externalImagePlaceholders}
+              isFromAdultContent={isFromAdultContent}
+              size="sm"
+            />
+          </div>
         ) : null}
 
         <div className="collection-mod-meta">
@@ -73,7 +95,7 @@ function CollectionModDetails(props: ICollectionModDetails) {
             {t("Version")} <b>{version}</b>
           </span>
 
-          {modId !== undefined ? <a onClick={visitPage}>{t("View on Nexus Mods")}</a> : null}
+          {modPageUrl !== undefined ? <a onClick={visitPage}>{t("View on Nexus Mods")}</a> : null}
         </div>
       </div>
     </div>

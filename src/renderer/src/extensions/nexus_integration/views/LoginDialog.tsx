@@ -5,7 +5,6 @@ import { ComponentEx, translate } from "../../../controls/ComponentEx";
 import Icon from "../../../controls/Icon";
 import Modal from "../../../controls/Modal";
 import { log } from "../../../util/log";
-import opn from "../../../util/opn";
 import { API_KEYS_URL } from "../constants";
 
 /**
@@ -231,7 +230,7 @@ class LoginDialog extends ComponentEx<IBaseProps, ILoginDialogState> {
   };
 
   private openApiKeysPage = () => {
-    opn(API_KEYS_URL).catch(() => null);
+    window.api.shell.openUrl(API_KEYS_URL);
   };
 
   private close = () => {

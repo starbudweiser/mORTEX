@@ -28,7 +28,12 @@ import { stat } from "node:fs/promises";
 import path from "node:path";
 import os from "os";
 
-import { DEBUG_PORT, getErrorMessageOrDefault, HTTP_HEADER_SIZE } from "@vortex/shared";
+import {
+  DEBUG_PORT,
+  getErrorMessageOrDefault,
+  HTTP_HEADER_SIZE,
+  redactArgvForLog,
+} from "@vortex/shared";
 import { app, crashReporter, dialog } from "electron";
 import i18next from "i18next";
 import * as sourceMapSupport from "source-map-support";
@@ -63,11 +68,13 @@ import { NodeFileSystemBackendImpl } from "./filesystem/backend";
 import { NodeFileSystemImpl } from "./filesystem/filesystem-impl";
 import { initFileSystem } from "./filesystem/instance";
 import { PathResolverRegistryImpl } from "./filesystem/path-resolver-registry";
+import { initGameFolderCheckIpc } from "./gameFolderCheck/ipc";
 import { getVortexPath } from "./getVortexPath";
 import { init as initIpcHandlers } from "./ipcHandlers";
 import { log } from "./logging";
 import { guardLaunch } from "./macos/launchGuard";
 import StylesheetCompiler from "./stylesheetCompiler";
+import { beginCrashContextSession } from "./telemetry/crashContext";
 import { initTelemetryIpcHandler } from "./telemetry/ipcHandler";
 import { createMainTelemetryProvider } from "./telemetry/setup";
 import { init as initUploadIpc } from "./uploading/ipc";
@@ -208,7 +215,7 @@ async function main(): Promise<void> {
     }
   };
 
-  traceElevation("main entry", { argv: process.argv });
+  traceElevation("main entry", { argv: redactArgvForLog(process.argv) });
 
   if (mainArgs.report) {
     return sendReportFile(mainArgs.report)
@@ -327,6 +334,7 @@ async function main(): Promise<void> {
   initDownloadIpc(downloadManager);
   initUploadIpc(uploadManager);
   initTelemetryIpcHandler();
+  initGameFolderCheckIpc();
 
   StylesheetCompiler.init();
 
@@ -340,6 +348,10 @@ async function main(): Promise<void> {
     app.quit();
     return;
   }
+
+  // This is the running instance: from here on the crash context file is this
+  // session's. Not awaited so it doesn't delay startup.
+  void beginCrashContextSession();
 
   // async code only allowed from here on out
 

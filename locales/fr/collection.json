@@ -19,7 +19,8 @@
       "title": "La recherche de mods arrive bientôt",
       "description": "Vous pourrez bientôt parcourir les mods directement dans Vortex. En attendant, rendez-vous sur Nexus Mods pour découvrir et télécharger des mods.",
       "openWebsite": "Ouvrir le site Nexus Mods"
-    }
+    },
+    "resultsCount_plural": "{{total}} résultats"
   },
   "pagination": {
     "goTo": "Aller à :",

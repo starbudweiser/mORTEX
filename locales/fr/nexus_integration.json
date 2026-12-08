@@ -4,5 +4,15 @@
   "Fix missing IDs": "Corriger les ID manquants",
   "Open Nexus Page": "Ouvrir la page Nexus",
   "Refresh User Info": "Actualiser les infos utilisateur",
-  "Retrieve categories": "Récupérer les catégories"
+  "Retrieve categories": "Récupérer les catégories",
+  "premium_upsell": {
+    "benefits_title": "Avec Premium, vous avez :",
+    "benefits": {
+      "downloads": "Téléchargements et mises à jour de mods en 1 clic dans l'appli",
+      "collections": "Installation des collections en 1 clic",
+      "speed": "Vitesse de téléchargement sans limite",
+      "ad_free": "Sans publicité à vie, même si vous résiliez ensuite"
+    },
+    "unlock": "Débloquer les installations en 1 clic"
+  }
 }

@@ -4,6 +4,8 @@ import React, { useCallback, useEffect, useRef, useState } from "react";
 import { useSelector } from "react-redux";
 
 import { CollectionsDownloadClickedEvent } from "@/extensions/analytics/mixpanel/MixpanelEvents";
+import { CollectionTile } from "@/extensions/browse_nexus/components/browse_collections/collection_tile/CollectionTile";
+import { CollectionTileSkeleton } from "@/extensions/browse_nexus/components/browse_collections/collection_tile/CollectionTile.skeleton";
 import { isTierZeroManagedGame } from "@/extensions/gamemode_management/tiered/tierZero";
 import { getGame } from "@/extensions/gamemode_management/util/getGame";
 import { buildNXMCollectionUrl } from "@/extensions/nexus_integration/NXMUrl";
@@ -11,8 +13,6 @@ import { nexusGameId } from "@/extensions/nexus_integration/util/convertGameId";
 import type { IExtensionApi } from "@/types/IExtensionContext";
 import type { IState } from "@/types/IState";
 import { Button } from "@/ui/components/button/Button";
-import { CollectionTile } from "@/ui/components/collection_tile/CollectionTile";
-import { CollectionTileSkeleton } from "@/ui/components/collection_tile/CollectionTile.skeleton";
 import { TextField } from "@/ui/components/form/text_field/TextField";
 import { Listing } from "@/ui/components/listing/Listing";
 import { Pagination } from "@/ui/components/pagination/Pagination";
@@ -391,8 +391,7 @@ function BrowseNexusPage(props: IBrowseNexusPageProps) {
                     <Listing
                       className="grid grid-cols-[repeat(auto-fit,minmax(26rem,1fr))] gap-4"
                       entityCount={collections?.length}
-                      isError={!!error}
-                      isLoading={loading}
+                      status={error ? "failed" : loading ? "loading" : "done"}
                       noResultsChildren={
                         <Button
                           appearance="moderate"

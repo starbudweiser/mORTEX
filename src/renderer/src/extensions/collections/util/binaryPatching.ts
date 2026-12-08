@@ -1,10 +1,10 @@
 import * as path from "path";
 
-import { unknownToError } from "@vortex/shared";
+import { getErrorCode, unknownToError } from "@vortex/shared";
 import Bluebird from "bluebird";
-import * as crc32 from "crc-32";
 import SevenZip from "node-7z";
 
+import { setModAttribute } from "../../../extensions/mod_management/actions/mods";
 import type { IInstallResult } from "../../../extensions/mod_management/types/IInstallResult";
 import type { IMod } from "../../../extensions/mod_management/types/IMod";
 import renderModName from "../../../extensions/mod_management/util/modName";
@@ -18,11 +18,7 @@ import * as selectors from "../../../util/selectors";
 import { makeQueue } from "../../../util/util";
 import { MAX_PATCH_SIZE, PATCHES_PATH, PATCH_OVERHEAD } from "../constants";
 import { diffFiles, patchFiles } from "./bsdiff";
-
-function crcFromBuf(data: Buffer) {
-  // >>> 0 converts signed to unsigned
-  return (crc32.buf(data) >>> 0).toString(16).toUpperCase().padStart(8, "0");
-}
+import { fileCRC32 } from "./fileCRC";
 
 async function validatePatch(srcFilePath: string, patchFilePath: string) {
   const srcStats: fs.Stats = await fs.statAsync(srcFilePath);
@@ -97,8 +93,7 @@ export function scanForDiffs(
               for (const file of instRes.instructions.filter((instr) => instr.type === "copy")) {
                 const srcCRC = sourceChecksums[file.source];
                 const dstFilePath = path.join(localPath, file.destination);
-                const dat = await fs.readFileAsync(dstFilePath);
-                const dstCRC = crcFromBuf(dat);
+                const dstCRC = await fileCRC32(dstFilePath);
                 if (srcCRC !== dstCRC) {
                   onProgress(
                     undefined,
@@ -159,29 +154,86 @@ export function scanForDiffs(
   ) as Bluebird<{ [filePath: string]: string }>;
 }
 
-export async function applyPatches(
+/**
+ * What the file being patched looks like right after a failed patch, for the error report.
+ * The patcher fails the same way for each of these, and each points at a different cause:
+ * "missing" means it was moved or removed after its CRC was read (a move deployment, or a
+ * reinstall), "symlink" means the patcher could not follow it, and "present" means it was
+ * there but could not be opened, so something else held it.
+ */
+async function describeModFile(filePath: string): Promise<string> {
+  try {
+    const stats = await fs.lstatAsync(filePath);
+    if (stats.isSymbolicLink()) {
+      return "symlink";
+    }
+    return stats.isFile() ? "present" : "not a file";
+  } catch (err) {
+    const code = getErrorCode(err);
+    return code === "ENOENT" ? "missing" : `unreadable (${code ?? "unknown"})`;
+  }
+}
+
+// patch runs that have started and not finished yet
+const pendingPatches = new Set<Promise<void>>();
+
+/**
+ * Resolves once no patch is running. Deployment waits on this: a deploy that runs while a mod
+ * is being patched either moves the staged file away before the patcher opens it (move
+ * deployment), or links the unpatched file into the game, which patching then replaces in
+ * staging only (hardlink deployment). Patches that start while waiting are waited for too.
+ */
+export async function waitForPendingPatches(): Promise<void> {
+  while (pendingPatches.size > 0) {
+    await Promise.allSettled(pendingPatches);
+  }
+}
+
+/**
+ * Apply a collection's binary patches to an installed mod. Tracked from the moment it is
+ * called, so a deployment that starts after this waits for it (see waitForPendingPatches).
+ */
+export function applyPatches(
   api: IExtensionApi,
   collection: IMod,
   gameId: string,
   modName: string,
   modId: string,
   patches: { [filePath: string]: string },
-) {
+): Promise<void> {
+  const run = applyPatchesNow(api, collection, gameId, modName, modId, patches);
+  pendingPatches.add(run);
+  run
+    .finally(() => {
+      pendingPatches.delete(run);
+    })
+    .catch(() => undefined);
+  return run;
+}
+
+async function applyPatchesNow(
+  api: IExtensionApi,
+  collection: IMod,
+  gameId: string,
+  modName: string,
+  modId: string,
+  patches: { [filePath: string]: string },
+): Promise<void> {
   const state = api.getState();
   const installPath = selectors.installPathForGame(state, gameId);
   const mod = state.persistent.mods[gameId][modId];
   const modPath = path.join(installPath, mod.installationPath);
   const patchesPath = path.join(installPath, collection.installationPath, PATCHES_PATH, modName);
 
+  let anyFailed = false;
   for (const filePath of Object.keys(patches ?? {})) {
+    const srcPath = path.join(modPath, filePath);
     try {
-      const srcPath = path.join(modPath, filePath);
       const diffPath = path.join(patchesPath, filePath) + ".diff";
       // if the patch is missing, trigger the error here because bsdiff would produce a non-standard
       // string exception
       await fs.statAsync(diffPath);
-      const srcDat = await fs.readFileAsync(srcPath);
-      const srcCRC = crcFromBuf(srcDat);
+      const srcCRC = await fileCRC32(srcPath);
       if (srcCRC === patches[filePath]) {
         await patchFiles(srcPath, srcPath + ".patched", diffPath);
         await fs.removeAsync(srcPath);
@@ -194,10 +246,22 @@ export async function applyPatches(
         });
       }
     } catch (err) {
+      anyFailed = true;
       err["Collection"] = renderModName(collection);
+      err["Mod file"] = await describeModFile(srcPath);
       api.showErrorNotification("failed to patch", unknownToError(err), {
         message: filePath,
       });
     }
+  }
+
+  if (anyFailed) {
+    // The install and the collection driver record the patches on the mod before they are
+    // applied, and a later collection pass treats a mod with matching patches as installed
+    // correctly. Clearing the record makes that pass see the mod as not installed the way
+    // the collection asks, so it installs it again and retries the patches instead of
+    // keeping the unpatched files.
+    log("warn", "clearing patch record after a failed patch", { modId });
+    api.store.dispatch(setModAttribute(gameId, modId, "patches", undefined));
   }
 }

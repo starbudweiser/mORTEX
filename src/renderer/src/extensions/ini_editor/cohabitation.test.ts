@@ -18,7 +18,10 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 const paths = vi.hoisted(() => ({ documents: "" }));
 
 vi.mock("../../util/getVortexPath", () => ({ default: () => paths.documents }));
-vi.mock("../mod_management/selectors", () => ({ installPathForGame: () => "/staging" }));
+vi.mock("../mod_management/selectors", () => ({
+  installPathForGame: () => "/staging",
+  modsForActiveGame: () => ({}),
+}));
 
 import type { IState } from "../../types/IState";
 import { loadSkyrimIniFiles } from "../../util/macos/iniEdit";

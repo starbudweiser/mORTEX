@@ -8,6 +8,13 @@ import { setSafe } from "../../util/storeHelper";
 import { activeGameId } from "../profile_management/selectors";
 import TourOverlay, { START_EVENT } from "./TourOverlay";
 
+declare module "@/types/IState" {
+  interface ISettings {
+    /** mORTEX */
+    mortexTour: { [key: string]: any };
+  }
+}
+
 const FIRST_DELAY_MS = 5000;
 
 const markTourSeen = safeCreateAction("MORTEX_TOUR_SEEN", (seen: boolean) => seen);

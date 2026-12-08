@@ -384,11 +384,12 @@ const MenuContent: FC<React.PropsWithChildren<unknown>> = () => {
         menuIsCollapsed ? "w-16" : "w-55.5",
       ])}
     >
-      {canScrollUp && (
-        <div className="pointer-events-none absolute inset-x-0 top-0 z-1 h-6 bg-linear-to-b from-surface-base to-transparent" />
-      )}
-
-      <div className="mr-1 min-h-0 w-full overflow-y-auto pl-3" ref={scrollRef}>
+      <div
+        className={joinClasses(["mr-1 min-h-0 w-full overflow-y-auto pl-3 scroll-fade"], {
+          "scroll-fade-top": canScrollUp,
+        })}
+        ref={scrollRef}
+      >
         <div
           className={joinClasses([
             "flex flex-col gap-y-0.5 pt-1 transition-[width]",

@@ -7,12 +7,12 @@ import React, { type RefObject, useEffect, useMemo, useState } from "react";
 import { useSelector } from "react-redux";
 import { createSelector } from "reselect";
 
+import { CollectionTileSkeleton } from "@/extensions/browse_nexus/components/browse_collections/collection_tile/CollectionTile.skeleton";
 import { isPremium } from "@/extensions/nexus_integration/selectors";
 import { guessFromFileName } from "@/extensions/nexus_integration/util/guessModID";
 import type { IExtensionApi } from "@/types/IExtensionContext";
 import type { IState } from "@/types/IState";
 import { Button } from "@/ui/components/button/Button";
-import { CollectionTileSkeleton } from "@/ui/components/collection_tile/CollectionTile.skeleton";
 import { TextField } from "@/ui/components/form/text_field/TextField";
 import { Listing } from "@/ui/components/listing/Listing";
 import { Pagination } from "@/ui/components/pagination/Pagination";
@@ -244,8 +244,7 @@ export function BrowseModsPanel({ api, gameId, gameDomain, isLoggedIn, scrollRef
             entityCount={mods.length}
             errorMessage={error?.message}
             errorTitle={t("Couldn't reach Nexus Mods")}
-            isError={!!error}
-            isLoading={loading}
+            status={error ? "failed" : loading ? "loading" : "done"}
             noResultsMessage={t("Try another search or fewer filters.")}
             noResultsTitle={t("No mods found")}
             skeletonCount={12}

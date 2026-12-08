@@ -2,19 +2,28 @@ import { types, util } from "@nexusmods/vortex-api";
 
 import * as actions from "./actions";
 
-const settingsReducer: types.IReducerSpec = {
-  reducers: {
-    [actions.selectTheme as any]: (state, payload) =>
-      util.setSafe(state, ["currentTheme"], payload),
-    [actions.setWatermark as any]: (state, payload) => util.setSafe(state, ["watermark"], payload),
-    [actions.markThemeMigrated as any]: (state, payload) =>
-      util.setSafe(state, ["themeMigrated"], payload),
+declare module "@nexusmods/vortex-api" {
+  namespace types {
+    /** The field of `settings.interface` this extension owns; core owns the rest. */
+    interface ISettingsInterface {
+      /** name of the selected theme */
+      currentTheme: string;
+      /** mORTEX: where the watermark sits */
+      watermark: string;
+      /** mORTEX: the old theme was moved to Socle once */
+      themeMigrated: boolean;
+    }
+  }
+}
+
+const settingsReducer = util.actionsToPartialReducerSpec<types.ISettingsInterface, typeof actions>(
+  { currentTheme: "socle", watermark: "center", themeMigrated: false },
+  actions,
+  {
+    selectTheme: (state, payload) => util.setSafe(state, ["currentTheme"], payload),
+    setWatermark: (state, payload) => util.setSafe(state, ["watermark"], payload),
+    markThemeMigrated: (state, payload) => util.setSafe(state, ["themeMigrated"], payload),
   },
-  defaults: {
-    currentTheme: "socle",
-    watermark: "center",
-    themeMigrated: false,
-  },
-};
+);
 
 export default settingsReducer;

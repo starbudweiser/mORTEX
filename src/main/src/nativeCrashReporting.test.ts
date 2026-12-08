@@ -1,4 +1,5 @@
-import { mkdtemp, mkdir, readFile, readdir, rm, writeFile, utimes } from "node:fs/promises";
+import { readFileSync } from "node:fs";
+import { mkdtemp, mkdir, readFile, readdir, rm, stat, writeFile, utimes } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import * as path from "node:path";
 import { gunzipSync } from "node:zlib";
@@ -14,13 +15,23 @@ const telemetry = vi.hoisted(() => ({
   forceFlush: vi.fn(async () => {}),
   shutdown: vi.fn(async () => {}),
   recordError: vi.fn(),
+  contextForDump: vi.fn((_previous: unknown, _writtenAtMs: number | undefined) => ({})),
 }));
 vi.mock("electron", () => ({
   app: { getPath: telemetry.getPath, getVersion: telemetry.getVersion },
 }));
 vi.mock("./logging", () => ({ log: vi.fn() }));
 vi.mock("./telemetry/setup", () => ({ COLLECTOR_URL: "http://localhost", OTLP_HEADERS: {} }));
-vi.mock("./telemetry/state", () => ({ isTelemetryEnabled: () => false }));
+vi.mock("./telemetry/state", () => ({
+  isTelemetryEnabled: () => false,
+  lateResourceAttributes: () => ({}),
+}));
+vi.mock("./telemetry/crashContext", () => ({
+  restoreTelemetryIdentity: async () => {},
+  loadPreviousCrashContext: () => Promise.resolve(undefined),
+  errorContextForDump: telemetry.contextForDump,
+  getRendererErrorContext: () => ({}),
+}));
 vi.mock("@vortex/shared/telemetry", () => ({
   recordErrorOnSpan: telemetry.recordError,
   SanitizingSpanExporter: class {},
@@ -40,27 +51,43 @@ vi.mock("@opentelemetry/sdk-trace-base", () => ({
 
 import { sendPendingNativeCrashReport } from "./errorReporting";
 
-describe("native crash startup sweep", () => {
+const windowsRenderer = gunzipSync(
+  readFileSync(path.join(__dirname, "__fixtures__", "windows-renderer.dmp.gz")),
+);
+
+// Every test here makes a few dozen awaited file system calls. That is about
+// 150ms for the file on an idle machine, but each call waits for a CPU slice,
+// and with the whole suite in parallel the file has taken seconds, past the
+// 5s default.
+describe("native crash startup sweep", { timeout: 30_000 }, () => {
+  const execPath = process.execPath;
   let root: string;
   // reportCrash keeps crashes on this Mac when running on macOS; these tests cover the span
   // building of the other platforms, so run them as one of those
   const platform = Object.getOwnPropertyDescriptor(process, "platform");
+  let install: string;
   beforeEach(async () => {
     Object.defineProperty(process, "platform", { value: "win32" });
     vi.clearAllMocks();
     root = await mkdtemp(path.join(tmpdir(), "vortex-crash-sweep-"));
     telemetry.getPath.mockReturnValue(root);
     telemetry.getVersion.mockReturnValue("43.0.0");
+    // unreadable dumps are dated against the executable, so pin its mtime
+    // rather than inherit whenever the runner installed node
+    install = await mkdtemp(path.join(tmpdir(), "vortex-crash-install-"));
+    process.execPath = path.join(install, "Vortex.exe");
+    await writeFile(process.execPath, "");
+    await utimes(process.execPath, new Date(0), new Date(0));
   });
   afterEach(async () => {
     if (platform !== undefined) Object.defineProperty(process, "platform", platform);
+    process.execPath = execPath;
     await rm(root, { recursive: true, force: true });
+    await rm(install, { recursive: true, force: true });
   });
 
   async function dump(name: string, processType: string) {
-    let buffer = gunzipSync(
-      await readFile(path.join(__dirname, "__fixtures__", "windows-renderer.dmp.gz")),
-    );
+    let buffer = Buffer.from(windowsRenderer);
     // Append a length-prefixed annotation value and redirect only the
     // Crashpad annotation-object value RVAs for ptype/process_type.
     const value = Buffer.alloc(4 + Buffer.byteLength(processType));
@@ -166,6 +193,18 @@ describe("native crash startup sweep", () => {
     expect(await readdir(root)).toEqual([]);
   });
 
+  it("discards unreadable dumps written before the install", async () => {
+    const now = new Date();
+    await utimes(process.execPath, now, now);
+    const broken = path.join(root, "broken.dmp");
+    await writeFile(broken, Buffer.alloc(32));
+    const old = new Date(now.getTime() - 60 * 1000);
+    await utimes(broken, old, old);
+    await sendPendingNativeCrashReport();
+    expect(telemetry.startSpan).not.toHaveBeenCalled();
+    expect(await readdir(root)).toEqual([]);
+  });
+
   it("releases failed reports for retry while sending other dumps", async () => {
     await dump("gpu", "gpu-process");
     await dump("renderer", "renderer");
@@ -177,6 +216,21 @@ describe("native crash startup sweep", () => {
     expect(remaining[0]).toMatch(/\.dmp$/);
     await sendPendingNativeCrashReport();
     expect(await readdir(path.join(root, "reports"))).toEqual([]);
+  });
+
+  it("keeps the time a dump was written when its report fails", async () => {
+    const file = await dump("renderer", "renderer");
+    const written = new Date(Date.now() - 60 * 60 * 1000);
+    await utimes(file, written, written);
+    telemetry.forceFlush.mockRejectedValueOnce(new Error("offline"));
+    await sendPendingNativeCrashReport();
+    // claiming stamps the file with the time of the claim
+    expect((await stat(file)).mtimeMs).toBeCloseTo(written.getTime(), -3);
+
+    await sendPendingNativeCrashReport();
+    const writtenAt = telemetry.contextForDump.mock.calls.map((call) => call[1]);
+    expect(writtenAt).toHaveLength(2);
+    expect(writtenAt[1]).toBeCloseTo(written.getTime(), -3);
   });
 
   it("discards other builds and DumpWithoutCrashing reports", async () => {
@@ -210,11 +264,26 @@ describe("native crash startup sweep", () => {
     await sendPendingNativeCrashReport();
     expect(telemetry.startSpan).toHaveBeenCalledTimes(1);
     expect(await readdir(root)).toEqual(["active.dmp.sending"]);
+    // the claim replaced the time the dump was written
+    expect(telemetry.contextForDump).toHaveBeenCalledWith(undefined, undefined);
+  });
+
+  it("keeps a recovered claim claimed when its report fails again", async () => {
+    const stale = path.join(root, "stale.dmp.sending");
+    await writeFile(stale, Buffer.alloc(32));
+    const old = new Date(Date.now() - 10 * 60 * 1000);
+    await utimes(stale, old, old);
+    telemetry.forceFlush.mockRejectedValueOnce(new Error("offline"));
+    await sendPendingNativeCrashReport();
+    expect(await readdir(root)).toEqual(["stale.dmp.sending"]);
   });
 
   it("limits startup reporting to the newest five dumps", async () => {
+    // unreadable dumps count toward the limit like parsed ones; real
+    // minidumps here make the test I/O-bound enough to time out under load
+    await mkdir(path.join(root, "reports"), { recursive: true });
     for (let i = 0; i < 7; i++) {
-      await dump(String(i), "renderer");
+      await writeFile(path.join(root, "reports", `${i}.dmp`), Buffer.alloc(32));
     }
     await sendPendingNativeCrashReport();
     expect(telemetry.startSpan).toHaveBeenCalledTimes(5);
