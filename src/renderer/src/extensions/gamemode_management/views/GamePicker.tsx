@@ -368,9 +368,12 @@ const GamePicker = ({
     }),
   );
 
-  // mORTEX (macOS) : cette version a d'abord été développée pour Skyrim, les autres jeux sont masqués
+  // mORTEX (macOS) : cette version a d'abord été développée pour Skyrim ; seuls Skyrim et les
+  // jeux ajoutés explicitement à MAC_GAME_IDS sont listés, les autres jeux sont masqués
   const skyrimOnly = process.platform === "darwin";
-  const inScope = (game: IGameStored) => !skyrimOnly || game.id.startsWith("skyrim");
+  const MAC_GAME_IDS = new Set(["reddeadredemption2"]);
+  const inScope = (game: IGameStored) =>
+    !skyrimOnly || game.id.startsWith("skyrim") || MAC_GAME_IDS.has(game.id);
 
   const filteredManaged = managedGameList
     .filter(inScope)
