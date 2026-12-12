@@ -12,6 +12,7 @@
 import { execFile } from "node:child_process";
 import { existsSync } from "node:fs";
 import { mkdir, rm } from "node:fs/promises";
+import { createRequire } from "node:module";
 import * as path from "node:path";
 
 const UNSUPPORTED = /unsupported method/i;
@@ -26,8 +27,15 @@ export function needsUnarFallback(
 export function unarPath(): string | undefined {
   const candidates: string[] = [];
   try {
-    // 7z-bin donne <7z-bin>/darwin/7z ; unar est posé dans le même dossier (hors de l'asar)
-    const sevenZip: string = require("7z-bin");
+    // Under pnpm, 7z-bin belongs to node-7z and is not resolvable from the renderer. A created
+    // require is used because webpack rewrites require.resolve() into a bare module id.
+    const runtimeRequire = createRequire(__filename);
+    let sevenZip: string;
+    try {
+      sevenZip = runtimeRequire("7z-bin");
+    } catch {
+      sevenZip = createRequire(runtimeRequire.resolve("node-7z"))("7z-bin");
+    }
     candidates.push(
       path
         .join(path.dirname(sevenZip), "unar")
