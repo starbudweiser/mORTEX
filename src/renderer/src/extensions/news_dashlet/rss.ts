@@ -4,6 +4,9 @@ import * as url from "url";
 
 import FeedParser from "feedparser";
 
+import { getApplication } from "../../util/application";
+import { APPLICATION_NAME } from "../nexus_integration/constants";
+
 export interface IEnclosure {
   length?: string;
   type?: string;
@@ -41,7 +44,10 @@ function retrieve(rssUrl: string): Promise<IFeedMessage[]> {
         hostname: parsedUrl.hostname,
         port: parsedUrl.port,
         path: parsedUrl.pathname + parsedUrl.search,
-        headers: { "User-Agent": "Vortex", Cookie: "rd=true" },
+        headers: {
+          "User-Agent": `${APPLICATION_NAME}/${getApplication().version}`,
+          Cookie: "rd=true",
+        },
       } as any,
       (res: IncomingMessage) => {
         const { statusCode } = res;
