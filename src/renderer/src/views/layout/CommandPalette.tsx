@@ -113,6 +113,17 @@ export const CommandPalette: FC = () => {
         run: () => window.dispatchEvent(new Event("mortex-open-agents")),
       },
     });
+    if (gameId === "skyrimse") {
+      pages.push({
+        rank: 10_001,
+        entry: {
+          key: "skse",
+          label: t("Check the SKSE plugins…"),
+          group: t("Actions"),
+          run: () => window.dispatchEvent(new Event("mortex-open-skse")),
+        },
+      });
+    }
     return pages.sort((a, b) => a.rank - b.rank).map((page) => page.entry);
   }, [gamePages, homePages, t, dispatch, selectDownloads, gameId]);
 

@@ -5,6 +5,10 @@
  */
 import React, { type FC, useCallback, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { useDispatch, useSelector } from "react-redux";
+
+import { setAgentApproval } from "@/actions/window";
+import type { IState } from "@/types/IState";
 
 import {
   type AgentId,
@@ -18,7 +22,7 @@ import {
   uninstallCommand,
 } from "../engine/agents";
 import { I } from "../ui/icons";
-import { Button, Pill } from "../ui/kit";
+import { Button, Pill, Switch } from "../ui/kit";
 
 export const OPEN_AGENTS_EVENT = "mortex-open-agents";
 
@@ -40,6 +44,8 @@ export const AgentsSheet: FC = () => {
   const [busy, setBusy] = useState<string | undefined>();
   const [error, setError] = useState<string | undefined>();
   const [copied, setCopied] = useState(false);
+  const dispatch = useDispatch();
+  const approval = useSelector((state: IState) => state.settings.window?.agentApproval !== false);
 
   const refresh = useCallback(async () => {
     setAgents(await agentStatus());
@@ -123,6 +129,24 @@ export const AgentsSheet: FC = () => {
               </div>
             </div>
           ))}
+          <div className="mx-fix">
+            <div className="mx-fh">
+              <span className="mx-tile">
+                <I name="lock" />
+              </span>
+              <b className="mx-nm">{t("Ask for my approval before every change")}</b>
+              <Switch
+                label={t("Ask for my approval before every change")}
+                on={approval}
+                onChange={(next) => dispatch(setAgentApproval(next))}
+              />
+            </div>
+            <p>
+              {t(
+                "The agent reads everything freely. To change something, it shows you the list of changes and waits for “Apply”.",
+              )}
+            </p>
+          </div>
           <div className="mx-fix">
             <div className="mx-fh">
               <span className="mx-tile">

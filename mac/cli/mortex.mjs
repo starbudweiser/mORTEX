@@ -11,6 +11,7 @@
 
 import { execFile } from "node:child_process";
 import fs from "node:fs";
+import http from "node:http";
 import os from "node:os";
 import path from "node:path";
 import readline from "node:readline";
@@ -55,15 +56,44 @@ function launchApp() {
   return new Promise((resolve) => execFile("open", args, { env }, () => resolve()));
 }
 
-async function request(control, command, args) {
-  const res = await fetch(`http://127.0.0.1:${control.port}/command`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json", "X-mORTEX-Token": control.token },
-    body: JSON.stringify({ command, args }),
+/** Who is asking, shown in mORTEX when a change waits for the user's approval. */
+let AGENT = "Terminal";
+
+// node:http rather than fetch: a change can wait for the user's approval longer than the
+// five minutes fetch allows before the answer starts
+function request(control, command, args) {
+  const body = JSON.stringify({ command, args: { _agent: AGENT, ...args } });
+  return new Promise((resolve, reject) => {
+    const req = http.request(
+      {
+        host: "127.0.0.1",
+        port: control.port,
+        path: "/command",
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Content-Length": Buffer.byteLength(body),
+          "X-mORTEX-Token": control.token,
+        },
+      },
+      (res) => {
+        let text = "";
+        res.setEncoding("utf8");
+        res.on("data", (chunk) => (text += chunk));
+        res.on("end", () => {
+          try {
+            const data = JSON.parse(text);
+            if (!data.ok) reject(new Error(data.error ?? `mORTEX answered ${res.statusCode}`));
+            else resolve(data.result);
+          } catch {
+            reject(new Error(`mORTEX answered ${res.statusCode}`));
+          }
+        });
+      },
+    );
+    req.on("error", (err) => reject(new Error(`fetch failed: ${err.message}`)));
+    req.end(body);
   });
-  const data = await res.json();
-  if (!data.ok) throw new Error(data.error ?? `mORTEX answered ${res.status}`);
-  return data.result;
 }
 
 /** Runs a command, starting mORTEX first if needed and waiting until it can answer. */
@@ -123,6 +153,19 @@ async function installCollection(args) {
     queued: link,
     next: "mORTEX asks to confirm the collection's options in its window if needed, then downloads and installs every mod. Follow it with mortex_collection_progress.",
   };
+}
+
+/** Turns MCP tool names into mORTEX commands and sends them as one change set. */
+async function proposeChanges(args) {
+  const steps = (Array.isArray(args.steps) ? args.steps : []).map((step) => {
+    const tool = TOOLS.find((t) => t.name === step?.tool || t.command === step?.tool);
+    if (!tool) throw new Error(`unknown tool in steps: ${step?.tool}`);
+    if (tool.readOnly) throw new Error(`${tool.name} only reads: call it directly`);
+    if (tool.run)
+      throw new Error(`${tool.name} cannot be part of a change set: call it on its own`);
+    return { command: tool.command, args: step.arguments ?? {} };
+  });
+  return call("changes.propose", { reason: args.reason, steps });
 }
 
 /** One table for the command line and the MCP tools. */
@@ -562,6 +605,42 @@ const TOOLS = [
     required: ["undoId"],
   },
   {
+    name: "mortex_check_skse_plugins",
+    command: "skse.check",
+    description:
+      "Read every DLL in Data/SKSE/Plugins as SKSE does when the game starts (Skyrim SE/AE): which ones will not load with the installed game and SKSE versions, why, and which mod provides them. all: true lists every plugin.",
+    readOnly: true,
+    schema: {
+      all: {
+        type: "boolean",
+        description: "List every SKSE plugin, not only those that will not load",
+      },
+    },
+  },
+  {
+    name: "mortex_propose_changes",
+    command: "changes.propose",
+    run: proposeChanges,
+    description:
+      'Group several changes under one approval, with your reason. mORTEX shows the list in its window and waits for the user to press Apply (when the approval setting is on, which is the default); a Time Machine restore point is taken just before, and the user can undo everything in one click. Each step is a mORTEX tool and its arguments, e.g. {tool: "mortex_set_plugin_enabled", arguments: {plugin: "X.esp", enabled: false}}. Steps run in order and stop at the first error.',
+    schema: {
+      reason: {
+        type: "string",
+        description:
+          "Why you propose these changes, in one or two sentences, in the user's language",
+      },
+      steps: {
+        type: "array",
+        items: {
+          type: "object",
+          properties: { tool: { type: "string" }, arguments: { type: "object" } },
+          required: ["tool"],
+        },
+      },
+    },
+    required: ["reason", "steps"],
+  },
+  {
     name: "mortex_list_dialogs",
     command: "dialogs",
     description:
@@ -740,6 +819,7 @@ Usage: mortex <command> [arguments] [--json]
   clean <plugin> [--check]        clean a plugin (ITM, UDR), --check only counts
   clean --undo <backupId>         put a cleaned plugin back
   problems [--kind K]             plugin problems the conflict assistant can solve
+  skse [--all]                    SKSE plugins that will not load, and why
   fix <problem id> <choice>       apply a choice (--all: every suggested choice)
   fix --undo <undoId>             undo a choice
   updates [--check] | update <mod> | uninstall <mod> --yes
@@ -863,6 +943,8 @@ function cliToCommand(rest, flags) {
     }
     case "problems":
       return ["plugins.problems", { kind: flags.kind }];
+    case "skse":
+      return ["skse.check", { all: flags.all }];
     case "fix": {
       if (flags.undo) return ["plugins.problem.undo", { undoId: flags.undo }];
       if (flags.all) return ["plugins.problems.fix_all", { kind: flags.kind }];
@@ -1031,6 +1113,28 @@ function printHuman(command, result) {
     if (result.backupId) out(`Undo: mortex clean --undo ${result.backupId}`);
     return undefined;
   }
+  if (command === "skse.check") {
+    out(
+      `Skyrim ${result.game ?? "?"} · SKSE ${result.skse ?? "not found"} · Address Library ${result.addressLibrary ? "present" : "missing"}`,
+    );
+    out(
+      result.notLoading === 0
+        ? `All ${result.plugins} SKSE plugins will load.`
+        : `${result.notLoading} of ${result.plugins} SKSE plugins will not load:`,
+    );
+    for (const p of result.list) {
+      const detail =
+        p.reason === "versionList"
+          ? ` (written for ${p.supports?.join(", ")})`
+          : p.reason === "newerSkse"
+            ? ` (needs SKSE ${p.needs})`
+            : "";
+      out(
+        `${p.loads ? "●" : "✕"} ${p.file}${p.loads ? "" : `  ${p.reason}${detail}`}${p.mod ? `  [${p.mod}]` : ""}`,
+      );
+    }
+    return undefined;
+  }
   if (command === "status") {
     out(`${result.game.name} (${result.game.id}), profile ${result.profile.name}`);
     out(`Mods: ${result.mods.enabled} enabled of ${result.mods.installed}`);
@@ -1096,12 +1200,13 @@ async function runMcp() {
     try {
       switch (method) {
         case "initialize":
+          AGENT = String(params?.clientInfo?.title || params?.clientInfo?.name || "Agent");
           return reply({
             protocolVersion: params?.protocolVersion ?? "2025-06-18",
             capabilities: { tools: { listChanged: false } },
             serverInfo: { name: "mortex", title: "mORTEX", version: VERSION },
             instructions:
-              "mORTEX is a mod manager for Bethesda games on macOS (CrossOver). These tools drive the running app: list and toggle mods and plugins, install archives or Nexus links, deploy, sort with LOOT, take Time Machine restore points and start the game. mORTEX starts in the background if needed.",
+              "mORTEX is a mod manager for Bethesda games on macOS (CrossOver). These tools drive the running app: list and toggle mods and plugins, install archives or Nexus links, deploy, sort with LOOT, take Time Machine restore points and start the game. mORTEX starts in the background if needed. Reading is free. Changes wait for the user's approval in the mORTEX window when that setting is on (the default): group related changes with mortex_propose_changes and give your reason, so the user approves them once; a refused change returns an error and nothing is changed.",
           });
         case "notifications/initialized":
         case "notifications/cancelled":

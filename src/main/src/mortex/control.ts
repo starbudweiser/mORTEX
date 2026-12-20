@@ -21,13 +21,33 @@ import { log } from "../logging";
 
 export const CONTROL_FILE = "mortex-control.json";
 
-/** Commandes longues (déploiement, installation, tri) : on les laisse finir. */
-const LONG_COMMANDS = new Set([
-  "deploy",
-  "install",
-  "plugins.sort",
-  "snapshot.create",
-  "game.switch",
+/**
+ * Lectures : réponse rapide attendue. Tout le reste peut attendre l'accord de l'utilisateur
+ * (réglage « Demander mon accord ») puis un déploiement ou une installation : 30 min.
+ * Même liste que READ_ONLY_COMMANDS dans le moteur de l'interface (agentApproval.ts).
+ */
+const QUICK_COMMANDS = new Set([
+  "status",
+  "games",
+  "profiles",
+  "mods",
+  "plugins",
+  "snapshots",
+  "collections",
+  "collection.progress",
+  "collection.url",
+  "mods.conflicts",
+  "state.get",
+  "dialogs",
+  "notifications",
+  "fomod",
+  "page.open",
+  "downloads",
+  "tools",
+  "settings",
+  "crashes",
+  "bottle",
+  "plugins.problems",
 ]);
 
 interface IPending {
@@ -104,7 +124,11 @@ function toRenderer(
   }
   const id = randomUUID();
   return new Promise((resolve) => {
-    const timeout = LONG_COMMANDS.has(command) ? 30 * 60_000 : 60_000;
+    const timeout = QUICK_COMMANDS.has(command) ? 60_000 : 30 * 60_000;
+    // un changement attend peut-être l'accord : le Dock le signale sans voler le focus
+    if (!QUICK_COMMANDS.has(command) && !win.isFocused()) {
+      app.dock?.bounce("informational");
+    }
     const timer = setTimeout(() => {
       pending.delete(id);
       resolve({ ok: false, payload: `No answer from mORTEX after ${timeout / 1000} s.` });
@@ -142,7 +166,19 @@ async function handle(
   const command = String(body.command ?? "");
   const args = body.args ?? {};
 
-  // ce que le processus principal fait lui-même, par les chemins existants
+  // ce que le processus principal fait lui-même, par les chemins existants, après l'accord
+  if (command === "play" || (command === "install" && typeof args.url === "string")) {
+    const { _agent, _reason, ...rest } = args;
+    const approval = await toRenderer(host, "approval.ask", {
+      _agent,
+      _reason,
+      changes: [{ command, args: rest }],
+    });
+    if (!approval.ok) {
+      send(res, 400, { ok: false, error: approval.payload });
+      return;
+    }
+  }
   if (command === "play") {
     host.launchGame();
     send(res, 200, { ok: true, result: { started: true } });

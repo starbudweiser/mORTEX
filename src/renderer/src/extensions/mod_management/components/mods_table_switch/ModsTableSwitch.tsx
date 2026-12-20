@@ -14,6 +14,7 @@ import ErrorBoundary from "@/controls/ErrorBoundary";
 import type { ITableRowAction } from "@/controls/Table";
 import { ExtensionContext } from "@/ExtensionProvider";
 import { activeGameId } from "@/extensions/profile_management/selectors";
+import { SELECT_MOD_EVENT, takeModSelection } from "@/mortex/engine/modSelection";
 import type { IState } from "@/types/IState";
 import { Button } from "@/ui/components/button/Button";
 import { useDisplayOptionsAction } from "@/ui/components/display_options/useDisplayOptionsAction.hook";
@@ -271,6 +272,16 @@ export const ModsTableSwitch = ({
       setSelected(new Set());
     }
   }, [matSkin]);
+  // mORTEX : un autre écran (Plugins SKSE…) demande d'afficher un mod précis
+  useEffect(() => {
+    const select = (id: string | undefined) => {
+      if (id !== undefined && mods[id] !== undefined) setSelected(new Set([id]));
+    };
+    select(takeModSelection());
+    const onSelect = () => select(takeModSelection());
+    window.addEventListener(SELECT_MOD_EVENT, onSelect);
+    return () => window.removeEventListener(SELECT_MOD_EVENT, onSelect);
+  }, [mods]);
   const inspectedAction = (title: string) => {
     const action = inspectedMod && actionsFor(inspectedMod.id).find(({ id }) => id === title);
     return action?.onClick !== undefined && !action.disabled ? action.onClick : undefined;

@@ -95,6 +95,8 @@ export interface IWindow {
   menubarUpdateCount?: boolean;
   /** mORTEX : couleur d'accent de la nouvelle interface (boutons principaux, sélection, liens) */
   matAccent?: string;
+  /** mORTEX : un agent IA (MCP, ligne de commande) demande l'accord avant chaque changement */
+  agentApproval?: boolean;
 }
 
 export const currentStatePath = "state.v2";

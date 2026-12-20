@@ -18,9 +18,11 @@ import { UIBlocker } from "@/views/layout/UIBlocker";
 
 import { useRecordPlays } from "../engine/usePlays";
 import { IconSprite } from "../ui/icons";
+import { AgentApprovalSheet } from "./AgentApprovalSheet";
 import { AgentsSheet } from "./AgentsSheet";
 import { InspectorSlotContext } from "./inspector";
 import { Sidebar } from "./Sidebar";
+import { SkseSheet } from "./SkseSheet";
 import { StatusBar } from "./StatusBar";
 import { Titlebar } from "./Titlebar";
 
@@ -58,6 +60,8 @@ export const MortexShell: FC = () => {
             <MenuBarLaunch />
             <PlayLog />
             <AgentsSheet />
+            <SkseSheet />
+            <AgentApprovalSheet />
             <Titlebar />
             <InspectorSlotContext.Provider value={{ slot, setOpen: setInspectorOpen }}>
               <div

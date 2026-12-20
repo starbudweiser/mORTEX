@@ -15,6 +15,7 @@ export const defaultState = {
   matLegibleFont: false,
   menubarUpdateCount: true,
   matAccent: "logo",
+  agentApproval: true,
 };
 
 /**
@@ -29,6 +30,7 @@ export const windowReducer = actionsToReducerSpec(defaultState, actions, {
   setMatLegibleFont: (state, payload) => ({ ...state, matLegibleFont: payload }),
   setMenubarUpdateCount: (state, payload) => ({ ...state, menubarUpdateCount: payload }),
   setMatAccent: (state, payload) => ({ ...state, matAccent: payload }),
+  setAgentApproval: (state, payload) => ({ ...state, agentApproval: payload }),
   setMaximized: (state, payload) => ({ ...state, maximized: payload }),
   setTabsMinimized: (state, payload) => ({ ...state, tabsMinimized: payload }),
   setUseModernLayout: (state) => ({ ...state, useModernLayout: true }),

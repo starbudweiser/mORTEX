@@ -47,6 +47,8 @@ export const setMatLegibleFont = createAction("SET_MAT_LEGIBLE_FONT", identity<b
 
 /** mORTEX : couleur d'accent de la nouvelle interface */
 export const setMatAccent = createAction("SET_MAT_ACCENT", identity<string>);
+/** mORTEX : demander l'accord avant chaque changement d'un agent IA */
+export const setAgentApproval = createAction("SET_AGENT_APPROVAL", identity<boolean>);
 
 /** mORTEX : nombre de mises à jour dans la barre de menus */
 export const setMenubarUpdateCount = createAction("SET_MENUBAR_UPDATE_COUNT", identity<boolean>);

@@ -40,7 +40,7 @@ mortex play
 mortex crashes --limit 3
 ```
 
-`mortex help` lists the commands, `mortex tools-list` lists all 62 tools, and `mortex call <tool> key=value…` runs any of them. Add `--json` for machine-readable output. Commands that destroy or replace something (`uninstall`, `profile delete`, `restore`) only run with `--yes`; through MCP they need `confirm: true`.
+`mortex help` lists the commands, `mortex tools-list` lists all 64 tools, and `mortex call <tool> key=value…` runs any of them. Add `--json` for machine-readable output. Commands that destroy or replace something (`uninstall`, `profile delete`, `restore`) only run with `--yes`; through MCP they need `confirm: true`.
 
 ## What an agent can do
 
@@ -53,9 +53,12 @@ mortex crashes --limit 3
 | Conflicts           | file conflicts between mods, set an order rule, apply the app's suggestions                                                                          |
 | Plugins             | list, enable or disable, move, LOOT sort, light (ESL) flag                                                                                           |
 | Plugin problems     | the conflict assistant: missing masters, incompatible plugins, LOOT errors, each with its choices; apply one choice or every suggested one, and undo |
+| SKSE                | which SKSE plugins will not load with the installed game and SKSE versions, read from each DLL with SKSE's own rules, and the mod providing them     |
 | Cleaning            | count or remove identical-to-master records and deleted references (Skyrim, Enderal, Fallout 3, New Vegas, Fallout 4), undo from the kept original   |
 | Game                | deploy, start the game or a tool, CrossOver bottle health, sKYCRASH crash reports                                                                    |
 | Safety              | Time Machine restore points: list, create, restore                                                                                                   |
+
+**Approval.** Reading is free. When "Ask for my approval before every change" is on (the default, in Connect an AI agent), every change waits in the mORTEX window for Apply or Refuse. mORTEX takes a Time Machine restore point just before, and the user can undo the whole change set in one click. Agents should group related changes with `mortex_propose_changes` and give their reason. A refused change returns an error and nothing is changed.
 
 A typical test run, done by an agent without a click: install a collection, answer its option dialog, wait for `collection progress` to reach the end, settle the file conflicts and the plugin problems, clean the plugins that need it, deploy, start the game, then read the crash reports and the log.
 
@@ -69,4 +72,6 @@ Aucune clé d'API. Le serveur tourne sur votre Mac et parle à l'appli en marche
 
 **Brancher un agent :** dans mORTEX, menu du compte (en haut à droite) ou ⌘K, **Connecter un agent IA…**. Chaque agent présent sur le Mac a un bouton **Connecter** qui ajoute l'entrée MCP à sa propre configuration ; **Retirer** l'enlève. Agents pris en charge : Claude Code, Claude Desktop, Cursor, Codex, VS Code, Windsurf. **Copier la configuration** donne le JSON pour tout autre agent. Le même écran installe la commande `mortex` (lien dans `~/.local/bin`).
 
-**Ligne de commande :** `mortex help` donne les commandes, `mortex tools-list` les 62 outils, `mortex call <outil> clé=valeur…` en lance n'importe lequel, `--json` rend une sortie lisible par une machine. Désinstaller, supprimer un profil ou restaurer un point demande `--yes` (et `confirm: true` par MCP).
+**Ligne de commande :** `mortex help` donne les commandes, `mortex tools-list` les 64 outils, `mortex call <outil> clé=valeur…` en lance n'importe lequel, `--json` rend une sortie lisible par une machine. Désinstaller, supprimer un profil ou restaurer un point demande `--yes` (et `confirm: true` par MCP).
+
+**Accord :** l'agent lit tout librement. Tant que « Demander mon accord avant chaque changement » est actif (par défaut, dans Connecter un agent IA), chaque changement attend « Appliquer » ou « Refuser » dans la fenêtre de mORTEX, avec un point Time Machine juste avant : tout le lot s'annule en un clic. `mortex skse` (outil `mortex_check_skse_plugins`) dit quels plugins SKSE ne se chargeront pas et pourquoi.

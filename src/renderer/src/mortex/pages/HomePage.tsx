@@ -14,6 +14,8 @@ import { selectModsTableView } from "@/extensions/mod_management/actions/modsTab
 import type { IExtensionApi } from "@/types/IExtensionContext";
 
 import { modLabel, useHomeData } from "../engine/useHomeData";
+import { useSkse } from "../engine/useSkse";
+import { openSkseSheet } from "../shell/SkseSheet";
 import { ago, count, dayTime, numberWord, size, speed } from "../ui/format";
 import { I } from "../ui/icons";
 
@@ -78,6 +80,7 @@ export const HomePage: FC = () => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const home = useHomeData();
+  const skse = useSkse().view;
   const { api } = home;
   const open = (page: string) => dispatch(setOpenMainPage(page, false));
 
@@ -144,7 +147,7 @@ export const HomePage: FC = () => {
   // Avant de jouer : seulement les vérifications que le moteur sait faire
   const deployOk = !home.deploy.needToDeploy && !home.deploy.isPurged;
   const engine = home.bottle?.value("engine");
-  const checks: Array<{ key: string; ok: boolean; label: string }> = [
+  const checks: Array<{ key: string; ok: boolean; label: string; action?: () => void }> = [
     {
       key: "deploy",
       ok: deployOk,
@@ -175,6 +178,21 @@ export const HomePage: FC = () => {
           : !se.skse
             ? t("SKSE64 not found in the game folder")
             : t("Address Library not found"),
+    });
+  }
+  if (skse !== undefined && skse.total > 0) {
+    const bad = skse.failing.length;
+    checks.push({
+      key: "skse-plugins",
+      ok: bad === 0,
+      label:
+        bad === 0
+          ? t("{{count}} SKSE plugins compatible with Skyrim {{game}}", {
+              count: skse.total,
+              game: skse.game ?? "",
+            })
+          : t("{{count}} SKSE plugins will not load", { count: bad }),
+      action: bad === 0 ? undefined : openSkseSheet,
     });
   }
   if (home.bottle !== undefined) {
@@ -250,7 +268,16 @@ export const HomePage: FC = () => {
             {checks.map((c) => (
               <div key={c.key} className={c.ok ? "mx-chk" : "mx-chk mx-bad"}>
                 <I name={c.ok ? "check" : "warn"} />
-                {c.label}
+                {c.action === undefined ? (
+                  c.label
+                ) : (
+                  <>
+                    <span>{c.label}</span>
+                    <button className="mx-btn" type="button" onClick={c.action}>
+                      {t("See")}
+                    </button>
+                  </>
+                )}
               </div>
             ))}
             {!deployOk && (

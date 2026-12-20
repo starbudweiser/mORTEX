@@ -13,6 +13,8 @@ import { discoveryByGame, gameById } from "../../gamemode_management/selectors";
 import type { IDiscoveryResult } from "../../gamemode_management/types/IDiscoveryResult";
 import { modPathsForGame } from "../../mod_management/selectors";
 import { lastActiveProfileForGame } from "../../profile_management/selectors";
+// settings.plugins est déclaré par ce réducteur : à charger aussi quand ce fichier est lu seul
+import type {} from "../reducers/settings";
 import type { IStateWithGamebryo } from "../types/IStateWithGamebryo";
 /* eslint-disable */
 import { PluginFormat } from "../util/PluginPersistor";
