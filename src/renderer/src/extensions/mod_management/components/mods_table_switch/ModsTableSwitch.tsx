@@ -473,7 +473,7 @@ export const ModsTableSwitch = ({
         id: "version",
         header: t("modsTable::columns::version"),
         // mORTEX : assez large pour « 1.2 (Nom d'une collection) » sans le tronquer
-        width: "280px",
+        width: "320px",
         isToggleable: true,
         position: 40,
         searchText: ({ mod }) => modVersionText(mod, alternatives[mod.id], t),

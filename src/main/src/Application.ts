@@ -17,9 +17,10 @@ import {
   UserCanceled,
 } from "@vortex/shared/errors";
 import type { AppInitMetadata } from "@vortex/shared/ipc";
+import { installerRetours } from "@vortex/shared/mloop-main";
 import type { IWindow } from "@vortex/shared/state";
 import { currentStatePath } from "@vortex/shared/state";
-import { app, dialog, ipcMain, protocol, shell } from "electron";
+import { app, dialog, ipcMain, protocol, safeStorage, shell } from "electron";
 import contextMenu from "electron-context-menu";
 import isAdmin from "is-admin";
 import * as _ from "lodash";
@@ -208,6 +209,12 @@ class Application {
       throw new Error("no web contents from main window");
     }
     log("debug", "window ready");
+    // mORTEX : module de retours (capture annotée, envoi chiffré). L'identité d'installation est
+    // rangée chiffrée par safeStorage ; seule la page principale de cette fenêtre peut l'appeler.
+    installerRetours({
+      electron: { ipcMain, app, safeStorage },
+      getFenetre: () => this.mMainWindow?.getHandle() ?? null,
+    });
     // mORTEX : ligne de commande `mortex` et serveur MCP
     startControlServer({
       window: () => this.mMainWindow?.getHandle() ?? null,

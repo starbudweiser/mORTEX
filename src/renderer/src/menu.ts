@@ -371,6 +371,14 @@ export function initApplicationMenu(extensions: ExtensionManager) {
               extensions.getApi().events.emit("mortex-start-tour");
             },
           },
+          {
+            // mORTEX : module de retours (extension mortex_retours)
+            label: extensions.getApi().translate("Send feedback", { ns: "common" }),
+            accelerator: "CmdOrCtrl+Shift+B",
+            click() {
+              extensions.getApi().events.emit("mortex-open-feedback");
+            },
+          },
         ],
       },
     ]);

@@ -13,6 +13,7 @@ import type {
   Serializable,
   TemporalWire,
 } from "@vortex/shared/ipc";
+import { exposerRetours } from "@vortex/shared/mloop-preload";
 import type { PreloadWindow } from "@vortex/shared/preload";
 import type { PersistedHive } from "@vortex/shared/state";
 import { contextBridge, ipcRenderer } from "electron";
@@ -366,6 +367,16 @@ try {
       createStream,
 
       enumerateDirectory,
+    },
+  });
+
+  // mORTEX : pont étroit du module de retours (appels IPC nommés, pas d'ipcRenderer côté renderer)
+  exposerRetours({
+    ipcRenderer,
+    exposer: (name, api) => {
+      if (name === "mortexRetours") {
+        expose("mortexRetours", api);
+      }
     },
   });
 } catch (err) {

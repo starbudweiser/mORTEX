@@ -8,8 +8,10 @@ import { useTranslation } from "react-i18next";
 import { useDispatch } from "react-redux";
 
 import { setOpenMainPage } from "@/actions";
+import { formatSize, useDuplicates } from "@/extensions/bottle_health/useDuplicates";
 import { markHistoryReverted } from "@/extensions/history_management/actions";
 import { selectModsTableView } from "@/extensions/mod_management/actions/modsTableViews";
+import type { IExtensionApi } from "@/types/IExtensionContext";
 
 import { modLabel, useHomeData } from "../engine/useHomeData";
 import { ago, count, dayTime, numberWord, size, speed } from "../ui/format";
@@ -37,6 +39,40 @@ const Li: FC<{ title: ReactNode; small?: ReactNode; children?: ReactNode; extra?
     {children}
   </div>
 );
+
+/** Ligne « Fichiers en double » de la carte bouteille : analyse à la demande, puis clones APFS. */
+function DuplicatesRow({ api }: { api: IExtensionApi }) {
+  const { t } = useTranslation();
+  const { staging, found, busy, recoverable, analyze, reclaim } = useDuplicates(api);
+  if (staging === undefined) {
+    return null;
+  }
+  const value =
+    found === undefined
+      ? t("Not analyzed")
+      : recoverable
+        ? t("{{size}} to reclaim ({{count, number}} files)", {
+            size: formatSize(found.savings, t),
+            count: found.files,
+          })
+        : t("None");
+  return (
+    <div className="mx-dup" data-testid="home-duplicates">
+      <div>
+        <small>{t("Duplicate files")}</small>
+        <b>{value}</b>
+      </div>
+      <button
+        className={recoverable ? "mx-btn mx-pri" : "mx-btn"}
+        disabled={busy}
+        type="button"
+        onClick={recoverable ? reclaim : analyze}
+      >
+        {recoverable ? t("Reclaim") : t("Analyze")}
+      </button>
+    </div>
+  );
+}
 
 export const HomePage: FC = () => {
   const { t } = useTranslation();
@@ -293,6 +329,7 @@ export const HomePage: FC = () => {
                   <b className="mx-big mx-tnum">{home.clones ? count(home.clones.count) : "—"}</b>
                 </div>
               </div>
+              <DuplicatesRow api={api} />
               <button
                 className="mx-btn"
                 style={{ width: "100%" }}

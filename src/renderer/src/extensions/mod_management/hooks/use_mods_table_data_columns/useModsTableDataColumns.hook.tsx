@@ -79,7 +79,8 @@ export const useModsTableDataColumns = (memberships: {
       return {
         id,
         header,
-        width: "140px",
+        // mORTEX : « il y a quelques secondes » (et ses traductions) tient sans être tronqué
+        width: "210px",
         isToggleable: true,
         sort: (a, b) => (time(a) ?? 0) - (time(b) ?? 0),
         searchText: text,

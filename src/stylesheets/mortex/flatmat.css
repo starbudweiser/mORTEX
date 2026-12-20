@@ -1047,6 +1047,37 @@
     color: var(--muted);
     font-size: calc(var(--mx-fs-2) * var(--mx-ts, 1));
 }
+/* Carte bouteille de l'Accueil : ligne « Fichiers en double », même fond que les paires */
+.mx-dup {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    background: var(--sunken);
+    border-radius: var(--r-row);
+    padding: 10px 12px;
+}
+.mx-dup small {
+    display: block;
+    color: var(--muted);
+    font-size: calc(var(--mx-fs-2) * var(--mx-ts, 1));
+}
+/* Comparatif Time Machine : le nom d'un mod passe à la ligne au lieu d'être tronqué */
+.mx-kv .mx-nm {
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
+    overflow-wrap: anywhere;
+    min-width: 0;
+}
+.mx-kv > div:has(.mx-nm) {
+    align-items: baseline;
+    gap: 12px;
+}
+.mx-kv > div:has(.mx-nm) b {
+    flex-shrink: 0;
+    text-align: right;
+}
 /* Barre d'état */
 
 .mx-st {

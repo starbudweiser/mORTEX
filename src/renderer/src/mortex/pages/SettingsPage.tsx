@@ -5,7 +5,16 @@
  * onglets n'ont pas encore de maquette : ils montrent les réglages du moteur Vortex qui leur
  * correspondent, rangés par sujet.
  */
-import React, { type ComponentType, type FC, useCallback, useMemo, useRef, useState } from "react";
+import React, {
+  type ComponentType,
+  type FC,
+  useCallback,
+  useEffect,
+  useMemo,
+  useReducer,
+  useRef,
+  useState,
+} from "react";
 import { useTranslation } from "react-i18next";
 import { useDispatch, useSelector } from "react-redux";
 
@@ -20,6 +29,8 @@ import {
 } from "@/actions/window";
 import { useExtensionObjects } from "@/ExtensionProvider";
 import SettingsMacRender from "@/extensions/collections/views/SettingsMacRender";
+import { retoursConfig } from "@/extensions/mortex_retours/config";
+import { getRetours, subscribeRetours } from "@/extensions/mortex_retours/retours";
 import { setLanguage, setPresence } from "@/extensions/settings_interface/actions/interface";
 import type { IBaseProps } from "@/extensions/settings_interface/SettingsInterface";
 import { normalizeZoom, zoomFromState } from "@/extensions/settings_interface/utils/zoom";
@@ -100,6 +111,24 @@ const Row: FC<{ label: string; hint?: string; children: React.ReactNode }> = ({
     {children}
   </div>
 );
+
+/** Interrupteur du module de retours : l'état est gardé par le module lui-même (pas dans Redux). */
+const FeedbackGroup: FC = () => {
+  const [, refresh] = useReducer((count: number) => count + 1, 0);
+  useEffect(() => subscribeRetours(refresh), []);
+  const mod = getRetours();
+  if (mod === undefined || !retoursConfig.enabled) {
+    return null;
+  }
+  const label = mod.texte("reglage_libelle");
+  return (
+    <div className="mx-grp">
+      <Row hint={mod.texte("reglage_aide")} label={label}>
+        <Switch label={label} on={mod.estActif()} onChange={(on) => void mod.activer(on)} />
+      </Row>
+    </div>
+  );
+};
 
 export const SettingsPage: FC<{ active?: boolean; pageId?: string }> = () => {
   const { t } = useTranslation();
@@ -193,7 +222,10 @@ export const SettingsPage: FC<{ active?: boolean; pageId?: string }> = () => {
       {current.key === "appearance" ? (
         <AppearanceTab />
       ) : (
-        <EngineTab accepts={current.accepts ?? (() => false)} />
+        <>
+          <EngineTab accepts={current.accepts ?? (() => false)} />
+          {current.key === "advanced" && <FeedbackGroup />}
+        </>
       )}
     </div>
   );

@@ -50,6 +50,21 @@
       "import": "./dist/ipc.js",
       "require": "./dist/ipc.cjs"
     },
+    "./mloop-main": {
+      "development": "./src/api/mloop-main.ts",
+      "import": "./dist/mloop-main.js",
+      "require": "./dist/mloop-main.cjs"
+    },
+    "./mloop-preload": {
+      "development": "./src/api/mloop-preload.ts",
+      "import": "./dist/mloop-preload.js",
+      "require": "./dist/mloop-preload.cjs"
+    },
+    "./mloop-renderer": {
+      "development": "./src/api/mloop-renderer.ts",
+      "import": "./dist/mloop-renderer.js",
+      "require": "./dist/mloop-renderer.cjs"
+    },
     "./preload": {
       "development": "./src/api/preload.ts",
       "import": "./dist/preload.js",
@@ -110,6 +125,18 @@
       "./ipc": {
         "import": "./dist/ipc.js",
         "require": "./dist/ipc.cjs"
+      },
+      "./mloop-main": {
+        "import": "./dist/mloop-main.js",
+        "require": "./dist/mloop-main.cjs"
+      },
+      "./mloop-preload": {
+        "import": "./dist/mloop-preload.js",
+        "require": "./dist/mloop-preload.cjs"
+      },
+      "./mloop-renderer": {
+        "import": "./dist/mloop-renderer.js",
+        "require": "./dist/mloop-renderer.cjs"
       },
       "./preload": {
         "import": "./dist/preload.js",

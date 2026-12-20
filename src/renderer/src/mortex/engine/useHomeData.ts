@@ -6,6 +6,7 @@ import { readdir, stat } from "node:fs/promises";
 import path from "node:path";
 
 import { useEffect, useMemo, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { useSelector } from "react-redux";
 
 import { useMainContext } from "@/contexts";
@@ -170,6 +171,10 @@ export function useHomeData() {
         }
       ).history?.historyStacks?.mods,
   );
+  // La phrase de chaque événement vient de la pile d'historique (api.translate) : sans la langue
+  // en dépendance, elle restait figée dans la langue du premier rendu.
+  const { i18n } = useTranslation();
+  const language = i18n.language;
   const activity = useMemo<IHomeActivity[]>(() => {
     const stacks = local<Record<string, IHistoryStack>>("history-stacks", {});
     const stack = stacks.mods;
@@ -194,7 +199,7 @@ export function useHomeData() {
           };
         })
     );
-  }, [historyEvents, gameId]);
+  }, [historyEvents, gameId, language]);
 
   // Time Machine
   const [snapshots, setSnapshots] = useState<ISnapshot[] | undefined>();

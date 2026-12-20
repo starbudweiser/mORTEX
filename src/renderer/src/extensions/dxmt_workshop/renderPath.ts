@@ -34,7 +34,7 @@ export const RENDER_PATH: IRenderStage[] = [
     id: "bridge",
     icon: "hub",
     name: "mDLSS bridge",
-    role: "Lets DLSS run through MetalFX, and loads ENB presets without ENBSeries",
+    role: "Lets DLSS run on your Mac, and loads ENB presets without ENBSeries",
     check: "bridge",
   },
   {

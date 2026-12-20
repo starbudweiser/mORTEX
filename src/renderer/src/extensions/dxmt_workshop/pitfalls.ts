@@ -75,7 +75,7 @@ export const PITFALLS: IDxmtPitfall[] = [
     symptom:
       "The game shows a black screen as soon as DLSS is chosen, although the log says DLSS is available.",
     cause: "Streamline hands its textures to DXMT in a form DXMT refuses.",
-    fix: "Install the mDLSS bridge (d3d11.dll) next to SkyrimSE.exe: it passes the textures on in the form DXMT expects, and DLSS runs through MetalFX.",
+    fix: "Install the mDLSS bridge (d3d11.dll) next to SkyrimSE.exe: it passes the textures on in the form DXMT expects, so DLSS works.",
     check: "bridge",
   },
   {

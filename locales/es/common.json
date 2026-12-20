@@ -4065,7 +4065,7 @@
   "mORTEX puts the mDLSS bridge (d3d11.dll, provided with mORTEX) next to SkyrimSE.exe and sets Bottled Shaders to DLSS. Without it, DLSS shows a black screen under DXMT. Another d3d11.dll there, such as ENBSeries, is kept for Undo.": "mORTEX coloca el puente mDLSS (d3d11.dll, incluido con mORTEX) junto a SkyrimSE.exe y pone Bottled Shaders en DLSS. Sin él, DLSS muestra una pantalla negra con DXMT. Otro d3d11.dll ya presente, como el de ENBSeries, se guarda para Deshacer.",
   "mDLSS bridge installed: DLSS works from the next launch of the game": "Puente mDLSS instalado: DLSS funciona desde el próximo inicio del juego",
   "mDLSS bridge": "Puente mDLSS",
-  "Lets DLSS run through MetalFX, and loads ENB presets without ENBSeries": "Hace funcionar DLSS a través de MetalFX y carga los presets ENB sin ENBSeries",
+  "Lets DLSS run on your Mac, and loads ENB presets without ENBSeries": "Hace funcionar DLSS en tu Mac y carga los presets ENB sin ENBSeries",
   "Install the mDLSS bridge (d3d11.dll) next to SkyrimSE.exe: without it, DLSS shows a black screen.": "Instala el puente mDLSS (d3d11.dll) junto a SkyrimSE.exe: sin él, DLSS muestra una pantalla negra.",
   "In Bottled Shaders, choose DLSS as the upscaler (TAA without the bridge, never FSR), load Post Processing at boot and leave frame generation off.": "En Bottled Shaders, elige DLSS para el escalado (TAA sin el puente, nunca FSR), carga Post Processing al inicio y deja desactivada la generación de fotogramas.",
   "Keep the mDLSS bridge (d3d11.dll) next to SkyrimSE.exe, in place of ENBSeries.": "Mantén el puente mDLSS (d3d11.dll) junto a SkyrimSE.exe, en lugar de ENBSeries.",
@@ -4074,7 +4074,7 @@
   "Black screen with DLSS": "Pantalla negra con DLSS",
   "The game shows a black screen as soon as DLSS is chosen, although the log says DLSS is available.": "El juego muestra una pantalla negra en cuanto se elige DLSS, aunque el registro dice que DLSS está disponible.",
   "Streamline hands its textures to DXMT in a form DXMT refuses.": "Streamline pasa sus texturas a DXMT en una forma que DXMT rechaza.",
-  "Install the mDLSS bridge (d3d11.dll) next to SkyrimSE.exe: it passes the textures on in the form DXMT expects, and DLSS runs through MetalFX.": "Instala el puente mDLSS (d3d11.dll) junto a SkyrimSE.exe: pasa las texturas en la forma que espera DXMT, y DLSS funciona a través de MetalFX.",
+  "Install the mDLSS bridge (d3d11.dll) next to SkyrimSE.exe: it passes the textures on in the form DXMT expects, so DLSS works.": "Instala el puente mDLSS (d3d11.dll) junto a SkyrimSE.exe: pasa las texturas en la forma que espera DXMT, y DLSS funciona.",
   "Install the mDLSS bridge (d3d11.dll) next to SkyrimSE.exe: it imitates the ENB SDK for KiLoader, ENB Extender and AELAS, and Bottled Shaders does the rendering.": "Instala el puente mDLSS (d3d11.dll) junto a SkyrimSE.exe: imita el ENB SDK para KiLoader, ENB Extender y AELAS, y Bottled Shaders se encarga del renderizado.",
   "mORTEX {{version}} is a downgrade and older than your current version": "mORTEX {{version}} es una versión anterior a la que tienes (retroceso)",
   "mORTEX was updated to {{version}}": "mORTEX se ha actualizado a la versión {{version}}",
@@ -4588,5 +4588,6 @@
   "{{count}} plugins of this savegame are not in your load order._plural": "{{n}} plugins de esta partida no están en su orden de carga.",
   "Loading…": "Cargando…",
   "Game location": "Lugar",
-  "Unreadable savegame": "Partida ilegible"
+  "Unreadable savegame": "Partida ilegible",
+  "Send feedback": "Enviar un comentario"
 }

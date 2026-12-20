@@ -95,6 +95,28 @@ async function sourceOf(
   return { file: target.filePath, fromMod: false };
 }
 
+/**
+ * Redéploie le seul mod dont on vient de réécrire un plugin. Un déploiement complet vérifierait
+ * d'abord les changements externes : la copie déployée (clone APFS ou lien physique) ne
+ * correspond plus au fichier du mod, et Vortex ouvrirait « External Changes ». Le redéploiement
+ * d'un seul mod remplace le fichier déployé sans cette vérification. Sans mod identifiable
+ * (sauvegarde ancienne), on retombe sur le déploiement complet.
+ */
+export async function redeployStaged(api: IExtensionApi, file: string): Promise<void> {
+  const state = api.getState();
+  const gameId = activeGameId(state);
+  const rel = path.relative(installPathForGame(state, gameId), file);
+  const folder = rel.split(path.sep)[0];
+  const mod = Object.values(state.persistent.mods[gameId] ?? {}).find(
+    (entry) => entry.installationPath === folder,
+  );
+  if (mod === undefined || rel.startsWith("..")) {
+    api.events.emit("deploy-mods", () => undefined);
+    return;
+  }
+  await api.emitAndAwait("deploy-single-mod", gameId, mod.id, true);
+}
+
 /** Analyse sans rien écrire : ce que le nettoyage ferait (le rapport porte le fichier produit). */
 export async function analyseTarget(
   api: IExtensionApi,
@@ -162,7 +184,7 @@ export async function undoCleaningBackup(api: IExtensionApi, backupId: string): 
     (known.includes(target.toLowerCase()) || isInside(installPathForGame(state, gameId), target));
   if (!valid) throw new Error(`Backup ${backupId} does not match a plugin of this game`);
   await replaceFile(target, await readFile(path.join(dir, plugin)));
-  if (manifest.fromMod) api.events.emit("deploy-mods", () => undefined);
+  if (manifest.fromMod) await redeployStaged(api, target);
 }
 
 /** Nettoie pour de bon : sauvegarde, écriture, redéploiement si besoin. */
@@ -193,7 +215,7 @@ export async function cleanTarget(
   };
   await writeFile(path.join(dir, "manifest.json"), JSON.stringify(manifest, null, 2));
   await replaceFile(file, output);
-  if (fromMod) api.events.emit("deploy-mods", () => undefined);
+  if (fromMod) await redeployStaged(api, file);
 
   return { report: plain, backupId, undo: () => undoCleaningBackup(api, backupId) };
 }

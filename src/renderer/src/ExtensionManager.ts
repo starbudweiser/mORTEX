@@ -3053,6 +3053,7 @@ class ExtensionManager {
       mac_activity: () => require("./extensions/mac_activity/index.ts"),
       mortex_brand: () => require("./extensions/mortex_brand/index.ts"),
       mortex_tour: () => require("./extensions/mortex_tour/index.ts"),
+      mortex_retours: () => require("./extensions/mortex_retours/index.ts"),
       mortex_control: () => require("./extensions/mortex_control/index.ts"),
       browser: () => require("./extensions/browser/index.ts"),
       category_management: () => require("./extensions/category_management/index.ts"),

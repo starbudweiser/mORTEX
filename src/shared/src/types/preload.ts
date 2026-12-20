@@ -43,6 +43,9 @@ export interface PreloadWindow {
 
   /** Environment version information */
   versions: Versions;
+
+  /** mORTEX : pont du module de retours utilisateurs (aucune logique côté renderer sans lui) */
+  mortexRetours?: unknown;
 }
 
 /** All API methods available to the renderer */

@@ -18,6 +18,12 @@ export interface IPrepareSupportBundleOptions {
   onProgress?: (percent: number) => void;
   /** Aborting kills the archiver and removes everything the bundle wrote so far. */
   signal?: AbortSignal;
+  /**
+   * Crash dumps leave the machine as they are (only logs and state are redacted). The feedback
+   * module turns this off: a dump can hold memory, so it only goes out through the support form.
+   * Defaults to true.
+   */
+  includeDumps?: boolean;
 }
 
 export interface ISupportBundle {
@@ -385,7 +391,8 @@ export async function prepareSupportBundle(
     const logNames = await copyLogs(userData, logsDir, signal);
 
     checkAborted();
-    const dumpNames = await copyCrashDumps(userData, dumpsDir, signal);
+    const dumpNames =
+      options.includeDumps === false ? [] : await copyCrashDumps(userData, dumpsDir, signal);
 
     checkAborted();
     // Yield once so the modal's spinner gets a frame before the stringify blocks the renderer.
