@@ -35,6 +35,10 @@ UNPACKED="$RES/app.asar.unpacked"
 # retombe sur cp -cRp, donc un échec de compilation arrête le paquet plutôt que de livrer la version lente.
 "$APP_DIR/mac/mortex_clone.sh"
 cp "$APP_DIR/mac/native/out/mortex-clone" "$RES/mortex-clone"
+# mortex-native (Rust) : parcours de dossier parallèle pour turbowalk (patches/turbowalk@3.2.0.patch). Absent,
+# turbowalk retombe sur son parcours JavaScript ; même règle que mortex-clone, un échec arrête le paquet.
+"$APP_DIR/mac/mortex_native.sh"
+cp "$APP_DIR/mac/native/out/mortex-native.node" "$RES/mortex-native.node"
 rm -rf "$RES/nsis" "$UNPACKED/node_modules/7z-bin/linux"
 find "$UNPACKED/node_modules" -type d -path '*/prebuilds/*' -prune ! -name darwin-arm64 -exec rm -rf {} +
 find "$UNPACKED/duckdb-extensions" -mindepth 2 -maxdepth 2 -type d ! -name osx_arm64 -exec rm -rf {} +

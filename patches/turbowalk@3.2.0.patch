@@ -1,0 +1,199 @@
+diff --git a/index.js b/index.js
+index 6c777b87f2cf7785ec54a22d40fe4bd5bf42ef09..bd0ee7e381d48c4f0d59cf3b7b91bbef09a432e8 100644
+--- a/index.js
++++ b/index.js
+@@ -44,7 +44,7 @@ if (process.platform === 'win32') {
+   };
+ } else {
+   walk = (target, callback, options) =>
+-    Promise.resolve(require('./walk').default(target, callback, options));
++    Promise.resolve(require('./walk_native').default(target, callback, options));
+ }
+ 
+ module.exports = {
+diff --git a/walk_native.js b/walk_native.js
+new file mode 100644
+index 0000000000000000000000000000000000000000..7b7462d0b274af4c7a5292ae24a09ef198c6df08
+--- /dev/null
++++ b/walk_native.js
+@@ -0,0 +1,180 @@
++// mORTEX (macOS) : parcours de dossier par l'addon Rust mortex-native, à la place de walk.js.
++//
++// Même résultat que walk.js (ordre, lots par dossier, `mtime` en Date, erreurs) ; les options ne
++// sont pas lues non plus, comme dans walk.js. Si l'addon manque, ne se charge pas ou échoue avant
++// d'avoir rendu quoi que ce soit, on retombe sur walk.js, inchangé.
++// MORTEX_NO_NATIVE_WALK=1 force l'ancien parcours ; MORTEX_NATIVE_ADDON désigne le fichier .node.
++'use strict';
++
++const fs = require('fs');
++const path = require('path');
++
++const ADDON_NAME = 'mortex-native.node';
++const YIELD_EVERY = 8192; // entrées remises à l'appelant avant de rendre la main à Node
++
++let addon; // undefined : pas encore cherché ; null : indisponible
++
++function loadAddon() {
++  if (addon !== undefined) {
++    return addon;
++  }
++  addon = null;
++  if (process.env.MORTEX_NO_NATIVE_WALK === '1') {
++    return addon;
++  }
++  const candidates = [];
++  if (process.env.MORTEX_NATIVE_ADDON) {
++    candidates.push(process.env.MORTEX_NATIVE_ADDON);
++  }
++  if (process.resourcesPath) {
++    candidates.push(path.join(process.resourcesPath, ADDON_NAME));
++  }
++  // développement : mac/native/out/ à la racine du dépôt, en remontant depuis ce paquet
++  let dir = __dirname;
++  for (let i = 0; i < 16; ++i) {
++    candidates.push(path.join(dir, 'mac', 'native', 'out', ADDON_NAME));
++    const parent = path.dirname(dir);
++    if (parent === dir) {
++      break;
++    }
++    dir = parent;
++  }
++  for (const candidate of candidates) {
++    try {
++      if (fs.existsSync(candidate)) {
++        const loaded = require(candidate);
++        if (typeof loaded.walk === 'function') {
++          addon = loaded;
++          break;
++        }
++      }
++    } catch (err) {
++      // essai suivant
++    }
++  }
++  return addon;
++}
++
++const ERRNO_TEXT = {
++  EPERM: 'operation not permitted',
++  ENOENT: 'no such file or directory',
++  EIO: 'i/o error',
++  EACCES: 'permission denied',
++  ENOTDIR: 'not a directory',
++  EISDIR: 'illegal operation on a directory',
++  EMFILE: 'too many open files',
++  ELOOP: 'too many symbolic links encountered',
++  ENAMETOOLONG: 'name too long',
++};
++
++function makeError(out) {
++  const code = out.errorCode;
++  const text = ERRNO_TEXT[code] || 'unknown error';
++  const err = new Error(`${code}: ${text}, scandir '${out.errorPath}'`);
++  err.errno = -out.errorErrno;
++  err.code = code;
++  err.syscall = 'scandir';
++  err.path = out.errorPath;
++  return err;
++}
++
++// Remet les lots à `callback` comme walk.js : un par dossier (vide compris), dans l'ordre du
++// parcours. Rend la main à Node de temps en temps pour ne pas figer l'interface.
++// `detailed` : forme de turbowalkLinks (linkCount, idStr, isReparsePoint, mtime en secondes, pas de
++// lot vide) au lieu de celle de walk.js.
++function deliver(out, callback, detailed) {
++  const { paths, pathLens, sizes, mtimes, flags, nlinks, inos, batches } = out;
++  return new Promise((resolve, reject) => {
++    let batch = 0;
++    let entry = 0;
++    let offset = 0;
++    const run = () => {
++      try {
++        let budget = YIELD_EVERY;
++        while (batch < batches.length) {
++          const count = batches[batch++];
++          const list = new Array(count);
++          for (let k = 0; k < count; ++k, ++entry) {
++            const length = pathLens[entry];
++            const size = sizes[entry];
++            const flag = flags[entry];
++            list[k] = detailed
++              ? {
++                  filePath: paths.toString('utf8', offset, offset + length),
++                  isDirectory: (flag & 1) !== 0,
++                  isReparsePoint: (flag & 2) !== 0,
++                  size,
++                  mtime: Math.floor(mtimes[entry]) / 1000,
++                  linkCount: nlinks[entry],
++                  idStr: inos[entry].toString(),
++                }
++              : {
++                  filePath: paths.toString('utf8', offset, offset + length),
++                  isDirectory: (flag & 1) !== 0,
++                  size,
++                  length: size,
++                  mtime: new Date(Math.round(mtimes[entry])),
++                };
++            offset += length;
++          }
++          if (!detailed || count > 0) {
++            callback(list);
++          }
++          budget -= count + 1;
++          if (budget <= 0 && batch < batches.length) {
++            setImmediate(run);
++            return;
++          }
++        }
++        if (out.errorCode) {
++          reject(makeError(out));
++        } else {
++          resolve();
++        }
++      } catch (err) {
++        reject(err);
++      }
++    };
++    run();
++  });
++}
++
++function normalizedBase(target) {
++  return target === '' ? '' : path.normalize(target);
++}
++
++function walk(target, callback, options) {
++  const native = loadAddon();
++  if (native === null) {
++    return require('./walk').default(target, callback, options);
++  }
++  return native.walk(normalizedBase(target), { recurse: true, skipHidden: false, details: false }).then(
++    (out) => deliver(out, callback, false),
++    () => require('./walk').default(target, callback, options), // l'addon a échoué : ancien parcours
++  );
++}
++
++// Pour turbowalkLinks.ts (liens physiques) : avec linkCount et idStr, en lisant `recurse` et
++// `skipHidden`. Sans addon, ou si l'addon échoue avant d'avoir rendu quoi que ce soit, on appelle
++// `fallback`, le parcours propre à l'appelant.
++function walkDetailed(target, callback, options, fallback) {
++  const native = loadAddon();
++  if (native === null) {
++    return fallback();
++  }
++  const opt = options || {};
++  return native
++    .walk(normalizedBase(target), {
++      recurse: opt.recurse !== false,
++      skipHidden: opt.skipHidden === undefined ? true : !!opt.skipHidden,
++      details: true,
++    })
++    .then((out) => deliver(out, callback, true), () => fallback());
++}
++
++module.exports = {
++  __esModule: true,
++  default: walk,
++  walkDetailed,
++  loadAddon,
++};

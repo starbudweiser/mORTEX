@@ -8,6 +8,10 @@
  * Pourquoi : turbowalk n'a de version native que sous Windows ; ailleurs il ne renvoie ni
  * `linkCount` ni `idStr`, et le retrait des liens physiques (purgeLinks) ne retrouvait alors
  * aucun fichier à supprimer. Sur Windows on délègue à turbowalk.
+ *
+ * Sous macOS, l'addon Rust `mortex-native` fait le parcours (mode « détails », voir
+ * patches/turbowalk@3.2.0.patch) ; le parcours JavaScript ci-dessous sert de repli et de référence
+ * aux tests de parité.
  */
 import * as fsNode from "node:fs/promises";
 import * as path from "node:path";
@@ -15,6 +19,7 @@ import * as path from "node:path";
 import PromiseBB from "bluebird";
 import turbowalk from "turbowalk";
 import type { IEntry, IWalkOptions } from "turbowalk";
+import { walkDetailed } from "turbowalk/walk_native";
 
 const CONCURRENCY = 64;
 
@@ -80,6 +85,17 @@ async function walkDir(
   }
 }
 
+/** Parcours JavaScript seul, sans l'addon Rust : repli de `turbowalkLinks` et référence des tests. */
+export function walkLinksFallback(
+  target: string,
+  onEntries: (entries: IEntry[]) => void,
+  options?: IWalkOptions,
+): PromiseBB<void> {
+  return PromiseBB.resolve(
+    walkDir(target, onEntries, options?.recurse !== false, options?.skipHidden ?? true),
+  );
+}
+
 export function turbowalkLinks(
   target: string,
   onEntries: (entries: IEntry[]) => void,
@@ -88,7 +104,8 @@ export function turbowalkLinks(
   if (process.platform === "win32") {
     return turbowalk(target, onEntries, { ...options, details: true });
   }
+  // addon Rust (patch de turbowalk) ; sans lui, ou s'il échoue, le parcours JavaScript ci-dessus
   return PromiseBB.resolve(
-    walkDir(target, onEntries, options?.recurse !== false, options?.skipHidden ?? true),
+    walkDetailed(target, onEntries, options, () => walkLinksFallback(target, onEntries, options)),
   );
 }

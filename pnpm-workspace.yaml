@@ -346,3 +346,4 @@ allowBuilds:
 
 patchedDependencies:
   drivelist@10.0.2: patches/drivelist@10.0.2.patch
+  turbowalk@3.2.0: patches/turbowalk@3.2.0.patch

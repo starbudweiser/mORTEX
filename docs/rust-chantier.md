@@ -114,6 +114,34 @@ Le critère d'acceptation du lot 2 : sur les mêmes dossiers, cache chaud, gain 
 - La première compilation télécharge les crates `napi`, `napi-derive` et `napi-build` (déjà utilisées par `libloot/nodejs`). `rayon` et `walkdir` sont déjà dans le cache local.
 - Rien n'est notarisé ni poussé sans l'accord explicite de Stéphan.
 
+### État du lot 2
+
+Écrit et testé. Pas encore dans une build : rien n'a été compilé dans l'appli installée, que la session de refonte de l'interface utilise.
+
+Ce qui existe :
+
+- `mac/rust/mortex-native/` : addon `napi-rs`, lecture par `opendir`/`readdir`/`fstatat` (une allocation par dossier, pas par fichier : avec `std::fs`, les threads plafonnaient à 4 sous Electron), parcours des sous-dossiers en parallèle sur 8 threads au plus, résultat rendu en colonnes (tableaux typés) que le JavaScript assemble en objets.
+- `mac/mortex_native.sh` compile et dépose `mac/native/out/mortex-native.node` ; `package.sh` le copie dans `Resources` (un échec de compilation arrête le paquet, comme `mortex-clone`) ; `rebuild.sh` l'appelle aussi.
+- `patches/turbowalk@3.2.0.patch` ajoute `walk_native.js` au paquet et y redirige la branche non Windows de `index.js`. `turbowalkLinks.ts` passe par la même fonction en mode détails (`linkCount`, `idStr`, `isReparsePoint`).
+- Repli : addon absent, impossible à charger ou en panne avant le premier lot, on exécute l'ancien code. `MORTEX_NO_NATIVE_WALK=1` force l'ancien parcours, `MORTEX_NATIVE_ADDON` désigne un autre `.node`, `MORTEX_WALK_THREADS` règle le nombre de threads. Un panic Rust est rattrapé et déclenche le repli, il n'abat pas l'appli.
+
+Parité : `turbowalkNative.test.ts` compare l'ancien et le nouveau parcours, lot par lot, valeur par valeur (ordre, un lot par dossier dont les vides, `mtime` en `Date`, erreurs `ENOENT`, `ENOTDIR`, `EACCES` avec les lots déjà rendus). Il couvre les noms NFC et NFD, les liens symboliques valides, cassés et en boucle, un dossier de 4 000 fichiers, 40 niveaux d'imbrication, la barre finale et les chemins relatifs, et le mode détails face à `walkLinksFallback`. 18 tests, plus les 157 de `src/util/macos`. Le résultat est aussi identique sur le dossier Data de Skyrim (246 479 entrées, 17 111 lots) et sur le dossier de préparation (25 598 entrées).
+
+Constat à décider : `walk.js` ne lit aucune option. `recurse: false`, `skipHidden`, `skipLinks` et `terminators` sont sans effet sous macOS (le parcours descend toujours, liste les fichiers cachés et n'émet pas de terminateurs), alors que des consommateurs les passent (`LinkingDeployment`, `refreshSavegames`, `discovery`). Le natif reproduit ce comportement pour ne rien changer. Faire respecter ces options change les résultats de plusieurs consommateurs : à traiter à part, avec ses propres tests.
+
+Mesures, cache chaud, objets assemblés côté JavaScript compris :
+
+| Dossier                                                                                   | Ancien      | Natif         | Gain           |
+| ----------------------------------------------------------------------------------------- | ----------- | ------------- | -------------- |
+| Data de Skyrim, 246 479 entrées (SSD externe APFS), sous Electron                         | 1,9 à 2,1 s | 0,34 à 0,36 s | 5,4 à 6 fois   |
+| Idem, sous Node                                                                           | 2,0 à 2,2 s | 0,33 à 0,38 s | 5,7 à 6,4 fois |
+| Dossier de préparation, 25 598 entrées                                                    | 0,26 s      | 0,04 s        | 5,7 à 6 fois   |
+| Installation Wabbajack, 240 631 entrées (disque USB à plateaux, APFS), parcours Rust seul |             | 0,28 à 0,31 s |                |
+
+À froid, sur le disque à plateaux : 5 145 entrées par seconde pour le natif contre 4 452 pour l'ancien (dossiers différents, de taille voisine). Pas de régression, et pas de gain non plus : le disque limite. Nombre de threads, parcours Rust seul : 1 thread 0,8 s, 2 threads 0,5 s, 4 threads 0,33 s, 8 threads 0,28 s, au-delà rien de plus.
+
+Reste à faire avant de livrer : une build avec l'addon, la mesure dans l'appli (découverte des outils relatifs, 3,7 s en médiane aujourd'hui) et l'accord de Stéphan pour notariser et pousser.
+
 ## Lots suivants (à décider sur mesure)
 
 | Lot | Brique                                                            | Raison de l'envisager                                                           | État                             |
