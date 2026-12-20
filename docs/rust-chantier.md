@@ -1,0 +1,135 @@
+# Chantier Rust (macOS)
+
+Ce document dit ce que mORTEX peut gagner à passer des briques en Rust, ce qui ne vaut pas la peine, et comment on le fait sans rien casser. Il s'adresse à qui touche au code natif ou aux performances de mORTEX.
+
+Décision de Stéphan : portage partiel, jamais total. L'appli reste Electron et TypeScript. On remplace une brique seulement si une mesure montre un gain, et l'ancien code JavaScript reste en secours.
+
+## Ce que les mesures disent
+
+Machine : Mac à 18 cœurs. Dossiers réels : installations Wabbajack de 33 000 à 300 000 fichiers, sur un disque USB à plateaux (LaCie) pour le parcours, sur le SSD interne pour les liens. Le prototype Rust n'utilise que la bibliothèque standard, avec des threads. Il ne fabrique pas encore les objets rendus à Node (chemin, date), donc son gain réel sera un peu plus faible.
+
+| Brique                                              | JavaScript actuel        | Rust (prototype)         | Gain                                            |
+| --------------------------------------------------- | ------------------------ | ------------------------ | ----------------------------------------------- |
+| Parcours de dossier, cache chaud (209 499 fichiers) | 2,18 s                   | 0,22 à 0,27 s            | 8 à 10 fois                                     |
+| Parcours de dossier, cache froid, disque à plateaux | 4 000 à 6 000 fichiers/s | 4 800 à 8 700 fichiers/s | 1 à 1,5 fois                                    |
+| Création de 20 000 liens physiques (SSD)            | 1,71 s                   | 1,99 s                   | aucun                                           |
+| SHA-256 d'un fichier de 1 Gio                       | 1,99 Go/s                | non mesuré               | aucun attendu (Node utilise déjà le code natif) |
+
+Lecture :
+
+- Dans ce premier jeu de mesures, seul le parcours profite de Rust, et seulement quand les métadonnées sont en mémoire (relances, SSD). À froid sur un disque à plateaux, c'est le disque qui limite. Le profil de l'appli réelle, plus bas, fait apparaître un gain bien plus grand ailleurs.
+- Les liens physiques sont limités par le système de fichiers, pas par JavaScript.
+- Le hachage utilise déjà le code natif de Node. Le lecteur BA2 passe par `zlib` de Node, donc natif aussi. Reste le BSA Skyrim SE, lu avec `lz4js` (JavaScript pur) : petit candidat, non mesuré.
+- Déjà natif : LOOT (`mac/native/libloot`, en Rust), FOMOD (C# compilé NativeAOT), extraction d'archives (`7zz`), correctifs binaires (`src/main/src/bsdiff`, hdiffpatch en WASM).
+
+## Profil de l'appli réelle
+
+Source : `vortex.log` de mORTEX 2.1.1 sur le profil Skyrim SE de Stéphan (bouteille sur SSD externe), plus des essais de clonage sur une arborescence de 20 000 fichiers du SSD interne. Lecture seule : rien n'a été déployé ni modifié pour mesurer.
+
+| Opération                                                                 | Durée relevée                                           | Où le temps passe                                                                                     |
+| ------------------------------------------------------------------------- | ------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| Déploiement (14 912 fichiers)                                             | 28 s au total                                           | 25,7 s dans l'instantané Time Machine, environ 2 s pour créer les liens                               |
+| Instantané « deploy » (6 relevés)                                         | 3,6 à 29 s, de plus en plus long avec le nombre de mods | `cp -cRp` du dossier Data et du dossier de préparation (`src/renderer/src/util/macos/timeMachine.ts`) |
+| « Découverte des outils relatifs » à chaque ouverture du jeu (47 relevés) | 0,3 s au mieux, 3,7 s en médiane, 21,5 s au pire        | parcours complet du dossier du jeu (`gamemode_management/util/discovery.ts`)                          |
+| Tri des plugins (8 relevés)                                               | 0,2 s au mieux, 0,7 s en médiane, 13 s au pire          | LOOT, déjà en Rust ; le reste est du chargement, non analysé                                          |
+| Installation d'un mod de 27 instructions                                  | 0,8 s                                                   | rien à gagner                                                                                         |
+| Compilation des feuilles de style au démarrage                            | 2 fois 0,22 s                                           | négligeable                                                                                           |
+
+L'appli au repos ne consomme rien (0 % de processeur, 160 Mo pour le processus principal). Le journal signale 93 fois une mémoire du renderer qui grandit vite (jusqu'à 1,55 Go sur 4 Go autorisés) : à surveiller, mais ce n'est pas un sujet Rust.
+
+Ce que ça change : le vrai coût d'un déploiement n'est ni le parcours ni les liens, c'est l'instantané. `cp -c` clone fichier par fichier ; l'appel système `clonefile(2)` sur le dossier entier clone tout l'arbre en une fois.
+
+| Clonage de 20 000 fichiers (200 dossiers, liens physiques) | Durée                         |
+| ---------------------------------------------------------- | ----------------------------- |
+| `cp -cRp` sur le contenu (code actuel)                     | 2,10 à 2,39 s                 |
+| `cp -cRp` sur le dossier lui-même                          | 2,12 s                        |
+| `clonefile(2)` sur le dossier entier                       | 0,18 s (13 fois plus rapide)  |
+| `clonefile(2)` fichier par fichier, 8 threads              | 0,71 s (3,4 fois plus rapide) |
+
+`cp` ne profite donc pas de l'appel sur le dossier : il faut un appel natif direct, ce qui justifie Rust ici. Le contenu cloné est identique (`diff -r` sans écart).
+
+Ordre retenu : lot 1 = clonage d'instantané, lot 2 = parcours de dossier.
+
+## Lot 1 : clonage des instantanés Time Machine
+
+Objectif : passer l'instantané de 25 s à environ 2 s sur le profil actuel (extrapolé des essais ci-dessus, à confirmer sur les vrais dossiers). C'est le gain le plus visible de tout le chantier : chaque déploiement attend cet instantané.
+
+Forme : un petit exécutable Rust, `mortex-clone [--skip-suffix .installing] <source> <destination>`, livré dans `Contents/Resources/mortex-clone` et appelé par `execFile`, comme `/bin/cp` aujourd'hui. Il n'a aucune dépendance (rien à télécharger) et pas d'addon Node à recompiler à chaque version d'Electron. Le code est dans `mac/rust/mortex-clone/` : `mac/native/` est ignoré par git, il ne reçoit que les sorties de compilation.
+
+Principe « rien ne casse » :
+
+- Repli sur `cp -cRp` si l'exécutable manque, échoue, ou si la destination n'est pas sur le même volume APFS (`canClone` le vérifie déjà).
+- `MORTEX_NO_NATIVE_CLONE=1` force l'ancienne méthode. Pas de case dans l'interface pour l'instant : l'interface est en refonte dans une autre session.
+- La destination ne doit pas exister avant l'appel : `createSnapshot` clone dans `<id>.partial/Data` et `staging`, il faut créer le dossier parent seulement.
+- Le dossier de préparation exclut les dossiers `*.installing` (mods en cours d'installation) : on clone tout, puis on retire ces entrées dans le clone.
+- Un fichier qui disparaît pendant le clonage ne doit pas faire échouer l'instantané (comportement actuel de `cloneContents` avec `skip`).
+
+Tests de parité : même arborescence clonée par les deux méthodes, puis comparaison du contenu, des droits, des dates, des attributs étendus, des liens symboliques (relatifs et cassés), des fichiers à liens physiques (les clones doivent être indépendants), des noms accentués, des dossiers vides et d'un fichier de plusieurs Go ; puis restauration d'un instantané fait avec chaque méthode.
+
+Critère d'acceptation : instantané au moins 5 fois plus rapide sur le profil réel, restauration identique, et aucun écart sur les tests de parité.
+
+État : écrit, testé et livré dans la build. Les tests de `timeMachine.test.ts` tournent avec chaque méthode (`cp` seul, puis `mortex-clone`) et comparent contenu, droits, dates, liens, attributs étendus et indépendance des copies ; deux tests couvrent le repli (exécutable cassé, exécutable absent). Restent à mesurer sur le profil réel : le journal (`time machine snapshot`) indique désormais `clone: "native"` ou `"cp"` avec la durée.
+
+## Lot 2 : parcours de dossier
+
+Sous macOS, le paquet `turbowalk` n'a pas de version native. Il retombe sur `walk.js` : `readdir` puis `lstat` de chaque entrée, 50 à la fois, sous-dossiers l'un après l'autre. mORTEX a aussi son propre parcours pour les numéros de lien et d'inode (`src/renderer/src/util/macos/turbowalkLinks.ts`). Le lot 2 les remplace par un seul module Rust. Mesure dans l'appli : la découverte des outils relatifs parcourt tout le dossier du jeu à chaque ouverture (3,7 s en médiane), c'est son premier bénéficiaire.
+
+### Principe « rien ne casse »
+
+1. Le module est une crate `napi-rs` dans `mac/rust/mortex-native/` (à côté de `mortex-clone`, hors de `mac/native/` qui n'est pas versionné). Elle expose une seule fonction de parcours au départ.
+2. On ne touche pas aux consommateurs. Plus de 25 fichiers importent `turbowalk` ; on remplace la branche non Windows du paquet par un patch pnpm (`patches/`, comme pour `drivelist`) qui appelle l'addon si présent.
+3. Repli automatique : si l'addon manque, ne se charge pas ou échoue, le patch exécute l'ancien code JavaScript, inchangé. Un réglage permet de forcer l'ancien parcours.
+4. Même contrat que l'actuel : lots d'entrées `{ filePath, isDirectory, size, length, mtime }` (avec `linkCount` et `idStr` pour `details: true`), dossier absent donné comme liste vide, options `recurse`, `skipHidden`, `skipLinks`, `skipInaccessible`, `terminators` et `threshold`.
+5. Annulation et erreurs : une annulation arrête le parcours sans fuite de threads ; une erreur d'un sous-dossier ne tue pas le parcours (`skipInaccessible`).
+
+### Points à vérifier avant d'écrire le code
+
+- `mtime` : la déclaration TypeScript annonce des secondes, le repli JavaScript renvoie un objet `Date`. Relever ce que chaque consommateur lit, et garder le comportement réel.
+- Ordre des entrées : le repli parcourt dans l'ordre du disque, un dossier après l'autre. Un parcours parallèle ne garantit aucun ordre. Chercher les consommateurs qui en dépendent (`LinkingDeployment`, `conflicts`, `refreshSavegames`) ; au besoin, émettre dossier par dossier dans un ordre stable.
+- Noms accentués : APFS et les archives mélangent NFC et NFD. Le chemin rendu doit être identique octet pour octet à celui de `fs.readdir`.
+- Liens symboliques : ne pas les suivre, les lister, et ne pas planter sur un lien cassé.
+- Coût du pont Node : fabriquer 200 000 objets coûte. À mesurer dans l'addon réel ; si besoin, rendre des lots plus gros ou des tableaux de colonnes.
+
+### Tests de parité
+
+Un test lance l'ancien parcours et le nouveau sur les mêmes arborescences et exige des listes identiques (triées) :
+
+- arborescence réelle moyenne (une installation Wabbajack) ;
+- noms accentués en NFC et en NFD, espaces, caractères rares ;
+- lien symbolique valide, lien cassé, boucle ;
+- dossier absent, dossier sans droit de lecture, fichier au lieu d'un dossier ;
+- dossier vide, dossier de 100 000 fichiers à plat, imbrication profonde ;
+- annulation en cours de route.
+
+Les tests vivent à côté du patch et tournent avec `pnpm exec vitest run` depuis le projet concerné, jamais `verify` pendant une session de développement active (voir `AGENTS.md`).
+
+### Mesures avant et après
+
+Le critère d'acceptation du lot 2 : sur les mêmes dossiers, cache chaud, gain d'au moins 5 fois mesuré avec l'addon réel (objets rendus à Node compris), et aucune régression à froid. Sinon on ne livre pas. L'extension de développement `src/renderer/src/extensions/vortex_benchmarks` sert à relancer ces mesures.
+
+### Build et livraison
+
+- Script `mac/mortex_native.sh` sur le modèle de `mac/loot_native.sh` : compile en `aarch64-apple-darwin`, dépose le `.node` dans `mac/native/out/`, journal dans `logs/`.
+- `build_all.sh mORTEX` l'appelle avant l'empaquetage ; la signature passe par `sign_app.sh` comme le reste (jamais de signature séparée).
+- La première compilation télécharge les crates `napi`, `napi-derive` et `napi-build` (déjà utilisées par `libloot/nodejs`). `rayon` et `walkdir` sont déjà dans le cache local.
+- Rien n'est notarisé ni poussé sans l'accord explicite de Stéphan.
+
+## Lots suivants (à décider sur mesure)
+
+| Lot | Brique                                                            | Raison de l'envisager                                                           | État                             |
+| --- | ----------------------------------------------------------------- | ------------------------------------------------------------------------------- | -------------------------------- |
+| 3   | Lecture BSA v105 (LZ4)                                            | `lz4js` est en JavaScript pur ; une crate LZ4 serait plusieurs fois plus rapide | non mesuré                       |
+| 4   | Copie récursive et clonage APFS (`copyRecursive.ts`, `dedupe.ts`) | réutilise `mortex-clone` du lot 1 ; hachage groupé                              | à mesurer ; limité par le disque |
+| 5   | Parcours de `gameFolderCheck`                                     | réutilise le module du lot 2                                                    | dépend du lot 2                  |
+
+Pistes écartées par les mesures : hachage SHA-256 et création de liens physiques. On les rouvre seulement si un profil de l'appli réelle montre autre chose.
+
+## Fichiers à connaître
+
+- `mac/native/libloot/nodejs/Cargo.toml` : exemple de crate `napi-rs` déjà dans le dépôt.
+- `mac/loot_native.sh`, `mac/fomod_native.sh` : modèles des scripts de build natif.
+- `src/renderer/src/util/macos/timeMachine.ts` : création et restauration des instantanés (lot 1).
+- `src/renderer/src/util/macos/turbowalkLinks.ts` : parcours actuel avec numéros de lien et d'inode.
+- `src/renderer/src/extensions/mod_management/LinkingDeployment.ts` : principal consommateur du parcours (déploiement).
+- `patches/` : patches pnpm (voir `drivelist@10.0.2.patch`).
+- `src/renderer/src/extensions/vortex_benchmarks/` : page de mesures (développement seulement).

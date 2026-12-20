@@ -31,6 +31,10 @@ rm -rf "$APP_DIR/mORTEX.app" && cp -R "$OUT" "$APP_DIR/mORTEX.app"
 # restent : sans eux, l'extension du jeu propose de les retélécharger.
 RES="$APP_DIR/mORTEX.app/Contents/Resources"
 UNPACKED="$RES/app.asar.unpacked"
+# mortex-clone (Rust) : clone les dossiers des instantanés Time Machine avec clonefile(2). Absent, l'appli
+# retombe sur cp -cRp, donc un échec de compilation arrête le paquet plutôt que de livrer la version lente.
+"$APP_DIR/mac/mortex_clone.sh"
+cp "$APP_DIR/mac/native/out/mortex-clone" "$RES/mortex-clone"
 rm -rf "$RES/nsis" "$UNPACKED/node_modules/7z-bin/linux"
 find "$UNPACKED/node_modules" -type d -path '*/prebuilds/*' -prune ! -name darwin-arm64 -exec rm -rf {} +
 find "$UNPACKED/duckdb-extensions" -mindepth 2 -maxdepth 2 -type d ! -name osx_arm64 -exec rm -rf {} +

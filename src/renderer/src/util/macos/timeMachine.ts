@@ -14,8 +14,15 @@
  * Les fichiers que mORTEX déploie (liens vers la préparation) sont clonés avec Data mais notés
  * dans `managed` : à la restauration ils sont retirés, le déploiement qui suit les recrée.
  * Ce qui est remplacé à la restauration part dans <root>/.trash, vidé ensuite.
+ *
+ * Le clonage passe d'abord par `mortex-clone` (mac/rust/mortex-clone), qui appelle `clonefile(2)`
+ * sur chaque entrée : un dossier entier est cloné en un appel, environ 13 fois plus vite que
+ * `cp -c`, qui clone fichier par fichier. Si l'exécutable manque ou échoue, `cp -cRp` reprend,
+ * comme avant. MORTEX_NO_NATIVE_CLONE=1 force `cp` ; MORTEX_CLONE_BIN désigne un autre exécutable
+ * (développement, tests).
  */
 import { execFile } from "node:child_process";
+import { existsSync } from "node:fs";
 import { mkdir, readdir, readFile, rename, rm, stat, statfs, writeFile } from "node:fs/promises";
 import * as path from "node:path";
 
@@ -77,23 +84,54 @@ const cloneFile = (src: string, dst: string) =>
   cp(["-cp", src, dst]).catch(() => cp(["-p", src, dst]));
 
 /** dossier d'un mod en cours d'installation : il disparaît (renommé) dès que le mod est prêt */
-const isInstalling = (name: string) => name.endsWith(".installing");
+const INSTALLING_SUFFIX = ".installing";
+
+/** la méthode du dernier clonage, pour le journal : `native` (clonefile) ou `cp` */
+let lastCloneMethod: "native" | "cp" = "cp";
+export const cloneMethod = () => lastCloneMethod;
+
+/** l'exécutable `mortex-clone` embarqué (Resources/mortex-clone), ou celui que désigne l'environnement */
+export function nativeClonePath(): string | undefined {
+  if (process.env.MORTEX_NO_NATIVE_CLONE === "1") return undefined;
+  const candidates = [
+    process.env.MORTEX_CLONE_BIN,
+    process.resourcesPath ? path.join(process.resourcesPath, "mortex-clone") : undefined,
+  ];
+  return candidates.find((file): file is string => file !== undefined && existsSync(file));
+}
 
 /**
- * clone le contenu de `src` dans `dst` (créé au besoin). Avec `skip`, chaque entrée est copiée à
- * part : une entrée retirée entre la lecture du dossier et sa copie (un mod qui finit de
- * s'installer pendant une collection) est ignorée au lieu de faire échouer tout l'instantané.
+ * clone le contenu de `src` dans `dst` avec `mortex-clone`. Faux si l'exécutable manque ou échoue
+ * (autre volume, entrée déjà présente…) : l'appelant retombe sur `cp -cRp`, qui fusionne avec ce
+ * qui a pu être cloné.
  */
-async function cloneContents(
-  src: string,
-  dst: string,
-  skip?: (name: string) => boolean,
-): Promise<void> {
+function cloneNatively(src: string, dst: string, skipSuffix?: string): Promise<boolean> {
+  const bin = nativeClonePath();
+  if (bin === undefined) return Promise.resolve(false);
+  const args = [...(skipSuffix === undefined ? [] : ["--skip-suffix", skipSuffix]), src, dst];
+  return new Promise((resolve) =>
+    execFile(bin, args, { maxBuffer: 16 * 1024 * 1024 }, (err) => resolve(!err)),
+  );
+}
+
+/**
+ * clone le contenu de `src` dans `dst` (créé au besoin). Avec `skipSuffix`, les entrées dont le nom
+ * s'y termine sont laissées de côté, et chaque entrée est copiée à part : une entrée retirée entre
+ * la lecture du dossier et sa copie (un mod qui finit de s'installer pendant une collection) est
+ * ignorée au lieu de faire échouer tout l'instantané.
+ */
+async function cloneContents(src: string, dst: string, skipSuffix?: string): Promise<void> {
   await mkdir(dst, { recursive: true });
+  const skip = skipSuffix === undefined ? undefined : (name: string) => name.endsWith(skipSuffix);
   const entries = (await readdir(src).catch(() => [] as string[])).filter(
     (name) => skip === undefined || !skip(name),
   );
   if (entries.length === 0) return;
+  if (await cloneNatively(src, dst, skipSuffix)) {
+    lastCloneMethod = "native";
+    return;
+  }
+  lastCloneMethod = "cp";
   if (skip === undefined) {
     // « src/. » copie le contenu sans recréer le dossier lui-même
     await cp(["-cRp", `${src}/.`, dst]);
@@ -141,7 +179,7 @@ export async function createSnapshot(root: string, input: ISnapshotInput): Promi
   await mkdir(path.join(partial, "config"), { recursive: true });
 
   await cloneContents(input.dataPath, path.join(partial, "Data"));
-  await cloneContents(input.stagingPath, path.join(partial, "staging"), isInstalling);
+  await cloneContents(input.stagingPath, path.join(partial, "staging"), INSTALLING_SUFFIX);
   const config: ISnapshotConfigFile[] = [];
   for (const [idx, file] of input.configFiles.entries()) {
     if (!(await exists(file))) continue;

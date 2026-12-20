@@ -131,3 +131,6 @@ PASSATION_*.md
 
 # mORTEX : lots de traduction en cours (scripts/translations.mjs)
 translations/work/*.json
+
+# mORTEX : sorties de compilation des petits exécutables Rust (mac/rust)
+/mac/rust/*/target/

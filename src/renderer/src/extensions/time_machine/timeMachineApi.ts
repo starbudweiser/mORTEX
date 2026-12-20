@@ -20,6 +20,7 @@ import type { IState } from "../../types/IState";
 import { bottleForPath } from "../../util/macos/bottles";
 import {
   canClone,
+  cloneMethod,
   createSnapshot,
   deleteSnapshot,
   type ISnapshot,
@@ -140,7 +141,12 @@ export async function takeSnapshot(
     stagingPath: context.stagingPath,
     configFiles: context.configFiles,
   });
-  log("info", "time machine snapshot", { id: snapshot.id, reason, ms: Date.now() - started });
+  log("info", "time machine snapshot", {
+    id: snapshot.id,
+    reason,
+    ms: Date.now() - started,
+    clone: cloneMethod(),
+  });
 
   const now = Date.now();
   for (const old of snapshotsToPrune(await listSnapshots(context.root), now)) {
