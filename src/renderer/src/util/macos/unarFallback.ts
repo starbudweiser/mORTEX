@@ -12,6 +12,7 @@
 import { execFile } from "node:child_process";
 import { existsSync } from "node:fs";
 import { mkdir, rm } from "node:fs/promises";
+import { createRequire } from "node:module";
 import * as path from "node:path";
 
 const UNSUPPORTED = /unsupported method/i;
@@ -23,11 +24,25 @@ export function needsUnarFallback(
   return platform === "darwin" && errors.some((err) => UNSUPPORTED.test(err));
 }
 
+/**
+ * Chemin de 7z-bin. Sous pnpm, 7z-bin n'est pas une dépendance directe du moteur de rendu mais de
+ * node-7z : on l'essaie d'abord directement, puis depuis node-7z. `createRequire` évite que webpack
+ * réécrive `require.resolve()` en identifiant de module.
+ */
+function resolveSevenZip(): string {
+  const runtimeRequire = createRequire(__filename);
+  try {
+    return runtimeRequire("7z-bin");
+  } catch {
+    return createRequire(runtimeRequire.resolve("node-7z"))("7z-bin");
+  }
+}
+
 export function unarPath(): string | undefined {
   const candidates: string[] = [];
   try {
     // 7z-bin donne <7z-bin>/darwin/7z ; unar est posé dans le même dossier (hors de l'asar)
-    const sevenZip: string = require("7z-bin");
+    const sevenZip = resolveSevenZip();
     candidates.push(
       path
         .join(path.dirname(sevenZip), "unar")
