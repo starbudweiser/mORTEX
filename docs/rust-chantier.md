@@ -140,7 +140,9 @@ Mesures, cache chaud, objets assemblés côté JavaScript compris :
 
 À froid, sur le disque à plateaux : 5 145 entrées par seconde pour le natif contre 4 452 pour l'ancien (dossiers différents, de taille voisine). Pas de régression, et pas de gain non plus : le disque limite. Nombre de threads, parcours Rust seul : 1 thread 0,8 s, 2 threads 0,5 s, 4 threads 0,33 s, 8 threads 0,28 s, au-delà rien de plus.
 
-Reste à faire avant de livrer : une build avec l'addon, la mesure dans l'appli (découverte des outils relatifs, 3,7 s en médiane aujourd'hui) et l'accord de Stéphan pour notariser et pousser.
+Contrôle sur la build installée (20/12, Electron 45 de l'appli, fichiers de `app.asar` et `Resources/mortex-native.node`) : l'addon se charge, le nombre d'entrées est le même. Sur le dossier Data (246 479 entrées), l'ancien parcours prend 1,7 à 2,5 s et le natif 0,34 à 0,55 s, soit 4,3 à 4,8 fois, mesuré alors que la machine était chargée (charge moyenne 9, une compilation de l'autre session venait de finir) ; sur le dossier de préparation, 11 fois. À machine calme, la même mesure donnait 5,4 à 6 fois : le seuil de 5 fois dépend de la charge, le noyau limite le natif.
+
+Reste à faire avant de livrer : relever la découverte des outils relatifs dans l'appli (3,7 s en médiane aujourd'hui) et l'accord de Stéphan pour notariser et pousser.
 
 ## Lots suivants (à décider sur mesure)
 
