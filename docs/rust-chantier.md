@@ -68,7 +68,7 @@ Tests de parité : même arborescence clonée par les deux méthodes, puis compa
 
 Critère d'acceptation : instantané au moins 5 fois plus rapide sur le profil réel, restauration identique, et aucun écart sur les tests de parité.
 
-État : écrit, testé et livré dans la build. Les tests de `timeMachine.test.ts` tournent avec chaque méthode (`cp` seul, puis `mortex-clone`) et comparent contenu, droits, dates, liens, attributs étendus et indépendance des copies ; deux tests couvrent le repli (exécutable cassé, exécutable absent). Restent à mesurer sur le profil réel : le journal (`time machine snapshot`) indique désormais `clone: "native"` ou `"cp"` avec la durée.
+État : écrit, testé et livré dans la build. Les tests de `timeMachine.test.ts` tournent avec chaque méthode (`cp` seul, puis `mortex-clone`) et comparent contenu, droits, dates, liens, attributs étendus et indépendance des copies ; deux tests couvrent le repli (exécutable cassé, exécutable absent). Mesuré dans l'appli le 20/12 (mORTEX 2.1.1 avec le lot 1, même profil, déploiement manuel sans changement) : instantané 2,6 s contre 25,7 s (environ 10 fois plus rapide), déploiement complet environ 7 s contre 28 s. Le journal indique `clone: "native"`. Contrôle du contenu : l'instantané compte 229 369 fichiers dans Data et 22 832 dans le dossier de préparation, soit exactement le nombre de fichiers des dossiers vivants au même moment.
 
 ## Lot 2 : parcours de dossier
 
