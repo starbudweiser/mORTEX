@@ -1,5 +1,6 @@
 import { execFileSync } from "child_process";
 import * as fs from "fs";
+import { createRequire } from "node:module";
 import * as os from "os";
 import * as path from "path";
 
@@ -16,6 +17,14 @@ describe("needsUnarFallback", () => {
 
   it("leaves other extraction errors to the usual handling", () => {
     expect(needsUnarFallback(["ERROR: Data Error : a.nif"], "darwin")).toBe(false);
+  });
+});
+
+describe.skipIf(process.platform !== "darwin")("unarPath", () => {
+  it("finds the extractor bundled with node-7z's dependency under pnpm", () => {
+    const found = unarPath();
+    expect(found).toMatch(/[\\/]7z-bin[\\/]darwin[\\/]unar$/);
+    expect(found !== undefined && fs.existsSync(found)).toBe(true);
   });
 });
 
@@ -38,7 +47,7 @@ describe.skipIf(process.platform !== "darwin" || !RAR7.every((p) => fs.existsSyn
     it.each(RAR7)(
       "7-Zip refuses %s, unar extracts it",
       async (archive) => {
-        const sevenZip: string = require("7z-bin");
+        const sevenZip: string = createRequire(require.resolve("node-7z"))("7z-bin");
         let output = "";
         try {
           execFileSync(sevenZip, ["t", archive], { encoding: "utf8", stdio: "pipe" });
