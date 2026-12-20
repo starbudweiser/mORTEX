@@ -1306,6 +1306,12 @@ function once(api: types.IExtensionApi) {
     });
   });
 
+  // mORTEX : la nouvelle interface ouvre la résolution des conflits sans passer par la barre
+  // d'outils de Vortex
+  api.events.on("mortex-show-conflicts", () => {
+    showUnsolvedConflictsDialog(api, dependencyState.modRules, true);
+  });
+
   api.events.on("did-install-collection", (gameId: string) => {
     updateRulesDebouncer.schedule(() => {
       updateConflictDebouncer.schedule(undefined, true);

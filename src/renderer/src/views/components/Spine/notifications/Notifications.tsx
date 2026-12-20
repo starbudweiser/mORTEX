@@ -4,6 +4,7 @@ import { useSelector } from "react-redux";
 
 import { useExtensionContext } from "@/ExtensionProvider";
 import type { INotification, NotificationType } from "@/types/INotification";
+import type { IState } from "@/types/IState";
 import { OVERLAY_ARROW_HEIGHT, OverlayArrow } from "@/ui/components/overlay_arrow/OverlayArrow";
 import { PopoverPanel } from "@/ui/components/popover/PopoverPanel";
 import { joinClasses } from "@/ui/utils/joinClasses";
@@ -90,6 +91,10 @@ const NotificationsContent = ({ close, popoverOpen, placement }: INotificationsC
   const api = extensions.getApi();
 
   const notifications = useSelector(notificationsSelector);
+  // mORTEX : dans la nouvelle interface, l'Accueil (« À faire ») et le point de la cloche
+  // signalent déjà conflits et dépendances, réémis à chaque vérification ; seule une erreur
+  // ouvre le panneau d'elle-même
+  const matSkin = useSelector((state: IState) => state.settings?.window?.matSkin === true) === true;
   const visibleCount = useMemo(
     () => notifications.filter((n) => n.type !== "silent").length,
     [notifications],
@@ -128,7 +133,10 @@ const NotificationsContent = ({ close, popoverOpen, placement }: INotificationsC
   useEffect(() => {
     const currentIds = new Set(notifications.map((n) => n.id));
     const hasNew = notifications.some(
-      (n) => !prevIdsRef.current.has(n.id) && !QUIET_TYPES.includes(n.type),
+      (n) =>
+        !prevIdsRef.current.has(n.id) &&
+        !QUIET_TYPES.includes(n.type) &&
+        (!matSkin || n.type === "error"),
     );
     prevIdsRef.current = currentIds;
 
@@ -136,7 +144,7 @@ const NotificationsContent = ({ close, popoverOpen, placement }: INotificationsC
     if (hasNew && !startingUp && !popoverOpen && buttonRef.current) {
       openWithoutTakingFocus(buttonRef.current);
     }
-  }, [notifications, popoverOpen]);
+  }, [notifications, popoverOpen, matSkin]);
 
   // The tray auto-opens for notifications that then expire on their own. Left open with
   // nothing to show, its panel unmounts but the bell stays lit — and `disabled` comes on

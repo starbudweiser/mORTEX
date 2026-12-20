@@ -51,6 +51,30 @@ const NEXUS_PAGE_IDS = new Set(["Browse Nexus Mods"]);
 /** l'entrée Téléchargements, qui n'est pas une page, dans l'ordre de la barre latérale */
 const DOWNLOADS_ID = "__downloads";
 
+/**
+ * mORTEX, nouvelle interface (Flat Mat) : mêmes pages, rangées comme sur la maquette. Une page
+ * absente de cette liste (ajoutée par une extension) garde sa place : dans « Mes mods » si c'est
+ * une page du jeu, dans « Application » sinon.
+ */
+export const MAT_GROUPS: Array<{ title: string; ids: string[]; downloads?: boolean }> = [
+  { title: "", ids: ["Dashboard"] },
+  {
+    title: "My mods",
+    ids: [
+      "Mods",
+      "gamebryo-plugins",
+      "Collections",
+      "game-profiles",
+      "gamebryo-savegames",
+      "tools_page",
+      "game_settings",
+    ],
+  },
+  { title: "Nexus Mods", ids: ["Browse Nexus Mods"], downloads: true },
+  { title: "Mac special", ids: ["DXMT workshop", "Time Machine", "Settings editor"] },
+  { title: "Application", ids: ["Games", "Extensions", "application_settings", "Health check"] },
+];
+
 const NO_ORDER: Record<string, string[]> = {};
 const NO_COLORS: Record<string, string> = {};
 
@@ -148,6 +172,7 @@ const MenuContent: FC<React.PropsWithChildren<unknown>> = () => {
   const { menuIsCollapsed } = useWindowContext();
   const { selection, homePages, gamePages, selectDownloads } = useSpineContext();
   const counts = useMenuCounts();
+  const matSkin = useSelector((state: IState) => state.settings.window.matSkin === true);
   const dispatch = useDispatch();
   const scrollRef = useRef<HTMLDivElement>(null);
 
@@ -287,7 +312,8 @@ const MenuContent: FC<React.PropsWithChildren<unknown>> = () => {
       lifted: inGroup && drag.id === id,
       sliding: inGroup && drag.id !== id,
       style: inGroup ? { translate: `0 ${shiftOf(index)}px` } : undefined,
-      tint: menuColors[id],
+      // Flat Mat : le panneau reste neutre (les couleurs choisies reviennent avec l'interface d'origine)
+      tint: matSkin ? undefined : menuColors[id],
       // Option + clic droit : choisir la couleur de l'entrée
       onContextMenu: (event: React.MouseEvent) => {
         if (!event.altKey) return;
@@ -338,22 +364,39 @@ const MenuContent: FC<React.PropsWithChildren<unknown>> = () => {
       }}
       {...extra}
     >
-      {t(page.title, { ns: page.namespace })}
+      {matSkin && page.id === "Dashboard" ? t("Home") : t(page.title, { ns: page.namespace })}
     </MenuButton>
   );
 
   // mORTEX : une seule barre latérale, en trois groupes comme sur les maquettes
-  const sections = [
-    { title: "Game", pages: gamePages.filter((page) => !TOOL_PAGE_IDS.has(page.id)) },
-    { title: "Tools", pages: gamePages.filter((page) => TOOL_PAGE_IDS.has(page.id)) },
-    { title: "Application", pages: homePages },
-  ];
+  const sections: Array<{ title: string; pages: IMainPage[]; downloads?: boolean }> = matSkin
+    ? (() => {
+        const known = new Set(MAT_GROUPS.flatMap((group) => group.ids));
+        const everything = [...gamePages, ...homePages];
+        return MAT_GROUPS.map((group) => {
+          const pages = group.ids
+            .map((id) => everything.find((page) => page.id === id))
+            .filter((page): page is IMainPage => page !== undefined);
+          // les pages d'extensions que la maquette ne connaît pas
+          if (group.title === "My mods") {
+            pages.push(...gamePages.filter((page) => !known.has(page.id)));
+          } else if (group.title === "Application") {
+            pages.push(...homePages.filter((page) => !known.has(page.id)));
+          }
+          return { title: group.title, pages, downloads: group.downloads };
+        });
+      })()
+    : [
+        { title: "Game", pages: gamePages.filter((page) => !TOOL_PAGE_IDS.has(page.id)) },
+        { title: "Tools", pages: gamePages.filter((page) => TOOL_PAGE_IDS.has(page.id)) },
+        { title: "Application", pages: homePages },
+      ];
 
   // les entrées d'un groupe dans l'ordre choisi par l'utilisateur
-  const renderSection = (section: { title: string; pages: IMainPage[] }) => {
+  const renderSection = (section: { title: string; pages: IMainPage[]; downloads?: boolean }) => {
     const entries: Array<{ id: string; render: (extra: object) => ReactElement }> =
       section.pages.map((page) => ({ id: page.id, render: (extra) => renderPage(page, extra) }));
-    if (section.title === "Game") {
+    if (matSkin ? section.downloads === true : section.title === "Game") {
       entries.push({
         id: DOWNLOADS_ID,
         render: (extra) => (
@@ -379,6 +422,7 @@ const MenuContent: FC<React.PropsWithChildren<unknown>> = () => {
   return (
     <TooltipDelayGroup
       as="div"
+      data-testid="menu-panel"
       className={joinClasses([
         "relative -mt-1 flex shrink-0 flex-col pr-0.5 transition-[width]",
         menuIsCollapsed ? "w-16" : "w-55.5",
@@ -399,8 +443,11 @@ const MenuContent: FC<React.PropsWithChildren<unknown>> = () => {
         >
           {sections.map(
             (section) =>
-              section.pages.length > 0 && (
-                <MenuSection key={section.title} title={t(section.title)}>
+              (section.pages.length > 0 || section.downloads === true) && (
+                <MenuSection
+                  key={section.title}
+                  title={section.title === "" ? "" : t(section.title)}
+                >
                   {renderSection(section)}
                 </MenuSection>
               ),

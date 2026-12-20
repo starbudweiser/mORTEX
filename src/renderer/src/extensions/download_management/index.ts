@@ -68,6 +68,8 @@ declare module "../../types/IExtensionContext" {
 
 let updateDebouncer: Debouncer;
 
+import { DownloadsPage } from "../../mortex/pages/DownloadsPage";
+import { withMortexPage } from "../../mortex/pages/withMortexPage";
 import { knownArchiveExt } from "../../util/archives";
 
 const addLocalInProgress = new Set<string>();
@@ -939,7 +941,7 @@ function init(context: IExtensionContext): boolean {
   const downloadColumns = (props: () => IDownloadViewProps) =>
     downloadAttributes(context.api, props, withAddInProgress);
 
-  context.registerMainPage("download", "Downloads", DownloadView, {
+  context.registerMainPage("download", "Downloads", withMortexPage(DownloadView, DownloadsPage), {
     priority: 30,
     hotkey: "D",
     group: "global",

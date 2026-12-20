@@ -13,12 +13,14 @@ import { bytesToString } from "@/util/util";
 
 import { ModAssistant } from "../../../mortex_assistant/ModAssistant";
 import { ModCrashes } from "../../../mortex_crashes/ModCrashes";
-import type { IMod } from "../../types/IMod";
+import type { IModWithState } from "../../types/IModProps";
+import { modHasUpdate } from "../../util/mod_has_update/modHasUpdate";
 import { modAuthor } from "../mod_author/ModAuthor";
+import { ModStatusPill } from "../mod_status_pill/ModStatusPill";
 
 interface IModInspectorProps {
   /** The mod it's about. */
-  mod: IMod;
+  mod: IModWithState;
   /** The name its row shows, for a mod without its page's title. */
   name: string;
   /** Opens its page on Nexus Mods; unset when it has none. */
@@ -29,6 +31,12 @@ interface IModInspectorProps {
   onOpenConflicts?: () => void;
   /** Closes the panel, from its button or Escape. */
   onClose: () => void;
+  /** Whether the mod is enabled in the profile; the Flat Mat panel offers to flip it. */
+  enabled?: boolean;
+  /** Enables or disables the mod. Unset: the panel doesn't offer it. */
+  onToggleEnabled?: () => void;
+  /** Starts the mod's removal, which asks first. Unset: the panel doesn't offer it. */
+  onUninstall?: () => void;
 }
 
 const Field = ({ label, children }: { label: string; children: ReactNode }) => (
@@ -50,8 +58,12 @@ export const ModInspector = ({
   onOpenFolder,
   onOpenConflicts,
   onClose,
+  enabled,
+  onToggleEnabled,
+  onUninstall,
 }: IModInspectorProps) => {
   const { t } = useTranslation(["common"]);
+  const matSkin = useSelector((state: IState) => state.settings.window?.matSkin === true);
   const attributes = mod.attributes ?? {};
 
   const archive = useSelector((state: IState) =>
@@ -90,10 +102,47 @@ export const ModInspector = ({
     source = t("Website");
   }
 
+  const title = attributes.modName || name;
+  const subtitle = [attributes.version, matSkin ? category : author].filter(Boolean).join(" · ");
+  const initials = title
+    .replace(/[^\p{L}\p{N} ]/gu, " ")
+    .trim()
+    .split(/\s+/)
+    .slice(0, 2)
+    .map((word) => word[0] ?? "")
+    .join("")
+    .toUpperCase();
+
   return (
-    <aside aria-label={t("Mod information")} className="mortex-inspector">
+    <aside
+      aria-label={t("Mod information")}
+      className={matSkin ? "mortex-inspector mat-inspector" : "mortex-inspector"}
+    >
       <div className="mortex-inspector-head">
-        <h4>{attributes.modName || name}</h4>
+        {matSkin && (
+          <span aria-hidden="true" className="mat-inspector-tile">
+            {attributes.pictureUrl ? (
+              <Image
+                alt=""
+                className="mat-inspector-tile-picture"
+                fallbackIcon="broken_image"
+                fit="cover"
+                imageType="mod"
+                src={attributes.pictureUrl}
+              />
+            ) : (
+              initials
+            )}
+          </span>
+        )}
+        {matSkin ? (
+          <div className="mat-inspector-title">
+            <h4>{title}</h4>
+            {!!subtitle && <small>{subtitle}</small>}
+          </div>
+        ) : (
+          <h4>{title}</h4>
+        )}
         <Button
           appearance="weak"
           aria-label={t("Close")}
@@ -104,11 +153,25 @@ export const ModInspector = ({
         />
       </div>
 
-      {[attributes.version, author].some(Boolean) && (
-        <small>{[attributes.version, author].filter(Boolean).join(" · ")}</small>
+      {!!subtitle && !matSkin && <small>{subtitle}</small>}
+
+      {matSkin && (
+        <div className="mat-inspector-state">
+          <ModStatusPill mod={mod} />
+        </div>
       )}
 
-      {!!attributes.pictureUrl && (
+      {matSkin && modHasUpdate(mod) && (
+        <p className="mat-inspector-note">{t("A newer version is available on Nexus Mods.")}</p>
+      )}
+
+      {matSkin && enabled === false && (
+        <p className="mat-inspector-note">
+          {t("Disabled: its files are not in the game, but nothing is deleted.")}
+        </p>
+      )}
+
+      {!!attributes.pictureUrl && !matSkin && (
         <Image
           alt=""
           className="mortex-inspector-picture"
@@ -119,10 +182,11 @@ export const ModInspector = ({
         />
       )}
 
-      {!!attributes.shortDescription && <p>{attributes.shortDescription}</p>}
+      {!!attributes.shortDescription?.trim() && <p>{attributes.shortDescription}</p>}
 
       <dl className="mortex-inspector-fields">
-        {!!category && <Field label={t("Category")}>{category}</Field>}
+        {!!category && !matSkin && <Field label={t("Category")}>{category}</Field>}
+        {!!author && matSkin && <Field label={t("Author")}>{author}</Field>}
         <Field label={t("Source")}>{source}</Field>
         {!!nexusId && <Field label={t("Nexus ID")}>{nexusId}</Field>}
         {!!installed && <Field label={t("Installed")}>{installed}</Field>}
@@ -142,13 +206,34 @@ export const ModInspector = ({
 
       <div className="mortex-inspector-actions">
         {onOpenNexus !== undefined && (
-          <Button leftIcon="open_in_new" size="sm" onClick={onOpenNexus}>
+          <Button
+            className="mat-inspector-primary"
+            leftIcon="open_in_new"
+            size="sm"
+            onClick={onOpenNexus}
+          >
             {t("Open on Nexus Mods")}
+          </Button>
+        )}
+        {matSkin && onToggleEnabled !== undefined && (
+          <Button appearance="moderate" brand="neutral" size="sm" onClick={onToggleEnabled}>
+            {enabled === false ? t("Enable") : t("Disable")}
           </Button>
         )}
         {onOpenFolder !== undefined && (
           <Button appearance="moderate" brand="neutral" size="sm" onClick={onOpenFolder}>
             {t("Show in Finder")}
+          </Button>
+        )}
+        {matSkin && onUninstall !== undefined && (
+          <Button
+            appearance="weak"
+            brand="neutral"
+            className="mat-inspector-danger"
+            size="sm"
+            onClick={onUninstall}
+          >
+            {t("Uninstall…")}
           </Button>
         )}
       </div>

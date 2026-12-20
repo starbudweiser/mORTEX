@@ -1,6 +1,9 @@
 import React, { type FC, useEffect } from "react";
+import { useSelector } from "react-redux";
 
 import { useSwitchingProfile } from "../../hooks";
+import { MortexShell } from "../../mortex/shell/MortexShell";
+import type { IState } from "../../types/IState";
 import { watchScrollActivity } from "../../ui/utils/scroll_activity/scrollActivity";
 import { ModernContentPane } from "../components/content_pane/ContentPane";
 import { GameArt } from "../components/game_art/GameArt";
@@ -18,6 +21,11 @@ export const ModernLayout: FC<React.PropsWithChildren<unknown>> = () => {
   const switchingProfile = useSwitchingProfile();
 
   useEffect(() => watchScrollActivity(document), []);
+  // mORTEX : la nouvelle interface a sa propre fenêtre ; celle-ci reste pour l'ancienne
+  const mortexUi = useSelector((state: IState) => state.settings.window.matSkin === true);
+  if (mortexUi) {
+    return <MortexShell />;
+  }
 
   return (
     <SpineProvider>

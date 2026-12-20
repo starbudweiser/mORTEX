@@ -369,6 +369,9 @@ export interface RendererChannels extends RendererCallbackChannels {
   // mORTEX (macOS): where the app lives, "dock", "menubar" or "both" (setting in Interface)
   "presence:set": (mode: string) => void;
 
+  // mORTEX: the renderer's answer to a "mortex:control-request"
+  "mortex:control-reply": (id: string, ok: boolean, payload: unknown) => void;
+
   // Game folder check: cancel the check for a game, queued or running; nothing is submitted
   "game-folder-check:cancel": (gameId: VortexGameId) => void;
 }
@@ -414,6 +417,9 @@ export interface MainChannels extends MainCallbackChannels {
 
   // mORTEX (macOS): an item of the menu bar icon's menu was chosen ("launch")
   "activity:action": (action: string) => void;
+
+  // mORTEX: a command from the local control API (CLI `mortex`, MCP server) to run in the renderer
+  "mortex:control-request": (id: string, command: string, args: Record<string, unknown>) => void;
 
   // Feature flags: main pushes updated flags after each successful poll
   "flags:synchronize": (flags: FeatureFlag[]) => void;
@@ -528,6 +534,7 @@ export interface InvokeChannels {
   "window:focus": (windowId: number) => Promise<void>;
   "window:show": (windowId: number) => Promise<void>;
   "window:hide": (windowId: number) => Promise<void>;
+  "window:setButtonsY": (windowId: number, y: number) => Promise<void>;
   "window:isMaximized": (windowId: number) => Promise<boolean>;
   "window:isMinimized": (windowId: number) => Promise<boolean>;
   "window:isFocused": (windowId: number) => Promise<boolean>;

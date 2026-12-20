@@ -71,13 +71,14 @@ export const PageHeader = ({
         "border-b border-stroke-weak": !scrolled || isFullWidth,
         "shadow-md": scrolled && !isFullWidth,
       })}
+      data-testid="page-header"
       {...rest}
     >
       <PageContent className="flex items-center gap-x-2 px-6" isFullWidth={isFullWidth}>
         {!!pictogramName && (
           <Pictogram
             className={joinClasses([
-              "transition-[width,height] ease-out",
+              "mat-page-pictogram transition-[width,height] ease-out",
               compact ? "size-7" : "size-14",
             ])}
             name={pictogramName}
@@ -125,6 +126,7 @@ export const PageHeader = ({
           {!!subtitle && (
             <div
               aria-hidden={compact || undefined}
+              data-slot="page-subtitle"
               className={joinClasses([
                 "grid transition-[grid-template-rows,opacity] ease-out",
                 compact ? "grid-rows-[0fr] opacity-0" : "grid-rows-[1fr]",

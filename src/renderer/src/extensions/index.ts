@@ -37,6 +37,7 @@ import {} from "./mod_load_order";
 import {} from "./mod_management";
 import {} from "./mortex_assistant";
 import {} from "./mortex_brand";
+import {} from "./mortex_control";
 import {} from "./mortex_crashes";
 import {} from "./mortex_dashlet";
 import {} from "./mortex_tour";

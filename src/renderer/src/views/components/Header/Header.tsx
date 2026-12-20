@@ -3,15 +3,19 @@ import { useTranslation } from "react-i18next";
 import { useSelector } from "react-redux";
 
 import { useWindowContext } from "@/contexts";
+import type { IState } from "@/types/IState";
 import { Button } from "@/ui/components/button/Button";
+import { Icon } from "@/ui/components/icon/Icon";
 import { Tooltip } from "@/ui/components/tooltip/Tooltip";
 import { Typography } from "@/ui/components/typography/Typography";
 
+import { AddModSheet } from "../../../extensions/mod_management/views/AddModSheet";
 import {
   activeProfile as activeProfileSelector,
   gameProfiles as gameProfilesSelector,
   knownGames as knownGamesSelector,
 } from "../../../util/selectors";
+import { CommandPalette, OPEN_PALETTE_EVENT } from "../../layout/CommandPalette";
 import { Notifications } from "../Spine/notifications/Notifications";
 import { useSpineContext } from "../Spine/SpineContext";
 import { GameSwitcher } from "./GameSwitcher";
@@ -28,6 +32,7 @@ export const Header: FC<React.PropsWithChildren<unknown>> = () => {
   const knownGames = useSelector(knownGamesSelector);
   const activeProfile = useSelector(activeProfileSelector);
   const gameProfiles = useSelector(gameProfilesSelector);
+  const matSkin = useSelector((state: IState) => state.settings.window.matSkin === true);
 
   const title = useMemo(() => {
     if (selection.type === "home") {
@@ -50,6 +55,31 @@ export const Header: FC<React.PropsWithChildren<unknown>> = () => {
     }
     return gameProfiles.length > 1 ? activeProfile.name : undefined;
   }, [selection, activeProfile, gameProfiles]);
+
+  // Le sélecteur de jeu : à droite dans l'interface d'origine, en capsule à côté du nom dans Flat Mat
+  const gameBlock = (
+    <Typography
+      brand="none"
+      className="flex max-w-72 items-center gap-x-2 overflow-hidden font-medium whitespace-nowrap"
+      data-tour="game"
+    >
+      {matSkin && (
+        <span aria-hidden="true" className="mat-chip-icon">
+          <Icon name="sports_esports" />
+        </span>
+      )}
+
+      {selection.type === "game" ? (
+        <GameSwitcher title={title} />
+      ) : (
+        <span className="truncate text-neutral-strong">{title}</span>
+      )}
+
+      {!!profileName && (
+        <span className="shrink-9999 truncate text-neutral-subdued">{profileName}</span>
+      )}
+    </Typography>
+  );
 
   return (
     <div
@@ -79,24 +109,32 @@ export const Header: FC<React.PropsWithChildren<unknown>> = () => {
             </span>
           </span>
         </div>
+
+        {matSkin && gameBlock}
       </div>
 
-      <div className="flex shrink-0 items-center gap-x-4 [-webkit-app-region:no-drag]">
-        <Typography
-          brand="none"
-          className="flex max-w-72 items-center gap-x-2 overflow-hidden font-medium whitespace-nowrap"
-          data-tour="game"
-        >
-          {selection.type === "game" ? (
-            <GameSwitcher title={title} />
-          ) : (
-            <span className="truncate text-neutral-strong">{title}</span>
-          )}
+      {matSkin && (
+        <>
+          <button
+            className="mat-palette-field [-webkit-app-region:no-drag]"
+            data-testid="palette-field"
+            type="button"
+            onClick={() => window.dispatchEvent(new Event(OPEN_PALETTE_EVENT))}
+          >
+            <Icon name="search" />
+            <span>{t("Go to…")}</span>
+            <kbd>⌘K</kbd>
+          </button>
+          <CommandPalette />
+          <AddModSheet />
+        </>
+      )}
 
-          {!!profileName && (
-            <span className="shrink-9999 truncate text-neutral-subdued">{profileName}</span>
-          )}
-        </Typography>
+      <div
+        className="flex shrink-0 items-center gap-x-4 *:[-webkit-app-region:no-drag]"
+        data-slot="titlebar-end"
+      >
+        {!matSkin && gameBlock}
 
         <StagingIndicator />
 

@@ -9,6 +9,12 @@ export const defaultState = {
   tabsMinimized: false,
   customTitlebar: true,
   useModernLayout: true,
+  matSkin: true,
+  matTheme: "dark" as "dark" | "light" | "auto",
+  matTextScale: 1,
+  matLegibleFont: false,
+  menubarUpdateCount: true,
+  matAccent: "logo",
 };
 
 /**
@@ -16,9 +22,16 @@ export const defaultState = {
  */
 export const windowReducer = actionsToReducerSpec(defaultState, actions, {
   setCustomTitlebar: (state, payload) => ({ ...state, customTitlebar: payload }),
+  // la nouvelle interface est la seule : le réglage ne peut plus être coupé
+  setMatSkin: (state) => ({ ...state, matSkin: true }),
+  setMatTheme: (state, payload) => ({ ...state, matTheme: payload }),
+  setMatTextScale: (state, payload) => ({ ...state, matTextScale: payload }),
+  setMatLegibleFont: (state, payload) => ({ ...state, matLegibleFont: payload }),
+  setMenubarUpdateCount: (state, payload) => ({ ...state, menubarUpdateCount: payload }),
+  setMatAccent: (state, payload) => ({ ...state, matAccent: payload }),
   setMaximized: (state, payload) => ({ ...state, maximized: payload }),
   setTabsMinimized: (state, payload) => ({ ...state, tabsMinimized: payload }),
-  setUseModernLayout: (state, payload) => ({ ...state, useModernLayout: payload }),
+  setUseModernLayout: (state) => ({ ...state, useModernLayout: true }),
   setWindowPosition: (state, payload) => ({ ...state, position: payload }),
   setWindowSize: (state, payload) => ({ ...state, size: payload }),
   setZoomFactor: (state, payload) => ({ ...state, zoomFactor: payload }),

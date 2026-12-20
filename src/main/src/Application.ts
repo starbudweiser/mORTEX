@@ -26,6 +26,8 @@ import * as _ from "lodash";
 import permissions from "permissions";
 import * as semver from "semver";
 import uuidpkg from "uuid";
+
+import { startControlServer } from "./mortex/control";
 const { v4: uuidv4 } = uuidpkg;
 import winapi from "winapi-bindings";
 
@@ -206,6 +208,13 @@ class Application {
       throw new Error("no web contents from main window");
     }
     log("debug", "window ready");
+    // mORTEX : ligne de commande `mortex` et serveur MCP
+    startControlServer({
+      window: () => this.mMainWindow?.getHandle() ?? null,
+      openUrl: (url, install) => this.mMainWindow?.sendExternalURL(url, install),
+      launchGame: () =>
+        this.mMainWindow?.getHandle()?.webContents.send("activity:action", "launch"),
+    });
   }
 
   private showDialog(options: Electron.MessageBoxOptions): Promise<Electron.MessageBoxReturnValue> {

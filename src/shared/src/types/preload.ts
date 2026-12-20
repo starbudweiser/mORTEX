@@ -85,6 +85,9 @@ export interface Api {
   /** Menu APIs */
   menu: Menu;
 
+  /** mORTEX: commands from the local control API (CLI `mortex`, MCP server) */
+  mortexControl: MortexControl;
+
   /** Content Tracing APIs */
   contentTracing: ContentTracing;
 
@@ -250,6 +253,9 @@ export interface WindowAPI {
   /** Get the current window ID */
   getId(): Promise<number>;
 
+  /** mORTEX (macOS) : hauteur des boutons de fenêtre, pour les garder centrés dans le bandeau */
+  setButtonsY(windowId: number, y: number): Promise<void>;
+
   /** Minimize window */
   minimize(windowId: number): Promise<void>;
 
@@ -330,6 +336,16 @@ export interface WindowAPI {
 export type SerializableMenuItem = Omit<MenuItemConstructorOptions, "click"> & {
   submenu?: SerializableMenuItem[];
 };
+
+/** mORTEX: the renderer side of the local control API. */
+export interface MortexControl {
+  /** Register the handler for incoming commands. Returns unsubscribe function. */
+  onRequest(
+    callback: (id: string, command: string, args: Record<string, unknown>) => void,
+  ): () => void;
+  /** Answer a command, `ok` false with an error message as payload */
+  reply(id: string, ok: boolean, payload: unknown): void;
+}
 
 export interface Menu {
   /** Register listener for menu item clicks. Returns unsubscribe function. */

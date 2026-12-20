@@ -15,6 +15,7 @@ import type { ITableRowAction } from "@/controls/Table";
 import { ExtensionContext } from "@/ExtensionProvider";
 import { activeGameId } from "@/extensions/profile_management/selectors";
 import type { IState } from "@/types/IState";
+import { Button } from "@/ui/components/button/Button";
 import { useDisplayOptionsAction } from "@/ui/components/display_options/useDisplayOptionsAction.hook";
 import { DropdownBlock } from "@/ui/components/dropdown/DropdownBlock";
 import { DropdownDivider } from "@/ui/components/dropdown/DropdownDivider";
@@ -30,6 +31,7 @@ import type { IToolbarAction } from "@/ui/components/toolbar/ToolbarGroup";
 import { ToolbarMenu } from "@/ui/components/toolbar/ToolbarMenu";
 import { useToolbarAnalytics } from "@/ui/components/toolbar/useToolbarAnalytics.hook";
 import { LegacyTitleTooltips } from "@/ui/components/tooltip/legacy_title_tooltips/LegacyTitleTooltips";
+import { Tooltip } from "@/ui/components/tooltip/Tooltip";
 import { Typography } from "@/ui/components/typography/Typography";
 import { joinClasses } from "@/ui/utils/joinClasses";
 
@@ -122,6 +124,9 @@ const propertiesOpen = (state: IState) => state.settings.mods?.propertiesOpen ==
 
 /** The Properties panel's width, its rule down its left included; the toolbar reaches over it. */
 const PROPERTIES_WIDTH = "26.5rem" as const;
+
+/** mORTEX, Flat Mat : la fiche du mod sélectionné, une carte de 17 rem avec sa marge de 0,75 rem. */
+const INSPECTOR_WIDTH = "18.5rem" as const;
 
 /**
  * A menu's actions with Properties after its "open" section's, where it reads as one more thing
@@ -243,10 +248,29 @@ export const ModsTableSwitch = ({
 
   const { actionsFor, pinnedCount } = useModRowActions(rowActions);
 
-  // mORTEX : la fiche du mod double-cliqué, à droite de la liste, comme dans l'ancienne interface
+  const [selected, setSelected] = useState<ReadonlySet<string>>(() => new Set());
+  // Those still listed, as a removed mod can't be acted on.
+  const selectedIds = useMemo(
+    () => [...selected].filter((id) => mods[id] !== undefined),
+    [mods, selected],
+  );
+
+  // mORTEX : la fiche du mod double-cliqué, à droite de la liste, comme dans l'ancienne interface.
+  // Dans Flat Mat elle suit la sélection d'un seul mod, tant que le panneau Propriétés est fermé.
+  const matSkin = useSelector((state: IState) => state.settings.window?.matSkin === true);
   const [inspectedId, setInspectedId] = useState<string>();
-  const inspectedMod = inspectedId === undefined ? undefined : mods[inspectedId];
-  const closeInspector = useCallback(() => setInspectedId(undefined), []);
+  const followedId =
+    matSkin && !showProperties && selectedIds.length === 1 ? selectedIds[0] : undefined;
+  // la fiche prend la place du panneau Propriétés, sous la barre d'outils qui garde toute sa largeur
+  const inspectorOpen = followedId !== undefined;
+  const shownId = followedId ?? inspectedId;
+  const inspectedMod = shownId === undefined ? undefined : mods[shownId];
+  const closeInspector = useCallback(() => {
+    setInspectedId(undefined);
+    if (matSkin) {
+      setSelected(new Set());
+    }
+  }, [matSkin]);
   const inspectedAction = (title: string) => {
     const action = inspectedMod && actionsFor(inspectedMod.id).find(({ id }) => id === title);
     return action?.onClick !== undefined && !action.disabled ? action.onClick : undefined;
@@ -281,12 +305,6 @@ export const ModsTableSwitch = ({
 
   const collectionActions = useCollectionGroupActions(actionsFor);
 
-  const [selected, setSelected] = useState<ReadonlySet<string>>(() => new Set());
-  // Those still listed, as a removed mod can't be acted on.
-  const selectedIds = useMemo(
-    () => [...selected].filter((id) => mods[id] !== undefined),
-    [mods, selected],
-  );
   const selectionActions = useModSelectionActions(rowActions, selectedIds);
 
   // Where the table's header row starts, under its toolbar: the panel starts level with it.
@@ -643,29 +661,100 @@ export const ModsTableSwitch = ({
     return <>{legacy}</>;
   }
 
-  const footer = multiSelected && (
-    <TableSelectionBar count={selectedIds.length} onClear={() => setSelected(new Set())}>
-      <Toolbar
-        className="min-w-0 flex-1 justify-end"
-        pinningId={MOD_SELECTION_PINNING_ID}
-        tracking={selectionTracking}
+  /** Une action de la sélection, si elle s'applique à ces mods. */
+  const selectionAction = (title: string) => {
+    const action = selectionActions.find(({ id }) => id === title);
+    return action?.onClick !== undefined && !action.disabled ? action.onClick : undefined;
+  };
+  const selectedUpdates = selectedIds.filter((id) => !!mods[id] && modHasUpdate(mods[id])).length;
+  const checkSelectedUpdates = selectionAction("Check for Update");
+  const uninstallSelected = selectionAction("Remove");
+  const allSelectedEnabled = selectedEnabled === selectedIds.length;
+
+  // Flat Mat : une capsule flottante avec le compte et les trois gestes courants ; le reste
+  // (réinstaller, collections…) reste dans le menu de clic droit des lignes.
+  const matFooter = multiSelected && (
+    <div
+      aria-label={t("{{count}} mods selected", { count: selectedIds.length })}
+      className="mat-selbar"
+      role="region"
+    >
+      <b>{t("{{count}} mods selected", { count: selectedIds.length })}</b>
+      {selectedUpdates > 0 && (
+        <small>{t("{{count}} with an update", { count: selectedUpdates })}</small>
+      )}
+      <span className="mat-selbar-space" />
+      <Button
+        appearance="moderate"
+        brand="neutral"
+        isLoading={selectedIds.some((id) => changing.has(id))}
+        size="sm"
+        onClick={() => setEnabled(selectedIds, !allSelectedEnabled)}
       >
-        {/* Always on the bar, ahead of the menu: the one action that can't be unpinned. */}
-        <ToolbarGroup
-          actions={selectionActions}
-          beforeOverflow={
-            <Switch
-              aria-label={t("modsTable::selection::enabled")}
-              checked={selectedEnabled === selectedIds.length}
-              indeterminate={selectedEnabled > 0 && selectedEnabled < selectedIds.length}
-              isLoading={selectedIds.some((id) => changing.has(id))}
-              onChange={(checked) => setEnabled(selectedIds, checked)}
-            />
-          }
+        {allSelectedEnabled ? t("Disable") : t("Enable")}
+      </Button>
+      {checkSelectedUpdates !== undefined && (
+        <Button
+          appearance="strong"
+          brand="primary"
+          className="mat-selbar-primary"
+          leftIcon="refresh"
+          size="sm"
+          onClick={checkSelectedUpdates}
+        >
+          {t("Check for updates")}
+        </Button>
+      )}
+      {uninstallSelected !== undefined && (
+        <Button
+          appearance="weak"
+          brand="neutral"
+          className="mat-inspector-danger"
+          size="sm"
+          onClick={uninstallSelected}
+        >
+          {t("Uninstall…")}
+        </Button>
+      )}
+      <Tooltip content={t("Deselect all")} placement="top">
+        <Button
+          appearance="moderate"
+          aria-label={t("Deselect all")}
+          brand="neutral"
+          className="mat-selbar-close"
+          leftIcon="close"
+          size="sm"
+          onClick={() => setSelected(new Set())}
         />
-      </Toolbar>
-    </TableSelectionBar>
+      </Tooltip>
+    </div>
   );
+
+  const footer = matSkin
+    ? matFooter
+    : multiSelected && (
+        <TableSelectionBar count={selectedIds.length} onClear={() => setSelected(new Set())}>
+          <Toolbar
+            className="min-w-0 flex-1 justify-end"
+            pinningId={MOD_SELECTION_PINNING_ID}
+            tracking={selectionTracking}
+          >
+            {/* Always on the bar, ahead of the menu: the one action that can't be unpinned. */}
+            <ToolbarGroup
+              actions={selectionActions}
+              beforeOverflow={
+                <Switch
+                  aria-label={t("modsTable::selection::enabled")}
+                  checked={selectedEnabled === selectedIds.length}
+                  indeterminate={selectedEnabled > 0 && selectedEnabled < selectedIds.length}
+                  isLoading={selectedIds.some((id) => changing.has(id))}
+                  onChange={(checked) => setEnabled(selectedIds, checked)}
+                />
+              }
+            />
+          </Toolbar>
+        </TableSelectionBar>
+      );
 
   /** What shows in place of rows: why the filters or the search left none, or nothing. */
   const emptyState = () => {
@@ -729,7 +818,7 @@ export const ModsTableSwitch = ({
     // dans la barre d'outils et le menu de la ligne
     onRowDoubleClick: ({ mod }: IModRow) => setInspectedId(mod.id),
     onHeaderOffsetChange: setHeaderOffset,
-    asideWidth: showProperties ? PROPERTIES_WIDTH : undefined,
+    asideWidth: showProperties ? PROPERTIES_WIDTH : inspectorOpen ? INSPECTOR_WIDTH : undefined,
     rowMenu: ({ mod, name }: IModRow, close: () => void) =>
       multiSelected ? (
         <>
@@ -777,6 +866,22 @@ export const ModsTableSwitch = ({
     ? { groups: shownGroups }
     : { rows: shownRows };
 
+  const inspector =
+    inspectedMod === undefined ? undefined : (
+      <ModInspector
+        key={inspectedMod.id}
+        mod={inspectedMod}
+        name={allRows.find(({ mod }) => mod.id === inspectedMod.id)?.name ?? inspectedMod.id}
+        enabled={isEnabled(inspectedMod)}
+        onClose={closeInspector}
+        onOpenConflicts={inspectedAction("Manage File Conflicts")}
+        onOpenFolder={inspectedAction("Open in File Manager")}
+        onOpenNexus={openNexus}
+        onToggleEnabled={() => setEnabled([inspectedMod.id], !isEnabled(inspectedMod))}
+        onUninstall={inspectedAction("Remove")}
+      />
+    );
+
   return (
     <>
       <div
@@ -784,7 +889,7 @@ export const ModsTableSwitch = ({
         style={
           {
             "--properties-top": `${headerOffset}px`,
-            "--properties-width": PROPERTIES_WIDTH,
+            "--properties-width": inspectorOpen ? INSPECTOR_WIDTH : PROPERTIES_WIDTH,
           } as CSSProperties
         }
       >
@@ -800,7 +905,7 @@ export const ModsTableSwitch = ({
                     "pointer-events-auto overflow-x-clip bg-surface-low transition-[width]",
                     "before:absolute before:inset-y-0 before:left-0 before:w-px",
                     "before:bg-[linear-gradient(to_bottom,transparent,var(--color-stroke-weak)_3rem)]",
-                    showProperties ? "w-(--properties-width)" : "w-0",
+                    showProperties || inspectorOpen ? "w-(--properties-width)" : "w-0",
                   ])}
                   data-testid="mod-properties-slot"
                   onTransitionEnd={(event) => {
@@ -809,7 +914,9 @@ export const ModsTableSwitch = ({
                     }
                   }}
                 >
-                  {(showProperties || panelMounted) && (
+                  {inspectorOpen && inspector}
+
+                  {!inspectorOpen && (showProperties || panelMounted) && (
                     <ErrorBoundary
                       className="w-(--properties-width)"
                       resetKey={selectedIds.join("\n")}
@@ -830,17 +937,7 @@ export const ModsTableSwitch = ({
           </LegacyTitleTooltips>
         </RegisteredModsInputsProvider>
 
-        {inspectedMod !== undefined && (
-          <ModInspector
-            key={inspectedMod.id}
-            mod={inspectedMod}
-            name={allRows.find(({ mod }) => mod.id === inspectedMod.id)?.name ?? inspectedMod.id}
-            onClose={closeInspector}
-            onOpenConflicts={inspectedAction("Manage File Conflicts")}
-            onOpenFolder={inspectedAction("Open in File Manager")}
-            onOpenNexus={openNexus}
-          />
-        )}
+        {!inspectorOpen && inspector}
       </div>
 
       <DisableSharedModsModal

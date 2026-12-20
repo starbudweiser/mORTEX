@@ -13,7 +13,7 @@ export const MenuSection: FC<IMenuSectionProps> = ({ title, children }) => {
 
   return (
     <div className="mortex-menu-section flex flex-col gap-y-0.5">
-      {menuIsCollapsed ? (
+      {title === "" ? null : menuIsCollapsed ? (
         <div className="mortex-menu-section-rule" />
       ) : (
         <h6 className="mortex-menu-section-title">{title}</h6>

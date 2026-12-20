@@ -10,6 +10,8 @@ import type * as Redux from "redux";
 import { createSelector } from "reselect";
 
 import { log } from "../../logging";
+import { PluginsPage } from "../../mortex/pages/PluginsPage";
+import { withMortexPage } from "../../mortex/pages/withMortexPage";
 import ReduxProp from "../../ReduxProp";
 import type { IDialogResult } from "../../types/IDialog";
 import type {
@@ -231,7 +233,7 @@ function register(
   );
 
   const installedPlugins = () => enabledPlugins(context.api.store.getState());
-  context.registerMainPage("plugins", "Plugins", PluginList, {
+  context.registerMainPage("plugins", "Plugins", withMortexPage(PluginList, PluginsPage), {
     priority: 30,
     id: "gamebryo-plugins",
     hotkey: "E",

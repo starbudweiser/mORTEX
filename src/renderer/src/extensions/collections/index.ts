@@ -20,6 +20,8 @@ import * as actions from "../../actions";
 import { installIconSet } from "../../controls/Icon";
 import OptionsFilter from "../../controls/table/OptionsFilter";
 import { log } from "../../logging";
+import { CollectionsPage } from "../../mortex/pages/CollectionsPage";
+import { withMortexPage } from "../../mortex/pages/withMortexPage";
 import trackingReducer from "../../reducers/collectionInstallTracking";
 import type { ICollectionInstallSession } from "../../types/collections/ICollectionInstallSession";
 import type { IDialogResult } from "../../types/IDialog";
@@ -880,30 +882,35 @@ function register(context: IExtensionContext, collectionsCB: ICallbackMap) {
     collectionsCB[cbName] = cb;
   };
 
-  context.registerMainPage("collection", "Collections", CollectionsMainPage, {
-    priority: 10,
-    hotkey: "C",
-    group: "per-game",
-    visible: () => {
-      const state = context.api.getState();
-      const activeId = selectors.activeGameId(state);
-      return activeId !== undefined && !isTierZeroManagedGame(state, activeId);
-    },
-    props: () => ({
-      driver,
-      localState,
-      onInstallCollection,
-      onAddCallback,
-      onRemoveCollection,
-      onCloneCollection: onClone,
-      onCreateCollection,
-      onUpdateMeta,
-      resetCB,
-      pathTool,
-    }),
-    onReset: () => resetPageCB?.(),
-    menuIcon: { path: nxmCollectionOutline },
-  } as any);
+  context.registerMainPage(
+    "collection",
+    "Collections",
+    withMortexPage(CollectionsMainPage, CollectionsPage),
+    {
+      priority: 10,
+      hotkey: "C",
+      group: "per-game",
+      visible: () => {
+        const state = context.api.getState();
+        const activeId = selectors.activeGameId(state);
+        return activeId !== undefined && !isTierZeroManagedGame(state, activeId);
+      },
+      props: () => ({
+        driver,
+        localState,
+        onInstallCollection,
+        onAddCallback,
+        onRemoveCollection,
+        onCloneCollection: onClone,
+        onCreateCollection,
+        onUpdateMeta,
+        resetCB,
+        pathTool,
+      }),
+      onReset: () => resetPageCB?.(),
+      menuIcon: { path: nxmCollectionOutline },
+    } as any,
+  );
 
   context.registerModType(
     MOD_TYPE,

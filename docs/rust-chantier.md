@@ -142,17 +142,42 @@ Mesures, cache chaud, objets assemblés côté JavaScript compris :
 
 Contrôle sur la build installée (20/12, Electron 45 de l'appli, fichiers de `app.asar` et `Resources/mortex-native.node`) : l'addon se charge, le nombre d'entrées est le même. Sur le dossier Data (246 479 entrées), l'ancien parcours prend 1,7 à 2,5 s et le natif 0,34 à 0,55 s, soit 4,3 à 4,8 fois, mesuré alors que la machine était chargée (charge moyenne 9, une compilation de l'autre session venait de finir) ; sur le dossier de préparation, 11 fois. À machine calme, la même mesure donnait 5,4 à 6 fois : le seuil de 5 fois dépend de la charge, le noyau limite le natif.
 
-Reste à faire avant de livrer : relever la découverte des outils relatifs dans l'appli (3,7 s en médiane aujourd'hui) et l'accord de Stéphan pour notariser et pousser.
+Mesure dans l'appli (20/12) : la découverte des outils relatifs, journalisée à chaque ouverture du jeu, passe de 5,3 à 5,5 s (builds sans l'addon, même dossier Skyrim, trois relevés du jour) à 1,3 à 1,6 s (builds avec l'addon, six relevés), soit environ 3,5 à 4 fois plus rapide. Le gain est inférieur à celui du parcours seul parce que l'opération compare aussi chaque fichier à la liste des outils connus.
+
+Reste à faire avant de livrer : l'accord de Stéphan pour notariser et pousser.
 
 ## Lots suivants (à décider sur mesure)
 
-| Lot | Brique                                                            | Raison de l'envisager                                                           | État                             |
-| --- | ----------------------------------------------------------------- | ------------------------------------------------------------------------------- | -------------------------------- |
-| 3   | Lecture BSA v105 (LZ4)                                            | `lz4js` est en JavaScript pur ; une crate LZ4 serait plusieurs fois plus rapide | non mesuré                       |
-| 4   | Copie récursive et clonage APFS (`copyRecursive.ts`, `dedupe.ts`) | réutilise `mortex-clone` du lot 1 ; hachage groupé                              | à mesurer ; limité par le disque |
-| 5   | Parcours de `gameFolderCheck`                                     | réutilise le module du lot 2                                                    | dépend du lot 2                  |
+| Lot | Brique                                                            | Raison de l'envisager                                                           | État                                                                   |
+| --- | ----------------------------------------------------------------- | ------------------------------------------------------------------------------- | ---------------------------------------------------------------------- |
+| 3   | Lecture BSA v105 (LZ4)                                            | `lz4js` est en JavaScript pur ; une crate LZ4 serait plusieurs fois plus rapide | mesuré le 20/12 : écarté (voir ci-dessous)                             |
+| 4   | Copie récursive et clonage APFS (`copyRecursive.ts`, `dedupe.ts`) | réutilise `mortex-clone` du lot 1 ; hachage groupé                              | mesuré le 20/12 : Rust écarté, pistes en JavaScript (voir ci-dessous)  |
+| 5   | Parcours de `gameFolderCheck`                                     | réutilise le module du lot 2                                                    | déjà couvert : `listing.ts` appelle `turbowalk`, donc l'addon du lot 2 |
 
-Pistes écartées par les mesures : hachage SHA-256 et création de liens physiques. On les rouvre seulement si un profil de l'appli réelle montre autre chose.
+Pistes écartées par les mesures : hachage SHA-256, création de liens physiques, décompression LZ4 des BSA, copie et dédoublonnage. On les rouvre seulement si un profil de l'appli réelle montre autre chose.
+
+### Lot 3 : décompression LZ4 des BSA, écartée
+
+Mesure sur `Skyrim - Meshes0.bsa` (BSA v105, 1,15 Go compressés, 2,1 Go décompressés, 19 443 fichiers, SSD externe) : `lz4js` décompresse tout en 4,5 s, soit 463 Mo/s ; la lecture du disque prend 0,4 s. Une crate LZ4 en Rust irait plusieurs fois plus vite, mais l'appli ne décompresse jamais une archive entière :
+
+- `extractAll` n'est appelé que par la fusion d'archives (`modMerging.ts`), qui ne s'active que si un jeu définit `mergeArchive`. Seule l'extension de Dragon's Dogma le fait, pour ses archives `.arc` et non des BSA.
+- Les autres lectures de BSA extraient un seul petit fichier (`ini_editor/controls.ts` lit `Skyrim - Interface.bsa`, qui n'est même pas compressée), listent les noms (`archiveCheck.ts`) ou écrivent une archive minuscule (`bsaRedirection.ts`).
+
+Un gain de 4 s sur une opération que personne ne déclenche ne justifie ni une dépendance ni un risque. À rouvrir si une fonction d'extraction complète de BSA apparaît.
+
+### Lot 4 : copie et dédoublonnage, Rust écarté
+
+Mesuré le 20/12 sur le vrai dossier de préparation (11 Go, 25 598 entrées, SSD externe dont le débit de lecture plafonne à 958 Mo/s).
+
+**Dédoublonnage** (`findDuplicates`, bouton de la page santé de la bouteille) : 22,9 s au total, dont 22,5 s de hachage et 0,4 s de parcours. Il hache 6 932 fichiers, soit 9,0 Go, à 401 Mo/s : 42 % du débit du disque, parce que les fichiers sont lus l'un après l'autre par blocs de 64 Ko. Aucun doublon nouveau n'est trouvé, les 3 239 fichiers déjà clonés sont pourtant hachés à chaque passage. Même un module Rust ne pourrait pas passer sous 9,4 s (le disque limite), contre 22,5 s aujourd'hui : un gain de 2,4 fois au mieux, que le JavaScript atteint aussi avec des blocs de 1 Mo et quelques fichiers en parallèle. Mieux encore : noter l'empreinte dans le registre `.mortex-clones.json` pour ne plus rehacher les fichiers déjà clonés, et écarter les fichiers de même taille par une empreinte de leurs 64 premiers Ko avant de les hacher en entier.
+
+**Clonage** (`cloneDuplicates`) : un `cp -cp` lancé par fichier coûte 0,87 ms, un appel direct à `clonefile(2)` 0,07 ms (12 fois moins). Pour 3 239 fichiers, 2,8 s contre 0,2 s : 2,6 s de gagnés, que `mortex-native` pourrait fournir, mais sur une action que l'utilisateur lance à la main et qui n'est pas dominée par ce poste.
+
+**Copie récursive** (`copyRecursive.ts`, seulement l'import depuis Mod Organizer 2) : 218 Mo en 159 ms en JavaScript, 42 ms avec `cp -R`, 7 ms avec `cp -cR` (clone APFS, même volume). Un seul `cp -cR` suffirait à la place du parcours en JavaScript quand source et destination sont sur le même volume ; aucun besoin de Rust, et l'opération est rare.
+
+Les trois pistes se règlent sans Rust, sauf le clonage fichier par fichier, dont le gain absolu est faible.
+
+**Fait en JavaScript le 20/12** (`dedupe.ts`, 6 tests dont la comparaison à un hachage complet naïf) : lecture par blocs de 1 Mo, 4 fichiers lus à la fois, départage des fichiers de même taille par leurs 64 premiers Ko, et empreintes (complète et des 64 premiers Ko) gardées dans `.mortex-clones.json` pour les fichiers clonés, valables tant que taille et date n'ont pas changé. Sur le même dossier de préparation, machine chargée : 22,9 s avant (9,8 s avec le cache chaud) ; 4,0 s à la première analyse après la mise à jour, qui complète le registre ; 0,9 à 1,1 s ensuite, dont 0,4 s de parcours. Les anciens registres restent lisibles et se complètent seuls.
 
 ## Fichiers à connaître
 

@@ -3,12 +3,11 @@ import userEvent from "@testing-library/user-event";
 import React from "react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-const mocks = vi.hoisted(() => ({ dispatch: vi.fn(), useModernLayout: true }));
+const mocks = vi.hoisted(() => ({ dispatch: vi.fn() }));
 
 vi.mock("react-redux", () => ({
   useDispatch: () => mocks.dispatch,
-  useSelector: (selector: (state: unknown) => unknown) =>
-    selector({ settings: { window: { useModernLayout: mocks.useModernLayout } } }),
+  useSelector: (selector: (state: unknown) => unknown) => selector({ settings: { window: {} } }),
 }));
 
 vi.mock("./QueryDevtools", () => ({
@@ -19,7 +18,6 @@ vi.mock("./QueryDevtools", () => ({
   ),
 }));
 
-import { setUseModernLayout } from "@/actions/window";
 import { getTheme } from "@/util/theme";
 
 import { DevToolsMenu } from "./DevToolsMenu";
@@ -33,15 +31,6 @@ describe("DevToolsMenu", () => {
   beforeEach(() => {
     delete document.documentElement.dataset.theme;
     mocks.dispatch = vi.fn();
-    mocks.useModernLayout = true;
-  });
-
-  it("switches the layout", async () => {
-    await open();
-
-    await userEvent.click(screen.getByTestId("dev-tools-modern-layout"));
-
-    expect(mocks.dispatch).toHaveBeenCalledWith(setUseModernLayout(false));
   });
 
   it("switches the light theme", async () => {

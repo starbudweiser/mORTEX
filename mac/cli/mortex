@@ -1,0 +1,15 @@
+#!/bin/bash
+# mORTEX : ligne de commande et serveur MCP (« mortex mcp »), avec le moteur Node intégré à l'appli :
+# aucune installation de Node n'est nécessaire.
+# Configuration MCP d'un agent : { "command": "<ce fichier>", "args": ["mcp"] }
+SELF="${BASH_SOURCE[0]}"
+while [ -L "$SELF" ]; do
+  LINK="$(readlink "$SELF")"
+  case "$LINK" in /*) SELF="$LINK" ;; *) SELF="$(dirname "$SELF")/$LINK" ;; esac
+done
+HERE="$(cd "$(dirname "$SELF")" && pwd)"
+EXE="$(cd "$HERE/../.." 2>/dev/null && pwd)/MacOS/mORTEX"   # …/mORTEX.app/Contents/Resources/cli → MacOS/mORTEX
+if [ -x "$EXE" ]; then
+  ELECTRON_RUN_AS_NODE=1 exec "$EXE" "$HERE/mortex.mjs" "$@"
+fi
+exec node "$HERE/mortex.mjs" "$@"

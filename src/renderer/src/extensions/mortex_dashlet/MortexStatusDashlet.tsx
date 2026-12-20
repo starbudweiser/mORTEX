@@ -60,7 +60,10 @@ function MortexStatusDashlet() {
         <div className="mortex-card">
           <h5>{t("Downloads")}</h5>
           <div className="mortex-card-big">
-            {t("{{count}} in progress", { count: counts.active })}
+            {t("{{count}} in progress", {
+              count: counts.active,
+              n: counts.active.toLocaleString(),
+            })}
           </div>
           <p>{t("{{count, number}} archives", { count: counts.downloads })}</p>
         </div>

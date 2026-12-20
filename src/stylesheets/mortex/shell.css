@@ -1,0 +1,437 @@
+/*
+ * Ce que la maquette ne décrit pas mais que l'appli exige (fenêtre macOS, menus, contenus
+ * hébergés). Toujours avec les jetons et les formes de la maquette.
+ */
+.mx-host {
+    height: 100%;
+}
+
+/* bandeau : il déplace la fenêtre, ses contrôles non */
+.mx-band {
+    -webkit-app-region: drag;
+}
+.mx-band button,
+.mx-band .mx-pop,
+.mx-band .mx-bell,
+.mx-band .mx-menuhost {
+    -webkit-app-region: no-drag;
+}
+.mx-band .mortex-wordmark {
+    display: block;
+}
+.mx-field {
+    cursor: pointer;
+}
+.mx-play:disabled {
+    opacity: 0.5;
+    cursor: default;
+}
+
+/* menus du bandeau : même surface flottante que la palette de la maquette */
+.mx-menuhost {
+    position: relative;
+    display: inline-flex;
+}
+.mx-pop {
+    position: absolute;
+    top: calc(38px * var(--mx-k));
+    left: 0;
+    z-index: 40;
+    min-width: calc(240px * var(--mx-k));
+    padding: 6px;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+.mx-pop-end {
+    left: auto;
+    right: 0;
+}
+.mx-popit {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    height: calc(34px * var(--mx-k));
+    padding: 0 12px;
+    border-radius: 10px;
+    color: var(--tx);
+    white-space: nowrap;
+}
+.mx-popit:hover {
+    background: var(--sel);
+    color: var(--strong);
+}
+.mx-popck {
+    width: var(--mx-ic-m);
+    display: inline-flex;
+    color: var(--muted);
+}
+.mx-popsep {
+    height: 1px;
+    margin: 4px 4px;
+    background: var(--line);
+}
+
+/* cloche : le bouton des notifications du moteur, au dessin de la maquette (« ibtn ») */
+.mx-bell {
+    position: relative;
+    display: inline-flex;
+    width: calc(32px * var(--mx-k));
+    height: calc(32px * var(--mx-k));
+}
+.mx-bell > button,
+.mx-bell button[title="Notifications"] {
+    width: calc(32px * var(--mx-k)) !important;
+    height: calc(32px * var(--mx-k)) !important;
+    min-width: 0 !important;
+    padding: 0 !important;
+    border-radius: 999px !important;
+    background: transparent !important;
+    color: var(--muted) !important;
+    border: 0 !important;
+}
+.mx-bell > button:hover:not(:disabled) {
+    background: var(--hov) !important;
+    color: var(--strong) !important;
+}
+.mx-bell .nxm-icon {
+    opacity: 0;
+}
+.mx-bell::before {
+    content: "";
+    position: absolute;
+    left: calc((32px * var(--mx-k) - var(--mx-ic-m)) / 2);
+    top: calc((32px * var(--mx-k) - var(--mx-ic-m)) / 2);
+    width: var(--mx-ic-m);
+    height: var(--mx-ic-m);
+    pointer-events: none;
+    z-index: 1;
+    background: var(--muted);
+    -webkit-mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'><path d='M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20.5a2 2 0 0 0 4 0'/></svg>")
+        center / 100% 100% no-repeat;
+}
+.mx-bell:hover::before {
+    background: var(--strong);
+}
+.mx-bell [data-testid="notification-pip"] {
+    top: 6px !important;
+    right: 7px !important;
+    width: 7px !important;
+    height: 7px !important;
+    border: 0 !important;
+    background: var(--dot-warn) !important;
+    z-index: 2;
+}
+.mx-avatar {
+    cursor: pointer;
+}
+
+/* la colonne du panneau de détail */
+.mx-inslot {
+    display: flex;
+    min-height: 0;
+    min-width: 0;
+}
+.mx-inslot > .mx-insp {
+    flex: 1;
+}
+
+/* le contenu héberge la page ouverte : le cadre du moteur s'efface, la carte est celle de la maquette */
+html body.skin-mat.modern-layout .mx-pane > [data-testid="content-pane"].rounded-lg.bg-surface-low,
+html body.skin-mat .mx-pane > [data-testid="content-pane"] {
+    flex: 1;
+    min-height: 0;
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+}
+
+/* une page mORTEX remplit le contenu comme dans la maquette */
+.mx-page {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+    height: 100%;
+}
+
+/* une vérification qui ne passe pas : même ligne, icône d'avertissement */
+.mx-chk.mx-bad .mx-i {
+    color: var(--p-warn);
+}
+
+/* La maquette n'a ni interlettre globale ni police propre aux titres :
+   on neutralise l'interlettre héritée de l'appli et les règles Bootstrap (Inter, 1.5) */
+.mx-win {
+    letter-spacing: normal;
+}
+:where(.mx-win) :where(h1, h2, h3, h4, h5, h6) {
+    font-family: inherit;
+    line-height: 1.4;
+}
+
+/* Le filigrane (Réglages > Thème) n'existe pas dans la maquette : absent de la nouvelle interface */
+body:has(.mx-win)::after {
+    display: none !important;
+}
+
+/* ---- Briques de page (ui/kit.tsx) : ce que la maquette dessine mais que l'appli doit rendre vivant ---- */
+.mx-field input {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    background: transparent;
+    border: 0;
+    outline: 0;
+    padding: 0;
+    color: var(--strong);
+    font: inherit;
+}
+.mx-field input::placeholder {
+    color: var(--muted);
+    opacity: 1;
+}
+.mx-field input::-webkit-search-cancel-button {
+    -webkit-appearance: none;
+}
+.mx-field:focus-within {
+    box-shadow: 0 0 0 2px var(--acc) !important;
+}
+/* la maquette fige 11 lignes ; ici la liste défile */
+.mx-rows.mx-scroll {
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+.mx-sw:disabled {
+    opacity: 0.45;
+}
+.mx-tr {
+    user-select: none;
+}
+.mx-tr.mx-drag {
+    opacity: 0.45;
+}
+.mx-tr.mx-dropbefore {
+    box-shadow: inset 0 2px 0 var(--acc) !important;
+}
+.mx-tr.mx-dropafter {
+    box-shadow: inset 0 -2px 0 var(--acc) !important;
+}
+.mx-page > .mx-tbl {
+    flex: 1;
+    min-height: 0;
+}
+.mx-pop.mx-fixed {
+    position: fixed;
+    z-index: 60;
+}
+.mx-popit:disabled {
+    opacity: 0.45;
+}
+.mx-popit.mx-popdanger {
+    color: var(--danger);
+}
+/* les plugins du jeu de base restent en tête : poignée estompée, interrupteur toujours actif */
+.mx-grip.mx-fixedpos {
+    opacity: 0.35;
+    cursor: default;
+}
+.mx-sw.mx-on:disabled {
+    opacity: 1;
+}
+.mx-btn:disabled {
+    opacity: 0.45;
+}
+/* la maquette montre trois profils ; au-delà, la grille défile */
+.mx-pgrid.mx-scroll,
+.mx-cgrid.mx-scroll {
+    overflow-y: auto;
+}
+
+/* Les pages mORTEX ont la hauteur du contenu : chaque page fait défiler sa propre zone
+   (liste, grille, cartes), comme dans la maquette, au lieu d'allonger la fenêtre. */
+.mx-pane .main-page.page-active,
+.mx-pane .mainpage-body-container {
+    min-height: 0;
+    height: 100%;
+    overflow: hidden;
+}
+.mx-pane .mainpage-body-container {
+    display: flex;
+    flex-direction: column;
+}
+.mx-page > .mx-home {
+    overflow-y: auto;
+}
+/* une page mORTEX porte son propre en-tête : celui que Vortex pose au-dessus est retiré */
+.mx-pane
+    .main-page:has(> .mainpage-body-container > .mx-pagebox > .mx-page)
+    > :not(.mainpage-body-container) {
+    display: none;
+}
+.mx-field input::placeholder {
+    font-style: normal;
+}
+/* mention de la masterlist LOOT (licence) */
+.mx-lootsrc {
+    color: var(--muted);
+    font-size: calc(var(--mx-fs-1) * var(--mx-ts, 1));
+}
+.mx-lootsrc a {
+    color: var(--muted);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+.mx-lootsrc a:hover {
+    color: var(--tx);
+}
+/* pastille cliquable de la colonne « Message LOOT » : ouvre l'assistant */
+.mx-pillbtn {
+    display: block;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+    text-align: left;
+}
+.mx-pillbtn .mx-pill {
+    width: 100%;
+}
+.mx-pillbtn:hover .mx-pill {
+    filter: brightness(1.08);
+}
+.mx-drop .mx-btn {
+    width: auto;
+    padding: 0 16px;
+    height: calc(30px * var(--mx-k));
+    min-width: 0;
+}
+/* téléchargements : bouton « Installer » de ligne (104 × 28 dans la maquette), dépôt survolé */
+.mx-tr .mx-btn.mx-rowbtn {
+    width: auto;
+    min-width: 104px;
+    height: calc(30px * var(--mx-k));
+}
+.mx-drop.mx-over {
+    border-color: var(--acc);
+    color: var(--tx);
+}
+
+/* Détail d'une collection : l'écran de Vortex affiché dans la page, en attendant un écran mORTEX */
+.mx-page.mx-vortex-embed {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    overflow: hidden;
+    padding: 12px 24px 16px;
+}
+.mx-page.mx-vortex-embed > * {
+    flex: 1;
+    min-height: 0;
+}
+
+/* Réglages › Apparence › Police très lisible : Atkinson Hyperlegible Next (licence OFL),
+   embarquée dans l'appli ; les raccourcis clavier gardent la police du système */
+@font-face {
+    font-family: "Atkinson Hyperlegible Next";
+    font-style: normal;
+    font-weight: 200 800;
+    src: url("../fonts/AtkinsonHyperlegibleNext.ttf") format("truetype");
+}
+body.mx-legible .mx-win {
+    font-family:
+        "Atkinson Hyperlegible Next",
+        -apple-system,
+        BlinkMacSystemFont,
+        sans-serif;
+}
+
+/* Réglages : la liste défile ; les onglets sans maquette montrent les réglages du moteur */
+.mx-setw.mx-scroll {
+    overflow-y: auto;
+}
+.mx-setw > .mx-grp {
+    flex: none;
+}
+.mx-vortex-panel {
+    padding: 14px 16px;
+}
+
+/* Une page mORTEX gardée montée par le moteur : sa boîte est transparente pour la mise en
+   page quand elle est affichée, et masquée sinon */
+.mx-pagebox {
+    display: contents;
+}
+.mx-pagebox.mx-off {
+    display: none;
+}
+
+/* boutons ronds d'une ligne de liste et champ « Aller à… » de la barre de titre, à l'échelle */
+.mx-ibtn.mx-rowib {
+    width: calc(30px * var(--mx-k));
+    height: calc(30px * var(--mx-k));
+}
+.mx-field.mx-goto {
+    width: calc(280px * var(--mx-k));
+}
+
+/* cloche : le bouton du moteur couvre exactement l'emplacement de l'icône, pour que l'anneau
+   de focus soit centré sur elle ; anneau à la couleur d'accent */
+.mx-bell > button,
+.mx-bell button[title="Notifications"] {
+    position: absolute !important;
+    inset: 0 !important;
+    margin: 0 !important;
+    transform: none !important;
+}
+.mx-bell button:focus {
+    outline: none !important;
+}
+.mx-bell button:focus-visible {
+    outline: 2px solid var(--acc) !important;
+    outline-offset: 1px !important;
+}
+
+/* Réglages Vortex : même disposition que les réglages mORTEX. Libellé et aide à gauche,
+   interrupteur aligné à droite, une ligne par réglage. Jamais l'interrupteur à gauche d'un
+   texte qui s'enroule. */
+.mx-vortex-panel .toggle-container {
+    flex-direction: row-reverse;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin: 0;
+    padding: 10px 0;
+}
+.mx-vortex-panel .toggle-container .toggle {
+    flex: none;
+    margin: 0;
+}
+.mx-vortex-panel .toggle-container .toggle-children {
+    flex: 1;
+    min-width: 0;
+}
+.mx-vortex-panel div:has(> .toggle-container) + div:has(> .toggle-container) > .toggle-container {
+    border-top: 1px solid var(--line);
+}
+
+/* Barre latérale : la liste défile quand la fenêtre est petite (zoom et texte au maximum),
+   le bloc de la bouteille reste visible dessous. */
+.mx-navlist {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    display: flex;
+    flex-direction: column;
+    scrollbar-width: thin;
+}
+.mx-side.mx-ic .mx-navlist {
+    align-items: center;
+}
+.mx-side > .mx-sum {
+    flex: none;
+}

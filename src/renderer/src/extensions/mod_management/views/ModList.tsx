@@ -163,6 +163,8 @@ interface IConnectedProps extends IModProps {
   showDropzone: boolean;
   autoInstall: boolean;
   useModernLayout: boolean;
+  /** nouvelle interface (Flat Mat) : le sous-titre de la page donne les chiffres du jeu */
+  matSkin: boolean;
   // some mod actions are not allowed while installing dependencies/collections
   //  e.g. combining a mod with other patch mods while the collection is still installing.
   suppressModActions: boolean;
@@ -466,7 +468,7 @@ class ModList extends ComponentEx<IProps, IComponentState> {
           <PageHeader
             isFullWidth
             pictogramName="mod"
-            subtitle={t("Manage the mods installed for this game.")}
+            subtitle={this.pageSubtitle()}
             title={t("Mods")}
           >
             <ModsToolbar t={t} />
@@ -485,6 +487,23 @@ class ModList extends ComponentEx<IProps, IComponentState> {
         </ModsDropTarget>
       </Page>
     );
+  }
+
+  /** Sous-titre de la page : la phrase d'origine, ou les chiffres du jeu dans Flat Mat. */
+  private pageSubtitle(): string {
+    const { t, matSkin } = this.props;
+    if (!matSkin) {
+      return t("Manage the mods installed for this game.");
+    }
+    const installed = Object.values(this.state.modsWithState).filter(
+      (mod) => mod.state === "installed",
+    );
+    return t("{{installed}} installed · {{enabled}} enabled", {
+      replace: {
+        installed: installed.length,
+        enabled: installed.filter((mod) => mod.enabled === true).length,
+      },
+    });
   }
 
   /**
@@ -1938,6 +1957,7 @@ function mapStateToProps(state: IState): IConnectedProps {
     showDropzone: state.settings.mods.showDropzone,
     autoInstall: state.settings.automation.install,
     useModernLayout: state.settings.window.useModernLayout ?? true,
+    matSkin: state.settings.window?.matSkin === true,
     suppressModActions,
   };
 }

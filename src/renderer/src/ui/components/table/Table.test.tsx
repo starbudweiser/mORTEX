@@ -71,8 +71,9 @@ describe("Table", () => {
   it("makes its tracks from the column widths, between the gutters", () => {
     renderTable();
 
+    // mORTEX : les largeurs d'origine suivent la taille du texte de la nouvelle interface
     expect(layoutOf(screen.getByRole("grid")).style.gridTemplateColumns).toBe(
-      `var(--nxm-table-gutter-start) minmax(280px, 1fr) 80px ${END_TRACK}`,
+      `var(--nxm-table-gutter-start) minmax(calc(280px * var(--mx-ts, 1)), 1fr) calc(80px * var(--mx-ts, 1)) ${END_TRACK}`,
     );
   });
 
@@ -722,7 +723,9 @@ describe("Table with resizable columns", () => {
     renderResizable({ columns: [COLUMNS[1]], resizes: false });
 
     expect(screen.queryByRole("separator")).toBeNull();
-    expect(tracks()).toBe(`var(--nxm-table-gutter-start) 80px ${END_TRACK}`);
+    expect(tracks()).toBe(
+      `var(--nxm-table-gutter-start) calc(80px * var(--mx-ts, 1)) ${END_TRACK}`,
+    );
   });
 
   it("draws a column at the width it was resized to", () => {

@@ -12,6 +12,8 @@ export interface IActivityInput {
   notifications: INotification[];
   gameName?: string;
   canLaunch: boolean;
+  /** mods du jeu actif à mettre à jour ; absent quand le réglage est coupé */
+  updateCount?: number;
 }
 
 type Translate = (text: string, options?: { replace?: Record<string, unknown> }) => string;
@@ -58,7 +60,10 @@ export function buildActivity(input: IActivityInput, t: Translate): MacActivity 
         ? `↓ ${percent(downloadProgress)} %`
         : progress >= 0
           ? `${percent(progress)} %`
-          : "",
+          : // au repos : le nombre de mises à jour, si le réglage le demande
+            (input.updateCount ?? 0) > 0
+            ? `↑ ${input.updateCount}`
+            : "",
     lines,
     launchLabel:
       input.canLaunch && input.gameName !== undefined

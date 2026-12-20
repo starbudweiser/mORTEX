@@ -136,6 +136,12 @@ function subscribe(listener: () => void): () => void {
   };
 }
 
+/** mORTEX : les crashs relevés par sKYCRASH, relus à la demande (API de contrôle, agents). */
+export async function readCrashes(): Promise<ICrashSnapshot> {
+  await refresh();
+  return snapshot;
+}
+
 export function useCrashes(): ICrashSnapshot {
   return useSyncExternalStore(subscribe, () => snapshot);
 }

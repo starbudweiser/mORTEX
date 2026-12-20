@@ -485,6 +485,17 @@ export function init(fs: FileSystem) {
     window?.hide();
   });
 
+  // mORTEX (macOS) : les boutons de fenêtre suivent la hauteur du bandeau de la nouvelle
+  // interface ; x reste celui de la création de la fenêtre (MainWindow.ts)
+  betterIpcMain.handle(
+    "window:setButtonsY",
+    (_event: IpcMainInvokeEvent, windowId: number, y: number) => {
+      if (process.platform !== "darwin" || !Number.isFinite(y)) return;
+      const window = BrowserWindow.fromId(windowId);
+      window?.setWindowButtonPosition({ x: 22, y: Math.round(Math.min(48, Math.max(4, y))) });
+    },
+  );
+
   betterIpcMain.handle("window:isMaximized", (_event: IpcMainInvokeEvent, windowId: number) => {
     const window = BrowserWindow.fromId(windowId);
     return window?.isMaximized() ?? false;

@@ -62,4 +62,27 @@ describe("menu bar activity", () => {
     expect(activity).toMatchObject({ badge: "", progress: -1, title: "", lines: ["No activity"] });
     expect(activity.launchLabel).toBeUndefined();
   });
+
+  it("shows the update count when idle, and progress first", () => {
+    const idle = buildActivity(
+      { downloads: {}, notifications: [], canLaunch: false, updateCount: 3 },
+      t,
+    );
+    expect(idle.title).toBe("↑ 3");
+    const busy = buildActivity(
+      {
+        downloads: { a: { state: "started", size: 100, received: 25 } as never },
+        notifications: [],
+        canLaunch: false,
+        updateCount: 3,
+      },
+      t,
+    );
+    expect(busy.title).toBe("↓ 25 %");
+    const none = buildActivity(
+      { downloads: {}, notifications: [], canLaunch: false, updateCount: 0 },
+      t,
+    );
+    expect(none.title).toBe("");
+  });
 });

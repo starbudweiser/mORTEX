@@ -83,6 +83,18 @@ export interface IWindow {
   customTitlebar: boolean;
   minimizeToTray: boolean;
   useModernLayout: boolean;
+  /** mORTEX : thème « Flat Mat » (nouvelle interface), désactivé par défaut */
+  matSkin?: boolean;
+  /** mORTEX : apparence de la nouvelle interface (sombre par défaut, ou selon macOS) */
+  matTheme?: "dark" | "light" | "auto";
+  /** mORTEX : agrandissement du texte seul (1 = 100 %) */
+  matTextScale?: number;
+  /** mORTEX : police très lisible (Atkinson Hyperlegible Next) à la place de celle du système */
+  matLegibleFont?: boolean;
+  /** mORTEX : nombre de mises à jour à droite de l'icône de la barre de menus */
+  menubarUpdateCount?: boolean;
+  /** mORTEX : couleur d'accent de la nouvelle interface (boutons principaux, sélection, liens) */
+  matAccent?: string;
 }
 
 export const currentStatePath = "state.v2";

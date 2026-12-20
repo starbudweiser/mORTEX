@@ -1,7 +1,9 @@
 import React, { type ReactNode, type FC, useEffect, useRef } from "react";
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 
+import { setMatSkin, setUseModernLayout } from "../../actions/window";
 import { useMenuLayerContext, useWindowContext } from "../../contexts";
+import { useAppearance } from "../../mortex/engine/useAppearance";
 import type { IState } from "../../types/IState";
 import { joinClasses } from "../../ui/utils/joinClasses";
 import { applyReduceMotion, useReduceMotion } from "../../util/reduceMotion";
@@ -23,7 +25,10 @@ export const LayoutContainer: FC<React.PropsWithChildren<ILayoutContainerProps>>
   const { isFocused, isHidpi } = useWindowContext();
   const { menuLayerOpen, setMenuLayerRef } = useMenuLayerContext();
 
-  const { customTitlebar, useModernLayout } = useSelector((state: IState) => state.settings.window);
+  const dispatch = useDispatch();
+  const { customTitlebar, matSkin, useModernLayout } = useSelector(
+    (state: IState) => state.settings.window,
+  );
 
   const reduceMotion = useReduceMotion();
 
@@ -48,9 +53,19 @@ export const LayoutContainer: FC<React.PropsWithChildren<ILayoutContainerProps>>
     }
   }, [customTitlebar]);
 
+  // mORTEX : la nouvelle interface (Flat Mat) est la seule. Une installation qui avait gardé
+  // l'ancienne (réglage à false) est remise à jour une fois, puis l'état reste vrai.
   useEffect(() => {
-    document.body.classList.add(`${useModernLayout ? "modern" : "legacy"}-layout`);
+    if (matSkin !== true) dispatch(setMatSkin(true));
+    if (useModernLayout !== true) dispatch(setUseModernLayout(true));
+  }, [matSkin, useModernLayout, dispatch]);
+
+  useEffect(() => {
+    document.body.classList.add("modern-layout");
+    document.body.classList.add("skin-mat");
+    return () => document.body.classList.remove("skin-mat");
   }, []);
+  useAppearance(true);
 
   return (
     <div

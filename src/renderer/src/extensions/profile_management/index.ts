@@ -34,6 +34,8 @@ import { addNotification, dismissNotification, showDialog } from "../../actions/
 import { clearUIBlocker, setProgress, setUIBlocker } from "../../actions/session";
 import { FlagService } from "../../FlagService";
 import { log } from "../../logging";
+import { ProfilesPage } from "../../mortex/pages/ProfilesPage";
+import { withMortexPage } from "../../mortex/pages/withMortexPage";
 import type { IExtensionDownloadInfo, IRegisteredExtension } from "../../types/extensions";
 import type { IExtensionApi, IExtensionContext, ThunkStore } from "../../types/IExtensionContext";
 import type { IGameStored, IState } from "../../types/IState";
@@ -1006,7 +1008,7 @@ function init(context: IExtensionContext): boolean {
     props: () => ({ features: profileFeatures }),
   });
 
-  context.registerMainPage("profile", "Profiles", ProfileView, {
+  context.registerMainPage("profile", "Profiles", withMortexPage(ProfileView, ProfilesPage), {
     priority: 70,
     id: "game-profiles",
     hotkey: "P",

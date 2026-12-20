@@ -1,3 +1,5 @@
+import { SettingsPage } from "../mortex/pages/SettingsPage";
+import { withMortexPage } from "../mortex/pages/withMortexPage";
 import type { IMainPage } from "../types/IMainPage";
 import { GameSettings } from "../views/GameSettings";
 import { ToolsPage } from "../views/pages/Tools";
@@ -28,7 +30,7 @@ export const builtInPages: IMainPage[] = [
     group: "global",
     priority: 30,
     newLayout: true,
-    component: Settings,
+    component: withMortexPage(Settings, SettingsPage),
     icon: "settings",
   }),
   definePage({

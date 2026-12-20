@@ -1,7 +1,6 @@
 import React, { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 
-import { setUseModernLayout } from "@/actions/window";
 import type { IState } from "@/types/IState";
 import { Switch } from "@/ui/components/form/switch/Switch";
 import { Popover } from "@/ui/components/popover/Popover";
@@ -19,7 +18,6 @@ import { QueryDevtools } from "./QueryDevtools";
  */
 export const DevToolsMenu = () => {
   const dispatch = useDispatch();
-  const useModernLayout = useSelector((state: IState) => state.settings.window.useModernLayout);
   // The theme lives on <html>, not in state, so the switch keeps its own copy.
   const [lightTheme, setLightTheme] = useState(() => getTheme() === "light");
   const [isQueryDevtoolsOpen, setIsQueryDevtoolsOpen] = useState(false);
@@ -39,15 +37,6 @@ export const DevToolsMenu = () => {
 
         <PopoverPanel anchor={{ gap: 4, to: "top end" }}>
           <PopoverPanelGroup>
-            <PopoverPanelGroupItem label="Modern layout">
-              <Switch
-                aria-label="Modern layout"
-                checked={useModernLayout}
-                data-testid="dev-tools-modern-layout"
-                onChange={(checked: boolean) => dispatch(setUseModernLayout(checked))}
-              />
-            </PopoverPanelGroupItem>
-
             <PopoverPanelGroupItem label="Light theme">
               <Switch
                 aria-label="Light theme"

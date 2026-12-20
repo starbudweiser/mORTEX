@@ -32,3 +32,21 @@ export const setTabsMinimized = createAction("SET_TABS_MINIMIZED", identity<bool
 export const setCustomTitlebar = createAction("SET_CUSTOM_TITLEBAR", identity<boolean>);
 
 export const setUseModernLayout = createAction("SET_USE_MODERN_LAYOUT", identity<boolean>);
+
+/** mORTEX : active ou retire le thème Flat Mat (nouvelle interface) */
+export const setMatSkin = createAction("SET_MAT_SKIN", identity<boolean>);
+
+/** mORTEX : apparence de la nouvelle interface (sombre, clair ou selon macOS) */
+export const setMatTheme = createAction("SET_MAT_THEME", identity<"dark" | "light" | "auto">);
+
+/** mORTEX : agrandissement du texte seul (1 = 100 %) */
+export const setMatTextScale = createAction("SET_MAT_TEXT_SCALE", identity<number>);
+
+/** mORTEX : police très lisible à la place de celle du système */
+export const setMatLegibleFont = createAction("SET_MAT_LEGIBLE_FONT", identity<boolean>);
+
+/** mORTEX : couleur d'accent de la nouvelle interface */
+export const setMatAccent = createAction("SET_MAT_ACCENT", identity<string>);
+
+/** mORTEX : nombre de mises à jour dans la barre de menus */
+export const setMenubarUpdateCount = createAction("SET_MENUBAR_UPDATE_COUNT", identity<boolean>);

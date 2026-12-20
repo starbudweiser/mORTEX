@@ -12,6 +12,7 @@ import type { IExtensionContext } from "../../types/IExtensionContext";
 import type { IExtensionApi } from "../../types/IExtensionContext";
 import type { IState } from "../../types/IState";
 import { discoveryByGame } from "../gamemode_management/selectors";
+import { modHasUpdate } from "../mod_management/util/mod_has_update/modHasUpdate";
 import { setNextProfile } from "../profile_management/actions/settings";
 import { activeGameId } from "../profile_management/selectors";
 import type { IProfile } from "../profile_management/types/IProfile";
@@ -19,6 +20,14 @@ import { takeSnapshot } from "../time_machine/timeMachineApi";
 import { buildActivity } from "./activity";
 
 const THROTTLE_MS = 1000;
+
+/** mods installés du jeu actif qui ont une mise à jour (comme l'Accueil les compte) */
+function updatesFor(state: IState, gameId: string | undefined): number {
+  if (gameId === undefined) return 0;
+  return Object.values(state.persistent.mods[gameId] ?? {}).filter(
+    (mod) => mod.state === "installed" && modHasUpdate(mod),
+  ).length;
+}
 
 function runShortcut(api: IExtensionApi, action: string): void {
   log("info", "shortcut action", { action });
@@ -70,6 +79,10 @@ function init(context: IExtensionContext): boolean {
             downloads: state.persistent.downloads.files,
             notifications: state.session.notifications.notifications,
             gameName: game?.name,
+            updateCount:
+              state.settings.window.menubarUpdateCount === false
+                ? undefined
+                : updatesFor(state, gameId),
             canLaunch:
               discoveryByGame(state, gameId)?.path !== undefined &&
               Object.keys(state.session.base.toolsRunning ?? {}).length === 0,

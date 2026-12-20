@@ -14,6 +14,7 @@ import { PopoverMenu } from "@/ui/components/popover/popover_menu/PopoverMenu";
 import type { IToolbarAnalytics } from "@/ui/components/toolbar/Toolbar.context";
 import type { IToolbarAction } from "@/ui/components/toolbar/ToolbarGroup";
 import { trackedActions } from "@/ui/components/toolbar/ToolbarGroup";
+import { knownArchiveExt } from "@/util/archives";
 import { fileMD5 } from "@/util/checksum";
 import { TemporaryError, UserCanceled } from "@/util/CustomErrors";
 import * as fs from "@/util/fs";
@@ -29,6 +30,7 @@ import { selectModsToUpdate } from "../util/collection_update_warning/collection
 import { NoDeployment } from "../util/exceptions";
 import metaLookupMatch from "../util/metaLookupMatch";
 import updateState from "../util/modUpdateState";
+import { type IAddModHandlers, OPEN_ADD_MOD_EVENT } from "../views/AddModSheet";
 import type { IModWithState } from "../views/CheckModVersionsButton";
 import { useActivator, useDeployMods, useNoMethodWarning } from "./useDeployMods.hook";
 
@@ -366,19 +368,48 @@ export const useInstallFromFileAction = (t: TFunction): IPositionedAction => {
     });
   }, [api, copyOnIFF, t]);
 
+  // Flat Mat : le bouton ouvre la feuille « Ajouter un mod », qui reprend ce même sélecteur,
+  // le dépôt d'archives de la page Mods et le téléchargement par lien.
+  const matSkin = useSelector((state: IState) => state.settings.window?.matSkin === true);
+  const autoInstall = useSelector((state: IState) => state.settings.automation?.install === true);
+  const openSheet = useCallback(() => {
+    const handlers: IAddModHandlers = {
+      chooseFile: install,
+      dropFiles: (paths) => {
+        const archives = paths.filter((p) => knownArchiveExt(p));
+        if (archives.length > 0) {
+          api.events.emit("import-downloads", archives, (dlIds: string[]) => {
+            if (autoInstall) {
+              dlIds.forEach((dlId) => api.events.emit("start-install-download", dlId));
+            }
+          });
+        }
+        return paths.filter((p) => !knownArchiveExt(p));
+      },
+      openLink: (link) => {
+        if (link.toLowerCase().startsWith("nxm://")) {
+          api.events.emit("start-download", [link], {}, undefined, () => null);
+        } else {
+          api.events.emit("browse-download-url", link, () => null);
+        }
+      },
+    };
+    window.dispatchEvent(new CustomEvent(OPEN_ADD_MOD_EVENT, { detail: handlers }));
+  }, [api, autoInstall, install]);
+
   return useMemo(
     () => ({
       position: POSITION.installFromFile,
       action: {
         id: "install-from-file",
-        label: t("Install From File"),
+        label: matSkin ? t("Add a mod") : t("Install From File"),
         icon: "add_circle",
         pinned: true,
         testId: "install-from-archive",
-        onClick: install,
+        onClick: matSkin ? openSheet : install,
       },
     }),
-    [install, t],
+    [install, matSkin, openSheet, t],
   );
 };
 

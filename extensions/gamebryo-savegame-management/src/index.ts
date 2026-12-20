@@ -12,6 +12,7 @@ import {
   setSavegamePath,
   setSavegames,
   showTransferDialog,
+  updateSavegame,
 } from "./actions/session";
 import { CORRUPTED_NAME } from "./constants";
 import { sessionReducer } from "./reducers/session";
@@ -25,7 +26,7 @@ import {
   saveFiles,
 } from "./util/gameSupport";
 import { profileSavePath } from "./util/profileSavePath";
-import { refreshSavegames } from "./util/refreshSavegames";
+import { getScreenshot, loadSaveGame, refreshSavegames } from "./util/refreshSavegames";
 import restoreSavegamePlugins, { MissingPluginsError } from "./util/restoreSavegamePlugins";
 import transferSavegames from "./util/transferSavegames";
 import SavegameList from "./views/SavegameList";
@@ -622,6 +623,15 @@ function init(context: IExtensionContextExt): boolean {
   const onTransferSavegamesProp = (profileId: string, fileNames: string[], keepSource: boolean) =>
     onTransferSavegames(context.api, profileId, fileNames, keepSource);
   const getInstalledPluginsProp = () => getInstalledPlugins(context.api);
+  // pour la nouvelle interface de mORTEX : la capture d'écran d'une sauvegarde, lue à la demande
+  const getScreenshotProp = (id: string) => getScreenshot(id);
+  const loadScreenshotProp = (save: ISavegame) =>
+    loadSaveGame(
+      save.filePath,
+      save.fileSize,
+      (loaded: ISavegame) => context.api.store.dispatch(updateSavegame(loaded.id, loaded)),
+      true,
+    );
 
   context.registerMainPage("savegame", "Save games", SavegameList, {
     priority: 50,
@@ -636,6 +646,8 @@ function init(context: IExtensionContextExt): boolean {
       onRemoveSavegames: onRemoveSavegamesProp,
       onTransferSavegames: onTransferSavegamesProp,
       getInstalledPlugins: getInstalledPluginsProp,
+      getScreenshot: getScreenshotProp,
+      loadScreenshot: loadScreenshotProp,
     }),
   });
 

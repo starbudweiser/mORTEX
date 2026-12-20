@@ -25,6 +25,7 @@ import { joinClasses } from "@/ui/utils/joinClasses";
 import type { ITableGroup, ITableProps, TableItem } from "./Table.types";
 import {
   columnTracks,
+  DEFAULT_COLUMN_WIDTH,
   isResizable,
   keptWidth,
   sharesSpace,
@@ -42,6 +43,27 @@ import { useTableSort } from "./useTableSort.hook";
 import { useTableVirtualizer } from "./useTableVirtualizer.hook";
 
 // Fixed, so the virtualiser knows every row's height without measuring; table.css reads them.
+/**
+ * mORTEX : une colonne à sa largeur d'origine suit Réglages › Taille du texte (--mx-ts, qui
+ * vaut 1 hors de la nouvelle interface) ; une largeur réglée à la main reste en pixels, pour
+ * que le redimensionnement à la souris garde ses repères.
+ */
+const scaleDefaultTracks = (
+  columns: Array<{ width?: string; sticky?: string }>,
+  tracks: string[],
+): string[] => {
+  const sticky = columns.findIndex((column) => column.sticky === "end");
+  const gap = tracks.length > columns.length ? (sticky === -1 ? columns.length : sticky) : -1;
+  return tracks.map((track, index) => {
+    if (index === gap) return track;
+    const column = columns[gap !== -1 && index > gap ? index - 1 : index];
+    const original = column?.width ?? DEFAULT_COLUMN_WIDTH;
+    return track === original
+      ? track.replace(/(\d+(?:\.\d+)?)px/g, "calc($1px * var(--mx-ts, 1))")
+      : track;
+  });
+};
+
 const ROW_HEIGHT = 40;
 const GROUP_ROW_HEIGHT = 48;
 const GROUP_ROW_GAP = 4;
@@ -349,7 +371,10 @@ export const Table = <T, G extends ITableGroup<T> = ITableGroup<T>>({
   const template = (widths: { [columnId: string]: number | undefined }) =>
     [
       "var(--nxm-table-gutter-start)",
-      ...columnTracks(columns, (columnId) => widths[columnId], resizes),
+      ...scaleDefaultTracks(
+        columns,
+        columnTracks(columns, (columnId) => widths[columnId], resizes),
+      ),
       "calc(var(--nxm-table-gutter) + var(--nxm-table-aside-width))",
     ].join(" ");
 

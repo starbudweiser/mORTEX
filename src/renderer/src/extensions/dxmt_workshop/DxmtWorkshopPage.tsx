@@ -439,7 +439,7 @@ export default function DxmtWorkshopPage({ api }: IProps) {
                     return (
                       <li className="flex items-start gap-x-2" key={step.text}>
                         <span
-                          className={`flex size-5 shrink-0 items-center justify-center rounded-full text-xs font-semibold ${done ? "bg-success-moderate" : wrong ? "bg-danger-moderate" : "bg-surface-high"}`}
+                          className={`flex size-[calc(24px*var(--mx-k,1))] shrink-0 items-center justify-center rounded-full text-xs font-semibold ${done ? "bg-success-moderate" : wrong ? "bg-danger-moderate" : "bg-surface-high"}`}
                         >
                           {done ? <Icon name="check" size="xs" /> : idx + 1}
                         </span>

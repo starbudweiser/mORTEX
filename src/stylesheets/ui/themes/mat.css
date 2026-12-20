@@ -1,0 +1,1585 @@
+/*
+ * mORTEX : thème « Flat Mat » (nouvelle interface), d'après la maquette validée
+ * (maquettes/refonte-flat-mat.html). Tout est derrière `body.skin-mat` : réglage Réglages >
+ * Interface > « Nouvelle interface (Flat Mat) ». Sans lui, rien ne change.
+ *
+ * Les jetons sémantiques (surfaces, textes, filets) prennent les valeurs de Socle : le même
+ * sombre pour les trois designs, et le sable pour le clair. Ils suivent ensuite toute l'appli.
+ * Surfaces mates et opaques, aucun dégradé ; l'ombre n'existe que pour ce qui flotte.
+ */
+body.skin-mat {
+    --mat-sel: rgba(255, 255, 255, 0.15);
+    --mat-hover: rgba(255, 255, 255, 0.08);
+    --mat-ring: rgba(255, 255, 255, 0.09);
+
+    --color-surface-base: #131316;
+    --color-surface-low: #1c1c1f;
+    --color-surface-mid: #232327;
+    --color-surface-high: #2c2c31;
+
+    --color-neutral-strong: #f3ead8;
+    --color-neutral-moderate: #e4dccb;
+    --color-neutral-subdued: #a29c90;
+    --color-neutral-weak: #8a8a92;
+
+    --color-stroke-weak: rgba(255, 255, 255, 0.09);
+    --color-stroke-subdued: rgba(255, 255, 255, 0.14);
+    --color-stroke-moderate: rgba(255, 255, 255, 0.2);
+    --color-stroke-strong: rgba(255, 255, 255, 0.3);
+
+    background-color: var(--color-surface-base);
+}
+
+/* Le seul clair : le sable */
+:root[data-theme="light"] body.skin-mat {
+    --mat-float: #f7f1e3;
+    --mat-line: #d6c9ab;
+    --mat-sunken: #e6dcc4;
+    --mat-raised: #fbf7ee;
+    --mat-bg: #ece3d0;
+    --mat-surface: #f7f1e3;
+    --mat-action-h: #e08c08;
+    --mat-dot-ok: #1f9d42;
+    --mat-dot-warn: #c77700;
+    --mat-ok: #1f7a34;
+    --mat-warn: #8a5a00;
+    --mat-link: #0b5c94;
+    --mat-line-strong: #c0b08c;
+    --mat-sel: #dbcdae;
+    --mat-hover: #e6dbc0;
+    --mat-ring: #d6c9ab;
+
+    --color-surface-base: #ece3d0;
+    --color-surface-low: #f7f1e3;
+    --color-surface-mid: #f7f1e3;
+    --color-surface-high: #e1d6bd;
+
+    --color-neutral-strong: #1c180e;
+    --color-neutral-moderate: #2b2619;
+    --color-neutral-subdued: #5c533d;
+    --color-neutral-weak: #5f553e;
+
+    --color-stroke-weak: #d6c9ab;
+    --color-stroke-subdued: #d6c9ab;
+    --color-stroke-moderate: #c0b08c;
+    --color-stroke-strong: #857859;
+}
+
+/* ---- Bandeau de 52 px ---- */
+body.skin-mat [data-testid="window-titlebar"] {
+    height: 52px;
+    border-bottom: 1px solid var(--mat-ring);
+    background-color: var(--color-surface-mid);
+}
+
+body[data-platform="darwin"].skin-mat [data-testid="window-titlebar"] {
+    /* le nom à 16 px du bouton vert des feux tricolores */
+    padding-left: 88px;
+}
+
+/* Le nom : lettrage comics (« m » orange), à la place du logo, du texte et de l'accroche */
+body.skin-mat .mortex-logo,
+body.skin-mat .mortex-brand-tagline {
+    display: none;
+}
+
+body.skin-mat [data-testid="window-titlebar"] .mortex-brand {
+    order: -1;
+    margin-right: 8px;
+}
+
+body.skin-mat .mortex-wordmark {
+    display: block;
+    /* lettrage en Afacad Flux 800 (licence OFL) ; image à 2 pixels par pixel, une version par thème */
+    width: calc(107px * var(--mx-k));
+    height: calc(22px * var(--mx-k));
+    color: transparent;
+    font-size: 0;
+    background: url("data:image/png;base64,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")
+        no-repeat left center / 100% 100%;
+}
+
+html[data-theme="light"] body.skin-mat .mortex-wordmark {
+    background-image: url("data:image/png;base64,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");
+}
+
+body.skin-mat .mortex-wordmark b {
+    display: none;
+}
+
+/* ---- Barre latérale : un panneau posé à 12 px des bords ---- */
+body.skin-mat [data-testid="menu-panel"] {
+    width: 232px;
+    margin: 12px 0 12px 12px;
+    padding-right: 0;
+    border: 1px solid var(--mat-ring);
+    border-radius: 13px;
+    background-color: var(--color-surface-mid);
+}
+
+body.skin-mat [data-testid="menu-panel"] > div:first-child {
+    margin: 0;
+    padding: 10px 10px 0;
+}
+
+body.skin-mat [data-testid="menu-panel"] > div:first-child > div {
+    width: 100%;
+}
+
+body.skin-mat .mortex-menu-section > button {
+    height: 32px;
+    gap: 10px;
+    padding: 0 10px;
+    border-radius: 10px;
+    color: var(--color-neutral-moderate);
+}
+
+body.skin-mat .mortex-menu-section > button:hover {
+    background-color: var(--mat-hover);
+}
+
+/* Sélection : un fond neutre, jamais la couleur d'accent ni un contour */
+body.skin-mat .mortex-menu-active,
+body.skin-mat .mortex-menu-active:hover {
+    background-color: var(--mat-sel) !important;
+    color: var(--color-neutral-strong) !important;
+    font-weight: 600;
+}
+
+body.skin-mat .mortex-menu-active .mortex-menu-count {
+    color: var(--color-neutral-moderate);
+}
+
+/* Les pages du Mac et de Nexus ne sont plus en couleur : le panneau reste calme */
+body.skin-mat .mortex-menu-accent,
+body.skin-mat .mortex-menu-accent-nexus {
+    color: var(--color-neutral-moderate);
+}
+
+body.skin-mat .mortex-menu-accent:hover,
+body.skin-mat .mortex-menu-accent-nexus:hover {
+    color: var(--color-neutral-strong) !important;
+}
+
+body.skin-mat .mortex-menu-section + .mortex-menu-section {
+    margin-top: 0;
+}
+
+body.skin-mat .mortex-menu-section-title {
+    margin: 12px 10px 4px;
+    letter-spacing: 0;
+    text-transform: none;
+}
+
+/* ---- Carte de contenu ---- */
+/* plus précis que la règle « page plein cadre » de mortex.css, qui ôtait marges et coins ; pas
+   d'ombre : mortex.css impose `box-shadow: none !important` partout, le filet est donc une bordure */
+html body.skin-mat.modern-layout [data-testid="content-pane"].rounded-lg.bg-surface-low {
+    margin: 12px;
+    border: 1px solid var(--mat-ring);
+    border-radius: 12px;
+    background-color: var(--color-surface-low);
+}
+
+/* ---- Barre d'état : sur le fond de la fenêtre, sans filet ---- */
+body.skin-mat .mortex-statusbar {
+    height: 28px;
+    padding-inline: 20px;
+    border-top: 0;
+    font-size: calc(var(--mx-fs-2) * var(--mx-ts, 1));
+}
+
+/* ---- Jetons de plus : boutons, champs creux, action ---- */
+body.skin-mat {
+    --mat-control: #2c2c31;
+    --mat-control-h: #38383e;
+    --mat-sunken: #0c0c0e;
+    --mat-raised: #232327;
+    --mat-bg: #131316;
+    --mat-surface: #1c1c1f;
+    --mat-action-h: #e08c08;
+    --mat-dot-ok: #30d158;
+    --mat-dot-warn: #ff9f0a;
+    --mat-ok: #6cc07a;
+    --mat-warn: #e0a63a;
+    --mat-link: #5aa9e6;
+    --mat-muted: #a29c90;
+    --mat-action: #f59e0b;
+    --mat-onaction: #111111;
+}
+
+:root[data-theme="light"] body.skin-mat {
+    --mat-control: #e1d6bd;
+    --mat-control-h: #d8cbae;
+    --mat-sunken: #e6dcc4;
+    --mat-muted: #5c533d;
+}
+
+/* ---- En-tête : le jeu en capsule à côté du nom, ⌘K au centre, compte à droite ---- */
+body.skin-mat [data-testid="window-titlebar"] {
+    gap: 12px;
+}
+
+body.skin-mat [data-testid="window-titlebar"] > div:first-child {
+    gap: 12px;
+}
+
+body.skin-mat [data-tour="game"] {
+    height: 30px;
+    max-width: 340px;
+    padding: 0 4px 0 12px;
+    gap: 6px;
+    border-radius: 999px;
+    background-color: var(--mat-control);
+    color: var(--color-neutral-moderate);
+    -webkit-app-region: no-drag;
+}
+
+body.skin-mat [data-tour="game"]:hover {
+    background-color: var(--mat-control-h);
+}
+
+body.skin-mat [data-tour="game"] .mat-chip-icon {
+    display: inline-flex;
+    color: var(--mat-muted);
+}
+
+body.skin-mat [data-tour="game"] .mat-chip-icon svg,
+body.skin-mat [data-tour="game"] .mat-chip-icon span {
+    font-size: 18px;
+}
+
+/* le bouton du sélecteur perd son propre fond : la capsule est celle de l'ensemble */
+body.skin-mat [data-tour="game"] button {
+    background: transparent !important;
+    height: 28px;
+    padding-inline: 4px 6px;
+    font-weight: 500;
+}
+
+body.skin-mat [data-tour="game"] > span:not(.mat-chip-icon) {
+    color: var(--mat-muted);
+    font-size: calc(var(--mx-fs-2) * var(--mx-ts, 1));
+    font-weight: 400;
+    text-transform: uppercase;
+}
+
+body.skin-mat .mat-palette-field {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 280px;
+    height: 30px;
+    padding: 0 12px;
+    border-radius: 999px;
+    background-color: var(--mat-sunken);
+    color: var(--mat-muted);
+    font-size: calc(var(--mx-fs-3) * var(--mx-ts, 1));
+    white-space: nowrap;
+    cursor: text;
+}
+
+body.skin-mat .mat-palette-field:hover {
+    color: var(--color-neutral-moderate);
+}
+
+body.skin-mat .mat-palette-field kbd,
+body.skin-mat .mat-palette kbd {
+    margin-left: auto;
+    padding: 1px 6px;
+    border-radius: 5px;
+    background-color: var(--mat-control);
+    color: var(--color-neutral-moderate);
+    font:
+        500 11.5px -apple-system,
+        sans-serif;
+}
+
+/* à droite : Premium en point + mot, cloche, avatar rond ; la version n'a pas sa place ici */
+body.skin-mat [data-slot="titlebar-end"] {
+    flex: 1;
+    justify-content: flex-end;
+    gap: 12px;
+}
+
+body.skin-mat [data-slot="titlebar-end"] > div {
+    gap: 8px;
+}
+
+body.skin-mat [data-testid="version-indicator"] {
+    display: none;
+}
+
+body.skin-mat [data-testid="premium-indicator"] {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--mat-muted);
+    font-size: calc(var(--mx-fs-2) * var(--mx-ts, 1));
+    font-weight: 400;
+    letter-spacing: 0;
+    text-transform: none;
+}
+
+body.skin-mat [data-testid="premium-indicator"]::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background-color: #30d158;
+}
+
+:root[data-theme="light"] body.skin-mat [data-testid="premium-indicator"]::before {
+    background-color: #276038;
+}
+
+body.skin-mat [data-testid="profile-menu-trigger"] {
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    border-radius: 50%;
+    background-color: var(--mat-control);
+}
+
+body.skin-mat [data-testid="profile-menu-trigger"] img {
+    width: 28px;
+    height: 28px;
+}
+
+/* JOUER : la seule couleur vive de la fenêtre, en capsule */
+body.skin-mat .mortex-play-wrap .mortex-play {
+    height: 32px !important;
+    border-radius: 999px;
+    background-color: var(--mat-action) !important;
+    color: var(--mat-onaction);
+}
+
+body.skin-mat .mortex-play-wrap .mortex-play:hover {
+    background-color: #e08c08 !important;
+}
+
+body.skin-mat .mortex-play-wrap .mortex-play * {
+    color: var(--mat-onaction) !important;
+}
+
+/* ---- Palette ⌘K ---- */
+.mat-palette-scrim {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    background: rgba(0, 0, 0, 0.34);
+}
+
+:root[data-theme="light"] .mat-palette-scrim {
+    background: rgba(43, 38, 25, 0.24);
+}
+
+.mat-palette {
+    position: absolute;
+    top: 92px;
+    left: 50%;
+    width: 600px;
+    max-height: calc(100vh - 140px);
+    margin-left: -300px;
+    padding: 0 8px 6px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    border: 1px solid var(--mat-ring);
+    border-radius: 16px;
+    background-color: var(--color-surface-high);
+    color: var(--color-neutral-moderate);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22) !important;
+}
+
+.mat-palette-query {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    height: 48px;
+    margin: 0 -8px 6px;
+    padding: 0 20px;
+    border-bottom: 1px solid var(--mat-ring);
+    color: var(--color-neutral-subdued);
+}
+
+.mat-palette-query input {
+    flex: 1;
+    min-width: 0;
+    background: transparent;
+    border: 0;
+    outline: 0;
+    color: var(--color-neutral-strong);
+    font-size: calc(var(--mx-fs-4) * var(--mx-ts, 1));
+}
+
+.mat-palette-list {
+    min-height: 0;
+    overflow-y: auto;
+}
+
+.mat-palette-group {
+    padding: 8px 12px 4px;
+    color: var(--color-neutral-subdued);
+    font-size: calc(var(--mx-fs-1) * var(--mx-ts, 1));
+    font-weight: 600;
+}
+
+.mat-palette-item {
+    display: flex;
+    align-items: center;
+    height: 36px;
+    padding: 0 12px;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.mat-palette-item[aria-selected="true"] {
+    background-color: var(--mat-sel);
+    color: var(--color-neutral-strong);
+}
+
+.mat-palette-empty {
+    padding: 16px 12px;
+    color: var(--color-neutral-subdued);
+}
+
+.mat-palette-hint {
+    display: flex;
+    justify-content: flex-end;
+    gap: 16px;
+    margin: 8px -8px 0;
+    padding: 10px 20px 4px;
+    border-top: 1px solid var(--mat-ring);
+    color: var(--color-neutral-subdued);
+    font-size: calc(var(--mx-fs-1) * var(--mx-ts, 1));
+}
+
+.mat-palette-hint kbd {
+    margin: 0 6px 0 0;
+}
+
+/* ---- Jetons des pages : pastilles, lignes de tableau, interrupteur ---- */
+body.skin-mat {
+    --mat-p-ok-bg: #20402a;
+    --mat-p-ok: #98e8ac;
+    --mat-p-info-bg: #18314c;
+    --mat-p-info: #84c2ff;
+    --mat-p-warn-bg: #49361b;
+    --mat-p-warn: #ffcf84;
+    --mat-p-bad-bg: #492424;
+    --mat-p-bad: #ffa29c;
+    --mat-p-neu-bg: #2c2c31;
+    --mat-p-neu: #c9c3b6;
+    --mat-row-hover: #2c2c31;
+    --mat-row-sel: #35353a;
+    --mat-swoff: #404046;
+    --mat-knob: #f3ead8;
+    --mat-acc: #0369a1;
+    --mat-onacc: #f3ead8;
+    --mat-danger: #ff7b72;
+    --mat-float: #2c2c31;
+    --mat-line: #303035;
+    --mat-sunken: #0c0c0e;
+    --mat-line-strong: #404046;
+}
+
+:root[data-theme="light"] body.skin-mat {
+    --mat-p-ok-bg: #bbe7b9;
+    --mat-p-ok: #165e28;
+    --mat-p-info-bg: #b0d0eb;
+    --mat-p-info: #043b73;
+    --mat-p-warn-bg: #f9d8a2;
+    --mat-p-warn: #734804;
+    --mat-p-bad-bg: #f9bdb0;
+    --mat-p-bad: #731f1a;
+    --mat-p-neu-bg: #e1d6bd;
+    --mat-p-neu: #4a4230;
+    --mat-row-hover: #e6dbc0;
+    --mat-row-sel: #dbcdae;
+    --mat-swoff: #cdbf9f;
+    --mat-knob: #ffffff;
+    --mat-onacc: #ffffff;
+    --mat-danger: #9e2c1b;
+}
+
+/* ---- Pages : titre, sous-titre et boutons ---- */
+html body.skin-mat [data-testid="page-header"] {
+    padding-top: 20px;
+    padding-bottom: 12px;
+    border-bottom: 0 !important;
+    background-color: transparent;
+}
+
+html body.skin-mat .mat-page-pictogram {
+    display: none;
+}
+
+html body.skin-mat.modern-layout [data-testid="page-header"] h2.text-body-xl.font-medium {
+    font-size: calc(var(--mx-fs-7) * var(--mx-ts, 1));
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: 0.01em;
+}
+
+/* le sous-titre reste affiché, même quand l'en-tête est replié */
+html body.skin-mat [data-slot="page-subtitle"] {
+    grid-template-rows: 1fr !important;
+    margin-top: 3px;
+    opacity: 1 !important;
+}
+
+html body.skin-mat [data-slot="page-subtitle"] > * {
+    color: var(--mat-muted);
+    font-size: calc(var(--mx-fs-3) * var(--mx-ts, 1));
+}
+
+/* les deux actions principales de la liste des mods prennent leur libellé (même texte que l'infobulle) */
+html body.skin-mat .nxm-toolbar [data-testid="install-from-archive"],
+html body.skin-mat .nxm-toolbar [data-testid="check-mod-updates-button"] {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    width: auto !important;
+    min-width: 0;
+    height: 30px;
+    padding: 0 14px;
+    border-radius: 999px;
+    background-color: var(--mat-control);
+    color: var(--color-neutral-moderate);
+    font-size: calc(var(--mx-fs-3) * var(--mx-ts, 1));
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+html body.skin-mat .nxm-toolbar [data-testid="install-from-archive"]::after,
+html body.skin-mat .nxm-toolbar [data-testid="check-mod-updates-button"]::after {
+    content: attr(aria-label);
+}
+
+html body.skin-mat .nxm-toolbar [data-testid="check-mod-updates-button"] {
+    order: -2;
+}
+
+html body.skin-mat .nxm-toolbar [data-testid="install-from-archive"] {
+    order: -1;
+    background-color: var(--mat-acc);
+    color: var(--mat-onacc);
+}
+
+html body.skin-mat .nxm-toolbar [data-testid="check-mod-updates-button"]:hover {
+    background-color: var(--mat-control-h);
+}
+
+html body.skin-mat .nxm-toolbar [data-testid="install-from-archive"]:hover {
+    filter: brightness(1.07);
+}
+
+/* ---- Filtres : un contrôle segmenté en capsule ---- */
+html body.skin-mat .mortex-segmented,
+html body.skin-mat.modern-layout .nxm-view-picker {
+    gap: 2px;
+    padding: 2px;
+    border-radius: 999px;
+    background-color: var(--mat-sunken);
+}
+
+html body.skin-mat .mortex-segmented button,
+html body.skin-mat.modern-layout .nxm-view-button {
+    height: 28px;
+    padding: 0 12px;
+    border-radius: 999px;
+    color: var(--mat-muted);
+    font-size: calc(var(--mx-fs-3) * var(--mx-ts, 1));
+    font-weight: 500;
+}
+
+html body.skin-mat .mortex-segmented button:hover,
+html body.skin-mat.modern-layout .nxm-view-button:hover {
+    color: var(--color-neutral-strong);
+}
+
+html body.skin-mat .mortex-segmented button[aria-pressed="true"],
+html body.skin-mat.modern-layout .nxm-view-button[aria-pressed="true"],
+html body.skin-mat.modern-layout .nxm-view-button:has(> [aria-pressed="true"]) {
+    background-color: var(--mat-control-h);
+    color: var(--color-neutral-strong);
+}
+
+/* ---- Tableau : lignes de 40 px aux coins arrondis, fond neutre au survol et à la sélection ---- */
+html body.skin-mat .nxm-table .nxm-table-header {
+    border-bottom: 1px solid var(--mat-ring);
+    color: var(--mat-muted);
+    font-size: calc(var(--mx-fs-1) * var(--mx-ts, 1));
+    font-weight: 600;
+}
+
+html body.skin-mat .nxm-table .nxm-table-row {
+    border-radius: 10px;
+}
+
+/* une ligne sur deux à peine teintée ; data-index impair = se termine par 1, 3, 5, 7 ou 9 */
+html
+    body.skin-mat
+    .nxm-table
+    .nxm-table-row:is(
+        [data-index$="1"],
+        [data-index$="3"],
+        [data-index$="5"],
+        [data-index$="7"],
+        [data-index$="9"]
+    ) {
+    --nxm-table-row-tint: color-mix(
+        in srgb,
+        var(--color-neutral-strong, currentColor) 3.5%,
+        transparent
+    );
+}
+
+html body.skin-mat .nxm-table .nxm-table-row:hover {
+    --nxm-table-row-tint: var(--mat-row-hover);
+}
+
+html body.skin-mat .nxm-table .nxm-table-row[aria-selected="true"],
+html body.skin-mat .nxm-table .nxm-table-row[aria-selected="true"]:hover {
+    --nxm-table-row-tint: var(--mat-row-sel);
+    color: var(--color-neutral-strong);
+}
+
+/* Pastilles d'état : capsule, aplat doux + mot (jamais la couleur seule) */
+html body.skin-mat .mortex-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    height: 20px;
+    padding: 0 8px;
+    border-radius: 999px;
+    font-size: calc(var(--mx-fs-1) * var(--mx-ts, 1));
+    font-weight: 600;
+    line-height: 1;
+}
+
+html body.skin-mat .mortex-pill-ok {
+    background-color: var(--mat-p-ok-bg);
+    color: var(--mat-p-ok);
+}
+
+html body.skin-mat .mortex-pill-update,
+html body.skin-mat .mortex-pill-busy {
+    background-color: var(--mat-p-info-bg);
+    color: var(--mat-p-info);
+}
+
+html body.skin-mat .mortex-pill-absent {
+    background-color: var(--mat-p-neu-bg);
+    color: var(--mat-p-neu);
+}
+
+/* Interrupteur : piste 34 × 20, pastille 16, bleu quand il est activé */
+html body.skin-mat .nxm-switch {
+    width: 34px;
+    height: 20px;
+    background-color: var(--mat-swoff);
+}
+
+html body.skin-mat .nxm-switch[data-checked],
+html body.skin-mat .nxm-switch[data-indeterminate] {
+    background-color: var(--mat-acc);
+}
+
+html body.skin-mat .nxm-switch .nxm-switch-thumb {
+    left: 2px;
+    width: 16px;
+    height: 16px;
+    background-color: var(--mat-knob);
+}
+
+html body.skin-mat .nxm-switch[data-checked] .nxm-switch-thumb,
+html body.skin-mat .nxm-switch[data-indeterminate] .nxm-switch-thumb {
+    width: 16px;
+    height: 16px;
+    background-color: var(--mat-knob);
+    transform: translate(14px, -50%);
+}
+
+/* Dépôt de fichiers : une barre fine en pointillés sous le tableau */
+html body.skin-mat #page-Mods .mod-drop-container {
+    padding: 0 24px 16px;
+}
+
+html body.skin-mat #page-Mods .mod-drop-panel {
+    margin: 0;
+    border: 0;
+    background-color: transparent;
+}
+
+html body.skin-mat #page-Mods .mod-drop-panel .panel-body {
+    padding: 0;
+}
+
+html body.skin-mat.modern-layout #page-Mods .dropzone.stand-alone {
+    min-height: 0;
+    height: 44px;
+    padding: 0;
+    border: 1.5px dashed var(--color-stroke-moderate);
+    border-radius: 10px;
+    color: var(--mat-muted);
+}
+
+html body.skin-mat #page-Mods .dropzone-content {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    height: 100%;
+    font-size: calc(var(--mx-fs-3) * var(--mx-ts, 1));
+}
+
+html body.skin-mat #page-Mods .dropzone-content svg {
+    position: static;
+    width: 16px;
+    height: 16px;
+    margin: 0;
+}
+/* JOUER : la flèche plus grande, serrée contre le mot, l'ensemble centré dans le bouton */
+html body.skin-mat .mortex-play-wrap .mortex-play {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0 !important;
+    padding: 0 17px 0 10px !important;
+    min-width: 0 !important;
+}
+
+html body.skin-mat .mortex-play-wrap .mortex-play .nxm-icon {
+    width: 22px;
+    height: 22px;
+    /* mortex.css impose 12 px à tous les <span> du bouton, flèche comprise : sans ceci elle reste minuscule */
+    font-size: 22px !important;
+    margin-right: -1px !important;
+}
+
+/* ---- Fond de la fenêtre : celui de la maquette, sombre ou sable, pas le gris fixe d'origine ---- */
+html body.skin-mat.modern-layout .window-frame {
+    background-color: var(--color-surface-base);
+}
+
+html body.skin-mat #page-Mods .mod-drop-panel .panel-body {
+    background-color: transparent;
+}
+
+.mat-palette kbd {
+    background-color: var(--mat-control-h);
+}
+
+/* ---- Panneau de détail à droite : la fiche du mod, posée comme une carte ---- */
+/* la fiche occupe l'emplacement du panneau Propriétés : sous la barre d'outils, sur toute la hauteur restante */
+html body.skin-mat [data-testid="mod-properties-slot"]:has(.mat-inspector)::before {
+    display: none;
+}
+
+html body.skin-mat .mat-inspector {
+    position: static;
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    gap: 14px;
+    width: auto;
+    max-height: calc(100% - 12px);
+    overflow-y: auto;
+    margin: 0 12px 12px 12px;
+    padding: 18px 18px 16px;
+    border: 1px solid var(--mat-ring);
+    border-radius: 13px;
+    background-color: var(--color-surface-mid);
+    color: var(--color-neutral-moderate);
+    font-size: calc(var(--mx-fs-3) * var(--mx-ts, 1));
+}
+
+html body.skin-mat .mat-inspector .mortex-inspector-head {
+    align-items: center;
+    gap: 12px;
+}
+
+html body.skin-mat .mat-inspector-tile {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    overflow: hidden;
+    border-radius: 12px;
+    background-color: var(--mat-control);
+    color: var(--mat-muted);
+    font-size: calc(var(--mx-fs-5) * var(--mx-ts, 1));
+    font-weight: 700;
+}
+
+html body.skin-mat .mat-inspector-tile-picture {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+html body.skin-mat .mat-inspector-title {
+    flex: 1;
+    min-width: 0;
+}
+
+html body.skin-mat .mat-inspector h4 {
+    color: var(--color-neutral-strong);
+    font-size: calc(var(--mx-fs-4) * var(--mx-ts, 1));
+    font-weight: 700;
+    line-height: 1.25;
+}
+
+html body.skin-mat .mat-inspector small {
+    margin-top: 2px;
+    color: var(--mat-muted);
+    font-size: calc(var(--mx-fs-2) * var(--mx-ts, 1));
+}
+
+html body.skin-mat .mat-inspector-state {
+    display: flex;
+}
+
+/* un mot d'explication sur l'état, sur fond creusé */
+html body.skin-mat .mat-inspector p {
+    margin: 0;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background-color: var(--mat-sunken);
+    color: var(--color-neutral-moderate);
+    font-size: calc(var(--mx-fs-2) * var(--mx-ts, 1));
+    line-height: 1.4;
+}
+
+html body.skin-mat .mat-inspector p:not(.mat-inspector-note) {
+    padding: 0;
+    background: transparent;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    color: var(--mat-muted);
+}
+
+/* les champs : une ligne par information, le libellé à gauche et la valeur à droite */
+html body.skin-mat .mat-inspector .mortex-inspector-fields {
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 0 12px;
+    margin: 0;
+}
+
+html body.skin-mat .mat-inspector .mortex-inspector-fields dt,
+html body.skin-mat .mat-inspector .mortex-inspector-fields dd {
+    padding: 7px 0;
+    border-bottom: 1px solid var(--mat-ring);
+}
+
+html body.skin-mat .mat-inspector .mortex-inspector-fields dt {
+    color: var(--mat-muted);
+}
+
+html body.skin-mat .mat-inspector .mortex-inspector-fields dd {
+    color: var(--color-neutral-strong);
+    font-weight: 500;
+    text-align: right;
+}
+
+html body.skin-mat .mat-inspector .mortex-inspector-fields dt:nth-last-of-type(1),
+html body.skin-mat .mat-inspector .mortex-inspector-fields dd:nth-last-of-type(1) {
+    border-bottom: 0;
+}
+
+/* les actions : pleine largeur, la principale d'abord, la désinstallation sans fond */
+html body.skin-mat .mat-inspector .mortex-inspector-actions {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    gap: 8px;
+    margin-top: auto;
+}
+
+html body.skin-mat .mat-inspector .mortex-inspector-actions > * {
+    width: 100%;
+    justify-content: center;
+    border-radius: 999px;
+}
+
+/* Dépôt de fichiers : un peu plus haut */
+html body.skin-mat.modern-layout #page-Mods .dropzone.stand-alone {
+    height: 64px;
+}
+
+/* Avec la fiche (ou le panneau Propriétés) ouverte, la colonne de date se réduit à rien et les autres se resserrent : le tableau tient à côté */
+html body.skin-mat .nxm-table[data-aside] {
+    grid-template-columns:
+        var(--nxm-table-gutter-start) 72px minmax(180px, 1fr) 200px 120px 150px 0 78px
+        calc(var(--nxm-table-gutter) + var(--nxm-table-aside-width)) !important;
+}
+
+html body.skin-mat .nxm-table[data-aside] .nxm-table-header > .nxm-table-cell:nth-child(6),
+html body.skin-mat .nxm-table[data-aside] .nxm-table-row > .nxm-table-cell:nth-child(6) {
+    visibility: hidden;
+    overflow: hidden;
+    width: 0;
+}
+
+/* les actions de la fiche restent visibles, collées en bas, même quand la fiche défile */
+html body.skin-mat .mat-inspector .mortex-inspector-actions {
+    position: sticky;
+    bottom: -16px;
+    z-index: 1;
+    margin-bottom: -16px;
+    padding: 8px 0 16px;
+    background-color: var(--color-surface-mid);
+}
+
+html body.skin-mat .mat-inspector .mat-inspector-danger,
+html body.skin-mat .mat-selbar .mat-inspector-danger {
+    background: transparent;
+    color: var(--mat-danger);
+}
+
+html body.skin-mat .mat-inspector .mat-inspector-danger:hover,
+html body.skin-mat .mat-selbar .mat-inspector-danger:hover {
+    background-color: var(--mat-row-hover);
+}
+
+/* l'action principale de la fiche : le bleu de l'interface, jamais l'orange (réservé à JOUER) */
+html body.skin-mat .mat-inspector .mat-inspector-primary,
+html body.skin-mat .mat-inspector .mat-inspector-primary:hover {
+    background-color: var(--mat-acc) !important;
+    color: var(--mat-onacc) !important;
+}
+
+html body.skin-mat .mat-inspector .mat-inspector-primary * {
+    color: var(--mat-onacc) !important;
+}
+
+/* titres de section de la fiche : discrets, lisibles sur les deux fonds */
+html body.skin-mat .mat-inspector h6 {
+    margin: 0 0 4px;
+    color: var(--mat-muted) !important;
+    font-size: calc(var(--mx-fs-1) * var(--mx-ts, 1));
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    text-transform: none;
+}
+
+/* ---- Barre de sélection multiple : une capsule flottante au pied du tableau ---- */
+body.skin-mat .mat-selbar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    height: 48px;
+    margin: 10px 24px 16px;
+    padding: 0 8px 0 20px;
+    border-radius: 999px;
+    background: var(--mat-float);
+    box-shadow:
+        0 0 0 1px var(--mat-line),
+        0 12px 32px rgba(0, 0, 0, 0.22) !important;
+}
+
+body.skin-mat .mat-selbar b {
+    color: var(--color-neutral-strong);
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+body.skin-mat .mat-selbar small {
+    color: var(--color-neutral-moderate);
+    white-space: nowrap;
+}
+
+body.skin-mat .mat-selbar-space {
+    flex: 1;
+}
+
+body.skin-mat .mat-selbar button {
+    height: 32px;
+    padding: 0 16px;
+    border-radius: 999px;
+    white-space: nowrap;
+}
+
+body.skin-mat .mat-selbar .mat-selbar-close {
+    width: 32px;
+    padding: 0;
+}
+
+body.skin-mat .mat-selbar .mat-selbar-primary {
+    background: var(--mat-acc) !important;
+    color: var(--mat-onacc) !important;
+}
+
+/* la capsule (48 px) et ses marges tiennent dans le pied du tableau, qui sinon la coupe */
+html body.skin-mat .nxm-table:has(.mat-selbar) {
+    --nxm-table-footer-height: 74px;
+}
+
+/* le fond de la carte autour de la capsule : les lignes défilent dessous sans dépasser */
+html body.skin-mat .nxm-table-footer-cell:has(.mat-selbar) {
+    background: var(--color-surface-low);
+}
+
+/* pendant une sélection, la capsule remplace la zone de dépôt, comme dans la maquette */
+html body.skin-mat #page-Mods:has(.mat-selbar) .mod-drop-panel {
+    display: none;
+}
+
+/* ---- Feuille « Ajouter un mod » ---- */
+.mat-sheet-layer {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+}
+
+.mat-sheet-scrim {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.34);
+}
+
+.mat-sheet {
+    position: absolute;
+    top: 96px;
+    left: 50%;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    width: min(720px, calc(100vw - 48px));
+    transform: translateX(-50%);
+    padding: 24px 24px 20px;
+    border-radius: 26px;
+    background: var(--mat-float);
+    box-shadow:
+        0 0 0 1px var(--mat-line),
+        0 12px 32px rgba(0, 0, 0, 0.22);
+    color: var(--color-neutral-moderate);
+    -webkit-app-region: no-drag;
+}
+
+.mat-sheet h3 {
+    margin: 0;
+    font-size: calc(var(--mx-fs-6) * var(--mx-ts, 1));
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--color-neutral-strong);
+}
+
+.mat-sheet-help {
+    margin: -8px 0 0;
+    font-size: calc(var(--mx-fs-2) * var(--mx-ts, 1));
+}
+
+.mat-segmented {
+    display: inline-flex;
+    align-self: flex-start;
+    gap: 2px;
+    padding: 2px;
+    border-radius: 999px;
+    background: var(--mat-sunken);
+}
+
+.mat-segmented button {
+    height: 28px;
+    padding: 0 14px;
+    border-radius: 999px;
+    color: var(--color-neutral-moderate);
+    font-weight: 500;
+}
+
+.mat-segmented button:hover {
+    color: var(--color-neutral-strong);
+}
+
+.mat-segmented button.on {
+    background: var(--mat-control);
+    color: var(--color-neutral-strong);
+}
+
+.mat-dropzone {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 214px;
+    border: 1.5px dashed var(--mat-line-strong);
+    border-radius: 16px;
+    background: var(--mat-sunken);
+    text-align: center;
+}
+
+.mat-dropzone.over {
+    border-color: var(--mat-acc);
+}
+
+.mat-dropzone-tile {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 13px;
+    background: var(--mat-control);
+    color: var(--color-neutral-strong);
+}
+
+.mat-dropzone b {
+    font-size: calc(var(--mx-fs-4) * var(--mx-ts, 1));
+    color: var(--color-neutral-strong);
+}
+
+.mat-dropzone-error {
+    color: var(--mat-danger);
+}
+
+.mat-dropzone button,
+.mat-sheet-foot button,
+.mat-sheet-nexus button {
+    height: 32px;
+    padding: 0 18px;
+    border-radius: 999px;
+}
+
+.mat-sheet-link {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.mat-sheet-link input {
+    height: 36px;
+    padding: 0 14px;
+    border: 1px solid var(--mat-line-strong);
+    border-radius: 10px;
+    background: var(--mat-sunken);
+    color: var(--color-neutral-strong);
+    outline: none;
+}
+
+.mat-sheet-link input:focus {
+    border-color: var(--mat-acc);
+}
+
+.mat-sheet-nexus {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 18px;
+    border-radius: 16px;
+    background: var(--mat-sunken);
+}
+
+.mat-sheet-nexus p {
+    margin: 0;
+}
+
+.mat-sheet-foot {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+.mat-sheet .mat-sheet-primary,
+.mat-sheet .mat-sheet-primary:hover {
+    background: var(--mat-acc) !important;
+    color: var(--mat-onacc) !important;
+}
+
+.mat-sheet .mat-sheet-primary:disabled {
+    opacity: 0.45;
+}
+
+/* Les tableaux historiques reçoivent des règles !important de la couche « base » : les nôtres
+   doivent vivre dans la même couche pour l'emporter (à importance égale, la spécificité tranche). */
+@layer base {
+    /* ---- Page Plugins (tableau historique) : la même grammaire que la page Mods ---- */
+    html body.skin-mat #page-gamebryo-plugins .mainpage-header {
+        padding: 4px 0 12px;
+        border: 0;
+    }
+
+    html body.skin-mat #page-gamebryo-plugins .menubar.btn-group {
+        display: flex !important;
+        gap: 6px !important;
+    }
+
+    html body.skin-mat #page-gamebryo-plugins .menubar > .btn,
+    html body.skin-mat #page-gamebryo-plugins .menubar > .btn-group > .btn {
+        height: 32px !important;
+        min-width: 32px !important;
+        padding: 0 10px !important;
+        border: 0 !important;
+        border-radius: 999px !important;
+        background: var(--mat-control) !important;
+        color: var(--color-neutral-strong) !important;
+    }
+
+    html body.skin-mat #page-gamebryo-plugins .menubar > .btn:hover,
+    html body.skin-mat #page-gamebryo-plugins .menubar > .btn-group > .btn:hover {
+        background: var(--mat-control-h) !important;
+    }
+
+    /* trier avec LOOT : l'action principale de la page, en bleu */
+    html body.skin-mat #page-gamebryo-plugins .menubar > #btn-sort {
+        background: var(--mat-acc) !important;
+        color: var(--mat-onacc) !important;
+    }
+
+    html body.skin-mat #page-gamebryo-plugins .menubar > #btn-sort svg {
+        fill: currentcolor !important;
+    }
+
+    /* filtres : des capsules creusées */
+    html body.skin-mat #table-gamebryo-plugins thead .Select-control,
+    html body.skin-mat #table-gamebryo-plugins thead input.form-control,
+    html body.skin-mat #table-gamebryo-plugins thead input[type="text"] {
+        height: 28px !important;
+        border: 1px solid var(--mat-line) !important;
+        border-radius: 999px !important;
+        background: var(--mat-sunken) !important;
+        box-shadow: none !important;
+    }
+
+    html body.skin-mat #table-gamebryo-plugins thead .Select-placeholder,
+    html body.skin-mat #table-gamebryo-plugins thead .Select-value {
+        line-height: 26px;
+        padding-left: 12px;
+    }
+
+    html body.skin-mat #table-gamebryo-plugins thead th {
+        background: transparent;
+        color: var(--color-neutral-moderate);
+        font-size: calc(var(--mx-fs-1) * var(--mx-ts, 1));
+        font-weight: 500;
+        border-bottom: 1px solid var(--mat-line);
+    }
+
+    /* lignes : 40 px, pas de zébrure, survol et sélection par le fond */
+    html body.skin-mat #table-gamebryo-plugins tbody > tr > td {
+        height: 40px;
+        padding-block: 0;
+        border: 0;
+        color: var(--color-neutral-moderate);
+    }
+
+    html body.skin-mat #table-gamebryo-plugins tbody > tr > td.cell-name {
+        color: var(--color-neutral-strong);
+    }
+
+    html body.skin-mat #table-gamebryo-plugins tbody > tr:hover {
+        background-color: var(--mat-row-hover);
+    }
+
+    html body.skin-mat #table-gamebryo-plugins tbody > tr.table-selected,
+    html body.skin-mat #table-gamebryo-plugins tbody > tr.selected,
+    html body.skin-mat #table-gamebryo-plugins tbody > tr.active {
+        background-color: var(--mat-row-sel);
+    }
+
+    /* groupe LOOT : du texte ordinaire, sans italique */
+    html body.skin-mat #table-gamebryo-plugins td.cell-group,
+    html body.skin-mat #table-gamebryo-plugins td.cell-group * {
+        font-style: normal;
+        color: var(--color-neutral-moderate);
+    }
+
+    /* index et position : chiffres alignés */
+    html body.skin-mat #table-gamebryo-plugins td.cell-loadOrder,
+    html body.skin-mat #table-gamebryo-plugins td.cell-modIndex {
+        font-variant-numeric: tabular-nums;
+    }
+
+    /* indicateurs : des icônes atténuées, pas des pictogrammes blancs */
+    html body.skin-mat #table-gamebryo-plugins td.cell-flags svg,
+    html body.skin-mat #table-gamebryo-plugins td.cell-dependencies svg {
+        fill: var(--color-neutral-moderate);
+        opacity: 0.8;
+    }
+}
+
+/* ---- Échelle harmonisée (20/12) : les pages Vortex affichées dans la coque suivent les mêmes
+   tailles que les pages mORTEX (12 px au plus petit, 14 px pour le texte courant) et le réglage
+   « Taille du texte ». Seules les tailles de texte et d'icônes changent : les espacements et
+   les hauteurs de lignes du moteur restent les siens. */
+body.skin-mat {
+    --text-2xs: calc(var(--mx-fs-1) * var(--mx-ts, 1));
+    --text-xs: calc(var(--mx-fs-2) * var(--mx-ts, 1));
+    --text-sm: calc(var(--mx-fs-3) * var(--mx-ts, 1));
+    --text-base: calc(var(--mx-fs-4) * var(--mx-ts, 1));
+    --text-lg: calc(var(--mx-fs-5) * var(--mx-ts, 1));
+    --text-xl: calc(var(--mx-fs-6) * var(--mx-ts, 1));
+    --text-2xl: calc(var(--mx-fs-7) * var(--mx-ts, 1));
+    --text-3xl: calc(var(--mx-fs-8) * var(--mx-ts, 1));
+    --text-4xl: calc(36px * var(--mx-ts, 1));
+    --text-5xl: calc(48px * var(--mx-ts, 1));
+    --text-6xl: calc(60px * var(--mx-ts, 1));
+    /* les tailles sémantiques sont calculées là où elles sont déclarées : on les redéclare ici
+       pour qu'elles prennent les tailles ci-dessus */
+    --text-body-xs: var(--text-2xs);
+    --text-body-sm: var(--text-xs);
+    --text-body-md: var(--text-sm);
+    --text-body-lg: var(--text-base);
+    --text-body-xl: var(--text-lg);
+    --text-body-2xl: var(--text-2xl);
+    --text-title-xs: var(--text-2xs);
+    --text-title-sm: var(--text-xs);
+    --text-title-md: var(--text-sm);
+    --text-heading-xs: var(--text-lg);
+    --text-heading-sm: var(--text-2xl);
+    --text-heading-md: var(--text-3xl);
+    --text-heading-lg: var(--text-4xl);
+    --text-heading-xl: var(--text-5xl);
+    --text-heading-2xl: var(--text-6xl);
+}
+/* les lignes des tableaux du moteur au texte courant, comme les listes mORTEX */
+html body.skin-mat .nxm-table .nxm-table-row,
+html body.skin-mat .nxm-table .nxm-table-group-row {
+    font-size: calc(var(--mx-fs-3) * var(--mx-ts, 1));
+}
+/* icônes du moteur : les trois tailles de la nouvelle interface (boîte et glyphe) */
+body.skin-mat .nxm-icon.size-3 {
+    width: var(--mx-ic-s);
+    height: var(--mx-ic-s);
+    font-size: var(--mx-ic-s);
+}
+body.skin-mat .nxm-icon.size-4 {
+    width: var(--mx-ic-m);
+    height: var(--mx-ic-m);
+    font-size: var(--mx-ic-m);
+}
+body.skin-mat .nxm-icon.size-5 {
+    width: var(--mx-ic-l);
+    height: var(--mx-ic-l);
+    font-size: var(--mx-ic-l);
+}
+body.skin-mat .nxm-icon.size-6 {
+    width: calc(26px * var(--mx-k));
+    height: calc(26px * var(--mx-k));
+    font-size: calc(26px * var(--mx-k));
+}
+/* icônes des boutons du moteur (barres d'outils, en-têtes de page) : taille moyenne de l'échelle */
+html body.skin-mat .nxm-button .nxm-button-icon {
+    width: var(--mx-ic-m);
+    height: var(--mx-ic-m);
+    font-size: var(--mx-ic-m);
+}
+html body.skin-mat .nxm-button.nxm-button-icon-only {
+    width: calc(32px * var(--mx-k));
+    height: calc(32px * var(--mx-k));
+}
+
+/* ---- Panneau de la cloche (nouvelle interface) : cartes au fond pastel de leur type, comme les
+   pastilles (orangé pour une alerte, bleu pour une info, vert pour un succès, rouge pour une
+   erreur), avec un trait plus franc à gauche ; lisibles en sombre comme en sable, et d'une
+   largeur qui suit la taille du texte. */
+html body.skin-mat .nxm-popover-panel:has(.mortex-notification) {
+    width: calc(380px * var(--mx-k)) !important;
+    max-width: calc(100vw - 32px);
+    padding: 6px !important;
+    border-radius: 13px !important;
+    background: var(--mat-float) !important;
+    box-shadow:
+        0 0 0 1px var(--mat-line),
+        0 18px 40px rgba(0, 0, 0, 0.35) !important;
+}
+html body.skin-mat .mortex-notification {
+    --mortex-notif-bg: var(--mat-p-warn);
+    --mortex-notif-tint: var(--mat-p-warn-bg);
+    --mortex-notif-btn: rgba(255, 255, 255, 0.1);
+    --mortex-notif-btn-h: rgba(255, 255, 255, 0.18);
+    margin: 0 0 4px;
+    padding: 10px 12px !important;
+    border-radius: 10px;
+    background-color: var(--mortex-notif-tint);
+    border-left: 3px solid var(--mortex-notif-bg) !important;
+    color: var(--color-neutral-moderate);
+}
+:root[data-theme="light"] body.skin-mat .mortex-notification {
+    --mortex-notif-btn: rgba(0, 0, 0, 0.07);
+    --mortex-notif-btn-h: rgba(0, 0, 0, 0.13);
+}
+html body.skin-mat .mortex-notification:last-child {
+    margin-bottom: 0;
+}
+html body.skin-mat .mortex-notification:is([data-type="info"], [data-type="activity"]) {
+    --mortex-notif-bg: var(--mat-p-info);
+    --mortex-notif-tint: var(--mat-p-info-bg);
+}
+html body.skin-mat .mortex-notification[data-type="success"] {
+    --mortex-notif-bg: var(--mat-p-ok);
+    --mortex-notif-tint: var(--mat-p-ok-bg);
+}
+html body.skin-mat .mortex-notification[data-type="error"] {
+    --mortex-notif-bg: var(--mat-p-bad);
+    --mortex-notif-tint: var(--mat-p-bad-bg);
+}
+html body.skin-mat .mortex-notification > :first-child {
+    padding: 6px;
+    border-radius: 8px;
+    background-color: var(--mortex-notif-btn);
+    color: var(--mortex-notif-bg) !important;
+}
+html body.skin-mat .mortex-notification :is(p, div, span, strong, b, em, i, code, mark, small) {
+    color: var(--color-neutral-moderate) !important;
+}
+html body.skin-mat .mortex-notification p.font-semibold {
+    color: var(--color-neutral-strong) !important;
+    font-weight: 600;
+}
+html body.skin-mat .mortex-notification a {
+    color: var(--color-neutral-strong) !important;
+}
+html body.skin-mat .mortex-notification .nxm-button:not(.nxm-button-icon-only) {
+    min-height: calc(30px * var(--mx-k));
+    border-radius: 999px !important;
+    background-color: var(--mortex-notif-btn) !important;
+    color: var(--color-neutral-strong) !important;
+    font-weight: 500;
+}
+html body.skin-mat .mortex-notification .nxm-button:not(.nxm-button-icon-only):hover {
+    background-color: var(--mortex-notif-btn-h) !important;
+}
+html body.skin-mat .mortex-notification .nxm-button:not(.nxm-button-icon-only) * {
+    color: var(--color-neutral-strong) !important;
+}
+html body.skin-mat .mortex-notification .nxm-button-icon-only,
+html body.skin-mat .mortex-notification .nxm-button-icon-only * {
+    color: var(--color-neutral-subdued) !important;
+}
+html body.skin-mat .mortex-notification [class*="bg-surface-high"] {
+    background-color: var(--mortex-notif-btn);
+}
+html body.skin-mat .mortex-notification [class*="bg-info-strong"] {
+    background-color: var(--mortex-notif-bg);
+}
+
+/* ---- Couleur d'accent sur les pages Vortex : boutons primaires, liens, ligne choisie ---- */
+:root[data-accent]:not([data-theme="light"]) body.skin-mat {
+    --mat-acc: var(--mxa-fill);
+    --mat-onacc: var(--mxa-on, #f3ead8);
+    --mat-link: var(--mxa-txd);
+    --color-primary-subdued: var(--mxa-acc);
+    --color-primary-moderate: color-mix(in srgb, var(--mxa-txd) 70%, var(--mxa-acc));
+    --color-primary-strong: var(--mxa-txd);
+}
+:root[data-accent][data-theme="light"] body.skin-mat {
+    --mat-acc: var(--mxa-fill);
+    --mat-onacc: var(--mxa-on, #ffffff);
+    --mat-link: var(--mxa-txs);
+    --color-primary-subdued: var(--mxa-fill);
+    --color-primary-moderate: var(--mxa-fill);
+    --color-primary-strong: var(--mxa-txs);
+}
+:root[data-accent] body.skin-mat {
+    --color-primary-50: color-mix(in srgb, var(--mxa-fill) 8%, white);
+    --color-primary-100: color-mix(in srgb, var(--mxa-fill) 16%, white);
+    --color-primary-200: color-mix(in srgb, var(--mxa-fill) 32%, white);
+    --color-primary-300: color-mix(in srgb, var(--mxa-acc) 70%, white);
+    --color-primary-400: color-mix(in srgb, var(--mxa-acc) 88%, white);
+    --color-primary-500: var(--mxa-acc);
+    --color-primary-600: color-mix(in srgb, var(--mxa-fill) 60%, var(--mxa-acc));
+    --color-primary-700: var(--mxa-fill);
+    --color-primary-800: color-mix(in srgb, var(--mxa-fill) 80%, black);
+    --color-primary-900: color-mix(in srgb, var(--mxa-fill) 62%, black);
+    --color-primary-950: color-mix(in srgb, var(--mxa-fill) 42%, black);
+    --color-primary-weak: var(--mxa-fill);
+}
+:root:not([data-theme="light"]) body.skin-mat {
+    --mat-row-sel: color-mix(in srgb, var(--mat-acc) 17%, #35353a);
+}
+:root[data-theme="light"] body.skin-mat {
+    --mat-row-sel: color-mix(in srgb, var(--mat-acc) 11%, #dbcdae);
+}
+
+/* ---- Marges intérieures : jamais de texte collé au bord d'un bouton ou d'une cellule ---- */
+html body.skin-mat .nxm-button:not(.nxm-button-icon-only) {
+    padding-inline: 12px;
+    padding-block: 4px;
+}
+html body.skin-mat .mx-content table > thead > tr > th {
+    padding: 8px 12px;
+}
+html body.skin-mat .btn-embed {
+    padding: 6px 12px;
+}
+
+/* ---- Encadrés d'alerte : aplat pastel de leur sens, texte à 12 × 16 px du bord ---- */
+html body.skin-mat .alert {
+    padding: 12px 16px !important;
+    border: 0 !important;
+    border-radius: 10px;
+    line-height: 1.45;
+}
+html body.skin-mat .alert-warning {
+    background: var(--mat-p-warn-bg) !important;
+    color: var(--mat-p-warn) !important;
+}
+html body.skin-mat .alert-danger {
+    background: var(--mat-p-bad-bg) !important;
+    color: var(--mat-p-bad) !important;
+}
+html body.skin-mat .alert-info {
+    background: var(--mat-p-info-bg) !important;
+    color: var(--mat-p-info) !important;
+}
+html body.skin-mat .alert-success {
+    background: var(--mat-p-ok-bg) !important;
+    color: var(--mat-p-ok) !important;
+}
+html body.skin-mat .alert a {
+    color: inherit;
+    text-decoration: underline;
+}
+
+/* ---- Accent orange du logo : le fond est clair, le texte des boutons principaux reste foncé ---- */
+:root[data-accent="logo"]
+    body.skin-mat
+    .nxm-button-primary.nxm-button-strong:not(.nxm-button-disabled) {
+    color: #111111;
+}
+:root[data-accent="logo"]
+    body.skin-mat
+    .nxm-button-primary.nxm-button-strong:is(a, :enabled, span[role="button"]):not(
+        .nxm-button-disabled
+    ):is(:hover, [aria-expanded="true"]) {
+    background-color: var(--mat-action-h);
+    color: #111111;
+}
+
+/* ---- Étiquettes d'état de Vortex : aplat pastel du sens, comme les pastilles de mORTEX ---- */
+html body.skin-mat .bg-warning-weak.text-warning-strong {
+    background-color: var(--mat-p-warn-bg);
+    color: var(--mat-p-warn);
+}
+html body.skin-mat .bg-danger-weak.text-danger-strong {
+    background-color: var(--mat-p-bad-bg);
+    color: var(--mat-p-bad);
+}
+html body.skin-mat .bg-success-weak.text-success-strong {
+    background-color: var(--mat-p-ok-bg);
+    color: var(--mat-p-ok);
+}
+html body.skin-mat .bg-info-weak.text-info-strong {
+    background-color: var(--mat-p-info-bg);
+    color: var(--mat-p-info);
+}
+
+/* ---- Onglets Vortex : le libellé ne touche pas le bord ---- */
+html body.skin-mat .nxm-tab-button {
+    padding-inline: 12px;
+}
+
+/* ---- Zones de dépôt de Vortex : le texte respire (au moins 16 px de marge) ---- */
+html body.skin-mat .dropzone .dropzone-content {
+    padding: 16px 20px;
+    height: auto;
+    min-height: 100%;
+}

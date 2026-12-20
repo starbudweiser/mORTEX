@@ -1,3 +1,5 @@
+import { HomePage } from "../../mortex/pages/HomePage";
+import { withMortexPage } from "../../mortex/pages/withMortexPage";
 import type {
   IDashletOptions,
   IExtensionContext,
@@ -43,7 +45,7 @@ function registerDashlet(
 
 function init(context: IExtensionContext): boolean {
   context.registerReducer(["settings", "interface"], settingsReducer);
-  context.registerMainPage("dashboard", "Dashboard", Dashboard, {
+  context.registerMainPage("dashboard", "Dashboard", withMortexPage(Dashboard, HomePage), {
     priority: 1,
     hotkey: "1",
     group: "dashboard",

@@ -39,6 +39,11 @@ cp "$APP_DIR/mac/native/out/mortex-clone" "$RES/mortex-clone"
 # turbowalk retombe sur son parcours JavaScript ; même règle que mortex-clone, un échec arrête le paquet.
 "$APP_DIR/mac/mortex_native.sh"
 cp "$APP_DIR/mac/native/out/mortex-native.node" "$RES/mortex-native.node"
+# Ligne de commande « mortex » et serveur MCP (« mortex mcp ») : un script sans dépendance, lancé par le
+# moteur Node de l'appli. Voir mac/cli/mortex.mjs.
+mkdir -p "$RES/cli"
+cp "$APP_DIR/mac/cli/mortex" "$APP_DIR/mac/cli/mortex.mjs" "$RES/cli/"
+chmod 755 "$RES/cli/mortex" "$RES/cli/mortex.mjs"
 rm -rf "$RES/nsis" "$UNPACKED/node_modules/7z-bin/linux"
 find "$UNPACKED/node_modules" -type d -path '*/prebuilds/*' -prune ! -name darwin-arm64 -exec rm -rf {} +
 find "$UNPACKED/duckdb-extensions" -mindepth 2 -maxdepth 2 -type d ! -name osx_arm64 -exec rm -rf {} +

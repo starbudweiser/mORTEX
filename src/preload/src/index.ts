@@ -148,6 +148,8 @@ try {
       focus: (windowId: number) => betterIpcRenderer.invoke("window:focus", windowId),
       show: (windowId: number) => betterIpcRenderer.invoke("window:show", windowId),
       hide: (windowId: number) => betterIpcRenderer.invoke("window:hide", windowId),
+      setButtonsY: (windowId: number, y: number) =>
+        betterIpcRenderer.invoke("window:setButtonsY", windowId, y),
       isMaximized: (windowId: number) => betterIpcRenderer.invoke("window:isMaximized", windowId),
       isMinimized: (windowId: number) => betterIpcRenderer.invoke("window:isMinimized", windowId),
       isFocused: (windowId: number) => betterIpcRenderer.invoke("window:isFocused", windowId),
@@ -213,6 +215,20 @@ try {
         ipcRenderer.on("activity:action", listener);
         return () => ipcRenderer.removeListener("activity:action", listener);
       },
+    },
+    mortexControl: {
+      onRequest: (callback) => {
+        const listener = (
+          _event: Electron.IpcRendererEvent,
+          id: string,
+          command: string,
+          args: Record<string, unknown>,
+        ) => callback(id, command, args);
+        ipcRenderer.on("mortex:control-request", listener);
+        return () => ipcRenderer.removeListener("mortex:control-request", listener);
+      },
+      reply: (id: string, ok: boolean, payload: unknown) =>
+        betterIpcRenderer.send("mortex:control-reply", id, ok, payload),
     },
     contentTracing: {
       startRecording: (options) =>
