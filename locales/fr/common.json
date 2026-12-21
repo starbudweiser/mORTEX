@@ -327,6 +327,7 @@
   "The game rewrites Plugins.txt when it starts.": "Le jeu réécrit Plugins.txt au démarrage.",
   "Lock Plugins.txt before launching, then unlock it to change the load order.": "Verrouillez Plugins.txt avant de lancer le jeu, puis déverrouillez-le pour changer l'ordre de chargement.",
   "How a frame reaches your Mac": "Le trajet d'une image jusqu'à votre Mac",
+  "Green frame: the two pieces made for mORTEX.": "Cadre vert : les deux pièces propres à mORTEX.",
   "Recipes": "Recettes",
   "Pitfalls we solved": "Les pièges résolus",
   "Optional, for ENB presets": "Facultatif, pour les presets ENB",

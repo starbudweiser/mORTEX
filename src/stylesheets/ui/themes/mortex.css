@@ -2201,7 +2201,8 @@ body.mortex-menu-moving * {
 
 /* Trajet d'une image (atelier DXMT). Les étapes et leurs liaisons sont là d'emblée, sans entrée en
    cascade (la page se consulte souvent). Pour expliquer le sens du trajet, une comète orange
-   traverse chaque liaison et allume l'étape qu'elle atteint, 3 passages de 6 s puis repos. */
+   traverse chaque liaison, 3 passages de 6 s puis repos. Les étapes ne changent jamais de couleur :
+   c'est un schéma, l'état de la bouteille se lit dans les contrôles au-dessus. */
 .dxmt-path {
     --dxmt-step: 0.8s;
     --dxmt-cycle: 6s;
@@ -2211,33 +2212,7 @@ body.mortex-menu-moving * {
     --dxmt-loops: 3;
 }
 .dxmt-stage {
-    --dxmt-halo: 245 158 11; /* orange : étape en place */
     position: relative;
-}
-/* Halo : un calque statique dont seule l'opacité varie (composé par le GPU, aucun recalcul de
-   mise en page ni de peinture à chaque image) */
-.dxmt-stage::before {
-    content: "";
-    position: absolute;
-    inset: -1px;
-    border-radius: inherit;
-    pointer-events: none;
-    opacity: 0;
-    box-shadow:
-        0 0 0 1.5px rgb(var(--dxmt-halo) / 0.9),
-        0 0 26px 4px rgb(var(--dxmt-halo) / 0.4);
-    animation: dxmt-halo var(--dxmt-cycle) ease-in-out var(--dxmt-loops);
-    animation-delay: calc(var(--dxmt-start) + var(--i) * var(--dxmt-step));
-}
-.dxmt-stage-missing {
-    --dxmt-halo: 59 130 246; /* bleu : étape absente ou facultative */
-}
-/* le halo prend la couleur du cadre de l'étape */
-.dxmt-stage-ok {
-    --dxmt-halo: 34 197 94; /* vert : étape vérifiée */
-}
-.dxmt-stage-error {
-    --dxmt-halo: 220 38 38; /* rouge : étape en erreur */
 }
 .dxmt-arrow {
     position: relative;
@@ -2296,18 +2271,7 @@ body.mortex-menu-moving * {
         transform: translateX(38px);
     }
 }
-@keyframes dxmt-halo {
-    0%,
-    26%,
-    100% {
-        opacity: 0;
-    }
-    8% {
-        opacity: 1;
-    }
-}
 @media (prefers-reduced-motion: reduce) {
-    .dxmt-stage::before,
     .dxmt-arrow::after {
         animation: none;
     }

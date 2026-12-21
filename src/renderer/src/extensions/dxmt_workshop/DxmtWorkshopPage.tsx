@@ -125,32 +125,13 @@ function RenderStage({
   status?: IDxmtCheck["status"];
   t: Translate;
 }) {
-  // absente de la bouteille : en pointillés ; un cadre (et non un anneau, effacé par l'animation).
-  // Le vert plein, l'orange (avertissement) et le gris (pas de résultat) ne sont que pour le pont
-  // mDLSS et DXMT : les extrémités de la chaîne (Skyrim SE, GPU) et Community Shaders gardent un
-  // cadre neutre de même épaisseur, pour que rien ne bouge.
+  // Un schéma, pas un voyant : les cadres ne changent jamais de couleur. Le pont mDLSS et DXMT, les
+  // deux pièces propres à mORTEX, ont un cadre vert plein ; les autres étapes un cadre neutre. L'état
+  // de la bouteille se lit dans les contrôles au-dessus et dans la ligne de texte de l'étape.
   const missing = status === "na";
   const marked = stage.id === "bridge" || stage.id === "dxmt";
-  const frame =
-    status === "error"
-      ? "border border-danger-moderate"
-      : missing
-        ? "border border-dashed border-stroke-moderate"
-        : marked && status === "ok"
-          ? "border border-success-moderate"
-          : marked && status === "warning"
-            ? "border border-warning-moderate"
-            : "border border-stroke-weak";
-  const iconColor =
-    status === "error"
-      ? "text-danger-strong"
-      : missing
-        ? "text-neutral-subdued"
-        : !marked
-          ? "text-neutral-moderate"
-          : status === "ok"
-            ? "text-success-strong"
-            : "text-warning-strong";
+  const frame = marked ? "border border-success-moderate" : "border border-stroke-weak";
+  const iconColor = marked ? "text-success-strong" : "text-neutral-moderate";
   return (
     <div
       className={`dxmt-stage flex min-w-0 flex-1 basis-36 flex-col items-center justify-center gap-y-1 rounded-md bg-surface-mid px-3 py-3 text-center [overflow-wrap:anywhere] ${frame} ${missing ? "dxmt-stage-missing opacity-70" : marked && status === "ok" ? "dxmt-stage-ok" : status === "error" ? "dxmt-stage-error" : ""}`}
@@ -405,6 +386,9 @@ export default function DxmtWorkshopPage({ api, active }: IProps) {
           </div>
 
           <SectionTitle icon="route">{t("How a frame reaches your Mac")}</SectionTitle>
+          <p className="text-sm text-neutral-subdued" data-testid="dxmt-path-legend">
+            {t("Green frame: the two pieces made for mORTEX.")}
+          </p>
           <div className="dxmt-path flex flex-wrap items-stretch gap-2">
             {RENDER_PATH.map((stage, idx) => (
               <React.Fragment key={stage.id}>
