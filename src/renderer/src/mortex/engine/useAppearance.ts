@@ -97,5 +97,5 @@ export function useAppearance(active: boolean): void {
   }, [active, textScale, zoom]);
 }
 
-/** hauteur des boutons de fenêtre à la création de la fenêtre (MainWindow.ts), axe à 26 px */
-const BUTTONS_Y = 15;
+/** hauteur des boutons de fenêtre (MainWindow.ts) : leur centre tombe sur l'axe réel du logo et de la puce du jeu */
+const BUTTONS_Y = 18;

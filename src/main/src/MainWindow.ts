@@ -456,7 +456,7 @@ class MainWindow {
         process.platform === "darwin" || windowMetrics?.customTitlebar === true
           ? "hidden"
           : "default",
-      trafficLightPosition: process.platform === "darwin" ? { x: 22, y: 15 } : undefined,
+      trafficLightPosition: process.platform === "darwin" ? { x: 22, y: 18 } : undefined,
       webPreferences: {
         preload: path.join(getVortexPath("base"), "preload.cjs"),
         nodeIntegration: true, // Required for @electron/remote compatibility
