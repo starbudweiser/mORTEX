@@ -6,6 +6,12 @@
 
 mORTEX est un portage macOS (Apple Silicon) non officiel de [Vortex](https://github.com/Nexus-Mods/Vortex), le gestionnaire de mods de Nexus Mods. Il gère Skyrim Special Edition lancé dans une bouteille Wine (CrossOver). Il n'est ni affilié à Nexus Mods ni approuvé par elle.
 
+## Démo
+
+<p align="center"><img src="assets/demo/mortex-3.1.1-clean-undo-fr.gif" width="720" alt="Nettoyer un plugin dans mORTEX, puis revenir en arrière avec ⌘Z"></p>
+
+Un clic nettoie un plugin, ⌘Z remet l'original.
+
 ## Ce qui fonctionne
 
 - Détection de Skyrim SE dans les bouteilles CrossOver, lancement du jeu et des outils dans la bouteille.
@@ -45,6 +51,12 @@ Licence GPL-3.0 comme Vortex. Voir [NOTICE-mORTEX.md](NOTICE-mORTEX.md).
 ## English
 
 mORTEX is an unofficial macOS (Apple Silicon) port of [Vortex](https://github.com/Nexus-Mods/Vortex), the Nexus Mods mod manager. It manages Skyrim Special Edition running in a Wine bottle (CrossOver). It is neither affiliated with nor endorsed by Nexus Mods.
+
+### Demo
+
+<p align="center"><img src="assets/demo/mortex-3.1.1-clean-undo-en.gif" width="720" alt="Cleaning a plugin in mORTEX, then undoing it with ⌘Z"></p>
+
+One click cleans a plugin, ⌘Z puts the original back.
 
 ### What works
 
