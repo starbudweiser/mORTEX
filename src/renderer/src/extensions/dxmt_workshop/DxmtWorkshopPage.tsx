@@ -29,6 +29,8 @@ import { RECIPES, RENDER_PATH, type IRenderStage } from "./renderPath";
 
 interface IProps {
   api: IExtensionApi;
+  /** vrai quand la page est affichée : elle reste montée une fois quittée */
+  active?: boolean;
 }
 
 const CHECK_LABELS: Record<DxmtCheckId, string> = {
@@ -178,7 +180,7 @@ function RenderStage({
   );
 }
 
-export default function DxmtWorkshopPage({ api }: IProps) {
+export default function DxmtWorkshopPage({ api, active }: IProps) {
   const t = useCallback(
     (text: string, options?: Record<string, unknown>) =>
       api.translate(text, { ns: "common", ...options }),
@@ -201,7 +203,10 @@ export default function DxmtWorkshopPage({ api }: IProps) {
       .finally(() => setChecking(false));
   }, [bottle?.path, gamePath]);
 
-  useEffect(refresh, [refresh]);
+  // la page reste montée quand on la quitte : relire les fichiers à chaque retour
+  useEffect(() => {
+    if (active !== false) refresh();
+  }, [refresh, active]);
 
   const gameId = useSelector((state: IState) => activeGameId(state));
   const fixesOf = (check?: IDxmtCheck): IDxmtFix[] => {
