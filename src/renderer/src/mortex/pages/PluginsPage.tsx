@@ -208,6 +208,40 @@ export const PluginsPage: FC<{ onSetPluginGhost?: GhostSetter; rescanPlugins?: (
   const cleanable = canClean(plugins.gameId);
   const [cleaningId, setCleaningId] = useState<string | undefined>(undefined);
 
+  /** Rien à retirer : le dire, et expliquer l'écart quand LOOT conseillait le nettoyage. */
+  const nothingToClean = useCallback(
+    (row: IPluginRow, report: { keptParents: number; unverifiable: number }) => {
+      const parts = [t("Nothing to clean in {{name}}.", { name: row.name })];
+      if (row.dirty && (row.dirtyInfo?.itm ?? 0) > 0) {
+        parts[0] = t(
+          "LOOT counts {{count}} records identical to their masters in {{name}}, but mORTEX finds none it can remove safely. The file was not changed.",
+          { count: row.dirtyInfo?.itm ?? 0, name: row.name },
+        );
+      }
+      if (report.keptParents > 0) {
+        parts.push(
+          t(
+            "{{count}} identical records stay because changed records depend on them (characters, objects placed in a cell).",
+            { count: report.keptParents },
+          ),
+        );
+      }
+      if (report.unverifiable > 0) {
+        parts.push(
+          t("{{count}} records cannot be checked against their masters and stay untouched.", {
+            count: report.unverifiable,
+          }),
+        );
+      }
+      api.sendNotification({
+        type: "info",
+        message: parts.join(" "),
+        displayMS: parts.length > 1 || row.dirty ? 10000 : 5000,
+      });
+    },
+    [api, t],
+  );
+
   /** Nettoie sans rien demander (l'assistant a déjà eu l'accord) ; rend de quoi défaire. */
   const runClean = useCallback(
     async (row: IPluginRow): Promise<(() => Promise<void>) | undefined> => {
@@ -216,11 +250,7 @@ export const PluginsPage: FC<{ onSetPluginGhost?: GhostSetter; rescanPlugins?: (
         const outcome = await cleaner.clean(row);
         const undo = outcome.undo;
         if (undo === undefined) {
-          api.sendNotification({
-            type: "info",
-            message: t("Nothing to clean in {{name}}.", { name: row.name }),
-            displayMS: 5000,
-          });
+          nothingToClean(row, outcome.report);
           return undefined;
         }
         api.sendNotification({
@@ -249,7 +279,7 @@ export const PluginsPage: FC<{ onSetPluginGhost?: GhostSetter; rescanPlugins?: (
         setCleaningId(undefined);
       }
     },
-    [api, cleaner, plugins, t],
+    [api, cleaner, nothingToClean, plugins, t],
   );
 
   /** « Nettoyer… » : analyse d'abord, puis dit exactement ce qui sera fait avant de le faire. */
@@ -268,11 +298,7 @@ export const PluginsPage: FC<{ onSetPluginGhost?: GhostSetter; rescanPlugins?: (
         setCleaningId(undefined);
       }
       if (report.itm === 0 && report.udr === 0) {
-        api.sendNotification({
-          type: "info",
-          message: t("Nothing to clean in {{name}}.", { name: row.name }),
-          displayMS: 5000,
-        });
+        nothingToClean(row, report);
         return;
       }
       const lines = [
@@ -309,7 +335,7 @@ export const PluginsPage: FC<{ onSetPluginGhost?: GhostSetter; rescanPlugins?: (
       const undo = await runClean(row);
       if (undo !== undefined) pushUndo({ label: row.name, run: undo });
     },
-    [api, cleaner, runClean, pushUndo, t],
+    [api, cleaner, nothingToClean, runClean, pushUndo, t],
   );
 
   // ---- assistant « Résoudre les conflits » ----

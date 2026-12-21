@@ -57,14 +57,14 @@ const fidLabel = (fid: number) => {
   return b;
 };
 
-function plugin(masters: string[], nodes: Buffer[]): Buffer {
+function plugin(masters: string[], nodes: Buffer[], headerFlags = 0x1): Buffer {
   const hedr = Buffer.alloc(12);
   hedr.writeFloatLE(1.71, 0);
   hedr.writeInt32LE(0, 4); // recompté par le nettoyeur
   hedr.writeUInt32LE(0x800, 8);
   const subs = [sub("HEDR", hedr)];
   for (const m of masters) subs.push(sub("MAST", m), sub("DATA", Buffer.alloc(8)));
-  return Buffer.concat([record("TES4", 0, subs, 0x1), ...nodes]);
+  return Buffer.concat([record("TES4", 0, subs, headerFlags), ...nodes]);
 }
 
 const position = (x: number, y: number, z: number) => {
@@ -207,7 +207,7 @@ describe("cleanPlugin : ITM", () => {
     expect(report.itm).toBe(0);
   });
 
-  it("ne compare pas quand la numérotation des maîtres diffère", () => {
+  it("traduit la numérotation quand un maître ne numérote pas ses maîtres comme le plugin", () => {
     const other = plugin(["Other.esm"], []);
     const mod = plugin(
       ["Other.esm", BASE],
@@ -225,8 +225,93 @@ describe("cleanPlugin : ITM", () => {
       ]),
       BASE,
     );
+    expect(report.itm).toBe(1);
+    expect(report.unverifiable).toBe(0);
+  });
+
+  // HearthFires.esm n'a pas Dawnguard.esm pour maître : son propre numéro est 01, pas 02
+  const hearthfires = () =>
+    plugin(
+      [BASE],
+      [
+        group("SPEL", 0, [
+          record("SPEL", 0x01003000, [
+            sub("EDID", "HfSpell"),
+            sub("DATA", [0x00, 0x20, 0x00, 0x01]),
+          ]),
+          record("SPEL", 0x01002000, [sub("EDID", "Target")]),
+        ]),
+      ],
+    );
+  const dawnguard = () => plugin([BASE], []);
+
+  it("reconnaît un FormID renuméroté entre deux maîtres", () => {
+    // le plugin désigne la même cible 0x01002000 de HearthFires sous le numéro 0x02002000
+    const mod = plugin(
+      [BASE, "Dawnguard.esm", "HearthFires.esm"],
+      [
+        group("SPEL", 0, [
+          record("SPEL", 0x02003000, [
+            sub("EDID", "HfSpell"),
+            sub("DATA", [0x00, 0x20, 0x00, 0x02]),
+          ]),
+        ]),
+      ],
+    );
+    const report = cleanPlugin(
+      mod,
+      masters({ "dawnguard.esm": dawnguard(), "hearthfires.esm": hearthfires() }),
+      BASE,
+    );
+    expect(report.itm).toBe(1);
+    expect(report.unverifiable).toBe(0);
+  });
+
+  it("ne déclare pas identiques deux octets égaux qui désignent des enregistrements différents", () => {
+    // 0x01002000 : Dawnguard pour le plugin, HearthFires pour le maître
+    const mod = plugin(
+      [BASE, "Dawnguard.esm", "HearthFires.esm"],
+      [
+        group("SPEL", 0, [
+          record("SPEL", 0x02003000, [
+            sub("EDID", "HfSpell"),
+            sub("DATA", [0x00, 0x20, 0x00, 0x01]),
+          ]),
+        ]),
+      ],
+    );
+    const dg = plugin([BASE], [group("SPEL", 0, [record("SPEL", 0x01002000, [sub("EDID", "D")])])]);
+    const report = cleanPlugin(
+      mod,
+      masters({ "dawnguard.esm": dg, "hearthfires.esm": hearthfires() }),
+      BASE,
+    );
     expect(report.itm).toBe(0);
     expect(report.unverifiable).toBe(1);
+  });
+
+  it("compare les textes localisés par leur texte, pas par leur numéro", () => {
+    const LOCALIZED = 0x1 | 0x80;
+    const name = (id: number) => sub("FULL", [id, 0, 0, 0]);
+    const master = plugin(
+      [],
+      [group("SPEL", 0, [record("SPEL", SPELL, [sub("EDID", "Fireball"), name(7)])])],
+      LOCALIZED,
+    );
+    const mod = plugin(
+      [BASE],
+      [group("SPEL", 0, [record("SPEL", SPELL, [sub("EDID", "Fireball"), name(3)])])],
+      LOCALIZED,
+    );
+    const run = (pluginText: string) =>
+      cleanPlugin(mod, new Map([["skyrim.esm", master]]), BASE, {
+        plugin: (id) => (id === 3 ? pluginText : undefined),
+        masters: new Map([["skyrim.esm", (id: number) => (id === 7 ? "Boule de feu" : undefined)]]),
+      });
+    expect(run("Boule de feu").itm).toBe(1);
+    expect(run("Boule de glace").itm).toBe(0);
+    // sans les tables, on ne peut pas savoir : rien n'est retiré
+    expect(cleanPlugin(mod, new Map([["skyrim.esm", master]]), BASE).itm).toBe(0);
   });
 
   it("garde une cellule identique qui porte une référence modifiée", () => {
@@ -241,6 +326,24 @@ describe("cleanPlugin : ITM", () => {
     const report = cleanPlugin(mod, masters(), BASE);
     expect(report.itm).toBe(0);
     expect(report.keptParents).toBe(1);
+  });
+
+  it("ignore un emplacement (XLRL) que le plugin ajoute à une référence", () => {
+    const ref = (extra: Array<ReturnType<typeof sub>>) =>
+      record("REFR", REF, [sub("NAME", [0x10, 0, 0, 0]), ...extra, sub("DATA", position(1, 2, 3))]);
+    const added = cleanPlugin(
+      plugin([BASE], [cellWith([ref([sub("XLRL", [0x30, 0, 0, 0])])])]),
+      masters(),
+      BASE,
+    );
+    expect(added.itm).toBe(2);
+  });
+
+  it("retire une cellule identique dont le groupe d'enfants est vide, comme xEdit", () => {
+    const mod = plugin([BASE], [cellWith([])]);
+    const report = cleanPlugin(mod, masters(), BASE);
+    expect(report.itm).toBe(1);
+    expect(parsePlugin(report.output!).nodes).toHaveLength(0);
   });
 
   it("retire la cellule et ses groupes quand ses enfants sont tous identiques", () => {

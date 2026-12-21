@@ -21,6 +21,7 @@ import getVortexPath from "@/util/getVortexPath";
 import { activeGameId } from "@/util/selectors";
 
 import { cleanPlugin, type ICleanReport } from "./cleaner/clean";
+import { loadStrings, type StringLookup } from "./cleaner/strings";
 
 /** Jeux au format d'en-tête de 24 octets, avec leur maître de base (porteur du joueur). */
 const BASE_MASTER: Record<string, string> = {
@@ -117,6 +118,35 @@ export async function redeployStaged(api: IExtensionApi, file: string): Promise<
   await api.emitAndAwait("deploy-single-mod", gameId, mod.id, true);
 }
 
+/**
+ * Tables de textes des maîtres, gardées d'une analyse à l'autre (les fichiers du jeu et du
+ * Creation Club ne changent pas pendant une session) ; celles du plugin sont relues à chaque fois.
+ */
+const masterStrings = new Map<string, Promise<StringLookup | undefined>>();
+
+async function stringsFor(
+  dataDir: string,
+  plugin: string,
+  masters: string[],
+): Promise<{ plugin?: StringLookup; masters: Map<string, StringLookup> }> {
+  const own = await loadStrings(dataDir, plugin).catch(() => undefined);
+  const result = new Map<string, StringLookup>();
+  for (const name of masters) {
+    const key = `${dataDir}|${name.toLowerCase()}|${own?.language ?? ""}`;
+    let pending = masterStrings.get(key);
+    if (pending === undefined) {
+      pending = loadStrings(dataDir, name, own?.language).then(
+        (r) => r?.lookup,
+        () => undefined,
+      );
+      masterStrings.set(key, pending);
+    }
+    const lookup = await pending;
+    if (lookup !== undefined) result.set(name.toLowerCase(), lookup);
+  }
+  return { plugin: own?.lookup, masters: result };
+}
+
 /** Analyse sans rien écrire : ce que le nettoyage ferait (le rapport porte le fichier produit). */
 export async function analyseTarget(
   api: IExtensionApi,
@@ -143,7 +173,9 @@ export async function analyseTarget(
     }
     masters.set(key, data);
   }
-  return cleanPlugin(buf, masters, BASE_MASTER[gameId] ?? "Skyrim.esm");
+  // les textes localisés se comparent par leur texte : tables lues dans le dossier Data du jeu
+  const strings = await stringsFor(path.dirname(target.filePath), target.name, target.masters);
+  return cleanPlugin(buf, masters, BASE_MASTER[gameId] ?? "Skyrim.esm", strings);
 }
 
 /** Remet un plugin tel qu'il était avant le nettoyage enregistré sous cet identifiant. */

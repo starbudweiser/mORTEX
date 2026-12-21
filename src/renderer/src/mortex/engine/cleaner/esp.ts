@@ -219,6 +219,21 @@ export function indexRecords(
   return found;
 }
 
+/** Tous les FormID des enregistrements d'un fichier (sans les mettre en arbre). */
+export function allFormIds(buf: Buffer): Set<number> {
+  const ids = new Set<number>();
+  let o = 0;
+  while (o + HEADER_SIZE <= buf.length) {
+    if (buf.toString("latin1", o, o + 4) === "GRUP") {
+      o += HEADER_SIZE;
+      continue;
+    }
+    ids.add(buf.readUInt32LE(o + 12));
+    o += HEADER_SIZE + buf.readUInt32LE(o + 4);
+  }
+  return ids;
+}
+
 /** Un enregistrement lu à une position connue (voir indexRecords). */
 export function recordAt(buf: Buffer, offset: number): IRecord {
   const size = buf.readUInt32LE(offset + 4);

@@ -155,6 +155,8 @@
     --r-seg: 999px;
     --row-h: calc(44px * var(--mx-k));
     --btn-h: calc(32px * var(--mx-k));
+    /* largeur commune des pastilles d'en-tête et du champ de recherche */
+    --pill-w: calc(196px * var(--mx-k));
     --gap: 12px;
     --pad: 12px;
 }
@@ -567,7 +569,7 @@
 }
 .mx-ph .mx-btn {
     width: auto;
-    min-width: 184px;
+    min-width: var(--pill-w);
 }
 .mx-btn.mx-danger {
     background: transparent;
@@ -634,7 +636,8 @@
     color: var(--tx);
 }
 .mx-tb .mx-field {
-    width: calc(196px * (0.5 + var(--mx-ts, 1) * 0.5));
+    width: var(--pill-w);
+    height: var(--btn-h);
 }
 .mx-tb .mx-chip {
     height: calc(32px * var(--mx-k));

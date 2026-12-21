@@ -6,11 +6,15 @@
  *    enfouie sous le sol (Z = -30000, sauf persistante), avec le joueur comme parent
  *    d'activation inversé ;
  *  - les navmeshes supprimés sont seulement signalés (aucun outil ne les répare seul).
- * Prudence d'abord : un enregistrement n'est comparé que si les maîtres du plugin et ceux du
- * fichier qui porte chacune de ses versions ont la même numérotation ; sinon il est laissé tel
- * quel et compté comme « non vérifiable ».
+ * Prudence d'abord : quand un maître ne numérote pas ses propres maîtres comme le plugin
+ * (HearthFires.esm et Dragonborn.esm n'ont pas Dawnguard.esm), les FormID de sa version sont
+ * traduits dans la numérotation du plugin. Une différence n'est attribuée à la numérotation que
+ * si elle touche seulement l'octet de fichier d'un FormID qui existe ; et des octets égaux qui
+ * pourraient désigner des enregistrements différents d'une numérotation à l'autre rendent
+ * l'enregistrement « non vérifiable » : il est alors laissé tel quel.
  */
 import {
+  allFormIds,
   FLAG_COMPRESSED,
   FLAG_DELETED,
   FLAG_DISABLED,
@@ -18,6 +22,7 @@ import {
   type IGroup,
   type INode,
   type IRecord,
+  type ISubrecord,
   indexRecords,
   masterNames,
   parsePlugin,
@@ -28,6 +33,8 @@ import {
   writePlugin,
   writeSubrecords,
 } from "./esp";
+import { ctdaKey, type FormIdMap, memberOrder, recordIndex, subrecordKey, vmadKey } from "./schema";
+import { type IStringSource, isLocalized, isLString, lstringText } from "./strings";
 
 /** Types de références placées qu'un UDR concerne (Skyrim, Fallout 4). */
 const REF_TYPES = new Set([
@@ -56,12 +63,28 @@ const PLAYER_REF = 0x14;
 const IGNORED: Record<string, Set<string>> = {
   DIAL: new Set(["TIFC"]), // nombre de répliques, recalculé
   CELL: new Set(["LNAM"]), // ancien emplacement des drapeaux, ignoré
+  TACT: new Set(["PNAM", "FNAM"]),
+  CSTY: new Set(["CSMD"]),
+  PERK: new Set(["PRKF"]), // marqueur de fin
+  MESG: new Set(["INAM"]), // icône inutilisée
+  MATO: new Set(["DNAM"]),
+  REFR: new Set(["XPTL", "XMBP", "SCHR", "SCTX"]), // restes inutilisés
+  SOUN: new Set(["FNAM", "SNDD"]),
+  WATR: new Set(["MNAM"]),
+  WRLD: new Set(["NNAM"]),
 };
+/**
+ * « Bénin si ajouté » (cpBenignIfAdded) : un sous-enregistrement que le plugin ajoute alors que
+ * le maître ne l'a pas ne rend pas l'enregistrement différent. C'est l'emplacement (XLRL) que
+ * le Creation Kit ajoute aux références qu'il réenregistre.
+ */
+const BENIGN_IF_ADDED = new Set(["XLRL"]);
 const UNUSED: Record<string, Array<[number, number]>> = {
   "CELL.XCLC": [[9, 12]], // grille : 3 octets après les drapeaux du terrain
   "LAND.BTXT": [[5, 6]], // couche de base : 1 octet après le quadrant
   "LAND.ATXT": [[5, 6]], // couche alpha : idem
   "LAND.VHGT": [[1093, 1096]], // carte des hauteurs : 3 octets de fin
+  "*.VMAD": [[0, 4]], // version et format des scripts
   "*.CTDA": [
     [1, 4], // condition : remplissage après le type
     [10, 12], // et après la fonction
@@ -104,11 +127,63 @@ function canonicalNvnm(data: Buffer): Buffer {
 }
 
 /** Forme comparable d'un enregistrement : ses sous-enregistrements, normalisés selon xEdit. */
-export function canonical(type: string, data: Buffer): string[] {
+export function canonical(
+  type: string,
+  data: Buffer,
+  strings?: IStringSource,
+  fidMap?: FormIdMap,
+): string[] {
   const skip = IGNORED[type];
+  const schema = recordIndex(type);
   const out: string[] = [];
-  for (const sub of readSubrecords(data)) {
+  // éléments des listes triées (wbRArrayS) : regroupés puis triés à la fin
+  const units: Array<{ at: number; first: string; sigs: Set<string> }> = [];
+  const subs = readSubrecords(data);
+  // cellule intérieure : xEdit ignore sa hauteur d'eau (wbCELLXCLWGetConflictPriority)
+  const interior = type === "CELL" && (subs.find((x) => x.type === "DATA")?.data[0] ?? 0) & 1;
+  for (const sub of subs) {
     if (skip?.has(sub.type)) continue;
+    if (interior && sub.type === "XCLW") continue;
+    // scripts Papyrus : lus comme xEdit (scripts et propriétés sans leur ordre)
+    if (sub.type === "VMAD") {
+      const key = vmadKey(sub.data, fidMap, type);
+      if (key !== undefined) {
+        out.push(`VMAD:${key}`);
+        continue;
+      }
+    }
+    // d'abord le schéma de xEdit ; s'il ne sait pas lire ce champ, les règles ci-dessous
+    const info = schema?.get(sub.type);
+    if (info) {
+      if (info.p === "ignore") continue;
+      // condition : paramètres lus selon la fonction, comme xEdit
+      const key =
+        sub.type === "CTDA" ? ctdaKey(sub.data, fidMap) : subrecordKey(info, sub, strings, fidMap);
+      // un texte vide vaut un champ absent
+      if (key !== undefined && info.v.t === "str" && key === `${sub.type}:s`) continue;
+      if (key !== undefined) {
+        if (info.sortedUnit !== undefined && info.unitSigs !== undefined) {
+          units.push({ at: out.length, first: info.sortedUnit, sigs: info.unitSigs });
+        }
+        out.push(key);
+        continue;
+      }
+    }
+    if (sub.type === "CTDA") {
+      const key = ctdaKey(sub.data, fidMap);
+      if (key !== undefined) {
+        out.push(key);
+        continue;
+      }
+    }
+    // un texte localisé se compare par son texte, pas par son numéro (propre à chaque fichier)
+    if (strings !== undefined && isLString(type, sub.type)) {
+      const text = lstringText(strings, sub.data);
+      if (text !== undefined) {
+        out.push(`${sub.type}=${text}`);
+        continue;
+      }
+    }
     let buf = sub.data;
     const ranges = UNUSED[`${type}.${sub.type}`] ?? UNUSED[`*.${sub.type}`];
     if (ranges !== undefined) {
@@ -129,7 +204,59 @@ export function canonical(type: string, data: Buffer): string[] {
     if (type === "NAVM" && sub.type === "NVNM") buf = canonicalNvnm(buf);
     out.push(`${sub.type}:${buf.toString("hex")}`);
   }
-  return type === "LAND" ? sortLandLayers(out) : out;
+  const sorted = byMember(type, units.length > 0 ? sortUnits(out, units) : out);
+  return type === "LAND" ? sortLandLayers(sorted) : sorted;
+}
+
+/**
+ * Champs rangés dans l'ordre des membres de xEdit : deux fichiers qui écrivent les mêmes champs
+ * dans un autre ordre (XOWN avant XNDP, ou l'inverse) donnent le même enregistrement. Les champs
+ * d'un même membre (une liste, un groupe) gardent leur ordre. Si un champ n'est pas dans la
+ * définition, l'ordre du fichier est gardé.
+ */
+function byMember(type: string, keys: string[]): string[] {
+  const rank = memberOrder(type);
+  if (rank === null) return keys;
+  const ranked = keys.map((key, at) => ({ key, at, r: rank.get(key.slice(0, 4)) }));
+  if (ranked.some((x) => x.r === undefined || x.r < 0)) return keys;
+  return ranked.sort((a, b) => (a.r ?? 0) - (b.r ?? 0) || a.at - b.at).map((x) => x.key);
+}
+
+/**
+ * Liste triée de xEdit (par exemple les objets d'un conteneur, CNTO suivi de COED) : chaque
+ * élément commence par sa première signature ; les éléments qui se suivent sont comparés
+ * sans leur ordre.
+ */
+function sortUnits(
+  keys: string[],
+  marks: Array<{ at: number; first: string; sigs: Set<string> }>,
+): string[] {
+  const out: string[] = [];
+  const at = new Map(marks.map((m) => [m.at, m]));
+  let i = 0;
+  while (i < keys.length) {
+    const mark = at.get(i);
+    if (mark === undefined || !keys[i].startsWith(`${mark.first}:`)) {
+      out.push(keys[i++]);
+      continue;
+    }
+    const run: string[] = [];
+    while (i < keys.length) {
+      const m = at.get(i);
+      if (m === undefined || m.first !== mark.first || !keys[i].startsWith(`${mark.first}:`)) break;
+      let unit = keys[i++];
+      while (i < keys.length) {
+        const n = at.get(i);
+        if (n === undefined || n.first !== mark.first || keys[i].startsWith(`${mark.first}:`))
+          break;
+        unit += `\u0001${keys[i++]}`;
+      }
+      run.push(unit);
+    }
+    run.sort();
+    for (const unit of run) out.push(...unit.split("\u0001"));
+  }
+  return out;
 }
 
 /** Les couches d'un terrain forment un tableau trié : une base (BTXT) ou une alpha (ATXT + VTXT). */
@@ -148,13 +275,29 @@ function sortLandLayers(subs: string[]): string[] {
   return [...subs.slice(0, first), ...units, ...subs.slice(last)];
 }
 
-export function sameRecord(a: IRecord, b: IRecord): boolean {
+export function sameRecord(
+  a: IRecord,
+  b: IRecord,
+  sa?: IStringSource,
+  sb?: IStringSource,
+  fidMapB?: FormIdMap,
+): boolean {
   if ((a.flags & ~FLAG_COMPRESSED) !== (b.flags & ~FLAG_COMPRESSED)) return false;
   const da = recordData(a);
   const db = recordData(b);
-  if (da.equals(db)) return true;
-  const ca = canonical(a.type, da);
-  const cb = canonical(b.type, db);
+  // octets égaux : identiques, sauf si les deux fichiers ont des tables de textes ou des
+  // numérotations différentes
+  if (da.equals(db) && (sa === undefined || sb === undefined) && fidMapB === undefined) return true;
+  let ca = canonical(a.type, da, sa && sb ? sa : undefined);
+  const cb = canonical(b.type, db, sa && sb ? sb : undefined, fidMapB);
+  const benign = new Set(REF_TYPES.has(a.type) ? BENIGN_IF_ADDED : []);
+  for (const [sig, info] of recordIndex(a.type) ?? []) {
+    if (info?.p === "benignIfAdded") benign.add(sig);
+  }
+  for (const sig of benign) {
+    const has = (x: string) => x.startsWith(`${sig}:`) || x.startsWith(`${sig}=`);
+    if (!cb.some(has)) ca = ca.filter((x) => !has(x));
+  }
   return ca.length === cb.length && ca.every((x, i) => x === cb[i]);
 }
 
@@ -170,6 +313,8 @@ export interface ICleanReport {
   removedByType: Record<string, number>;
   /** ITM gardés parce que des enfants modifiés en dépendent (cellules, sujets de dialogue) */
   keptParents: number;
+  /** FormID (numérotation du plugin) des enregistrements identiques retirés */
+  removedFormIds?: number[];
   /** le fichier nettoyé, absent s'il n'y avait rien à faire */
   output?: Buffer;
 }
@@ -177,12 +322,124 @@ export interface ICleanReport {
 interface IVersion {
   rec: IRecord;
   comparable: boolean;
+  /** numérotation des fichiers dans le maître qui porte cette version */
+  names: string[];
+}
+
+type Verdict = "same" | "different" | "unknown";
+
+/**
+ * Compare la version d'un enregistrement plugin à celle d'un maître numéroté autrement.
+ * `inPlugin` et `inMaster` donnent le fichier désigné par un octet de FormID dans chaque
+ * numérotation ; `exists(fichier, id24)` dit si ce fichier définit cet enregistrement.
+ */
+export function compareAcross(
+  rec: IRecord,
+  version: IRecord,
+  inPlugin: (index: number) => string | undefined,
+  inMaster: (index: number) => string | undefined,
+  exists: (file: string, low: number) => boolean,
+  stringsPlugin?: IStringSource,
+  stringsMaster?: IStringSource,
+): Verdict {
+  const texts = stringsPlugin !== undefined && stringsMaster !== undefined;
+  if ((rec.flags & ~FLAG_COMPRESSED) !== (version.flags & ~FLAG_COMPRESSED)) return "different";
+
+  // FormID d'un champ que le schéma décrit : traduit fichier par fichier
+  const toPlugin = new Map<string, number>();
+  for (let i = 0; i < 256; i++) {
+    const name = inPlugin(i);
+    if (name !== undefined && !toPlugin.has(name)) toPlugin.set(name, i);
+  }
+  const fidMap: FormIdMap = (formId) => {
+    const file = inMaster(formId >>> 24);
+    const idx = file === undefined ? undefined : toPlugin.get(file);
+    return idx === undefined ? undefined : ((idx << 24) | (formId & 0xffffff)) >>> 0;
+  };
+
+  const sa = readSubrecords(recordData(rec));
+  const sb = readSubrecords(recordData(version));
+  const schema = recordIndex(rec.type);
+  /** Champ lu d'après sa structure (schéma, scripts, texte localisé) : ses FormID sont connus. */
+  const typed = (sub: ISubrecord): boolean => {
+    if (IGNORED[rec.type]?.has(sub.type)) return true;
+    if (texts && isLString(rec.type, sub.type)) return true;
+    if (sub.type === "VMAD") {
+      const key = vmadKey(sub.data, undefined, rec.type);
+      // une fin de scripts non lue garde ses octets bruts : traduite comme eux
+      if (key !== undefined && !key.includes("#x:")) return true;
+    }
+    if (sub.type === "CTDA" && ctdaKey(sub.data) !== undefined) return true;
+    const info = schema?.get(sub.type);
+    return !!info && (info.p === "ignore" || subrecordKey(info, sub) !== undefined);
+  };
+
+  // les autres champs : traduits octet par octet face au même champ du plugin
+  const peers = new Map<string, ISubrecord[]>();
+  for (const x of sa) peers.set(x.type, [...(peers.get(x.type) ?? []), x]);
+  const seen = new Map<string, number>();
+  const raw: Array<{ data: Buffer; done: Set<number> }> = [];
+  const translated: ISubrecord[] = sb.map((sub) => {
+    const nth = seen.get(sub.type) ?? 0;
+    seen.set(sub.type, nth + 1);
+    if (typed(sub)) return sub;
+    const b = Buffer.from(sub.data);
+    const done = new Set<number>();
+    const peer = peers.get(sub.type)?.[nth];
+    if (peer !== undefined && peer.data.length === b.length) {
+      // un octet différent qui est l'octet de fichier d'un FormID renuméroté est traduit
+      const a = peer.data;
+      for (let p = 3; p < a.length; p++) {
+        if (a[p] === b[p]) continue;
+        const o = p - 3;
+        const low = a.readUInt32LE(o) & 0xffffff;
+        if ((b.readUInt32LE(o) & 0xffffff) !== low) continue;
+        const file = inMaster(b[p]);
+        if (file === undefined || file !== inPlugin(a[p]) || !exists(file, low)) continue;
+        b[p] = a[p];
+        done.add(o);
+      }
+    }
+    raw.push({ data: b, done });
+    return { type: sub.type, data: b };
+  });
+  const copy: IRecord = {
+    ...version,
+    flags: version.flags & ~FLAG_COMPRESSED,
+    raw: writeSubrecords(translated),
+  };
+  if (!sameRecord(rec, copy, stringsPlugin, stringsMaster, fidMap)) return "different";
+
+  // identiques : encore faut-il que, dans les champs lus octet par octet, des octets égaux ne
+  // désignent pas deux enregistrements différents d'une numérotation à l'autre
+  for (const { data: b, done } of raw) {
+    for (let o = 0; o + 4 <= b.length; o++) {
+      if (done.has(o)) continue;
+      const idx = b[o + 3];
+      const fp = inPlugin(idx);
+      const fm = inMaster(idx);
+      if (fp === fm) continue;
+      const low = b.readUInt32LE(o) & 0xffffff;
+      if ((fp !== undefined && exists(fp, low)) || (fm !== undefined && exists(fm, low))) {
+        return "unknown";
+      }
+    }
+  }
+  return "same";
+}
+
+export interface ICleanStrings {
+  /** tables de textes du plugin (s'il est localisé) */
+  plugin?: IStringSource["lookup"];
+  /** tables de textes de chaque maître, par nom en minuscules */
+  masters?: Map<string, IStringSource["lookup"]>;
 }
 
 export function cleanPlugin(
   pluginBuf: Buffer,
   masters: Map<string, Buffer>,
   baseMaster: string,
+  strings?: ICleanStrings,
 ): ICleanReport {
   const plugin = parsePlugin(pluginBuf);
   const own = masterNames(plugin.header).map((n) => n.toLowerCase());
@@ -215,7 +472,7 @@ export function cleanPlugin(
     for (const [theirId, at] of indexRecords(buf, new Set(toTheirs.keys()))) {
       const fid = toTheirs.get(theirId)!;
       const list = versions.get(fid) ?? [];
-      list.push({ rec: recordAt(buf, at.offset), comparable });
+      list.push({ rec: recordAt(buf, at.offset), comparable, names: [...theirs, own[pos]] });
       versions.set(fid, list);
     }
   }
@@ -237,6 +494,60 @@ export function cleanPlugin(
   const itm = new Set<IRecord>();
   const baseIdx = own.indexOf(baseMaster.toLowerCase());
 
+  // pour traduire les FormID : fichiers chargés et leurs enregistrements (lus à la demande)
+  const self = "\u0000plugin";
+  const pluginNames = [...own, self];
+  const files = new Map<string, Buffer>([[self, pluginBuf]]);
+  for (const name of own) {
+    const buf = masters.get(name);
+    if (buf !== undefined) files.set(name, buf);
+  }
+  const idCache = new Map<string, { ids: Set<number>; count: number } | null>();
+  const exists = (file: string, low: number): boolean => {
+    let entry = idCache.get(file);
+    if (entry === undefined) {
+      const buf = files.get(file);
+      entry =
+        buf === undefined
+          ? null
+          : {
+              ids: allFormIds(buf),
+              count: file === self ? own.length : masterNames(recordAt(buf, 0)).length,
+            };
+      idCache.set(file, entry);
+    }
+    // un fichier qu'on ne peut pas lire : supposer que l'enregistrement existe (prudence)
+    if (entry === null) return true;
+    return entry.ids.has(((entry.count << 24) | low) >>> 0);
+  };
+  // textes : seulement si on les a demandés (sinon comparaison des octets, comme avant)
+  const sourceOf = (name: string): IStringSource | undefined => {
+    if (strings === undefined) return undefined;
+    const buf = files.get(name);
+    if (buf === undefined) return undefined;
+    return {
+      localized: isLocalized(recordAt(buf, 0).flags),
+      lookup: name === self ? strings.plugin : strings.masters?.get(name),
+    };
+  };
+  const pluginSource = sourceOf(self);
+  const verdict = (rec: IRecord, v: IVersion): Verdict => {
+    const masterSource = sourceOf(v.names[v.names.length - 1]);
+    return v.comparable
+      ? sameRecord(rec, v.rec, pluginSource, masterSource)
+        ? "same"
+        : "different"
+      : compareAcross(
+          rec,
+          v.rec,
+          (i) => pluginNames[i],
+          (i) => v.names[i],
+          exists,
+          pluginSource,
+          masterSource,
+        );
+  };
+
   for (const [fid, rec] of overrides) {
     const deleted = (rec.flags & FLAG_DELETED) !== 0;
     if (deleted && rec.type === "NAVM") {
@@ -244,9 +555,9 @@ export function cleanPlugin(
       continue;
     }
     const chain = versions.get(fid) ?? [];
-    if (chain.some((v) => !v.comparable)) {
+    if (deleted && chain.some((v) => !v.comparable)) {
       report.unverifiable += 1;
-      if (deleted && REF_TYPES.has(rec.type)) report.udrUnfixable += 1;
+      if (REF_TYPES.has(rec.type)) report.udrUnfixable += 1;
       continue;
     }
     if (deleted) {
@@ -262,7 +573,14 @@ export function cleanPlugin(
       continue;
     }
     // identique à l'origine ET à chaque version intermédiaire (sinon il rétablit l'original)
-    if (chain.length > 0 && chain.every((v) => sameRecord(rec, v.rec))) itm.add(rec);
+    if (chain.length === 0) continue;
+    const verdicts = chain.map((v) => verdict(rec, v));
+    if (verdicts.includes("different")) continue;
+    if (verdicts.includes("unknown")) {
+      report.unverifiable += 1;
+      continue;
+    }
+    itm.add(rec);
   }
 
   // retrait des ITM ; un parent reste s'il garde des enfants, un groupe vidé disparaît
@@ -272,9 +590,9 @@ export function cleanPlugin(
     for (let i = 0; i < nodes.length; i++) {
       const node = nodes[i];
       if (node.kind === "group") {
-        const before = node.children.length;
+        // comme xEdit : un groupe sans enfant (vide dès le départ ou vidé) disparaît
         node.children = prune(node.children);
-        if (node.children.length > 0 || before === 0) out.push(node);
+        if (node.children.length > 0) out.push(node);
         continue;
       }
       const next = nodes[i + 1];
@@ -285,9 +603,8 @@ export function cleanPlugin(
           ? (next as IGroup)
           : undefined;
       if (childGroup !== undefined) {
-        const before = childGroup.children.length;
         childGroup.children = prune(childGroup.children);
-        const keepGroup = childGroup.children.length > 0 || before === 0;
+        const keepGroup = childGroup.children.length > 0;
         if (itm.has(node) && !keepGroup) {
           removed(node);
         } else {
@@ -308,6 +625,7 @@ export function cleanPlugin(
   };
   plugin.nodes = prune(plugin.nodes);
 
+  report.removedFormIds = removedIds;
   if (report.itm === 0 && report.udr === 0) return report;
 
   updateHeader(plugin.header, plugin.nodes, new Set(removedIds));

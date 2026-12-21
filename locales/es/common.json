@@ -4801,5 +4801,9 @@
   "Changing it purges your mods first.": "Cambiarlo purga antes tus mods.",
   "Detect conflicts between mod types": "Detectar conflictos entre tipos de mods",
   "Turning it off brings back the External Changes window at every deployment, and some files stay in the wrong place.": "Desactivarlo hace volver la ventana «External Changes» en cada despliegue, y algunos archivos quedan mal colocados.",
-  "Detection is off: conflicts between mod types have to be solved by hand.": "Detección desactivada: los conflictos entre tipos de mods se resuelven a mano."
+  "Detection is off: conflicts between mod types have to be solved by hand.": "Detección desactivada: los conflictos entre tipos de mods se resuelven a mano.",
+  "LOOT counts {{count}} records identical to their masters in {{name}}, but mORTEX finds none it can remove safely. The file was not changed.": "LOOT cuenta {{count}} registro idéntico a su maestro en {{name}}, pero mORTEX no encuentra ninguno que pueda quitar sin riesgo. El archivo no se ha modificado.",
+  "LOOT counts {{count}} records identical to their masters in {{name}}, but mORTEX finds none it can remove safely. The file was not changed._plural": "LOOT cuenta {{count}} registros idénticos a sus maestros en {{name}}, pero mORTEX no encuentra ninguno que pueda quitar sin riesgo. El archivo no se ha modificado.",
+  "{{count}} identical records stay because changed records depend on them (characters, objects placed in a cell).": "{{count}} registro idéntico se queda porque hay cambios que dependen de él (personajes, objetos colocados en una celda).",
+  "{{count}} identical records stay because changed records depend on them (characters, objects placed in a cell)._plural": "{{count}} registros idénticos se quedan porque hay cambios que dependen de ellos (personajes, objetos colocados en una celda)."
 }

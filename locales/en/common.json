@@ -1300,5 +1300,9 @@
   "Changing it purges your mods first.": "Changing it purges your mods first.",
   "Detect conflicts between mod types": "Detect conflicts between mod types",
   "Turning it off brings back the External Changes window at every deployment, and some files stay in the wrong place.": "Turning it off brings back the External Changes window at every deployment, and some files stay in the wrong place.",
-  "Detection is off: conflicts between mod types have to be solved by hand.": "Detection is off: conflicts between mod types have to be solved by hand."
+  "Detection is off: conflicts between mod types have to be solved by hand.": "Detection is off: conflicts between mod types have to be solved by hand.",
+  "LOOT counts {{count}} records identical to their masters in {{name}}, but mORTEX finds none it can remove safely. The file was not changed.": "LOOT counts {{count}} record identical to its master in {{name}}, but mORTEX finds none it can remove safely. The file was not changed.",
+  "LOOT counts {{count}} records identical to their masters in {{name}}, but mORTEX finds none it can remove safely. The file was not changed._plural": "LOOT counts {{count}} records identical to their masters in {{name}}, but mORTEX finds none it can remove safely. The file was not changed.",
+  "{{count}} identical records stay because changed records depend on them (characters, objects placed in a cell).": "{{count}} identical record stays because changed records depend on it (characters, objects placed in a cell).",
+  "{{count}} identical records stay because changed records depend on them (characters, objects placed in a cell)._plural": "{{count}} identical records stay because changed records depend on them (characters, objects placed in a cell)."
 }
