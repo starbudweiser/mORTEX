@@ -5,6 +5,7 @@ import { useTranslation } from "react-i18next";
 import { useDispatch } from "react-redux";
 
 import { setOpenMainPage } from "@/actions";
+import { SheetChrome } from "@/mortex/ui/SheetChrome";
 import { Button } from "@/ui/components/button/Button";
 import { Icon } from "@/ui/components/icon/Icon";
 
@@ -97,6 +98,7 @@ export const AddModSheet: FC = () => {
     <div className="mat-sheet-layer">
       <div className="mat-sheet-scrim" onClick={close} />
       <div aria-label={t("Add a mod")} aria-modal="true" className="mat-sheet" role="dialog">
+        <SheetChrome onClose={close} />
         <h3>{t("Add a mod")}</h3>
         <p className="mat-sheet-help">{t("Install from Nexus Mods, a file or a link.")}</p>
 

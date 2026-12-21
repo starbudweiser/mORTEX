@@ -83,8 +83,10 @@ class SettingsUpdate extends ComponentEx<IProps, ISettingsUpdateState> {
 
     const { checkUpdateButtonDisabled } = this.state;
 
-    // managed or development
-    if (installType === "managed") {
+    // managed or development. mORTEX sur Mac est toujours « managed » (pas de désinstalleur), mais
+    // sa mise à jour maison (macUpdater.ts) tourne dans l'appli empaquetée : le message ne vaut que
+    // si elle est coupée.
+    if (installType === "managed" && !updaterActive) {
       // managed and not development
       if (process.env.NODE_ENV !== "development") {
         return this.renderCallout(

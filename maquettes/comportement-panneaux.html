@@ -1,0 +1,520 @@
+<!doctype html>
+<html lang="fr">
+    <head>
+        <meta charset="utf-8" />
+        <title>mORTEX : comportement des panneaux (maquette)</title>
+        <style>
+            :root {
+                --bg: #131316;
+                --float: #2c2c31;
+                --sunken: #0c0c0e;
+                --control: #2c2c31;
+                --control-h: #38383e;
+                --line: #303035;
+                --strong: #f3ead8;
+                --tx: #e4dccb;
+                --muted: #a29c90;
+                --acc: #f59e0b;
+                --onacc: #111;
+                --p-bad-bg: #492424;
+                --p-bad: #ffa29c;
+                --p-ok-bg: #20402a;
+                --p-ok: #98e8ac;
+            }
+            * {
+                box-sizing: border-box;
+                margin: 0;
+                padding: 0;
+            }
+            body {
+                background: #0b0b0d;
+                color: var(--tx);
+                font:
+                    13px/1.4 -apple-system,
+                    BlinkMacSystemFont,
+                    "SF Pro Text",
+                    sans-serif;
+                -webkit-font-smoothing: antialiased;
+                padding: 20px;
+                display: flex;
+                flex-direction: column;
+                gap: 14px;
+                align-items: center;
+            }
+            h1 {
+                font-size: 18px;
+                color: var(--strong);
+            }
+            h1 b {
+                color: var(--acc);
+            }
+            .bar {
+                display: flex;
+                gap: 8px;
+                flex-wrap: wrap;
+                align-items: center;
+                justify-content: center;
+            }
+            .bar button,
+            .btn {
+                height: 30px;
+                padding: 0 14px;
+                border-radius: 999px;
+                border: 0;
+                background: var(--control);
+                color: var(--tx);
+                font: inherit;
+                font-weight: 600;
+                cursor: pointer;
+            }
+            .bar button:hover,
+            .btn:hover {
+                background: var(--control-h);
+            }
+            .btn.pri {
+                background: var(--acc);
+                color: var(--onacc);
+            }
+            .bar label {
+                display: flex;
+                gap: 6px;
+                align-items: center;
+                color: var(--muted);
+                margin-left: 8px;
+                cursor: pointer;
+            }
+            .note {
+                color: var(--muted);
+                max-width: 980px;
+                text-align: center;
+            }
+
+            /* la fenêtre de l'appli : une vraie capture de mORTEX */
+            .win {
+                position: relative;
+                width: 1100px;
+                aspect-ratio: 1995/1117;
+                border-radius: 12px;
+                overflow: hidden;
+                box-shadow:
+                    0 0 0 1px var(--line),
+                    0 30px 80px rgba(0, 0, 0, 0.5);
+            }
+            .app {
+                position: absolute;
+                inset: 0;
+                background: url(assets/fond-plugins.png) center/cover;
+                transition:
+                    filter 0.28s ease,
+                    transform 0.28s ease;
+            }
+            /* l'effet proposé : flou léger et assombrissement très léger de tout l'arrière-plan */
+            .win.open.blur .app {
+                filter: blur(1px) brightness(0.82) saturate(0.9);
+                transform: scale(1.01);
+            }
+            .win.open:not(.blur) .app {
+                filter: brightness(0.66);
+            }
+            .catch {
+                position: absolute;
+                inset: 0;
+                display: none;
+            }
+            .win.open .catch {
+                display: block;
+            }
+
+            /* panneau qui monte du bas */
+            .sheet {
+                position: absolute;
+                left: 50%;
+                bottom: 16px;
+                width: 620px;
+                max-height: calc(100% - 80px);
+                margin-left: -310px;
+                background: var(--float);
+                border-radius: 22px;
+                box-shadow:
+                    0 0 0 1px var(--line),
+                    0 24px 60px rgba(0, 0, 0, 0.45);
+                display: flex;
+                flex-direction: column;
+                transform: translateY(calc(100% + 24px));
+                transition: transform 0.34s cubic-bezier(0.2, 0.9, 0.25, 1);
+            }
+            .sheet.show {
+                transform: translateY(0);
+            }
+            .sheet.drag {
+                transition: none;
+            }
+            .grab {
+                height: 18px;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                cursor: grab;
+                flex: none;
+            }
+            .grab i {
+                width: 38px;
+                height: 5px;
+                border-radius: 3px;
+                background: #55555c;
+            }
+            .hd {
+                display: flex;
+                align-items: flex-start;
+                gap: 12px;
+                padding: 2px 20px 12px;
+                flex: none;
+            }
+            .hd div {
+                flex: 1;
+            }
+            .hd h3 {
+                font-size: 17px;
+                color: var(--strong);
+            }
+            .hd p {
+                color: var(--muted);
+                font-size: 12px;
+                margin-top: 3px;
+            }
+            .x {
+                width: 28px;
+                height: 28px;
+                border-radius: 50%;
+                border: 0;
+                background: var(--control);
+                color: var(--tx);
+                font-size: 15px;
+                line-height: 28px;
+                cursor: pointer;
+                flex: none;
+            }
+            .x:hover {
+                background: var(--control-h);
+            }
+            .body {
+                overflow: auto;
+                padding: 0 20px;
+                display: flex;
+                flex-direction: column;
+                gap: 8px;
+                min-height: 0;
+            }
+            .row {
+                background: var(--sunken);
+                border-radius: 10px;
+                padding: 10px 12px;
+                display: flex;
+                flex-direction: column;
+                gap: 6px;
+            }
+            .row .t {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+            }
+            .row .t b {
+                flex: 1;
+                color: var(--strong);
+            }
+            .tile {
+                width: 28px;
+                height: 28px;
+                border-radius: 7px;
+                background: var(--control);
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 11px;
+                font-weight: 700;
+                color: var(--muted);
+            }
+            .pill {
+                height: 20px;
+                padding: 0 8px;
+                border-radius: 999px;
+                background: var(--p-bad-bg);
+                color: var(--p-bad);
+                font-size: 11px;
+                font-weight: 600;
+                display: inline-flex;
+                align-items: center;
+            }
+            .pill.ok {
+                background: var(--p-ok-bg);
+                color: var(--p-ok);
+            }
+            .row p {
+                color: var(--muted);
+                font-size: 12px;
+            }
+            .ft {
+                display: flex;
+                justify-content: flex-end;
+                gap: 8px;
+                padding: 12px 20px 16px;
+                border-top: 1px solid var(--line);
+                margin-top: 10px;
+                flex: none;
+            }
+
+            /* fenêtre (confirmation) : même arrière-plan, apparaît au centre */
+            .dlg {
+                position: absolute;
+                left: 50%;
+                top: 50%;
+                width: 380px;
+                margin: -110px 0 0 -190px;
+                background: var(--float);
+                border-radius: 16px;
+                box-shadow:
+                    0 0 0 1px var(--line),
+                    0 24px 60px rgba(0, 0, 0, 0.45);
+                padding: 20px;
+                display: flex;
+                flex-direction: column;
+                gap: 10px;
+                opacity: 0;
+                transform: scale(0.96);
+                pointer-events: none;
+                transition:
+                    opacity 0.2s,
+                    transform 0.2s;
+            }
+            .dlg.show {
+                opacity: 1;
+                transform: scale(1);
+                pointer-events: auto;
+            }
+            .dlg h3 {
+                font-size: 16px;
+                color: var(--strong);
+            }
+            .dlg p {
+                color: var(--muted);
+            }
+            .dlg .ft {
+                border: 0;
+                padding: 6px 0 0;
+                margin: 0;
+            }
+
+            .reduce .app,
+            .reduce .sheet,
+            .reduce .dlg {
+                transition:
+                    opacity 0.15s,
+                    filter 0.15s !important;
+            }
+            .reduce .sheet {
+                transform: none;
+                opacity: 0;
+                pointer-events: none;
+            }
+            .reduce .sheet.show {
+                opacity: 1;
+                pointer-events: auto;
+            }
+            @media (prefers-reduced-motion: reduce) {
+                .sheet {
+                    transition: opacity 0.15s;
+                }
+            }
+            .legend {
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+                gap: 12px;
+                max-width: 1100px;
+            }
+            .legend div {
+                background: #1c1c1f;
+                border-radius: 10px;
+                padding: 12px 14px;
+                color: var(--muted);
+            }
+            .legend b {
+                color: var(--strong);
+                display: block;
+                margin-bottom: 4px;
+            }
+        </style>
+    </head>
+    <body>
+        <h1><b>m</b>ORTEX · comportement des panneaux</h1>
+        <div class="bar">
+            <button id="o1">Ouvrir « Plugins SKSE » (liste longue)</button>
+            <button id="o2">Ouvrir « Accord pour l'agent » (court)</button>
+            <button id="o3">Ouvrir une fenêtre de confirmation</button>
+            <label><input type="checkbox" id="blur" checked /> Flou d'arrière-plan</label>
+            <label><input type="checkbox" id="reduce" /> Réduire les animations</label>
+        </div>
+        <p class="note">
+            Fermez avec le bouton ×, le bouton Fermer, la touche Échap, un clic sur l'arrière-plan,
+            ou en tirant la poignée vers le bas. Décochez « Flou d'arrière-plan » pour comparer avec
+            le voile sombre actuel.
+        </p>
+
+        <div class="win blur" id="win">
+            <div class="app"></div>
+            <div class="catch" id="catch"></div>
+            <div class="sheet" id="sheet" role="dialog" aria-modal="true">
+                <div class="grab" id="grab" title="Tirer vers le bas pour fermer"><i></i></div>
+                <div class="hd">
+                    <div>
+                        <h3 id="st"></h3>
+                        <p id="ss"></p>
+                    </div>
+                    <button class="x" id="x" aria-label="Fermer">✕</button>
+                </div>
+                <div class="body" id="sb"></div>
+                <div class="ft" id="sf"></div>
+            </div>
+            <div class="dlg" id="dlg" role="alertdialog">
+                <h3>Désactiver le mod « Engine Fixes VR » ?</h3>
+                <p>
+                    Son plugin SKSE ne se charge pas avec Skyrim 1.6.1170. Vous pourrez le réactiver
+                    à tout moment.
+                </p>
+                <div class="ft">
+                    <button class="btn" data-close>Annuler</button
+                    ><button class="btn pri" data-close>Désactiver</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="legend">
+            <div>
+                <b>Arrière-plan</b>Tout ce qui est derrière se floute (1 px) et s'assombrit à peine
+                (-18 %), en 0,28 s. Même effet pour chaque panneau et chaque fenêtre de l'appli.
+            </div>
+            <div>
+                <b>Panneau</b>Monte du bas de la fenêtre et s'arrête à 16 px du bord. Sa hauteur
+                suit son contenu ; une liste longue défile à l'intérieur, l'en-tête et le pied
+                restent visibles.
+            </div>
+            <div>
+                <b>Fermer</b>Bouton × en haut à droite, bouton Fermer en bas, Échap, clic sur
+                l'arrière-plan, poignée tirée vers le bas. Avec « Réduire les animations » de macOS
+                : fondu seul.
+            </div>
+        </div>
+
+        <script>
+            const $ = (id) => document.getElementById(id);
+            const win = $("win"),
+                sheet = $("sheet"),
+                dlg = $("dlg");
+            const SKSE = [
+                [
+                    "BE",
+                    "BestInClassPPSSE.dll",
+                    "Prévu pour Skyrim 1.5.97 (édition Special d'avant 2021) ou Skyrim VR : SKSE 2.2.6 l'ignorera.",
+                ],
+                [
+                    "EN",
+                    "EngineFixesVR.dll",
+                    "Prévu pour Skyrim 1.5.97 ou Skyrim VR : SKSE 2.2.6 l'ignorera. Fourni par le mod « Engine Fixes VR v1.26 ».",
+                    1,
+                ],
+                [
+                    "GL",
+                    "GlowBeGoneSSE.dll",
+                    "Prévu pour Skyrim 1.5.97 ou Skyrim VR : SKSE 2.2.6 l'ignorera.",
+                ],
+                [
+                    "PO",
+                    "po3_LightPlacer.dll",
+                    "Prévu pour Skyrim 1.5.97 ou Skyrim VR : SKSE 2.2.6 l'ignorera. Fourni par le mod « Light Placer VR ».",
+                    1,
+                ],
+                [
+                    "SS",
+                    "SSEShaderTools.dll",
+                    "Prévu seulement pour les versions de Skyrim antérieures à 1.6.629. Fourni par le mod « SSE Parallax Shader Fix ».",
+                    1,
+                ],
+                [
+                    "WA",
+                    "WadeInWater.dll",
+                    "Prévu pour Skyrim 1.5.97 ou Skyrim VR : SKSE 2.2.6 l'ignorera.",
+                ],
+            ];
+            function fill(kind) {
+                if (kind === "skse") {
+                    $("st").textContent = "Plugins SKSE";
+                    $("ss").textContent =
+                        "Skyrim 1.6.1170 · SKSE 2.2.6 · Address Library présente. 6 sur 330 ne se chargeront pas.";
+                    $("sb").innerHTML = SKSE.map(
+                        ([t, n, p, m]) =>
+                            `<div class="row"><div class="t"><span class="tile">${t}</span><b>${n}</b><span class="pill">Ne se chargera pas</span></div><p>${p}</p>${m ? '<div style="display:flex;gap:8px"><button class="btn">Voir le mod</button><button class="btn">Désactiver le mod</button></div>' : ""}</div>`,
+                    ).join("");
+                    $("sf").innerHTML = '<button class="btn" data-close>Fermer</button>';
+                } else {
+                    $("st").textContent = "Claude Code demande à modifier votre installation";
+                    $("ss").textContent =
+                        "Rien ne change avant « Appliquer ». Un point Time Machine est pris juste avant.";
+                    $("sb").innerHTML =
+                        '<div class="row"><div class="t"><span class="tile">CC</span><b>La raison donnée par l\'agent</b></div><p>Engine Fixes VR ne se charge pas sur Skyrim SE : je le désactive et je déploie.</p></div><div class="row"><div class="t"><b>2 changements</b></div><p>Désactiver le mod Engine Fixes VR v1.26 · Déployer les mods</p></div>';
+                    $("sf").innerHTML =
+                        '<button class="btn" data-close>Refuser</button><button class="btn pri" data-close>Appliquer (2)</button>';
+                }
+            }
+            function open(kind) {
+                close(true);
+                fill(kind);
+                win.classList.add("open");
+                requestAnimationFrame(() => sheet.classList.add("show"));
+            }
+            function openDlg() {
+                close(true);
+                win.classList.add("open");
+                dlg.classList.add("show");
+            }
+            function close(instant) {
+                sheet.classList.remove("show");
+                sheet.style.transform = "";
+                dlg.classList.remove("show");
+                win.classList.remove("open");
+            }
+            $("o1").onclick = () => open("skse");
+            $("o2").onclick = () => open("ask");
+            $("o3").onclick = openDlg;
+            $("x").onclick = () => close();
+            $("catch").onclick = () => close();
+            document.addEventListener("click", (e) => {
+                if (e.target.closest("[data-close]")) close();
+            });
+            document.addEventListener("keydown", (e) => {
+                if (e.key === "Escape") close();
+            });
+            $("blur").onchange = (e) => win.classList.toggle("blur", e.target.checked);
+            $("reduce").onchange = (e) =>
+                document.body.classList.toggle("reduce", e.target.checked);
+            // tirer la poignée vers le bas
+            let y0 = null;
+            $("grab").addEventListener("pointerdown", (e) => {
+                y0 = e.clientY;
+                sheet.classList.add("drag");
+                $("grab").setPointerCapture(e.pointerId);
+            });
+            $("grab").addEventListener("pointermove", (e) => {
+                if (y0 === null) return;
+                const d = Math.max(0, e.clientY - y0);
+                sheet.style.transform = `translateY(${d}px)`;
+            });
+            $("grab").addEventListener("pointerup", (e) => {
+                if (y0 === null) return;
+                const d = e.clientY - y0;
+                y0 = null;
+                sheet.classList.remove("drag");
+                if (d > 110) close();
+                else sheet.style.transform = "";
+            });
+        </script>
+    </body>
+</html>

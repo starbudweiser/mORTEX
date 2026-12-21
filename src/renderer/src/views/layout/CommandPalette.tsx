@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 import { useDispatch, useSelector } from "react-redux";
 
 import { setOpenMainPage } from "@/actions";
+import { useBackdrop } from "@/mortex/ui/backdrop";
 import type { IState } from "@/types/IState";
 import { Icon } from "@/ui/components/icon/Icon";
 import { activeGameId as activeGameIdSelector } from "@/util/selectors";
@@ -54,6 +55,8 @@ export const CommandPalette: FC = () => {
   const [query, setQuery] = useState("");
   const [index, setIndex] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
+  const paletteRef = useRef<HTMLDivElement>(null);
+  useBackdrop(paletteRef, open);
   const listRef = useRef<HTMLDivElement>(null);
 
   const close = useCallback(() => setOpen(false), []);
@@ -196,6 +199,7 @@ export const CommandPalette: FC = () => {
   return createPortal(
     <div className="mat-palette-scrim" onMouseDown={close}>
       <div
+        ref={paletteRef}
         aria-label={t("Go to…")}
         className="mat-palette"
         data-testid="command-palette"

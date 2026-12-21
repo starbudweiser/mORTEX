@@ -97,6 +97,8 @@ export interface IWindow {
   matAccent?: string;
   /** mORTEX : un agent IA (MCP, ligne de commande) demande l'accord avant chaque changement */
   agentApproval?: boolean;
+  /** mORTEX : derrière un panneau ou une fenêtre, l'appli se floute légèrement, s'assombrit ou ne change pas */
+  matBackdrop?: "blur" | "dim" | "none";
 }
 
 export const currentStatePath = "state.v2";

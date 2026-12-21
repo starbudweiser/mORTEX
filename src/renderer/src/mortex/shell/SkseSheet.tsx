@@ -21,6 +21,7 @@ import {
 } from "../engine/useSkse";
 import { I } from "../ui/icons";
 import { Button, Pill, Segmented } from "../ui/kit";
+import { SheetChrome } from "../ui/SheetChrome";
 
 export const OPEN_SKSE_EVENT = "mortex-open-skse";
 export const openSkseSheet = () => window.dispatchEvent(new Event(OPEN_SKSE_EVENT));
@@ -95,15 +96,6 @@ export const SkseSheet: FC = () => {
     return () => window.removeEventListener(OPEN_SKSE_EVENT, show);
   }, [refresh]);
 
-  useEffect(() => {
-    if (!open) return undefined;
-    const onKey = (evt: KeyboardEvent) => {
-      if (evt.key === "Escape") setOpen(false);
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [open]);
-
   if (!open) return null;
 
   const showMod = (row: ISksePluginRow) => {
@@ -125,6 +117,7 @@ export const SkseSheet: FC = () => {
     <div className="mx-own mx-layer">
       <div className="mx-scrim" onClick={() => setOpen(false)} />
       <div className="mx-sheet mx-flo" role="dialog" aria-label={t("SKSE plugins")}>
+        <SheetChrome onClose={() => setOpen(false)} />
         <h3>{t("SKSE plugins")}</h3>
         <div className="mx-help">
           {view === undefined

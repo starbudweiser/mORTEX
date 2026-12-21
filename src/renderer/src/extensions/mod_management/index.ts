@@ -38,6 +38,7 @@ import { batchDispatch, isChildPath, truthy, wrapExtCBAsync } from "@/util/util"
 import { waitForCondition } from "@/util/waitForCondition";
 
 import LazyComponent from "../../controls/LazyComponent";
+import { markNativeSettings } from "../../mortex/engine/nativeSettings";
 import ReduxProp from "../../ReduxProp";
 import type { IDiscoveryResult, IState } from "../../types/IState";
 import { ProcessCanceled, TemporaryError, UserCanceled } from "../../util/CustomErrors";
@@ -2257,7 +2258,10 @@ function init(context: IExtensionContext): boolean {
 
   context.registerSettings(
     "Mods",
-    LazyComponent(() => require("./views/Settings")),
+    markNativeSettings(
+      LazyComponent(() => require("./views/Settings")),
+      "deployment",
+    ),
     () => ({ activators: getAllActivators() }),
     () => activeGameId(context.api.getState()) !== undefined,
     75,

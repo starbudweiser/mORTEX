@@ -18,6 +18,20 @@ export function useAppearance(active: boolean): void {
   const textScale = useSelector((state: IState) => state.settings.window.matTextScale ?? 1);
   const legible = useSelector((state: IState) => state.settings.window.matLegibleFont === true);
   const accent = useSelector((state: IState) => state.settings.window.matAccent ?? "logo");
+  const backdrop = useSelector((state: IState) => state.settings.window.matBackdrop ?? "blur");
+
+  // derrière un panneau : flou léger, voile sombre ou rien (feuilles de style + ui/backdrop.ts)
+  useEffect(() => {
+    const root = document.documentElement;
+    if (!active) {
+      delete root.dataset.backdrop;
+      return undefined;
+    }
+    root.dataset.backdrop = backdrop;
+    return () => {
+      delete root.dataset.backdrop;
+    };
+  }, [active, backdrop]);
 
   // couleur d'accent : un attribut sur la page, les feuilles de style font le reste
   useEffect(() => {

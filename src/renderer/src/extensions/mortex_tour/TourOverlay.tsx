@@ -24,12 +24,14 @@ const LANGUAGES = ["fr", "en", "es", "it"];
 
 function rectOf(selector?: string): IRect | undefined {
   if (selector === undefined) return undefined;
-  const element = document.querySelector(selector);
-  if (element === null) return undefined;
-  const rect = element.getBoundingClientRect();
-  return rect.width > 0 && rect.height > 0
-    ? { left: rect.left, top: rect.top, width: rect.width, height: rect.height }
-    : undefined;
+  // le premier élément visible : les pages gardées en mémoire mais masquées ont le même attribut
+  for (const element of Array.from(document.querySelectorAll(selector))) {
+    const rect = element.getBoundingClientRect();
+    if (rect.width > 0 && rect.height > 0) {
+      return { left: rect.left, top: rect.top, width: rect.width, height: rect.height };
+    }
+  }
+  return undefined;
 }
 
 export default function TourOverlay({ api }: { api: IExtensionApi }) {

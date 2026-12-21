@@ -1,0 +1,423 @@
+/*
+ * mORTEX : page Réglages (maquettes/reglages.html, version A validée le 21/12/2026).
+ * En-tête, onglets et réglages dans une même colonne centrée, qui s'élargit avec la taille du
+ * texte. Aucun texte ne touche un bord : chaque bouton et chaque onglet garde au moins 14 px de
+ * marge intérieure de chaque côté.
+ */
+
+.mx-set {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    height: 100%;
+}
+.mx-set .mx-setcol {
+    width: 100%;
+    max-width: calc(800px * var(--mx-k));
+    margin: 0 auto;
+    padding: 0 28px;
+}
+.mx-set .mx-setw .mx-setcol {
+    padding-bottom: 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+.mx-set .mx-ph {
+    padding: 20px 0 12px;
+}
+
+/* onglets : largeur selon le libellé, 16 px de marge de chaque côté, rangée pleine largeur */
+.mx-set .mx-tabs {
+    padding: 0 0 12px;
+    margin-bottom: 0;
+    gap: 4px;
+}
+.mx-set .mx-tab {
+    flex: 1 1 auto;
+    min-width: calc(88px * var(--mx-k));
+    padding: 0 16px;
+    white-space: nowrap;
+}
+
+/* la liste défile sous les onglets ; la colonne reste centrée */
+.mx-set .mx-setw {
+    flex: 1;
+    min-height: 0;
+    padding: 0;
+    display: block;
+}
+.mx-set .mx-gt {
+    padding: 18px 4px 6px;
+}
+.mx-set .mx-gt:first-child {
+    padding-top: 14px;
+}
+
+/* lignes */
+.mx-set .mx-gr {
+    gap: 24px;
+    min-height: calc(52px * var(--mx-k));
+    padding: 10px 16px;
+}
+.mx-set .mx-gr .mx-l {
+    color: var(--strong);
+}
+.mx-set .mx-gr .mx-l small {
+    max-width: 52ch;
+    margin-top: 2px;
+    line-height: 1.35;
+}
+.mx-set .mx-gr.mx-stack {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+}
+.mx-set .mx-gr > .mx-btn,
+.mx-set .mx-rowbtns .mx-btn {
+    min-width: calc(112px * var(--mx-k));
+    padding: 0 16px;
+    flex: none;
+}
+.mx-set .mx-rowbtns {
+    display: flex;
+    gap: 8px;
+    flex: none;
+}
+.mx-set .mx-btn.mx-danger {
+    color: var(--danger, #ff7b72);
+}
+.mx-set .mx-btn:disabled {
+    opacity: 0.5;
+    cursor: default;
+}
+
+/* choix : boutons de largeur égale, plus hauts, texte jamais collé au bord */
+.mx-set .mx-gr .mx-segc {
+    display: inline-grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
+    flex: none;
+}
+.mx-set .mx-gr .mx-segc button {
+    justify-content: center;
+    min-width: calc(72px * var(--mx-k));
+    height: calc(32px * var(--mx-k));
+    padding: 0 14px;
+}
+
+/* « En savoir plus » replié, sous la ligne qu'il explique */
+.mx-set .mx-more {
+    border-top: 0;
+    padding-top: 0;
+    min-height: 0;
+}
+.mx-set .mx-more summary {
+    cursor: pointer;
+    color: var(--strong);
+    font-weight: 500;
+    font-size: calc(var(--mx-fs-2) * var(--mx-ts, 1));
+    list-style: none;
+}
+.mx-set .mx-more summary::-webkit-details-marker {
+    display: none;
+}
+.mx-set .mx-more summary::before {
+    content: "›";
+    display: inline-block;
+    width: 1em;
+    transition: transform 0.15s;
+}
+.mx-set .mx-more details[open] summary::before {
+    transform: rotate(90deg);
+}
+.mx-set .mx-more p {
+    margin-top: 6px;
+    color: var(--muted);
+    font-size: calc(var(--mx-fs-2) * var(--mx-ts, 1));
+    line-height: 1.5;
+    max-width: 70ch;
+}
+
+/* compteur − n + */
+.mx-step {
+    display: inline-flex;
+    align-items: center;
+    flex: none;
+    background: var(--sunken);
+    border-radius: 10px;
+    padding: 2px;
+}
+.mx-step button {
+    width: calc(34px * var(--mx-k));
+    height: calc(30px * var(--mx-k));
+    border-radius: 8px;
+    text-align: center;
+    color: var(--strong);
+    font-size: 15px;
+}
+.mx-step button:hover:not(:disabled) {
+    background: var(--control-h);
+}
+.mx-step button:disabled {
+    color: var(--muted);
+    opacity: 0.5;
+    cursor: default;
+}
+.mx-step b {
+    min-width: 36px;
+    text-align: center;
+    color: var(--strong);
+}
+
+/* champ avec unité */
+.mx-unit {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    flex: none;
+    color: var(--muted);
+}
+.mx-unit input {
+    width: calc(104px * var(--mx-k));
+    height: calc(32px * var(--mx-k));
+    border: 0;
+    border-radius: 9px;
+    background: var(--sunken);
+    padding: 0 12px;
+    color: var(--strong);
+    text-align: right;
+}
+.mx-unit input::placeholder {
+    color: var(--muted);
+}
+
+/* ───────── Panneaux du moteur (dossiers, extensions) au style des lignes ───────── */
+
+.mx-set .mx-grp.mx-engine {
+    padding: 12px 16px 14px;
+}
+.mx-set .mx-engine .form-group {
+    margin: 0;
+}
+.mx-set .mx-engine .form-group + .form-group {
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+}
+.mx-set .mx-engine .control-label,
+.mx-set .mx-engine label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--strong);
+    font-weight: 400;
+    font-size: inherit;
+    margin: 0 0 8px;
+}
+.mx-set .mx-engine .help-block {
+    color: var(--muted);
+    font-size: calc(var(--mx-fs-2) * var(--mx-ts, 1));
+    margin: 6px 0 0;
+    overflow-wrap: anywhere;
+}
+.mx-set .mx-engine .help-block a {
+    color: var(--acctext);
+}
+.mx-set .mx-engine .flexlayout-row,
+.mx-set .mx-engine .download-path-row {
+    gap: 8px;
+    align-items: center;
+}
+.mx-set .mx-engine .input-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+}
+.mx-set .mx-engine input.form-control,
+.mx-set .mx-engine select,
+.mx-set .mx-engine select.form-control {
+    height: calc(32px * var(--mx-k));
+    border: 0 !important;
+    border-radius: 9px;
+    background: var(--sunken) !important;
+    color: var(--strong);
+    padding: 0 12px;
+    font-size: inherit;
+}
+.mx-set .mx-engine input.form-control {
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: calc(var(--mx-fs-1) * var(--mx-ts, 1));
+}
+.mx-set .mx-engine .btn,
+.mx-set .mx-engine .input-group-btn > .btn {
+    height: calc(32px * var(--mx-k));
+    min-width: calc(32px * var(--mx-k));
+    padding: 0 14px;
+    border: 0 !important;
+    border-radius: 9px !important;
+    background: var(--control) !important;
+    color: var(--strong) !important;
+    font-weight: 500;
+    white-space: nowrap;
+}
+.mx-set .mx-engine .btn:hover:not(:disabled) {
+    background: var(--control-h) !important;
+}
+.mx-set .mx-engine .btn:disabled,
+.mx-set .mx-engine .btn.disabled {
+    opacity: 0.5;
+}
+.mx-set .mx-engine .toggle-container {
+    flex-direction: row-reverse;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin: 0;
+    padding: 8px 0;
+}
+.mx-set .mx-engine .toggle-container .toggle-children {
+    flex: 1;
+    min-width: 0;
+}
+.mx-set .mx-engine .alert {
+    border-radius: 10px;
+    padding: 10px 12px;
+}
+
+/* le moteur range ses réglages dans des cartes et des filets : une seule carte ici, filets fins */
+.mx-set .mx-engine .panel,
+.mx-set .mx-engine .panel-body {
+    border: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+}
+.mx-set .mx-engine hr {
+    border: 0;
+    border-top: 1px solid var(--line);
+    margin: 14px 0;
+}
+.mx-set .mx-engine .toggle-container .toggle {
+    margin: 0;
+}
+.mx-set .mx-engine .more-link .btn,
+.mx-set .mx-engine .more-link .icon-button {
+    min-width: 0 !important;
+    width: calc(24px * var(--mx-k));
+    height: calc(24px * var(--mx-k));
+    padding: 0 !important;
+    background: transparent !important;
+    color: var(--muted) !important;
+}
+.mx-set .mx-engine .more-link .btn:hover {
+    color: var(--strong) !important;
+}
+.mx-set .mx-engine .layout-container-row {
+    gap: 8px;
+    align-items: center;
+}
+
+/* même centrage avec ou sans barre de défilement : l'en-tête reste aligné sur les réglages */
+.mx-set .mx-setw {
+    scrollbar-gutter: stable both-edges;
+}
+
+/* champ de dossier : le bouton « parcourir » se range à côté du champ au lieu de le recouvrir,
+   et les boutons qui suivent sont espacés */
+.mx-set .mx-engine .layout-container-row > .layout-fixed:first-child {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+.mx-set .mx-engine .input-group > input.form-control {
+    flex: 1 1 auto;
+    min-width: 0;
+    width: auto;
+}
+.mx-set .mx-engine .inset-btn {
+    position: static !important;
+    flex: none;
+}
+.mx-set .mx-engine .input-group-btn {
+    display: inline-flex !important;
+    gap: 8px;
+    width: auto;
+}
+.mx-set .mx-engine .input-group-btn > .btn {
+    margin: 0 !important;
+}
+
+/* « En savoir plus » : toute la largeur de la carte, texte en lignes normales */
+.mx-set .mx-more details,
+.mx-set .mx-more summary,
+.mx-set .mx-more p {
+    display: block;
+    width: 100%;
+}
+.mx-set .mx-more {
+    padding-bottom: 12px;
+}
+/* « Restaurer… » : même fond que son voisin, seul le texte est rouge */
+.mx-set .mx-btn.mx-danger {
+    background: var(--control);
+}
+
+/* onglets : icônes plus grandes, onglet un peu plus haut pour les loger */
+.mx-set .mx-tab {
+    height: calc(64px * var(--mx-k));
+    gap: 6px;
+}
+.mx-set .mx-tab .mx-i {
+    width: calc(22px * var(--mx-k));
+    height: calc(22px * var(--mx-k));
+}
+
+/* « En savoir plus » prend toute la largeur de la carte (la carte range ses lignes en flux) */
+.mx-set .mx-grp > .mx-more {
+    width: 100%;
+    flex: 1 0 100%;
+    align-self: stretch;
+}
+/* bouton « parcourir » centré sur le champ */
+.mx-set .mx-engine .input-group {
+    align-items: center;
+}
+.mx-set .mx-engine .inset-btn {
+    display: flex !important;
+    align-items: center;
+}
+
+/* le bouton « parcourir » perd le décalage prévu pour sa position absolue d'origine */
+.mx-set .mx-engine .inset-btn {
+    transform: none !important;
+    top: auto !important;
+}
+/* « En savoir plus » sans fond propre : il appartient à la carte */
+.mx-set .mx-grp > .mx-more {
+    background: transparent !important;
+}
+
+/* avertissement sous une ligne (couleur d'alerte douce, jamais un aplat vif) */
+.mx-set .mx-note {
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: var(--p-warn-bg);
+    color: var(--p-warn);
+    font-size: calc(var(--mx-fs-2) * var(--mx-ts, 1));
+    line-height: 1.45;
+}
+
+/* les lignes d'une carte gardent leur hauteur ; l'avertissement suit la ligne qu'il explique */
+.mx-set .mx-grp > * {
+    flex-shrink: 0;
+}
+.mx-set .mx-gr.mx-noterow {
+    border-top: 0;
+    padding-top: 0;
+    min-height: 0;
+}
+.mx-set .mx-setcol > * {
+    flex-shrink: 0;
+}

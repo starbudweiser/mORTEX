@@ -42,6 +42,7 @@ import { getGame } from "@/extensions/gamemode_management/util/getGame";
 import type { IMod, IModRepoId } from "@/extensions/mod_management/types/IMod";
 import { isDownloadIdValid, isIdValid } from "@/extensions/mod_management/util/modUpdateState";
 import { log } from "@/logging";
+import { markNativeSettings } from "@/mortex/engine/nativeSettings";
 import type { IComponentContext } from "@/types/IComponentContext";
 import type { IExtensionApi, IExtensionContext } from "@/types/IExtensionContext";
 import type { IModLookupResult } from "@/types/IModLookupResult";
@@ -1540,7 +1541,10 @@ function init(context: IExtensionContext): boolean {
 
   context.registerSettings(
     "Download",
-    LazyComponent(() => require("./views/Settings")),
+    markNativeSettings(
+      LazyComponent(() => require("./views/Settings")),
+      "nexus-links",
+    ),
   );
 
   const onCancelLogin = () => onCancelLoginImpl(context.api);

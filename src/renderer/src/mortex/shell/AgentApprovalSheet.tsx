@@ -13,21 +13,13 @@ import {
 } from "../engine/agentApproval";
 import { I } from "../ui/icons";
 import { Button } from "../ui/kit";
+import { SheetChrome } from "../ui/SheetChrome";
 
 export const AgentApprovalSheet: FC = () => {
   const { t } = useTranslation();
   const [queue, setQueue] = useState<IApprovalRequest[]>([]);
   useEffect(() => subscribeApprovals(setQueue), []);
   const request = queue[0];
-
-  useEffect(() => {
-    if (request === undefined) return undefined;
-    const onKey = (evt: KeyboardEvent) => {
-      if (evt.key === "Escape") request.resolve(false);
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [request]);
 
   if (request === undefined) return null;
   const count = request.changes.length;
@@ -40,6 +32,7 @@ export const AgentApprovalSheet: FC = () => {
         role="dialog"
         aria-label={t("{{agent}} asks to change your setup", { agent: request.agent })}
       >
+        <SheetChrome onClose={() => request.resolve(false)} />
         <h3>{t("{{agent}} asks to change your setup", { agent: request.agent })}</h3>
         <div className="mx-help">
           {t(

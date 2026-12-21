@@ -11,6 +11,7 @@ import {
 } from "@/extensions/nexus_integration/actions/account";
 import { NEXUS_BASE_URL } from "@/extensions/nexus_integration/constants";
 import { scheduleMembershipRefresh } from "@/extensions/nexus_integration/membership";
+import type { IState } from "@/types/IState";
 import { userInfo as userInfoSelector } from "@/util/selectors";
 import { Notifications } from "@/views/components/Spine/notifications/Notifications";
 import { CommandPalette, OPEN_PALETTE_EVENT } from "@/views/layout/CommandPalette";
@@ -58,6 +59,7 @@ const GameChip: FC = () => {
         aria-expanded={open}
         aria-haspopup="menu"
         className="mx-chip"
+        data-tour="game-chip"
         type="button"
         onClick={() => setOpen((v) => !v)}
       >
@@ -151,6 +153,7 @@ const Avatar: FC = () => {
         aria-haspopup="menu"
         aria-label={userInfo?.name ?? t("Account")}
         className="mx-avatar"
+        data-tour="account"
         type="button"
         onClick={() => setOpen((v) => !v)}
       >
@@ -200,6 +203,7 @@ const Play: FC = () => {
       )}
       <button
         className="mx-play"
+        data-tour="launch"
         disabled={!play.canPlay}
         title={play.gameName ? t("Play {{game}}", { game: play.gameName }) : undefined}
         type="button"
@@ -215,18 +219,21 @@ const Play: FC = () => {
 export const Titlebar: FC = () => {
   const { t } = useTranslation();
   const account = useNexusAccount();
+  const version = useSelector((state: IState) => state.app.appVersion ?? "");
 
   return (
     <div className="mx-band mx-own">
       {/* les feux tricolores du Mac se dessinent ici */}
       <div aria-hidden="true" className="mx-lights" />
-      <div className="mx-brand">
+      <div className="mx-brand" data-tour="brand">
         <span aria-label="mORTEX" className="mortex-wordmark" role="img" />
+        {version !== "" && <span className="mx-ver mx-tnum">{version}</span>}
       </div>
       <GameChip />
       <div className="mx-sp" />
       <button
         className="mx-field mx-goto"
+        data-tour="palette"
         type="button"
         onClick={() => window.dispatchEvent(new Event(OPEN_PALETTE_EVENT))}
       >

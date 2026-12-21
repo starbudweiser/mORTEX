@@ -48,7 +48,10 @@ export const Sidebar: FC = () => {
     id === DOWNLOADS_PAGE ? nav.downloadsOpen : !nav.downloadsOpen && nav.mainPage === id;
 
   return (
-    <aside className={menuIsCollapsed ? "mx-side mx-ic mx-own" : "mx-side mx-own"}>
+    <aside
+      className={menuIsCollapsed ? "mx-side mx-ic mx-own" : "mx-side mx-own"}
+      data-tour="sidebar"
+    >
       <div className="mx-navlist">
         {sections
           .filter((section) => section.entries.length > 0)
@@ -66,6 +69,7 @@ export const Sidebar: FC = () => {
                     key={entry.id}
                     aria-current={isActive(entry.id) ? "page" : undefined}
                     className={isActive(entry.id) ? "mx-nav mx-on" : "mx-nav"}
+                    data-tour={entry.id}
                     title={menuIsCollapsed ? entry.label : undefined}
                     type="button"
                     onClick={() => nav.openPage(entry.id)}

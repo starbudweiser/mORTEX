@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""mORTEX : voix ElevenLabs de la visite guidée (français et anglais), un fichier assets/tour/tour-<langue>-<empreinte>.m4a
+"""mORTEX : voix ElevenLabs de la visite guidée (français, anglais, espagnol, italien), un fichier assets/tour/tour-<langue>-<empreinte>.m4a
 par étape, au même nom que ceux de Piper (mac/gen_tour_audio.py, qui garde l'espagnol et l'italien).
 
 Les textes, les sigles épelés et l'empreinte viennent de gen_tour_audio.py : une étape dont le texte a changé n'a plus de
@@ -34,6 +34,9 @@ OUTPUT = "mp3_44100_128"
 SETTINGS = {
     "fr": {"stability": 0.3, "similarity_boost": 0.8, "style": 0.6, "speed": 1.0, "use_speaker_boost": True},
     "en": {"stability": 0.4, "similarity_boost": 0.8, "style": 0.5, "speed": 1.05, "use_speaker_boost": True},
+    # espagnol et italien : même voix que l'anglais (visite 3.0, 21/12/2026), débit naturel
+    "es": {"stability": 0.4, "similarity_boost": 0.8, "style": 0.5, "speed": 1.0, "use_speaker_boost": True},
+    "it": {"stability": 0.4, "similarity_boost": 0.8, "style": 0.5, "speed": 1.0, "use_speaker_boost": True},
 }
 RAW = Path.home() / ".cache/mortex/tour-voice"
 # Traitement du son. Les « p » et « b » arrivent en coups de graves de -2 dB sur une voix à -15 LUFS : les graves sous 180 Hz sont
@@ -139,7 +142,7 @@ def main() -> None:
             target = base.OUT / (base.audio_name(lang, title, text) + ".m4a")
             if (step and n != step) or (target.exists() and not force):
                 continue
-            jobs.append((lang, n, title, base.spoken(title, text), target))
+            jobs.append((lang, n, title, base.spoken(title, text, lang), target))
     needed = sum(len(j[3]) for j in jobs if not raw_path(voices[j[0]], j[0], j[3]).exists())
     used, limit = quota()
     print(f"{len(jobs)} fichiers, {needed} caractères à générer ; {limit - used} crédits restants")

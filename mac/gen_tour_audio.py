@@ -37,7 +37,7 @@ OUT = ROOT / "assets/tour"
 ESPEAK = Path(tempfile.gettempdir()) / "mortex-espeak-ng-data"  # espeak-ng ignore un chemin de données trop long
 VOICES = {"fr": "fr_FR-siwis-medium", "en": "en_US-amy-medium", "es": "es_ES-sharvard-medium", "it": "it_IT-paola-medium"}
 # Langues dont la voix vient d'ElevenLabs (mac/gen_tour_audio_elevenlabs.py) : Piper n'y touche pas.
-ELEVENLABS = {"fr", "en"}
+ELEVENLABS = {"fr", "en", "es", "it"}
 # Pause après chaque signe, en secondes.
 PAUSES = {".": 0.55, "!": 0.55, "?": 0.55, ":": 0.4, ";": 0.4, ",": 0.2, "(": 0.15, ")": 0.25}
 CHUNK = re.compile(r"[^.!?:;,()]+[.!?:;,()]*")
@@ -47,7 +47,13 @@ LOUDNESS = "I=-16:TP=-1.5:LRA=7"
 # Sigles lus lettre à lettre, noms lus comme on les dit
 SAY = {
     "mORTEX": "Mortex", "SKSE": "S K S E", "DXMT": "D X M T", "APFS": "A P F S", "DLL": "D L L", "INI": "I N I",
-    "DDS": "D D S", "ENB": "E N B", "LOOT": "Loot", "MSync": "M Sync",
+    "DDS": "D D S", "ENB": "E N B", "LOOT": "Loot", "MSync": "M Sync", "MCP": "M C P", "API": "A P I",
+}
+# Raccourcis et signes lus dans la langue de l'étape (visite 3.0)
+SAY_LANG = {
+    "⌘K": {"fr": "Commande K", "en": "Command K", "es": "Comando K", "it": "Comando K"},
+    "⌘Z": {"fr": "Commande Z", "en": "Command Z", "es": "Comando Z", "it": "Comando Z"},
+    "×": {"fr": "croix", "en": "cross", "es": "equis", "it": "x"},
 }
 
 
@@ -72,9 +78,11 @@ def audio_name(lang: str, title: str, text: str) -> str:
     return f"tour-{lang}-" + hashlib.sha256(f"{lang}|{title}. {text}".encode("utf-8")).hexdigest()[:16]
 
 
-def spoken(title: str, text: str) -> str:
+def spoken(title: str, text: str, lang: str = "en") -> str:
     """Texte prononcé : sigles épelés, symboles lus comme on les dit."""
     s = f"{title}. {text}"
+    for sign, said in SAY_LANG.items():
+        s = s.replace(sign, said.get(lang, said["en"]))
     for word, said in SAY.items():
         s = re.sub(rf"\b{re.escape(word)}\b", said, s)
     # apostrophe typographique et espaces insécables : espeak (phonèmes) les lit mal

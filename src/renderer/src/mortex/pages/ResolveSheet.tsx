@@ -19,6 +19,7 @@ import type { IModProvider } from "../engine/useModProvider";
 import type { IPluginRow } from "../engine/usePlugins";
 import { numberWord } from "../ui/format";
 import { Button, Pill, Segmented } from "../ui/kit";
+import { SheetChrome } from "../ui/SheetChrome";
 import { LootSource } from "./LootSource";
 import { usePageActive } from "./withMortexPage";
 
@@ -92,6 +93,7 @@ export const ResolveSheet: FC<{
     <div className="mx-own mx-layer">
       <div className="mx-scrim" onClick={busy ? undefined : onClose} />
       <div aria-label={t("Resolve conflicts")} className="mx-sheet mx-flo mx-own" role="dialog">
+        <SheetChrome disabled={busy} onClose={onClose} />
         <h3>{t("Resolve conflicts")}</h3>
         <div className="mx-help">
           {fixes.length === 0

@@ -17,6 +17,7 @@ import { ToastContainer } from "@/views/layout/ToastContainer";
 import { UIBlocker } from "@/views/layout/UIBlocker";
 
 import { useRecordPlays } from "../engine/usePlays";
+import { watchEngineModals } from "../ui/backdrop";
 import { IconSprite } from "../ui/icons";
 import { AgentApprovalSheet } from "./AgentApprovalSheet";
 import { AgentsSheet } from "./AgentsSheet";
@@ -50,6 +51,8 @@ export const MortexShell: FC = () => {
   const { menuIsCollapsed } = useWindowContext();
   const [slot, setSlot] = useState<HTMLElement | null>(null);
   const [inspectorOpen, setInspectorOpen] = useState(false);
+  // fenêtres du moteur (confirmations, installateurs) : le reste de l'appli passe derrière
+  useEffect(() => watchEngineModals(), []);
 
   return (
     <SpineProvider>

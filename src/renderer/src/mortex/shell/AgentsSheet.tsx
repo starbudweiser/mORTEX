@@ -23,6 +23,7 @@ import {
 } from "../engine/agents";
 import { I } from "../ui/icons";
 import { Button, Pill, Switch } from "../ui/kit";
+import { SheetChrome } from "../ui/SheetChrome";
 
 export const OPEN_AGENTS_EVENT = "mortex-open-agents";
 
@@ -63,15 +64,6 @@ export const AgentsSheet: FC = () => {
     return () => window.removeEventListener(OPEN_AGENTS_EVENT, show);
   }, [refresh]);
 
-  useEffect(() => {
-    if (!open) return undefined;
-    const onKey = (evt: KeyboardEvent) => {
-      if (evt.key === "Escape") setOpen(false);
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [open]);
-
   const act = async (key: string, run: () => Promise<void>) => {
     setBusy(key);
     setError(undefined);
@@ -96,6 +88,7 @@ export const AgentsSheet: FC = () => {
     <div className="mx-own mx-layer">
       <div className="mx-scrim" onClick={() => setOpen(false)} />
       <div className="mx-sheet mx-flo" role="dialog" aria-label={t("Connect an AI agent")}>
+        <SheetChrome onClose={() => setOpen(false)} />
         <h3>{t("Connect an AI agent")}</h3>
         <div className="mx-help">
           {t(

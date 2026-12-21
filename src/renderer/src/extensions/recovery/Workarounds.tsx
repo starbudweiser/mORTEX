@@ -19,10 +19,12 @@ import type {
 import { showDialog } from "../../actions";
 import { ComponentEx } from "../../controls/ComponentEx";
 import { FULL_BACKUP_PATH } from "../../store/store";
+import type { IExtensionApi } from "../../types/IExtensionContext";
 import type { IState } from "../../types/IState";
 import { relaunch } from "../../util/commandLine";
 import * as fs from "../../util/fs";
 import getVortexPath from "../../util/getVortexPath";
+import type { TFunction } from "../../util/i18n";
 import { log } from "../../util/log";
 import relativeTime from "../../util/relativeTime";
 
@@ -86,132 +88,143 @@ class Settings extends ComponentEx<IProps, {}> {
     );
   }
 
-  private onSelectBackup = async () => {
-    const { t, onShowDialog } = this.props;
-    const basePath = path.join(getVortexPath("temp"), FULL_BACKUP_PATH);
-    const locale = this.context.api.locale();
+  private onSelectBackup = () => selectAndRestoreBackup(this.context.api, this.props.t);
+}
 
-    const choices: ICheckbox[] = [
-      {
-        id: "from_file",
-        text: t("From file (DANGEROUS!)..."),
-        value: false,
-      },
-    ];
-    try {
-      const files: string[] = await fs.readdirAsync(basePath);
-      await Promise.all(
-        files.map(async (name) => {
-          const stats: fs.Stats = await fs.statAsync(path.join(basePath, name));
-          if (!stats.isFile()) {
-            return;
-          }
-          const time = stats.mtime.toLocaleString(locale);
-          if (name === "startup.json") {
-            choices.push({
-              id: "startup",
-              text: t("Last successful startup ({{time}})", {
-                replace: { time },
-              }),
-              value: false,
-            });
-          } else if (name === "hourly.json") {
-            choices.push({
-              id: "hourly",
-              text: t("Last hourly backup ({{time}})", { replace: { time } }),
-              value: false,
-            });
-          } else if (name === "manual.json") {
-            choices.push({
-              id: "manual",
-              text: t("Last manual backup ({{time}})", { replace: { time } }),
-              value: false,
-            });
-          }
-        }),
-      );
-      const choice = await onShowDialog(
-        "question",
-        "Select backup",
-        {
-          text: "Please select the backup to restore",
-          choices,
-        },
-        [{ label: "Cancel", default: true }, { label: "Restore" }],
-      );
-      if (choice.action !== "Restore") {
-        return;
-      }
+/**
+ * mORTEX : choisir une copie de la base et relancer pour la restaurer. Partagé par ce panneau et
+ * par la page Réglages de mORTEX.
+ */
+export async function selectAndRestoreBackup(api: IExtensionApi, t: TFunction): Promise<void> {
+  const onShowDialog = (
+    type: DialogType,
+    title: string,
+    content: IDialogContent,
+    actions: DialogActions,
+  ) => (api.showDialog as NonNullable<IExtensionApi["showDialog"]>)(type, title, content, actions);
 
-      const selected = Object.keys(choice.input).find((key) => choice.input[key] === true);
-      const paragraph = (text: string) => `${text}<br/><br/>`;
+  const basePath = path.join(getVortexPath("temp"), FULL_BACKUP_PATH);
+  const locale = api.locale();
 
-      let filePath: string;
-
-      if (selected === "from_file") {
-        filePath = await this.context.api.selectFile({
-          create: false,
-          filters: [{ extensions: ["json"], name: "State backup" }],
-          title: "Select file location",
-        });
-      } else if (selected !== undefined) {
-        filePath = path.join(basePath, selected + ".json");
-      }
-      if (filePath !== undefined) {
-        const fileName = path.basename(filePath);
-        const stats: fs.Stats = await fs.statAsync(filePath);
-        const confirm = await onShowDialog(
-          "question",
-          "Confirm",
-          {
-            bbcode:
-              paragraph(
-                "This will reset mORTEX settings and persistent data " +
-                  "to a state from {{time}}.",
-              ) +
-              paragraph(
-                "Are you sure you want to proceed? Note that this option is not meant " +
-                  "to be used lightly or in a haphazard attempt to fix an issue.",
-              ) +
-              paragraph(
-                "This will not: [list]" +
-                  "[*]Restore or delete mods/files on disk" +
-                  "[*]Undo deployments" +
-                  "[/list]",
-              ) +
-              paragraph(
-                "DO NOT CONTINUE if you have changed the download folder or the " +
-                  "mod staging folder for ANY game.",
-              ) +
-              paragraph(
-                "ONLY proceed if you have been instructed by Nexus Mods staff, are " +
-                  "following official documentation, or are absolutely certain that you " +
-                  "know what you are doing.",
-              ),
-            parameters: {
-              time: relativeTime(stats.mtime, t),
-            },
-          },
-          [{ label: "Cancel", default: true }, { label: "Confirm" }],
-        );
-        if (confirm.action === "Confirm") {
-          relaunch(["--restore", filePath]);
+  const choices: ICheckbox[] = [
+    {
+      id: "from_file",
+      text: t("From file (DANGEROUS!)..."),
+      value: false,
+    },
+  ];
+  try {
+    const files: string[] = await fs.readdirAsync(basePath);
+    await Promise.all(
+      files.map(async (name) => {
+        const stats: fs.Stats = await fs.statAsync(path.join(basePath, name));
+        if (!stats.isFile()) {
+          return;
         }
-      }
-    } catch (err) {
-      const code = getErrorCode(err);
-      log("error", "failed to list state backups");
-      await onShowDialog(
-        "error",
-        "There are no backups to restore",
-        {
-          text: "Found no backup to restore",
-          message: code === "ENOENT" ? undefined : getErrorMessageOrDefault(err),
-        },
-        [{ label: "Close" }],
-      );
+        const time = stats.mtime.toLocaleString(locale);
+        if (name === "startup.json") {
+          choices.push({
+            id: "startup",
+            text: t("Last successful startup ({{time}})", {
+              replace: { time },
+            }),
+            value: false,
+          });
+        } else if (name === "hourly.json") {
+          choices.push({
+            id: "hourly",
+            text: t("Last hourly backup ({{time}})", { replace: { time } }),
+            value: false,
+          });
+        } else if (name === "manual.json") {
+          choices.push({
+            id: "manual",
+            text: t("Last manual backup ({{time}})", { replace: { time } }),
+            value: false,
+          });
+        }
+      }),
+    );
+    const choice = await onShowDialog(
+      "question",
+      "Select backup",
+      {
+        text: "Please select the backup to restore",
+        choices,
+      },
+      [{ label: "Cancel", default: true }, { label: "Restore" }],
+    );
+    if (choice.action !== "Restore") {
+      return;
     }
-  };
+
+    const selected = Object.keys(choice.input).find((key) => choice.input[key] === true);
+    const paragraph = (text: string) => `${text}<br/><br/>`;
+
+    let filePath: string;
+
+    if (selected === "from_file") {
+      filePath = await api.selectFile({
+        create: false,
+        filters: [{ extensions: ["json"], name: "State backup" }],
+        title: "Select file location",
+      });
+    } else if (selected !== undefined) {
+      filePath = path.join(basePath, selected + ".json");
+    }
+    if (filePath !== undefined) {
+      const fileName = path.basename(filePath);
+      const stats: fs.Stats = await fs.statAsync(filePath);
+      const confirm = await onShowDialog(
+        "question",
+        "Confirm",
+        {
+          bbcode:
+            paragraph(
+              "This will reset mORTEX settings and persistent data " + "to a state from {{time}}.",
+            ) +
+            paragraph(
+              "Are you sure you want to proceed? Note that this option is not meant " +
+                "to be used lightly or in a haphazard attempt to fix an issue.",
+            ) +
+            paragraph(
+              "This will not: [list]" +
+                "[*]Restore or delete mods/files on disk" +
+                "[*]Undo deployments" +
+                "[/list]",
+            ) +
+            paragraph(
+              "DO NOT CONTINUE if you have changed the download folder or the " +
+                "mod staging folder for ANY game.",
+            ) +
+            paragraph(
+              "ONLY proceed if you have been instructed by Nexus Mods staff, are " +
+                "following official documentation, or are absolutely certain that you " +
+                "know what you are doing.",
+            ),
+          parameters: {
+            time: relativeTime(stats.mtime, t),
+          },
+        },
+        [{ label: "Cancel", default: true }, { label: "Confirm" }],
+      );
+      if (confirm.action === "Confirm") {
+        relaunch(["--restore", filePath]);
+      }
+    }
+  } catch (err) {
+    const code = getErrorCode(err);
+    log("error", "failed to list state backups");
+    await onShowDialog(
+      "error",
+      "There are no backups to restore",
+      {
+        text: "Found no backup to restore",
+        message: code === "ENOENT" ? undefined : getErrorMessageOrDefault(err),
+      },
+      [{ label: "Close" }],
+    );
+  }
 }
 
 function mapStateToProps(state: IState): IConnectedProps {

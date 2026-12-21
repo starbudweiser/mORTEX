@@ -501,7 +501,7 @@ export const PluginsPage: FC<{ onSetPluginGhost?: GhostSetter; rescanPlugins?: (
         </Button>
       </PageHeader>
 
-      <div className="mx-tb">
+      <div className="mx-tb" data-tour="plugin-filters">
         <Segmented<Filter>
           items={[
             { key: "all", label: t("All"), count: counts.total },
@@ -570,6 +570,7 @@ export const PluginsPage: FC<{ onSetPluginGhost?: GhostSetter; rescanPlugins?: (
               <button
                 aria-label={t("More")}
                 className="mx-ibtn mx-rowib"
+                data-tour="plugin-more"
                 type="button"
                 onClick={(evt) => {
                   evt.stopPropagation();

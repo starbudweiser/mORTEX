@@ -2110,3 +2110,134 @@
     flex: 1;
     min-width: 0;
 }
+
+/* ───────── Panneaux : montent du bas, poignée et bouton × (maquette « comportement des panneaux ») ───────── */
+.mx-sheet,
+body.skin-mat .mat-sheet {
+    top: auto;
+    bottom: 16px;
+    max-height: calc(100% - 64px);
+    animation: mx-rise 0.34s cubic-bezier(0.2, 0.9, 0.25, 1);
+}
+body.skin-mat .mat-sheet {
+    max-height: calc(100vh - 64px);
+    padding-top: 10px;
+    animation-name: mx-rise-centered;
+}
+.mx-sheet {
+    padding-top: 10px;
+}
+.mx-sheet.mx-dragging,
+body.skin-mat .mat-sheet.mx-dragging {
+    transition: none;
+}
+.mx-sheet:not(.mx-dragging),
+body.skin-mat .mat-sheet:not(.mx-dragging) {
+    transition: transform 0.22s ease;
+}
+body.skin-mat .mat-sheet[style*="translateY"] {
+    translate: -50% 0;
+}
+.mx-sheet .mx-fixes {
+    flex: 1 1 auto;
+    min-height: 0;
+}
+.mx-sheet .mx-fixes.mx-agentlist {
+    max-height: none;
+}
+@keyframes mx-rise {
+    from {
+        transform: translateY(calc(100% + 24px));
+    }
+}
+@keyframes mx-rise-centered {
+    from {
+        transform: translate(-50%, calc(100% + 24px));
+    }
+}
+.mx-chrome {
+    position: relative;
+    height: 14px;
+    margin-bottom: -4px;
+    flex: none;
+}
+.mx-chrome .mx-grab {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    width: 80px;
+    height: 14px;
+    margin-left: -40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: grab;
+}
+.mx-chrome .mx-grab i {
+    width: 38px;
+    height: 5px;
+    border-radius: 3px;
+    background: var(--line-strong, #55555c);
+}
+.mx-chrome .mx-x {
+    position: absolute;
+    right: -6px;
+    top: 6px;
+    width: calc(28px * var(--mx-k, 1));
+    height: calc(28px * var(--mx-k, 1));
+    border-radius: 50%;
+    border: 0;
+    background: var(--control, #2c2c31);
+    color: var(--tx, #e4dccb);
+    font-size: calc(var(--mx-fs-2, 13px) * var(--mx-ts, 1));
+    line-height: 1;
+    cursor: pointer;
+    z-index: 1;
+}
+.mx-chrome .mx-x:hover {
+    background: var(--control-h, #38383e);
+}
+.mx-sheet > h3,
+body.skin-mat .mat-sheet > h3 {
+    padding-right: 40px;
+}
+
+/* ───────── Derrière un panneau ou une fenêtre (Réglages › Apparence) ───────── */
+:root[data-backdrop] .mx-scrim,
+:root[data-backdrop] .mat-sheet-scrim,
+:root[data-backdrop] .mat-palette-scrim,
+:root[data-backdrop] .mx-win .mx-scrim {
+    background: transparent;
+}
+:root[data-backdrop] .modal-backdrop {
+    opacity: 0 !important;
+}
+.mx-behind {
+    transition: filter 0.28s ease;
+}
+:root[data-backdrop="blur"] .mx-behind {
+    filter: blur(1px) brightness(0.82);
+}
+:root[data-backdrop="dim"] .mx-behind {
+    filter: brightness(0.66);
+}
+:root[data-theme="light"][data-backdrop="blur"] .mx-behind {
+    filter: blur(1px) brightness(0.9);
+}
+:root[data-theme="light"][data-backdrop="dim"] .mx-behind {
+    filter: brightness(0.8);
+}
+@media (prefers-reduced-motion: reduce) {
+    .mx-sheet,
+    body.skin-mat .mat-sheet {
+        animation: mx-fade 0.15s ease;
+    }
+    .mx-behind {
+        transition: none;
+    }
+}
+@keyframes mx-fade {
+    from {
+        opacity: 0;
+    }
+}

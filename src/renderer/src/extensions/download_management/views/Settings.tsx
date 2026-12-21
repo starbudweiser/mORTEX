@@ -116,7 +116,13 @@ interface IActionProps {
   onSetCollectionConcurrency: (enabled: boolean) => void;
 }
 
-type IProps = IActionProps & IConnectedProps;
+/** mORTEX : `pathOnly` ne dessine que le dossier des téléchargements (les autres réglages de ce
+ * panneau sont redessinés par la page Réglages de mORTEX). */
+interface IBaseProps {
+  pathOnly?: boolean;
+}
+
+type IProps = IBaseProps & IActionProps & IConnectedProps;
 
 interface IComponentState {
   downloadPath: string;
@@ -147,7 +153,7 @@ class Settings extends ComponentEx<IProps, IComponentState> {
   }
 
   public render(): JSX.Element {
-    const { t, copyOnIFF, downloads, isPremium, maxBandwidth, parallelDownloads } = this.props;
+    const { t, downloads } = this.props;
     const { downloadPath, progress, progressFile } = this.state;
 
     const pathPreview = getDownloadPath(downloadPath);
@@ -155,8 +161,6 @@ class Settings extends ComponentEx<IProps, IComponentState> {
     const validationState = this.validateDownloadPath(pathPreview);
 
     const pathValid = validationState.state !== "error";
-    const electricBoltIconPath = "assets/icons/electric-bolt.svg";
-
     const hasActivity =
       Object.keys(downloads).find((dlId) => downloads[dlId].state === "started") !== undefined;
 
@@ -220,6 +224,16 @@ class Settings extends ComponentEx<IProps, IComponentState> {
             </Modal>
           </div>
         </FormGroup>
+        {this.props.pathOnly === true ? null : this.renderOthers()}
+      </form>
+    );
+  }
+
+  private renderOthers(): JSX.Element {
+    const { t, copyOnIFF, isPremium, maxBandwidth, parallelDownloads } = this.props;
+    const electricBoltIconPath = "assets/icons/electric-bolt.svg";
+    return (
+      <>
         <FormGroup>
           <ControlLabel>
             {t("Download Threads") + ": " + parallelDownloads.toString()}
@@ -278,7 +292,7 @@ class Settings extends ComponentEx<IProps, IComponentState> {
             {t('Copy files when using "Install From File"')}
           </Toggle>
         </FormGroup>
-      </form>
+      </>
     );
   }
 
@@ -879,4 +893,4 @@ function mapDispatchToProps(dispatch: ThunkDispatch<any, null, Redux.Action>): I
 
 export default translate(["common"])(
   connect(mapStateToProps, mapDispatchToProps)(Settings),
-) as React.ComponentClass<{}>;
+) as React.ComponentClass<IBaseProps>;

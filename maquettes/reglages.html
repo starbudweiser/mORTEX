@@ -1,0 +1,958 @@
+<!doctype html>
+<html lang="fr">
+    <head>
+        <meta charset="utf-8" />
+        <title>mORTEX · Réglages, maquette</title>
+        <!--
+  Maquette de la page Réglages (21/12/2026), Flat Mat. Deux mises en page à comparer :
+  A « colonne » : onglets en haut, contenu dans une colonne de 760 px centrée.
+  B « sommaire » : sommaire des rubriques à gauche dans la page, contenu à droite.
+  Les deux partagent les mêmes lignes : libellé et aide à gauche, contrôle à droite, tout près.
+-->
+        <style>
+            * {
+                box-sizing: border-box;
+                margin: 0;
+                padding: 0;
+            }
+            html,
+            body {
+                background: #0a0a0c;
+                color: #e4dccb;
+                font:
+                    13px/1.4 -apple-system,
+                    BlinkMacSystemFont,
+                    "SF Pro Text",
+                    "Helvetica Neue",
+                    sans-serif;
+                -webkit-font-smoothing: antialiased;
+            }
+            button,
+            input {
+                font: inherit;
+                color: inherit;
+                background: none;
+                border: 0;
+                cursor: pointer;
+                text-align: inherit;
+            }
+            .pg-top {
+                position: sticky;
+                top: 0;
+                z-index: 5;
+                background: #131316;
+                border-bottom: 1px solid #303035;
+                padding: 10px 20px;
+                display: flex;
+                flex-wrap: wrap;
+                align-items: center;
+                gap: 10px 18px;
+            }
+            .pg-top h1 {
+                font-size: 14px;
+                font-weight: 700;
+                color: #f3ead8;
+                margin-right: 8px;
+            }
+            .pg-top h1 i {
+                color: #f59e0b;
+                font-style: normal;
+            }
+            .pg-top .pick {
+                display: inline-flex;
+                gap: 2px;
+                background: #0c0c0e;
+                border-radius: 9px;
+                padding: 2px;
+            }
+            .pg-top .pick button {
+                padding: 5px 12px;
+                border-radius: 7px;
+                color: #a29c90;
+                font-weight: 500;
+            }
+            .pg-top .pick button.on {
+                background: #38383e;
+                color: #f3ead8;
+            }
+            .pg-top small {
+                color: #a29c90;
+            }
+            .stage {
+                padding: 24px;
+                display: flex;
+                justify-content: center;
+            }
+
+            .win {
+                --bg: #131316;
+                --surface: #1c1c1f;
+                --raised: #232327;
+                --control: #2c2c31;
+                --control-h: #38383e;
+                --sunken: #0c0c0e;
+                --sel: #35353a;
+                --hov: #2c2c31;
+                --line: #303035;
+                --strong: #f3ead8;
+                --tx: #e4dccb;
+                --muted: #a29c90;
+                --action: #f59e0b;
+                --onaction: #111;
+                --brand: #f59e0b;
+                --swoff: #404046;
+                --knob: #f3ead8;
+                --p-warn-bg: #49361b;
+                --p-warn: #ffcf84;
+                --p-ok: #98e8ac;
+                --danger: #ff7b72;
+                width: 1440px;
+                height: 900px;
+                background: var(--bg);
+                color: var(--tx);
+                border-radius: 12px;
+                overflow: hidden;
+                display: grid;
+                grid-template-rows: 52px 1fr 28px;
+                box-shadow: 0 0 0 1px #303035;
+            }
+            .win[data-theme="light"] {
+                --bg: #ece3d0;
+                --surface: #f7f1e3;
+                --raised: #f7f1e3;
+                --control: #e1d6bd;
+                --control-h: #d8cbae;
+                --sunken: #e6dcc4;
+                --sel: #dbcdae;
+                --hov: #e6dbc0;
+                --line: #d6c9ab;
+                --strong: #1c180e;
+                --tx: #2b2619;
+                --muted: #5c533d;
+                --brand: #9a4508;
+                --swoff: #cdbf9f;
+                --knob: #fff;
+                --p-warn-bg: #f9d8a2;
+                --p-warn: #734804;
+                --p-ok: #165e28;
+                --danger: #9e2c1b;
+            }
+            .band {
+                display: flex;
+                align-items: center;
+                gap: 14px;
+                padding: 0 16px;
+                border-bottom: 1px solid var(--line);
+            }
+            .lights {
+                display: flex;
+                gap: 8px;
+            }
+            .lights i {
+                width: 12px;
+                height: 12px;
+                border-radius: 50%;
+                background: #ff5f57;
+            }
+            .lights i:nth-child(2) {
+                background: #febc2e;
+            }
+            .lights i:nth-child(3) {
+                background: #28c840;
+            }
+            .wm {
+                font-weight: 800;
+                font-size: 19px;
+                color: var(--strong);
+                letter-spacing: 0.02em;
+            }
+            .wm i {
+                color: var(--brand);
+                font-style: normal;
+            }
+            .main {
+                display: grid;
+                grid-template-columns: 220px 1fr;
+                min-height: 0;
+            }
+            .side {
+                padding: 12px 10px;
+                border-right: 1px solid var(--line);
+                color: var(--muted);
+            }
+            .side div {
+                padding: 7px 10px;
+                border-radius: 9px;
+            }
+            .side .on {
+                background: var(--sel);
+                color: var(--strong);
+            }
+            .side .sec {
+                font-size: 11px;
+                font-weight: 600;
+                padding: 12px 10px 4px;
+            }
+            .content {
+                min-height: 0;
+                overflow: auto;
+                background: var(--surface);
+                margin: 8px;
+                border-radius: 14px;
+                box-shadow: 0 0 0 1px var(--line);
+            }
+            .status {
+                border-top: 1px solid var(--line);
+                font-size: 11px;
+                color: var(--muted);
+                display: flex;
+                align-items: center;
+                padding: 0 14px;
+            }
+
+            .ph {
+                padding: 22px 28px 12px;
+            }
+            .ph h2 {
+                font-size: 22px;
+                color: var(--strong);
+            }
+            .ph p {
+                color: var(--muted);
+                margin-top: 2px;
+            }
+            /* A : onglets */
+            .tabs {
+                display: flex;
+                gap: 4px;
+                padding: 0 28px 12px;
+                border-bottom: 1px solid var(--line);
+            }
+            .tab {
+                min-width: 104px;
+                height: 56px;
+                border-radius: 13px;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                gap: 4px;
+                color: var(--muted);
+                font-weight: 500;
+                font-size: 12px;
+            }
+            .tab svg {
+                width: 17px;
+                height: 17px;
+            }
+            .tab:hover {
+                background: var(--hov);
+                color: var(--strong);
+            }
+            .tab.on {
+                background: var(--sel);
+                color: var(--strong);
+            }
+            .col {
+                max-width: 760px;
+                margin: 0 auto;
+                padding: 18px 28px 40px;
+            }
+            .wrapA {
+                max-width: 760px;
+                margin: 0 auto;
+            }
+            .wrapA .ph,
+            .wrapA .tabs {
+                padding-left: 0;
+                padding-right: 0;
+            }
+            .wrapA .tabs {
+                justify-content: space-between;
+            }
+            .wrapA .col {
+                padding-left: 0;
+                padding-right: 0;
+            }
+            /* B : sommaire */
+            .split {
+                display: grid;
+                grid-template-columns: 210px 1fr;
+                min-height: 0;
+            }
+            .toc {
+                padding: 4px 12px 20px 20px;
+                position: sticky;
+                top: 0;
+                align-self: start;
+            }
+            .toc button {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                width: 100%;
+                padding: 8px 10px;
+                border-radius: 9px;
+                color: var(--muted);
+                font-weight: 500;
+            }
+            .toc button svg {
+                width: 16px;
+                height: 16px;
+            }
+            .toc button:hover {
+                background: var(--hov);
+                color: var(--strong);
+            }
+            .toc button.on {
+                background: var(--sel);
+                color: var(--strong);
+            }
+            .split .col {
+                margin: 0;
+                padding-top: 4px;
+            }
+
+            .gt {
+                font-size: 12px;
+                font-weight: 600;
+                color: var(--muted);
+                padding: 18px 4px 6px;
+            }
+            .gt:first-child {
+                padding-top: 0;
+            }
+            .grp {
+                background: var(--raised);
+                border-radius: 13px;
+                box-shadow: 0 0 0 1px var(--line);
+            }
+            .gr {
+                display: flex;
+                align-items: center;
+                gap: 24px;
+                min-height: 52px;
+                padding: 10px 16px;
+                border-top: 1px solid var(--line);
+            }
+            .gr:first-child {
+                border-top: 0;
+            }
+            .gr .l {
+                flex: 1;
+                min-width: 0;
+                color: var(--strong);
+            }
+            .gr .l small {
+                display: block;
+                color: var(--muted);
+                font-size: 12px;
+                margin-top: 2px;
+                line-height: 1.35;
+                max-width: 460px;
+            }
+            .gr.stack {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 10px;
+            }
+            .sw {
+                width: 38px;
+                height: 22px;
+                border-radius: 11px;
+                background: var(--swoff);
+                position: relative;
+                flex: none;
+            }
+            .sw::after {
+                content: "";
+                position: absolute;
+                top: 2px;
+                left: 2px;
+                width: 18px;
+                height: 18px;
+                border-radius: 50%;
+                background: var(--knob);
+                transition: transform 0.15s;
+            }
+            .sw.on {
+                background: var(--action);
+            }
+            .sw.on::after {
+                transform: translateX(16px);
+            }
+            .segc {
+                display: inline-grid;
+                grid-auto-flow: column;
+                grid-auto-columns: 1fr;
+                background: var(--sunken);
+                border-radius: 10px;
+                padding: 2px;
+                gap: 2px;
+                flex: none;
+            }
+            .segc button {
+                height: 32px;
+                min-width: 84px;
+                padding: 0 14px;
+                border-radius: 8px;
+                color: var(--muted);
+                font-weight: 500;
+                white-space: nowrap;
+                text-align: center;
+            }
+            .segc button:hover {
+                color: var(--strong);
+            }
+            .segc button.on {
+                background: var(--control-h);
+                color: var(--strong);
+            }
+            .segc.n5 button {
+                min-width: 64px;
+            }
+            .btn {
+                height: 32px;
+                padding: 0 14px;
+                border-radius: 9px;
+                background: var(--control);
+                color: var(--strong);
+                font-weight: 500;
+                white-space: nowrap;
+                flex: none;
+            }
+            .btn:hover {
+                background: var(--control-h);
+            }
+            .btn.pri {
+                background: var(--action);
+                color: var(--onaction);
+            }
+            .btn.danger {
+                color: var(--danger);
+            }
+            .chip {
+                height: 32px;
+                padding: 0 12px;
+                border-radius: 9px;
+                background: var(--control);
+                color: var(--strong);
+                display: inline-flex;
+                align-items: center;
+                gap: 8px;
+                flex: none;
+            }
+            .path {
+                display: flex;
+                gap: 8px;
+                align-items: center;
+            }
+            .path code {
+                flex: 1;
+                min-width: 0;
+                height: 32px;
+                display: flex;
+                align-items: center;
+                padding: 0 12px;
+                border-radius: 9px;
+                background: var(--sunken);
+                font:
+                    12px ui-monospace,
+                    "SF Mono",
+                    monospace;
+                color: var(--tx);
+                overflow: hidden;
+                text-overflow: ellipsis;
+                white-space: nowrap;
+            }
+            .step {
+                display: inline-flex;
+                align-items: center;
+                background: var(--sunken);
+                border-radius: 10px;
+                padding: 2px;
+                flex: none;
+            }
+            .step button {
+                width: 32px;
+                height: 30px;
+                border-radius: 8px;
+                text-align: center;
+                color: var(--strong);
+                font-size: 15px;
+            }
+            .step button:hover {
+                background: var(--control-h);
+            }
+            .step b {
+                min-width: 36px;
+                text-align: center;
+                color: var(--strong);
+                font-variant-numeric: tabular-nums;
+            }
+            .unit {
+                display: inline-flex;
+                align-items: center;
+                gap: 8px;
+                flex: none;
+                color: var(--muted);
+            }
+            .unit input {
+                width: 96px;
+                height: 32px;
+                border-radius: 9px;
+                background: var(--sunken);
+                padding: 0 10px;
+                color: var(--strong);
+                text-align: right;
+                cursor: text;
+            }
+            .swatches {
+                display: flex;
+                gap: 8px;
+                flex: none;
+            }
+            .swatches i {
+                width: 22px;
+                height: 22px;
+                border-radius: 50%;
+                box-shadow: 0 0 0 2px var(--raised);
+            }
+            .swatches i.on {
+                box-shadow:
+                    0 0 0 2px var(--raised),
+                    0 0 0 4px var(--strong);
+            }
+            .note {
+                margin-top: 2px;
+                padding: 10px 12px;
+                border-radius: 10px;
+                background: var(--p-warn-bg);
+                color: var(--p-warn);
+                font-size: 12px;
+                line-height: 1.45;
+            }
+            .more {
+                color: var(--muted);
+                font-size: 12px;
+            }
+            .more summary {
+                cursor: pointer;
+                color: var(--strong);
+                font-weight: 500;
+                list-style: none;
+            }
+            .more summary::before {
+                content: "›  ";
+            }
+            .more[open] summary::before {
+                content: "⌄  ";
+            }
+            .more p {
+                margin-top: 6px;
+                line-height: 1.5;
+            }
+            .meta {
+                color: var(--muted);
+                font-size: 12px;
+            }
+            .ok {
+                color: var(--p-ok);
+            }
+            .rowbtns {
+                display: flex;
+                gap: 8px;
+                flex: none;
+            }
+            .legend {
+                max-width: 1440px;
+                margin: 0 auto;
+                padding: 0 24px 40px;
+                color: #a29c90;
+                line-height: 1.6;
+            }
+            .legend b {
+                color: #f3ead8;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="pg-top">
+            <h1><i>m</i>ORTEX · Réglages</h1>
+            <span class="pick" id="pLayout"
+                ><button data-v="A" class="on">A · Colonne et onglets</button
+                ><button data-v="B">B · Sommaire à gauche</button></span
+            >
+            <span class="pick" id="pTheme"
+                ><button data-v="dark" class="on">Sombre</button
+                ><button data-v="light">Sable</button></span
+            >
+            <small>Cliquez les onglets, interrupteurs et choix : tout répond.</small>
+        </div>
+        <div class="stage"><div class="win" id="win"></div></div>
+        <div class="legend">
+            <p>
+                <b>Ce qui change, dans les deux versions.</b> Le contenu tient dans une colonne de
+                760 px au lieu de toute la largeur : le libellé et son réglage restent à portée
+                d'œil. Chaque ligne a le même dessin (libellé, aide courte dessous, contrôle à
+                droite), y compris les réglages qui venaient de Vortex et qui sont redessinés. Les
+                choix ont des boutons de largeur égale et plus hauts (32 px). Les longues
+                explications se replient sous « En savoir plus ». Les doublons disparaissent : la
+                langue, le zoom et la présence Dock/barre de menus ne sont plus que dans Apparence.
+                Les réglages sans effet dans mORTEX 3 (barre de titre personnalisée, en-têtes
+                compacts, illustration du jeu) sont retirés. L'onglet Déploiement, vide aujourd'hui,
+                retrouve la méthode de déploiement et le dossier des mods.
+            </p>
+            <p>
+                <b>A</b> garde les six onglets actuels. <b>B</b> les met en sommaire à gauche, comme
+                les Réglages du Mac : plus de place pour les libellés longs (espagnol, italien) et
+                une rubrique de plus ne pose pas de problème.
+            </p>
+        </div>
+        <script>
+            const ICON = {
+                general:
+                    '<path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/>',
+                appearance:
+                    '<path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/>',
+                download: '<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>',
+                deploy: '<path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Z"/><path d="m4 7.5 8 4.5 8-4.5M12 12v9"/>',
+                mac: '<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4A2 2 0 0 0 19 18l-5-9V3"/>',
+                advanced:
+                    '<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4 2.6-2.6Z"/>',
+            };
+            const svg = (k) =>
+                `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${ICON[k]}</svg>`;
+            const row = (l, h, c, cls = "") =>
+                `<div class="gr ${cls}"><div class="l">${l}${h ? `<small>${h}</small>` : ""}</div>${c}</div>`;
+            const sw = (on) => `<button class="sw ${on ? "on" : ""}" data-sw></button>`;
+            const seg = (items, on, cls = "") =>
+                `<span class="segc ${cls}" data-seg>${items.map((t, i) => `<button class="${i === on ? "on" : ""}">${t}</button>`).join("")}</span>`;
+            const grp = (title, rows) =>
+                `<div class="gt">${title}</div><div class="grp">${rows.join("")}</div>`;
+            const M = "<i style='color:var(--brand);font-style:normal'>m</i>ORTEX";
+
+            const TABS = [
+                {
+                    k: "general",
+                    label: "Général",
+                    sub: `Démarrage, mods et mises à jour de ${M}.`,
+                    body: () => [
+                        grp("Démarrage", [
+                            row(`Ouvrir ${M} à l'ouverture de session`, "", sw(true)),
+                            row(
+                                "Ouvrir en arrière-plan",
+                                "Sans afficher la fenêtre. Proposé quand l'ouverture à la session est activée.",
+                                sw(false),
+                            ),
+                            row(
+                                "Notifications macOS",
+                                `Une alerte du Mac quand un long travail se termine et que ${M} est en arrière-plan.`,
+                                sw(false),
+                            ),
+                            row(
+                                `Passer ${M} devant quand un téléchargement commence`,
+                                "Après un clic sur « Mod Manager Download » dans le navigateur.",
+                                sw(true),
+                            ),
+                        ]),
+                        grp("Mods", [
+                            row("Installer les mods dès qu'ils sont téléchargés", "", sw(true)),
+                            row(
+                                "Activer les mods une fois installés",
+                                "Dans le profil ouvert.",
+                                sw(true),
+                            ),
+                            row("Profils", "Plusieurs listes de mods pour le même jeu.", sw(true)),
+                            row(
+                                "Dates relatives",
+                                "« il y a 3 mois » au lieu de la date.",
+                                sw(true),
+                            ),
+                        ]),
+                        grp("Vérifications", [
+                            row(
+                                "Vérifier ce dont chaque mod a besoin",
+                                "Signale un mod requis qui manque.",
+                                sw(true),
+                            ),
+                        ]),
+                        grp("Mises à jour", [
+                            row(
+                                `Mettre à jour ${M}`,
+                                `Version 3.0.1. <span class="ok">À jour</span>, vérifié il y a 2 h. Rien ne s'installe sans votre accord.`,
+                                `<span class="rowbtns">${seg(["Stable", "Bêta", "Jamais"], 0)}<button class="btn">Vérifier</button></span>`,
+                            ),
+                        ]),
+                        grp("Fenêtre", [
+                            row(
+                                "Moins d'animations",
+                                "Coupe les mouvements qui ne servent pas.",
+                                sw(true),
+                            ),
+                            row(
+                                "Accélération graphique",
+                                `Prend effet au prochain lancement de ${M}.`,
+                                sw(true),
+                            ),
+                            row(
+                                "Messages masqués",
+                                "Aucun message masqué.",
+                                `<button class="btn" disabled style="opacity:.5">Tout réafficher</button>`,
+                            ),
+                        ]),
+                    ],
+                },
+                {
+                    k: "appearance",
+                    label: "Apparence",
+                    sub: `Thème, taille et langue de ${M}.`,
+                    body: () => [
+                        grp("Thème", [
+                            row(
+                                "Apparence",
+                                "Sombre est proposé par défaut.",
+                                seg(["Clair", "Sombre", "Automatique"], 1),
+                            ),
+                            row(
+                                "Couleur d'accent",
+                                "Boutons principaux, sélection et liens.",
+                                `<span class="swatches">${["#f59e0b", "#1f8fd6", "#7c4dff", "#d6336c", "#e03131", "#2f9e44", "#6b6b73"].map((c, i) => `<i style="background:${c}" class="${i ? "" : "on"}"></i>`).join("")}</span>`,
+                            ),
+                            row(
+                                "Derrière un panneau",
+                                "Quand un panneau s'ouvre, le reste de l'appli se floute ou s'assombrit.",
+                                seg(["Flou léger", "Voile sombre", "Aucun"], 0),
+                            ),
+                            row(
+                                "Langue",
+                                "",
+                                `<button class="chip">Français <span>⌄</span></button>`,
+                            ),
+                        ]),
+                        grp("Taille", [
+                            row(
+                                "Taille de l'interface",
+                                "⌘ + et ⌘ − pour changer, ⌘ 0 pour revenir à 100 %.",
+                                seg(["90 %", "100 %", "115 %", "130 %", "150 %"], 1, "n5"),
+                            ),
+                            row(
+                                "Taille du texte",
+                                "Agrandit le texte seul, quelle que soit la police.",
+                                seg(["100 %", "115 %", "130 %", "150 %"], 1, "n5"),
+                            ),
+                            row(
+                                "Police très lisible",
+                                "Atkinson Hyperlegible Next à la place de la police du Mac.",
+                                sw(true),
+                            ),
+                        ]),
+                        grp("Barre de menus", [
+                            row(
+                                `Présence de ${M}`,
+                                "Fermer la fenêtre garde l'appli active dans la barre de menus.",
+                                seg(["Dock", "Barre de menus", "Les deux"], 2),
+                            ),
+                            row(
+                                "Nombre de mises à jour",
+                                "À droite de l'icône, dans la barre de menus.",
+                                sw(true),
+                            ),
+                        ]),
+                    ],
+                },
+                {
+                    k: "download",
+                    label: "Téléchargements",
+                    sub: `Où et comment ${M} télécharge vos mods.`,
+                    body: () => [
+                        grp("Dossier", [
+                            row("Dossier des téléchargements", "", "", "stack").replace(
+                                "</div></div>",
+                                `</div><div class="path"><code>/Volumes/LaCie 6To/VORTEX</code><button class="btn">Choisir…</button><button class="btn" disabled style="opacity:.5">Appliquer</button></div></div>`,
+                            ),
+                        ]),
+                        grp("Débit", [
+                            row(
+                                "Téléchargements en même temps",
+                                "De 1 à 10 avec Nexus Premium, 1 sans.",
+                                `<span class="step"><button>−</button><b>4</b><button>+</button></span>`,
+                            ),
+                            row(
+                                "Limiter le débit",
+                                "Vide : pas de limite.",
+                                `<span class="unit"><input placeholder="Illimité" />Mo/s</span>`,
+                            ),
+                        ]),
+                        grp("Collections et fichiers", [
+                            row(
+                                "Installer pendant le téléchargement d'une collection",
+                                "Chaque mod s'installe dès qu'il arrive.",
+                                sw(true),
+                            ),
+                            row(
+                                "Copier les fichiers ajoutés à la main",
+                                "« Installer depuis un fichier » garde l'original à sa place.",
+                                sw(false),
+                            ),
+                        ]),
+                        grp("Nexus Mods", [
+                            row(
+                                "Boutons « Mod Manager Download »",
+                                `Les liens de nexusmods.com ouvrent ${M}.`,
+                                sw(true),
+                            ),
+                            row(
+                                "Liens dans Chrome",
+                                "À faire une fois si Chrome n'ouvre pas les liens. Fermez Chrome avant.",
+                                `<button class="btn">Réparer</button>`,
+                            ),
+                            row(
+                                "Serveurs d'informations sur les mods",
+                                "Aucun serveur ajouté.",
+                                `<button class="btn">Ajouter…</button>`,
+                            ),
+                        ]),
+                    ],
+                },
+                {
+                    k: "deploy",
+                    label: "Déploiement",
+                    sub: "Comment vos mods arrivent dans le dossier du jeu.",
+                    body: () => [
+                        grp("Skyrim Special Edition", [
+                            row(
+                                "Méthode de déploiement",
+                                "Liens physiques : rapide, sans copie, dans la bouteille.",
+                                `<button class="chip">Liens physiques <span>⌄</span></button>`,
+                            ),
+                            row(
+                                "Dossier des mods",
+                                "Là où les mods installés attendent avant d'aller dans le jeu.",
+                                "",
+                                "stack",
+                            ).replace(
+                                "</div></div>",
+                                `</div><div class="path"><code>/Volumes/LaCie 6To/VORTEX/skyrimse/mods</code><button class="btn">Choisir…</button><button class="btn">Proposer</button><button class="btn" disabled style="opacity:.5">Appliquer</button></div></div>`,
+                            ),
+                            row(
+                                "Choisir le dossier des mods tout seul",
+                                "Sur le même disque que le jeu, pour des liens physiques.",
+                                sw(true),
+                            ),
+                            row(
+                                "Activer les plugins ajoutés à la main",
+                                `Un plugin posé dans le dossier du jeu hors de ${M}, par exemple depuis le Creation Kit.`,
+                                sw(false),
+                            ),
+                        ]),
+                        grp("Pendant le déploiement", [
+                            row(
+                                "Retirer les dossiers vides",
+                                "Utile seulement si un jeu ou un outil s'en plaint. Un peu plus lent.",
+                                sw(true),
+                            ),
+                            row("Détecter les conflits entre types de mods", "", sw(true)),
+                            `<div class="gr stack" style="padding-top:0;border-top:0"><div class="note">Le couper fait revenir la fenêtre « Changements externes » à chaque déploiement, et certains fichiers restent mal placés. Le changer lance une purge.</div></div>`,
+                        ]),
+                    ],
+                },
+                {
+                    k: "mac",
+                    label: "Mac",
+                    sub: "Ce qui ne concerne que le Mac.",
+                    body: () => [
+                        grp("Shaders", [
+                            row(
+                                "Remplacer Community Shaders par Bottled Shaders",
+                                "Pour les collections ajoutées à partir de maintenant.",
+                                sw(true),
+                            ),
+                            `<div class="gr stack" style="border-top:0;padding-top:0"><details class="more"><summary>En savoir plus</summary><p>Les collections faites pour Windows apportent Community Shaders, qui ne marche pas avec CrossOver. ${M} installe Bottled Shaders à la place et vous montre ce qu'il écarte avant d'installer.</p></details></div>`,
+                        ]),
+                    ],
+                },
+                {
+                    k: "advanced",
+                    label: "Avancé",
+                    sub: "Dépannage et options rares.",
+                    body: () => [
+                        grp("Base de données", [
+                            row(
+                                "Copie de la base de données",
+                                `${M} en garde trois : au démarrage, toutes les heures, et une à la main.`,
+                                `<span class="rowbtns"><button class="btn">Créer une copie</button><button class="btn danger">Restaurer…</button></span>`,
+                            ),
+                            `<div class="gr stack" style="border-top:0;padding-top:0"><details class="more"><summary>En savoir plus</summary><p>La base contient vos réglages et les informations sur vos mods. Restaurer une copie ancienne peut la mettre en décalage avec les fichiers sur le disque : à réserver aux urgences, ce n'est pas une annulation.</p></details></div>`,
+                        ]),
+                        grp("Compte", [
+                            row(
+                                "Données partagées entre les comptes du Mac",
+                                `Les mods et réglages servent à tous les utilisateurs du Mac. Redémarre ${M}.`,
+                                seg(["Par compte", "Partagées"], 0),
+                            ),
+                        ]),
+                        grp("Retours", [
+                            row(
+                                "Retours au développeur",
+                                "⌘⇧B pour signaler un problème ou proposer une idée. Coupé, le module disparaît.",
+                                sw(true),
+                            ),
+                        ]),
+                    ],
+                },
+            ];
+
+            let layout = "A",
+                theme = "dark",
+                cur = "general";
+            const win = document.getElementById("win");
+            function render() {
+                const t = TABS.find((x) => x.k === cur);
+                win.dataset.theme = theme;
+                const side = `<aside class="side"><div>Accueil</div><div class="sec">Mes mods</div><div>Mods</div><div>Plugins</div><div>Collections</div><div>Profils</div><div>Sauvegardes</div><div class="sec">Application</div><div>Jeux</div><div>Extensions</div><div class="on">Réglages</div></aside>`;
+                const head = `<div class="ph"><h2>Réglages</h2><p>${t.sub}</p></div>`;
+                const body = `<div class="col">${t.body().join("")}</div>`;
+                const inner =
+                    layout === "A"
+                        ? `<div class="wrapA">${head}<div class="tabs">${TABS.map((x) => `<button class="tab ${x.k === cur ? "on" : ""}" data-tab="${x.k}">${svg(x.k)}${x.label}</button>`).join("")}</div>${body}</div>`
+                        : `${head}<div class="split"><nav class="toc">${TABS.map((x) => `<button class="${x.k === cur ? "on" : ""}" data-tab="${x.k}">${svg(x.k)}${x.label}</button>`).join("")}</nav>${body}</div>`;
+                win.innerHTML = `<div class="band"><span class="lights"><i></i><i></i><i></i></span><span class="wm"><i>m</i>ORTEX</span></div><div class="main">${side}<section class="content">${inner}</section></div><div class="status">Déploiement : à jour · 132 mods</div>`;
+            }
+            win.addEventListener("click", (e) => {
+                const tab = e.target.closest("[data-tab]");
+                if (tab) {
+                    cur = tab.dataset.tab;
+                    render();
+                    return;
+                }
+                const s = e.target.closest("[data-sw]");
+                if (s) {
+                    s.classList.toggle("on");
+                    return;
+                }
+                const b = e.target.closest("[data-seg] button");
+                if (b) {
+                    b.parentElement
+                        .querySelectorAll("button")
+                        .forEach((x) => x.classList.toggle("on", x === b));
+                }
+            });
+            for (const [id, set] of [
+                ["pLayout", (v) => (layout = v)],
+                ["pTheme", (v) => (theme = v)],
+            ]) {
+                document.getElementById(id).addEventListener("click", (e) => {
+                    const b = e.target.closest("button");
+                    if (!b) return;
+                    b.parentElement
+                        .querySelectorAll("button")
+                        .forEach((x) => x.classList.toggle("on", x === b));
+                    set(b.dataset.v);
+                    render();
+                });
+            }
+            render();
+        </script>
+    </body>
+</html>

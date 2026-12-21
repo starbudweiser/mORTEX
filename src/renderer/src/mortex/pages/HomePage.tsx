@@ -234,7 +234,7 @@ export const HomePage: FC = () => {
       </div>
 
       <div className="mx-home">
-        <div className="mx-col">
+        <div className="mx-col" data-tour="home">
           <div className="mx-card">
             <h3>
               <span className="mx-hic mx-hic-orange">
@@ -250,7 +250,7 @@ export const HomePage: FC = () => {
             {todo}
           </div>
 
-          <div className="mx-card">
+          <div className="mx-card" data-tour="home-checks">
             <h3>
               <span className="mx-hic mx-hic-green">
                 <I name="check" />

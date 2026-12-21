@@ -16,6 +16,7 @@ export const defaultState = {
   menubarUpdateCount: true,
   matAccent: "logo",
   agentApproval: true,
+  matBackdrop: "blur" as "blur" | "dim" | "none",
 };
 
 /**
@@ -31,6 +32,7 @@ export const windowReducer = actionsToReducerSpec(defaultState, actions, {
   setMenubarUpdateCount: (state, payload) => ({ ...state, menubarUpdateCount: payload }),
   setMatAccent: (state, payload) => ({ ...state, matAccent: payload }),
   setAgentApproval: (state, payload) => ({ ...state, agentApproval: payload }),
+  setMatBackdrop: (state, payload) => ({ ...state, matBackdrop: payload }),
   setMaximized: (state, payload) => ({ ...state, maximized: payload }),
   setTabsMinimized: (state, payload) => ({ ...state, tabsMinimized: payload }),
   setUseModernLayout: (state) => ({ ...state, useModernLayout: true }),
