@@ -769,6 +769,7 @@
 .mx-pill {
     display: inline-flex;
     align-items: center;
+    justify-content: center;
     gap: 4px;
     height: calc(22px * var(--mx-k));
     padding: 0 8px;
@@ -2139,18 +2140,25 @@
     min-width: 0;
 }
 
-/* ───────── Panneaux : montent du bas, poignée et bouton × (maquette « comportement des panneaux ») ───────── */
+/* ───────── Panneaux : centrés dans la fenêtre, bouton × ───────── */
 .mx-sheet,
 body.skin-mat .mat-sheet {
-    top: auto;
-    bottom: 16px;
+    top: 50%;
+    bottom: auto;
     max-height: calc(100% - 64px);
-    animation: mx-rise 0.34s cubic-bezier(0.2, 0.9, 0.25, 1);
+    animation: mx-pop 0.24s cubic-bezier(0.2, 0.9, 0.25, 1);
+}
+.mx-sheet {
+    translate: 0 -50%;
 }
 body.skin-mat .mat-sheet {
     max-height: calc(100vh - 64px);
     padding-top: 10px;
-    animation-name: mx-rise-centered;
+    transform: translate(-50%, -50%);
+    animation-name: mx-pop-centered;
+}
+.mx-chrome .mx-grab {
+    visibility: hidden;
 }
 .mx-sheet {
     padding-top: 10px;
@@ -2172,6 +2180,18 @@ body.skin-mat .mat-sheet[style*="translateY"] {
 }
 .mx-sheet .mx-fixes.mx-agentlist {
     max-height: none;
+}
+@keyframes mx-pop {
+    from {
+        opacity: 0;
+        transform: scale(0.96);
+    }
+}
+@keyframes mx-pop-centered {
+    from {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.96);
+    }
 }
 @keyframes mx-rise {
     from {
