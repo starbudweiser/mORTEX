@@ -1,0 +1,9 @@
+0:00 mORTEX 3.1.1
+0:03 La tua installazione a colpo d’occhio
+0:06 ⌘K porta ovunque
+0:09 Ogni mod, con i suoi dettagli
+0:12 Pulisci un plugin con un clic
+0:24 ⌘Z ripristina l’originale
+0:30 Risolvi i conflitti in un’unica scheda
+0:35 Il tuo agente chiede prima di ogni modifica
+0:41 Un punto di ripristino prima di ogni distribuzione

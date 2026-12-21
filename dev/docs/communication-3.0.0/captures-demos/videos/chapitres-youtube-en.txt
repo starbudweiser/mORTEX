@@ -1,0 +1,9 @@
+0:00 mORTEX 3.1.1
+0:03 Your setup at a glance
+0:06 ⌘K goes anywhere
+0:09 Every mod, with its details
+0:12 Clean a plugin in one click
+0:24 ⌘Z puts the original back
+0:30 Resolve conflicts in one sheet
+0:35 Your agent asks before every change
+0:40 A restore point before every deployment

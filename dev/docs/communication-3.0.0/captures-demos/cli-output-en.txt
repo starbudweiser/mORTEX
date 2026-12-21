@@ -1,0 +1,15 @@
+$ mortex status
+Skyrim Special Edition (skyrimse), profile Default
+Mods: 15 enabled of 15
+Plugins: 10 enabled of 11
+Deployment: up to date
+
+$ mortex problems
+MerchantGold.esp  Missing master  [master:merchantgold.esp:economy core.esp]
+    It needs “Economy Core.esp”, which is not installed. Without it, the game crashes on load.
+    choices: disable (suggested), leave
+SkylineAddon.esp  Missing master  [master:skylineaddon.esp:skylinecore.esp]
+    It needs “SkylineCore.esp”, installed but disabled. Without it, the game crashes on load.
+    choices: enable (suggested), disable
+
+$ mortex clean RebalancedSpells.esp --check

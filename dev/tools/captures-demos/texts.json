@@ -1,0 +1,82 @@
+{
+  "en": {
+    "sub": "Mod manager for Mac Silicon",
+    "cta": "Download",
+    "cues": [
+      [0.9, 3.2, "Your setup at a glance, *before you play*."],
+      [3.6, 6.0, "*⌘K* jumps to any page, mod or action."],
+      [6.6, 9.6, "Every mod, with its details."],
+      [10.2, 16.0, "Clean a plugin from its menu."],
+      [16.8, 20.0, "It shows what it will remove *first*."],
+      [20.4, 21.9, "Cleaned, with a backup."],
+      [22.3, 24.0, "*⌘Z* puts the original back."],
+      [26.0, 28.5, "Same numbers again: the file is back."],
+      [30.5, 32.3, "Missing master? *Resolve* it."],
+      [32.5, 35.0, "Nothing changes until *Apply*."],
+      [36.0, 40.4, "Connect your AI agent. It *asks before every change*."],
+      [42.0, 44.3, "*Time Machine* keeps a point before each deployment."],
+      [44.6, 46.8, "Compare any point with today."]
+    ],
+    "agent": "Your agent *asks first*."
+  },
+  "fr": {
+    "sub": "Gestionnaire de mods pour Mac Silicon",
+    "cta": "Télécharger",
+    "cues": [
+      [0.9, 3.2, "Votre installation d’un coup d’œil, *avant de jouer*."],
+      [3.6, 6.0, "*⌘K* mène à toute page, tout mod, toute action."],
+      [6.6, 9.6, "Chaque mod, avec ses détails."],
+      [10.2, 16.0, "Nettoyez un plugin depuis son menu."],
+      [16.8, 20.0, "mORTEX montre ce qu’il va retirer, *avant*."],
+      [20.4, 21.9, "Nettoyé, avec une sauvegarde."],
+      [22.3, 24.0, "*⌘Z* remet l’original."],
+      [26.0, 28.5, "Mêmes chiffres : le fichier est revenu."],
+      [30.5, 32.3, "Maître manquant ? *Résolvez*-le."],
+      [32.5, 35.0, "Rien ne change avant *Appliquer*."],
+      [36.0, 40.4, "Connectez votre agent IA. Il *demande avant chaque changement*."],
+      [42.0, 44.3, "*Time Machine* garde un point avant chaque déploiement."],
+      [44.6, 46.8, "Comparez n’importe quel point à aujourd’hui."]
+    ],
+    "agent": "Votre agent *demande d’abord*."
+  },
+  "es": {
+    "sub": "Gestor de mods para Mac Silicon",
+    "cta": "Descargar",
+    "cues": [
+      [0.9, 3.2, "Tu instalación de un vistazo, *antes de jugar*."],
+      [3.6, 6.0, "*⌘K* va a cualquier página, mod o acción."],
+      [6.6, 9.6, "Cada mod, con sus detalles."],
+      [10.2, 16.0, "Limpia un plugin desde su menú."],
+      [16.8, 20.0, "Te muestra qué quitará, *antes*."],
+      [20.4, 21.9, "Limpio, con copia de seguridad."],
+      [22.3, 24.0, "*⌘Z* devuelve el original."],
+      [26.0, 28.5, "Las mismas cifras: el archivo ha vuelto."],
+      [30.5, 32.3, "¿Falta un maestro? *Resuélvelo*."],
+      [32.5, 35.0, "Nada cambia hasta *Aplicar*."],
+      [36.0, 40.4, "Conecta tu agente de IA. *Pregunta antes de cada cambio*."],
+      [42.0, 44.3, "*Time Machine* guarda un punto antes de cada despliegue."],
+      [44.6, 46.8, "Compara cualquier punto con hoy."]
+    ],
+    "agent": "Tu agente *pregunta primero*."
+  },
+  "it": {
+    "sub": "Gestore di mod per Mac Silicon",
+    "cta": "Scarica",
+    "cues": [
+      [0.9, 3.2, "La tua installazione a colpo d’occhio, *prima di giocare*."],
+      [3.6, 6.0, "*⌘K* porta a qualsiasi pagina, mod o azione."],
+      [6.6, 9.6, "Ogni mod, con i suoi dettagli."],
+      [10.2, 16.0, "Pulisci un plugin dal suo menu."],
+      [16.8, 20.0, "Mostra cosa rimuoverà, *prima*."],
+      [20.4, 21.9, "Pulito, con un backup."],
+      [22.3, 24.0, "*⌘Z* ripristina l’originale."],
+      [26.0, 28.5, "Stessi numeri: il file è tornato."],
+      [30.5, 32.3, "Manca un master? *Risolvilo*."],
+      [32.5, 35.0, "Niente cambia finché non premi *Applica*."],
+      [36.0, 40.4, "Collega il tuo agente IA. *Chiede prima di ogni modifica*."],
+      [42.0, 44.3, "*Time Machine* conserva un punto a ogni distribuzione."],
+      [44.6, 46.8, "Confronta qualsiasi punto con oggi."]
+    ],
+    "agent": "Il tuo agente *chiede prima*."
+  }
+}
