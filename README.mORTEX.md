@@ -2,7 +2,7 @@
 
 **Français** · [English](#english)
 
-💬 **Support & community:** [Discord](https://discord.gg/xdDVDPQsYs) · _Aide et communauté : [Discord](https://discord.gg/xdDVDPQsYs)_
+💬 **Support & community:** [Discord](https://discord.gg/jRS4rvynx6) · _Aide et communauté : [Discord](https://discord.gg/jRS4rvynx6)_
 
 mORTEX est un portage macOS (Apple Silicon) non officiel de [Vortex](https://github.com/Nexus-Mods/Vortex), le gestionnaire de mods de Nexus Mods. Il gère Skyrim Special Edition lancé dans une bouteille Wine (CrossOver). Il n'est ni affilié à Nexus Mods ni approuvé par elle.
 

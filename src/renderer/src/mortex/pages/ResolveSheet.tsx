@@ -103,11 +103,11 @@ export const ResolveSheet: FC<{
                 {
                   problems: t("{{word}} problems", {
                     count: fixes.length,
-                    word: numberWord(fixes.length),
+                    word: numberWord(fixes.length, "m"),
                   }),
                   plugins: t("{{word}} plugins", {
                     count: pluginCount,
-                    word: numberWord(pluginCount).toLowerCase(),
+                    word: numberWord(pluginCount, "m").toLowerCase(),
                   }),
                 },
               )}

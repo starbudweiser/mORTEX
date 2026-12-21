@@ -25,6 +25,8 @@ import { setMultiUser } from "@/actions/user";
 import {
   setMatAccent,
   setMatBackdrop,
+  setMatFx,
+  setMatFxItem,
   setMatLegibleFont,
   setMatTextScale,
   setMatTheme,
@@ -89,6 +91,7 @@ import type startupSettingsT from "@/util/startupSettings";
 
 import { nativeSettingsKey } from "../engine/nativeSettings";
 import { useNexusAccount } from "../engine/useShell";
+import { FX_EFFECTS, useAppliedTheme } from "../fx/effects";
 import { ACCENTS } from "../ui/accents";
 import { I, type IconName } from "../ui/icons";
 import { Button, FloatingMenu, PageHeader, Segmented, Switch } from "../ui/kit";
@@ -616,6 +619,9 @@ const AppearanceTab: FC = () => {
   const theme = useSelector((state: IState) => state.settings.window.matTheme ?? "dark");
   const accent = useSelector((state: IState) => state.settings.window.matAccent ?? "logo");
   const backdrop = useSelector((state: IState) => state.settings.window.matBackdrop ?? "blur");
+  const fx = useSelector((state: IState) => state.settings.window.matFx === true);
+  const fxOff = useSelector((state: IState) => state.settings.window.matFxOff ?? []);
+  const appliedTheme = useAppliedTheme();
   const language = useSelector((state: IState) => state.settings.interface.language);
   const zoom = useSelector(zoomFromState);
   const legible = useSelector((state: IState) => state.settings.window.matLegibleFont === true);
@@ -688,6 +694,30 @@ const AppearanceTab: FC = () => {
             <I name="chev" />
           </button>
         </Row>
+      </Group>
+
+      <Group title={t("Experimental effects")}>
+        <SwitchRow
+          hint={t(
+            "Light, relief and motion in the interface. Each effect can be turned off below.",
+          )}
+          label={t("Experimental effects")}
+          on={fx}
+          onChange={(on) => dispatch(setMatFx(on))}
+        />
+        {FX_EFFECTS.map((item) => {
+          const darkOnly = !item.light && appliedTheme === "light";
+          return (
+            <SwitchRow
+              key={item.key}
+              disabled={!fx || darkOnly}
+              hint={darkOnly ? t("Dark theme only.") : t(item.hint)}
+              label={t(item.label)}
+              on={!darkOnly && !fxOff.includes(item.key)}
+              onChange={(on) => dispatch(setMatFxItem({ key: item.key, on }))}
+            />
+          );
+        })}
       </Group>
 
       <Group title={t("Size")}>

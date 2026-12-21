@@ -3,6 +3,8 @@
  * problèmes de plugins (maîtres manquants, incompatibilités, erreurs LOOT), pour l'API de
  * contrôle. La logique est dans `mortex/engine/automation.ts`, partagée avec la page Plugins.
  */
+import i18next from "i18next";
+
 import {
   analyseCleaning,
   applyPluginFix,
@@ -11,11 +13,23 @@ import {
   undoCleaning,
   undoPluginFix,
 } from "../../mortex/engine/automation";
+import { canClean, CLEANER_UNSUPPORTED } from "../../mortex/engine/useCleaner";
 import type { IExtensionApi } from "../../types/IExtensionContext";
+import { activeGameId } from "../../util/selectors";
 
 type Args = Record<string, unknown>;
 
 class CleaningError extends Error {}
+
+/**
+ * Refuse avant de demander l'accord de l'utilisateur : inutile de lui faire approuver un
+ * nettoyage qui sera refusé pour ce jeu.
+ */
+export function assertCleanerGame(api: IExtensionApi): void {
+  if (!canClean(activeGameId(api.getState()))) {
+    throw new CleaningError(i18next.t(CLEANER_UNSUPPORTED));
+  }
+}
 
 export const isCleaningError = (err: unknown): err is CleaningError => err instanceof CleaningError;
 

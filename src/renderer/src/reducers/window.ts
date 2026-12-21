@@ -17,6 +17,8 @@ export const defaultState = {
   matAccent: "logo",
   agentApproval: true,
   matBackdrop: "blur" as "blur" | "dim" | "none",
+  matFx: false,
+  matFxOff: [] as string[],
 };
 
 /**
@@ -33,6 +35,11 @@ export const windowReducer = actionsToReducerSpec(defaultState, actions, {
   setMatAccent: (state, payload) => ({ ...state, matAccent: payload }),
   setAgentApproval: (state, payload) => ({ ...state, agentApproval: payload }),
   setMatBackdrop: (state, payload) => ({ ...state, matBackdrop: payload }),
+  setMatFx: (state, payload) => ({ ...state, matFx: payload }),
+  setMatFxItem: (state, payload: { key: string; on: boolean }) => {
+    const off = (state.matFxOff ?? []).filter((key: string) => key !== payload.key);
+    return { ...state, matFxOff: payload.on ? off : [...off, payload.key] };
+  },
   setMaximized: (state, payload) => ({ ...state, maximized: payload }),
   setTabsMinimized: (state, payload) => ({ ...state, tabsMinimized: payload }),
   setUseModernLayout: (state) => ({ ...state, useModernLayout: true }),

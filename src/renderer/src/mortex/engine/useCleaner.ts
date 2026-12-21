@@ -11,6 +11,7 @@
 import { copyFile, mkdir, readFile, rename, stat, writeFile } from "node:fs/promises";
 import path from "node:path";
 
+import i18next from "i18next";
 import { useCallback, useMemo } from "react";
 
 import { useMainContext } from "@/contexts";
@@ -23,20 +24,20 @@ import { activeGameId } from "@/util/selectors";
 import { cleanPlugin, type ICleanReport } from "./cleaner/clean";
 import { loadStrings, type StringLookup } from "./cleaner/strings";
 
-/** Jeux au format d'en-tête de 24 octets, avec leur maître de base (porteur du joueur). */
+/**
+ * Jeux que le nettoyeur gère : seulement ceux dont les résultats ont été comparés à xEdit
+ * (477 cas sur 44 plugins, Skyrim SE). Skyrim VR a le même format d'enregistrements. Enderal,
+ * Fallout 3, New Vegas et Fallout 4 ont chacun leur schéma, pas encore validé.
+ */
 const BASE_MASTER: Record<string, string> = {
-  skyrim: "Skyrim.esm",
   skyrimse: "Skyrim.esm",
   skyrimvr: "Skyrim.esm",
-  enderal: "Skyrim.esm",
-  enderalspecialedition: "Skyrim.esm",
-  fallout4: "Fallout4.esm",
-  fallout4vr: "Fallout4.esm",
-  fallout3: "Fallout3.esm",
-  falloutnv: "FalloutNV.esm",
 };
 
 export const canClean = (gameId: string): boolean => BASE_MASTER[gameId] !== undefined;
+
+/** Le message de refus, traduit : menu, CLI et serveur MCP disent la même chose. */
+export const CLEANER_UNSUPPORTED = "The cleaner only handles Skyrim SE";
 
 /** Ce qu'il faut savoir d'un plugin pour le nettoyer. */
 export interface ICleanTarget {
@@ -155,6 +156,7 @@ export async function analyseTarget(
 ): Promise<ICleanReport> {
   const state = api.getState();
   const gameId = activeGameId(state);
+  if (!canClean(gameId)) throw new Error(i18next.t(CLEANER_UNSUPPORTED));
   const pluginList = ((state.session as any).plugins?.pluginList ?? {}) as Record<
     string,
     { filePath: string }
@@ -175,7 +177,7 @@ export async function analyseTarget(
   }
   // les textes localisés se comparent par leur texte : tables lues dans le dossier Data du jeu
   const strings = await stringsFor(path.dirname(target.filePath), target.name, target.masters);
-  return cleanPlugin(buf, masters, BASE_MASTER[gameId] ?? "Skyrim.esm", strings);
+  return cleanPlugin(buf, masters, BASE_MASTER[gameId], strings);
 }
 
 /** Remet un plugin tel qu'il était avant le nettoyage enregistré sous cet identifiant. */

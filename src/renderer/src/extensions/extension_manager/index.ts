@@ -13,6 +13,8 @@ import {
   setExtensionNexusGame,
 } from "../../actions";
 import { isExtSame } from "../../ExtensionManager";
+import { ExtensionsPage } from "../../mortex/pages/ExtensionsPage";
+import { withMortexPage } from "../../mortex/pages/withMortexPage";
 import type { IAvailableExtension, IExtensionDownloadInfo } from "../../types/extensions";
 import type {
   IExtensionApi,
@@ -361,22 +363,27 @@ function signalRestartNeeded(api: IExtensionApi, gameName?: string): void {
 function init(context: IExtensionContext) {
   context.registerReducer(["session", "extensions"], sessionReducer);
 
-  context.registerMainPage("extensions", "Extensions", ExtensionManager, {
-    priority: 20,
-    hotkey: "X",
-    group: "global",
-    newLayout: true,
-    props: () =>
-      ({
-        localState,
-        updateExtensions: () => {
-          signalRestartNeeded(context.api);
-          return Promise.resolve();
-        },
-        onRefresh: () => forceUpdateExtensions(),
-      }) satisfies Partial<IExtensionManagerProps>,
-    menuIcon: "extension",
-  });
+  context.registerMainPage(
+    "extensions",
+    "Extensions",
+    withMortexPage(ExtensionManager, ExtensionsPage),
+    {
+      priority: 20,
+      hotkey: "X",
+      group: "global",
+      newLayout: true,
+      props: () =>
+        ({
+          localState,
+          updateExtensions: () => {
+            signalRestartNeeded(context.api);
+            return Promise.resolve();
+          },
+          onRefresh: () => forceUpdateExtensions(),
+        }) satisfies Partial<IExtensionManagerProps>,
+      menuIcon: "extension",
+    },
+  );
 
   const forceUpdateExtensions = () => {
     void updateAvailableExtensions(context.api, true);

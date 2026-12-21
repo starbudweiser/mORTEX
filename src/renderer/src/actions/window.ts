@@ -51,6 +51,10 @@ export const setMatAccent = createAction("SET_MAT_ACCENT", identity<string>);
 export const setAgentApproval = createAction("SET_AGENT_APPROVAL", identity<boolean>);
 /** mORTEX : ce que devient l'appli derrière un panneau ou une fenêtre */
 export const setMatBackdrop = createAction("SET_MAT_BACKDROP", identity<"blur" | "dim" | "none">);
+/** mORTEX : effets visuels expérimentaux, tous ensemble */
+export const setMatFx = createAction("SET_MAT_FX", identity<boolean>);
+/** mORTEX : un effet expérimental, seul */
+export const setMatFxItem = createAction("SET_MAT_FX_ITEM", identity<{ key: string; on: boolean }>);
 
 /** mORTEX : nombre de mises à jour dans la barre de menus */
 export const setMenubarUpdateCount = createAction("SET_MENUBAR_UPDATE_COUNT", identity<boolean>);

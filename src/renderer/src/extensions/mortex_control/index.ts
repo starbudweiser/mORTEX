@@ -18,7 +18,7 @@ import { sksePluginsView } from "../../mortex/engine/useSkse";
 import type { IExtensionApi, IExtensionContext } from "../../types/IExtensionContext";
 import type { IState } from "../../types/IState";
 import { log } from "../../util/log";
-import { CLEANING_COMMANDS, isCleaningError } from "./cleaning";
+import { assertCleanerGame, CLEANING_COMMANDS, isCleaningError } from "./cleaning";
 import { COMMANDS as BASE_COMMANDS, isCommandError } from "./commands";
 import { DOMAIN_COMMANDS, isDomainError } from "./domains";
 
@@ -133,6 +133,7 @@ async function execute(api: IExtensionApi, command: string, rawArgs: Args): Prom
         throw new ApprovalError(`not a change mORTEX can apply: ${String(step?.command)}`);
       }
     }
+    if (steps.some((step) => step.command === "plugin.clean")) assertCleanerGame(api);
     const reasonText = typeof args.reason === "string" ? args.reason : reason;
     // l'accord donné dans la fenêtre vaut confirmation ; sans accord demandé, chaque étape garde la sienne
     const approved = approvalOn(api);
@@ -169,6 +170,7 @@ async function execute(api: IExtensionApi, command: string, rawArgs: Args): Prom
     );
   }
   if (READ_ONLY_COMMANDS.has(command)) return run(api, args);
+  if (command === "plugin.clean") assertCleanerGame(api);
   const snapshotId = await approve(api, agent, [{ command, args }], reason);
   const result = await run(api, args);
   offerUndo(api, agent, snapshotId);

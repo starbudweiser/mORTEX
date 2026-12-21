@@ -15,6 +15,7 @@ import type { IExtensionApi } from "@/types/IExtensionContext";
 
 import { modLabel, useHomeData } from "../engine/useHomeData";
 import { useSkse } from "../engine/useSkse";
+import { FxAurora } from "../fx/FxLayer";
 import { openSkseSheet } from "../shell/SkseSheet";
 import { ago, count, dayTime, numberWord, size, speed } from "../ui/format";
 import { I } from "../ui/icons";
@@ -218,6 +219,7 @@ export const HomePage: FC = () => {
 
   return (
     <div className="mx-page mx-own">
+      <FxAurora />
       <div className="mx-ph">
         <div className="mx-tt">
           <h2>{t("Home")}</h2>

@@ -19,7 +19,8 @@ import { setAttributeFilter } from "@/actions/tables";
 import { useMainContext } from "@/contexts";
 import type { IState } from "@/types/IState";
 
-import { canClean, useCleaner } from "../engine/useCleaner";
+import { cleanedNotice, nothingToCleanNotice } from "../engine/cleanNotice";
+import { canClean, CLEANER_UNSUPPORTED, useCleaner } from "../engine/useCleaner";
 import { useModProvider } from "../engine/useModProvider";
 import { type GhostSetter, type IPluginRow, usePlugins } from "../engine/usePlugins";
 import { Inspector } from "../shell/inspector";
@@ -211,33 +212,9 @@ export const PluginsPage: FC<{ onSetPluginGhost?: GhostSetter; rescanPlugins?: (
   /** Rien à retirer : le dire, et expliquer l'écart quand LOOT conseillait le nettoyage. */
   const nothingToClean = useCallback(
     (row: IPluginRow, report: { keptParents: number; unverifiable: number }) => {
-      const parts = [t("Nothing to clean in {{name}}.", { name: row.name })];
-      if (row.dirty && (row.dirtyInfo?.itm ?? 0) > 0) {
-        parts[0] = t(
-          "LOOT counts {{count}} records identical to their masters in {{name}}, but mORTEX finds none it can remove safely. The file was not changed.",
-          { count: row.dirtyInfo?.itm ?? 0, name: row.name },
-        );
-      }
-      if (report.keptParents > 0) {
-        parts.push(
-          t(
-            "{{count}} identical records stay because changed records depend on them (characters, objects placed in a cell).",
-            { count: report.keptParents },
-          ),
-        );
-      }
-      if (report.unverifiable > 0) {
-        parts.push(
-          t("{{count}} records cannot be checked against their masters and stay untouched.", {
-            count: report.unverifiable,
-          }),
-        );
-      }
-      api.sendNotification({
-        type: "info",
-        message: parts.join(" "),
-        displayMS: parts.length > 1 || row.dirty ? 10000 : 5000,
-      });
+      api.sendNotification(
+        nothingToCleanNotice(t, row.name, report, row.dirty ? (row.dirtyInfo?.itm ?? 0) : 0),
+      );
     },
     [api, t],
   );
@@ -253,18 +230,7 @@ export const PluginsPage: FC<{ onSetPluginGhost?: GhostSetter; rescanPlugins?: (
           nothingToClean(row, outcome.report);
           return undefined;
         }
-        api.sendNotification({
-          type: "success",
-          message: t(
-            "{{name}} cleaned: {{itm}} identical records removed, {{udr}} references restored.",
-            {
-              name: row.name,
-              itm: outcome.report.itm,
-              udr: outcome.report.udr,
-            },
-          ),
-          displayMS: 6000,
-        });
+        api.sendNotification(cleanedNotice(t, row.name, outcome.report));
         plugins.refresh();
         return async () => {
           await undo();
@@ -472,8 +438,17 @@ export const PluginsPage: FC<{ onSetPluginGhost?: GhostSetter; rescanPlugins?: (
     if (RESOLVABLE.has(row.status)) {
       repair.push({ label: t("Resolve…"), icon: "warn", onSelect: () => openResolve(row) });
     }
-    if (cleanable && !row.blueprint) {
-      repair.push({ label: t("Clean…"), onSelect: () => void askClean(row) });
+    if (!row.blueprint) {
+      repair.push(
+        cleanable
+          ? { label: t("Clean…"), onSelect: () => void askClean(row) }
+          : {
+              label: t("Clean…"),
+              disabled: true,
+              title: t(CLEANER_UNSUPPORTED),
+              onSelect: () => undefined,
+            },
+      );
     }
     if (repair.length > 0) items.push("sep", ...repair);
     return items;

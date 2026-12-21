@@ -1,0 +1,295 @@
+/*
+ * Effets visuels expérimentaux (Réglages › Apparence, coupés par défaut). Chaque règle dépend
+ * d'une clé de l'attribut `data-fx` de <html>, posé par mortex/fx/FxLayer.tsx ; sans lui, cette
+ * feuille ne change rien. Maquette validée : maquettes/effets-experimentaux.html.
+ * Règle de coût : uniquement transform et opacity, animations jouées une fois, rien au repos.
+ */
+
+/* Variables posées à chaque mouvement de la souris : non héritées, pour que seul l'élément qui
+   les porte soit recalculé, pas tout son contenu. Les pseudo-éléments du halo les reprennent
+   de leur carte par un « inherit » explicite. */
+@property --fx-x {
+    syntax: "<length>";
+    inherits: false;
+    initial-value: 0px;
+}
+@property --fx-y {
+    syntax: "<length>";
+    inherits: false;
+    initial-value: 0px;
+}
+@property --fx-o {
+    syntax: "<number>";
+    inherits: false;
+    initial-value: 0;
+}
+@property --fx-rx {
+    syntax: "<angle>";
+    inherits: false;
+    initial-value: 0deg;
+}
+@property --fx-ry {
+    syntax: "<angle>";
+    inherits: false;
+    initial-value: 0deg;
+}
+@property --fx-px {
+    syntax: "<length>";
+    inherits: false;
+    initial-value: 0px;
+}
+@property --fx-py {
+    syntax: "<length>";
+    inherits: false;
+    initial-value: 0px;
+}
+
+/* ───────── Aurore boréale (canvas WebGL derrière le titre de l'Accueil) ───────── */
+:root[data-fx~="aurora"] .mx-page:has(> .mx-fx-aurora) {
+    position: relative;
+}
+.mx-fx-aurora {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 160px;
+    pointer-events: none;
+    z-index: 0;
+    -webkit-mask-image: linear-gradient(#000 50%, transparent);
+    mask-image: linear-gradient(#000 50%, transparent);
+}
+:root[data-fx~="aurora"] .mx-page:has(> .mx-fx-aurora) > :not(.mx-fx-aurora) {
+    position: relative;
+    z-index: 1;
+}
+
+/* ───────── Lumière du curseur : halo sur la carte, bord qui s'allume en ambre ───────── */
+:root[data-fx~="spot"] :is(.mx-home .mx-card, .mx-cgrid .mx-cc) {
+    position: relative;
+    isolation: isolate;
+}
+:root[data-fx~="spot"] :is(.mx-home .mx-card, .mx-cgrid .mx-cc)::before,
+:root[data-fx~="spot"] :is(.mx-home .mx-card, .mx-cgrid .mx-cc)::after {
+    --fx-x: inherit;
+    --fx-y: inherit;
+    --fx-o: inherit;
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: var(--fx-o);
+    transition: opacity 0.4s ease;
+}
+:root[data-fx~="spot"] :is(.mx-home .mx-card, .mx-cgrid .mx-cc)::before {
+    z-index: -1;
+    background: radial-gradient(
+        380px circle at var(--fx-x) var(--fx-y),
+        rgba(255, 233, 196, 0.085),
+        transparent 55%
+    );
+}
+:root[data-fx~="spot"] :is(.mx-home .mx-card, .mx-cgrid .mx-cc)::after {
+    z-index: 2;
+    padding: 1px;
+    background: radial-gradient(
+        240px circle at var(--fx-x) var(--fx-y),
+        rgba(245, 158, 11, 0.75),
+        rgba(245, 158, 11, 0.18) 45%,
+        transparent 70%
+    );
+    -webkit-mask:
+        linear-gradient(#000 0 0) content-box,
+        linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+}
+
+/* ───────── Relief : les cartes penchent vers le curseur et reviennent en ressort ───────── */
+:root[data-fx~="tilt"] :is(.mx-home .mx-card, .mx-cgrid .mx-cc) {
+    transform: perspective(900px) rotateX(var(--fx-rx, 0deg)) rotateY(var(--fx-ry, 0deg));
+    transition: transform 0.7s cubic-bezier(0.2, 1.35, 0.35, 1);
+    /* chaque carte sur son calque : l'inclinaison ne redessine pas son contenu */
+    will-change: transform;
+}
+:root[data-fx~="tilt"] :is(.mx-home .mx-card, .mx-cgrid .mx-cc).mx-fx-live {
+    transition: transform 0.12s linear;
+}
+:root[data-fx~="tilt"] .mx-cgrid .mx-cc .mx-ban {
+    transform: translate(var(--fx-px, 0px), var(--fx-py, 0px)) scale(1.06);
+    transition: transform 0.7s cubic-bezier(0.2, 1.35, 0.35, 1);
+}
+:root[data-fx~="tilt"] .mx-cgrid .mx-cc.mx-fx-live .mx-ban {
+    transition: transform 0.12s linear;
+}
+:root[data-fx~="tilt"] .mx-cgrid .mx-cc.mx-fx-live {
+    box-shadow:
+        0 0 0 1px var(--line),
+        0 14px 30px rgba(0, 0, 0, 0.28) !important;
+}
+
+/* ───────── Braise sur JOUER : reflet au survol, bouton qui s'allume au clic ───────── */
+:root[data-fx~="ember"] .mx-play {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    transition:
+        background 0.15s ease,
+        transform 0.35s cubic-bezier(0.2, 1.5, 0.4, 1);
+}
+:root[data-fx~="ember"] .mx-play:active:not(:disabled) {
+    transform: scale(0.96);
+    transition-duration: 0.08s;
+}
+:root[data-fx~="ember"] .mx-play::before {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    z-index: -1;
+    background: linear-gradient(
+        105deg,
+        transparent 30%,
+        rgba(255, 250, 235, 0.55) 48%,
+        rgba(255, 250, 235, 0.1) 56%,
+        transparent 70%
+    );
+    transform: translateX(-120%);
+    pointer-events: none;
+}
+:root[data-fx~="ember"] .mx-play:hover:not(:disabled)::before {
+    animation: mx-fx-sheen 0.95s cubic-bezier(0.3, 0.1, 0.2, 1) 1;
+}
+:root[data-fx~="ember"] .mx-play::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(60% 120% at 50% 100%, rgba(255, 240, 200, 0.9), transparent 70%);
+    opacity: 0;
+    pointer-events: none;
+}
+:root[data-fx~="ember"] .mx-play.mx-fx-ignite::after {
+    animation: mx-fx-ignite 0.7s ease-out 1;
+}
+.mx-fx-sparks {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: 10000;
+}
+@keyframes mx-fx-sheen {
+    to {
+        transform: translateX(120%);
+    }
+}
+@keyframes mx-fx-ignite {
+    15% {
+        opacity: 0.85;
+    }
+    to {
+        opacity: 0;
+    }
+}
+
+/* ───────── Profondeur des panneaux : arrivée en ressort, bord éclairé, appli qui recule ───────── */
+:root[data-fx~="depth"] .mx-main {
+    transition: transform 0.5s cubic-bezier(0.2, 0.9, 0.25, 1);
+    transform-origin: 50% 0;
+}
+:root[data-fx~="depth"] .mx-main.mx-behind {
+    transform: scale(0.985);
+}
+:root[data-fx~="depth"] :is(.mx-sheet, body.skin-mat .mat-sheet) {
+    animation-duration: 0.62s;
+    animation-timing-function: cubic-bezier(0.17, 1.2, 0.32, 1);
+    box-shadow:
+        0 0 0 1px var(--line),
+        0 28px 70px rgba(0, 0, 0, 0.42),
+        0 6px 18px rgba(0, 0, 0, 0.25);
+}
+:root[data-fx~="depth"] :is(.mx-sheet, body.skin-mat .mat-sheet)::before {
+    content: "";
+    position: absolute;
+    left: 8%;
+    right: 8%;
+    top: 0;
+    height: 1px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 236, 205, 0.32) 30%,
+        rgba(255, 236, 205, 0.32) 70%,
+        transparent
+    );
+    pointer-events: none;
+}
+:root[data-fx~="depth"] :is(.mx-sheet, body.skin-mat .mat-sheet)::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(rgba(245, 158, 11, 0.09), transparent 110px);
+    opacity: 0;
+    pointer-events: none;
+    animation: mx-fx-rim 1.3s ease-out 0.3s 1;
+}
+@keyframes mx-fx-rim {
+    20% {
+        opacity: 1;
+    }
+    to {
+        opacity: 0;
+    }
+}
+
+/* ───────── Grain mat : texture fixe, calculée une fois ───────── */
+:root[data-fx~="grain"] :is(.mx-band, .mx-side, .mx-content, .mx-card, .mx-cc, .mx-sheet, .mx-st) {
+    background-image: var(--fx-grain);
+    background-size: 180px 180px;
+}
+:root[data-theme="light"][data-fx~="grain"]
+    :is(.mx-band, .mx-side, .mx-content, .mx-card, .mx-cc, .mx-sheet, .mx-st) {
+    background-image: var(--fx-grain-light);
+}
+
+/* ───────── Entrée des pages : titre puis cartes, en cascade ───────── */
+:root[data-fx~="stagger"] .mx-page > .mx-ph,
+:root[data-fx~="stagger"] :is(.mx-home .mx-card, .mx-cgrid .mx-cc) {
+    animation: mx-fx-in 0.46s cubic-bezier(0.2, 0.9, 0.25, 1) backwards;
+}
+:root[data-fx~="stagger"] .mx-home .mx-col:nth-child(2) .mx-card {
+    --fx-c: 1;
+}
+:root[data-fx~="stagger"] :is(.mx-home .mx-card, .mx-cgrid .mx-cc):nth-child(1) {
+    animation-delay: calc(40ms + var(--fx-c, 0) * 30ms);
+}
+:root[data-fx~="stagger"] :is(.mx-home .mx-card, .mx-cgrid .mx-cc):nth-child(2) {
+    animation-delay: calc(80ms + var(--fx-c, 0) * 30ms);
+}
+:root[data-fx~="stagger"] :is(.mx-home .mx-card, .mx-cgrid .mx-cc):nth-child(3) {
+    animation-delay: calc(120ms + var(--fx-c, 0) * 30ms);
+}
+:root[data-fx~="stagger"] :is(.mx-home .mx-card, .mx-cgrid .mx-cc):nth-child(n + 4) {
+    animation-delay: 160ms;
+}
+@keyframes mx-fx-in {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+}
+
+/* ───────── Animations réduites (macOS ou Réglages) : rien ne bouge, la lumière reste ───────── */
+:root[data-reduce-motion="true"][data-fx]
+    :is(.mx-home .mx-card, .mx-cgrid .mx-cc, .mx-cc .mx-ban, .mx-main, .mx-page > .mx-ph) {
+    transform: none !important;
+    transition: none !important;
+    animation: none !important;
+}
+:root[data-reduce-motion="true"][data-fx] :is(.mx-play, .mx-sheet, .mat-sheet)::before,
+:root[data-reduce-motion="true"][data-fx] :is(.mx-play, .mx-sheet, .mat-sheet)::after {
+    animation: none !important;
+}

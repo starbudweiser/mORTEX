@@ -411,13 +411,18 @@ export const ModsTableSwitch = ({
       {
         id: "name",
         header: t("modsTable::columns::name"),
+        // mORTEX : les colonnes de données se partagent l'espace à parts égales (280 px, 1fr
+        // chacune) ; le nom en prend trois parts pour ne plus être coupé (« Better Dungeo… »).
+        width: "minmax(320px, 3fr)",
         sort: (a, b) => a.name.localeCompare(b.name),
         searchText: ({ name }) => name,
         cell: ({ mod, name }) => (
           <>
             <ModHoverCard className="ml-2 h-5 rounded-sm" mod={mod} name={name} />
 
-            <span className="ml-2 truncate">{name}</span>
+            <span className="ml-2 truncate" title={name}>
+              {name}
+            </span>
           </>
         ),
         groupCell: ({ avatar, collection, label, rows }) => (

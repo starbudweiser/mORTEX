@@ -1081,6 +1081,31 @@
     flex-shrink: 0;
     text-align: right;
 }
+/* Extensions : nom et auteur, version, état, interrupteur, recommandation, retrait */
+.mx-cex {
+    grid-template-columns:
+        minmax(0, 1fr) calc(96px * var(--mx-ts, 1)) calc(112px * var(--mx-ts, 1))
+        40px 40px 32px;
+}
+.mx-cexendorse {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.mx-cexnote {
+    margin: 0 24px 10px;
+    align-items: center;
+}
+.mx-cexnote span {
+    flex: 1;
+}
+.mx-drop.mx-over {
+    border-color: var(--acctext);
+    color: var(--strong);
+}
+.mx-drop[role="button"] {
+    cursor: pointer;
+}
 /* Barre d'état */
 
 .mx-st {

@@ -17,7 +17,7 @@ interface IAttributesContext {
   onEndorseMod: (gameId: string, modId: string, endorsed: EndorsedStatus) => void;
 }
 
-function renderLoadFailure(t: TFunction, fail: IExtensionLoadFailure) {
+export function renderLoadFailure(t: TFunction, fail: IExtensionLoadFailure) {
   if (fail.id === "unsupported-version") {
     return t("Not compatible with this version of mORTEX");
   }

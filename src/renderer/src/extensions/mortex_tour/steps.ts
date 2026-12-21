@@ -23,6 +23,12 @@ export const STEPS: ITourStep[] = [
     text: "mORTEX manages your Skyrim mods on the Mac, inside your CrossOver bottle. Version 3 has a new, simpler interface. This tour shows you what's new, one thing at a time.",
   },
   {
+    id: "future",
+    page: "Dashboard",
+    title: "mORTEX will keep growing",
+    text: "mORTEX will keep evolving and will open to other games in the future. For now, the work is reserved for Skyrim, to bring the app to maturity.",
+  },
+  {
     id: "game",
     anchor: '[data-tour="game-chip"]',
     title: "Your game and profile",

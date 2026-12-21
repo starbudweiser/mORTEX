@@ -17,6 +17,12 @@
             column-gap: calc(var(--spacing) * 2);
         }
 
+        /* l'icône (16 px) sur la première ligne du texte (20 px), même quand il passe sur deux lignes */
+        & .nxm-alert-icon {
+            flex: none;
+            margin-block-start: 0.125rem;
+        }
+
         & .nxm-alert-text {
             color: var(--color-neutral-moderate);
             font-size: var(--text-body-sm);

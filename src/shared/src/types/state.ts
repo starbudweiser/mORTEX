@@ -99,6 +99,10 @@ export interface IWindow {
   agentApproval?: boolean;
   /** mORTEX : derrière un panneau ou une fenêtre, l'appli se floute légèrement, s'assombrit ou ne change pas */
   matBackdrop?: "blur" | "dim" | "none";
+  /** mORTEX : effets visuels expérimentaux (lumière, relief, mouvement), coupés par défaut */
+  matFx?: boolean;
+  /** mORTEX : effets expérimentaux coupés un à un (clés de mortex/fx/effects.ts) */
+  matFxOff?: string[];
 }
 
 export const currentStatePath = "state.v2";

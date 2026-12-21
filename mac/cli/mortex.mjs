@@ -562,7 +562,7 @@ const TOOLS = [
     name: "mortex_check_plugin_cleaning",
     command: "plugin.clean.check",
     description:
-      "What cleaning a plugin would remove (identical-to-master records, deleted references, deleted navmeshes), without writing anything. Works for Skyrim LE/SE/VR, Enderal and Fallout 3/NV/4.",
+      "What cleaning a plugin would remove (identical-to-master records, deleted references, deleted navmeshes), without writing anything. Only works for Skyrim SE and VR: other games are refused.",
     readOnly: true,
     schema: { plugin: { type: "string", description: "Plugin file name, e.g. Dawnguard.esm" } },
     required: ["plugin"],

@@ -195,7 +195,7 @@ export function monterModule({ core, racine, langue, versionApp, onChange, stock
     normaliserLangue(
       langue?.() ?? (typeof document !== "undefined" ? document.documentElement.lang : "en"),
     );
-  const devNom = () => core.config?.devName || "Stéphan";
+  const devNom = () => core.config?.devName || "Starbudweiser";
   const MOD = () => (MAC() ? "⌘" : "Ctrl+");
   const RACCOURCI = () => (MAC() ? "⌘⇧B" : "Ctrl+Shift+B");
   const t = (cle, vars = {}) =>

@@ -48,6 +48,13 @@ export interface IModUpdateDetails {
   shows: boolean;
 }
 
+/**
+ * Whether a mod with no source at all, as one installed from a local file, gets the "Mod source
+ * unknown" warning. Off: there's nothing to act on, and the icon followed every such row. A mod
+ * with a source it can't identify still warns. Set it back to `true` to restore the icon.
+ */
+export const WARN_SOURCE_UNKNOWN = false;
+
 export const modUpdateDetails = (mod: IMod): IModUpdateDetails => {
   const valid = isIdValid(mod);
   const attributes = mod.attributes ?? {};
@@ -56,7 +63,16 @@ export const modUpdateDetails = (mod: IMod): IModUpdateDetails => {
   const changelog: IChangelog | undefined =
     state === "current" ? undefined : attributes.newestChangelog;
 
-  return { valid, state, hasUpdate, changelog, shows: !valid || hasUpdate || !!changelog?.content };
+  return {
+    valid,
+    state,
+    hasUpdate,
+    changelog,
+    shows:
+      (!valid && (WARN_SOURCE_UNKNOWN || attributes.source !== undefined)) ||
+      hasUpdate ||
+      !!changelog?.content,
+  };
 };
 
 /**
@@ -71,6 +87,10 @@ export const ModUpdate = ({ mod, details = modUpdateDetails(mod) }: IModUpdatePr
   const { api } = useMainContext();
   const { attributes = {} } = mod;
   const { valid, state, changelog, shows } = details;
+
+  if (!valid && !shows) {
+    return null;
+  }
 
   if (!valid) {
     const [title, body, testId] =

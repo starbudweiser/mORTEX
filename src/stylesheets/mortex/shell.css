@@ -442,6 +442,12 @@ body.mx-legible .mx-win {
     align-items: center;
     gap: 8px;
 }
+/* Rythme du bandeau : 22 px entre les feux et le logo (comme leur marge au bord), la version
+   collée au logo (8 px), puis de nouveau 22 px avant la puce du jeu, pour que la version se lise
+   avec le nom de l'appli et non entre deux blocs. */
+.mx-band .mx-brand {
+    margin-right: 12px;
+}
 .mx-brand .mx-ver {
     font-size: calc(var(--mx-fs-1) * var(--mx-ts, 1));
     font-weight: 500;

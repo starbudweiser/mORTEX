@@ -21,7 +21,7 @@ import github from "../../../util/github";
 import { log } from "../../../util/log";
 import MainPage from "../../../views/MainPage";
 
-const DISCORD_URL = "https://discord.gg/xdDVDPQsYs";
+const DISCORD_URL = "https://discord.gg/jRS4rvynx6";
 
 interface IBomModule {
   key: string;
@@ -193,7 +193,7 @@ class AboutPage extends ComponentEx<IProps, IComponentState> {
             <p>
               {t("Support and community on Discord")}:{" "}
               <a href={DISCORD_URL} data-url={DISCORD_URL} onClick={this.openLicense}>
-                discord.gg/xdDVDPQsYs
+                discord.gg/jRS4rvynx6
               </a>
             </p>
             {licenseBox}

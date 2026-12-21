@@ -41,7 +41,8 @@ describe("ModUpdate", () => {
 
     expect(shows({ newestVersion: "1.0" })).toBe(false);
     expect(shows({ newestVersion: "1.1", newestFileId: 101 })).toBe(true);
-    expect(shows({ source: undefined })).toBe(true);
+    expect(shows({ source: undefined })).toBe(false);
+    expect(shows({ fileId: undefined })).toBe(true);
   });
 
   it("says nothing while the mod is up to date", () => {
@@ -132,16 +133,10 @@ describe("ModUpdate", () => {
     expect(screen.queryByTestId("changelog-button")).toBeNull();
   });
 
-  it("warns that a mod with no source can't be checked", () => {
-    render(<ModUpdate mod={mod({ source: undefined })} />);
+  it("says nothing for a mod with no source, as one installed from a local file", () => {
+    const { container } = render(<ModUpdate mod={mod({ source: undefined })} />);
 
-    expect(screen.getByTestId("mod-update-source-unknown")).toHaveAttribute("aria-description");
-  });
-
-  it("warns without a button, as there's nothing to do", () => {
-    render(<ModUpdate mod={mod({ source: undefined })} />);
-
-    expect(screen.queryByRole("button")).toBeNull();
+    expect(container).toBeEmptyDOMElement();
   });
 
   it("warns that a Nexus Mods mod without its file id can't be identified", () => {

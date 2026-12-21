@@ -67,9 +67,22 @@ const WORDS: Record<string, string[]> = {
   it: ["Zero", "Una", "Due", "Tre", "Quattro", "Cinque", "Sei", "Sette", "Otto", "Nove", "Dieci"],
 };
 
-/** Le nombre en toutes lettres en tête de phrase (« Quatre vérifications… ») jusqu'à dix. */
-export function numberWord(n: number): string {
+// Au masculin (« un problème », « un plugin ») : « Une » deviendrait une faute d'accord.
+const WORDS_MASCULINE: Record<string, string[]> = {
+  fr: ["Aucun", "Un"],
+  es: ["Ningún", "Un"],
+  it: ["Nessun", "Un"],
+};
+
+/**
+ * Le nombre en toutes lettres en tête de phrase (« Quatre vérifications… ») jusqu'à dix.
+ * `gender` accorde « un » : féminin par défaut (« Une vérification »), « m » pour un nom masculin
+ * (« Un problème », « Un plugin »). Hors français, espagnol et italien, le genre ne change rien.
+ */
+export function numberWord(n: number, gender: "f" | "m" = "f"): string {
   const words = WORDS[lang()] ?? WORDS.en;
+  const masculine = gender === "m" ? WORDS_MASCULINE[lang()]?.[n] : undefined;
+  if (masculine !== undefined) return masculine;
   return n >= 0 && n < words.length ? words[n] : count(n);
 }
 

@@ -521,6 +521,9 @@
     align-items: center;
     gap: 0.4rem;
     min-height: 2rem;
+    /* hauteur de ligne entière (20 px) : sans elle (19,5 px) le texte et l'icône tombent sur des
+       demi-pixels différents et l'icône semble décalée sur les écrans Retina */
+    line-height: 1.25rem;
     padding: 0.25rem 0.85rem;
     border-radius: calc(var(--_r) - 0.2rem);
     color: var(--_muted);

@@ -14,5 +14,5 @@ export const retoursConfig: IRetoursConfig = {
   appId: "mortex",
   token: "IPMhrMJW6yJXclZ3EC8q1KR9NgGOB6Ex5OK4swqrGh4",
   devKey: "BAUf9Yymf888r9fO16_g7WyTfcSvct1moVvE7h212bg9WMEPyDtHPH-YNVaBmx0OKh4YB-WvYPC7cEz3rF4KUb8",
-  devName: "Stéphan",
+  devName: "Starbudweiser",
 };

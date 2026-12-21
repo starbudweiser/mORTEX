@@ -123,27 +123,35 @@ function RenderStage({
   status?: IDxmtCheck["status"];
   t: Translate;
 }) {
-  // absente de la bouteille : en pointillés ; un cadre (et non un anneau, effacé par l'animation)
+  // absente de la bouteille : en pointillés ; un cadre (et non un anneau, effacé par l'animation).
+  // Le vert plein, l'orange (avertissement) et le gris (pas de résultat) ne sont que pour le pont
+  // mDLSS et DXMT : les extrémités de la chaîne (Skyrim SE, GPU) et Community Shaders gardent un
+  // cadre neutre de même épaisseur, pour que rien ne bouge.
   const missing = status === "na";
+  const marked = stage.id === "bridge" || stage.id === "dxmt";
   const frame =
     status === "error"
       ? "border border-danger-moderate"
       : missing
         ? "border border-dashed border-stroke-moderate"
-        : status === "ok"
+        : marked && status === "ok"
           ? "border border-success-moderate"
-          : "border border-transparent";
+          : marked && status === "warning"
+            ? "border border-warning-moderate"
+            : "border border-stroke-weak";
   const iconColor =
     status === "error"
       ? "text-danger-strong"
       : missing
         ? "text-neutral-subdued"
-        : status === "ok"
-          ? "text-success-strong"
-          : "text-warning-strong";
+        : !marked
+          ? "text-neutral-moderate"
+          : status === "ok"
+            ? "text-success-strong"
+            : "text-warning-strong";
   return (
     <div
-      className={`dxmt-stage flex min-w-0 flex-1 basis-36 flex-col items-center justify-center gap-y-1 rounded-md bg-surface-mid px-3 py-3 text-center [overflow-wrap:anywhere] ${frame} ${missing ? "dxmt-stage-missing opacity-70" : status === "ok" ? "dxmt-stage-ok" : status === "error" ? "dxmt-stage-error" : ""}`}
+      className={`dxmt-stage flex min-w-0 flex-1 basis-36 flex-col items-center justify-center gap-y-1 rounded-md bg-surface-mid px-3 py-3 text-center [overflow-wrap:anywhere] ${frame} ${missing ? "dxmt-stage-missing opacity-70" : marked && status === "ok" ? "dxmt-stage-ok" : status === "error" ? "dxmt-stage-error" : ""}`}
       data-testid={`dxmt-stage-${stage.id}`}
       style={{ "--i": index } as React.CSSProperties}
     >
@@ -416,9 +424,9 @@ export default function DxmtWorkshopPage({ api }: IProps) {
                 data-testid={`dxmt-recipe-${recipe.id}`}
                 key={recipe.id}
               >
-                <div className="flex items-center gap-x-2">
+                <div className="flex items-start gap-x-2">
                   <Icon
-                    className="shrink-0 text-warning-strong"
+                    className="mt-0.5 shrink-0 text-warning-strong"
                     name={recipe.icon as SymbolName}
                     size="md"
                   />
@@ -467,9 +475,9 @@ export default function DxmtWorkshopPage({ api }: IProps) {
                   data-testid={`dxmt-pitfall-${pitfall.id}`}
                   key={pitfall.id}
                 >
-                  <div className="flex items-center gap-x-2">
+                  <div className="flex items-start gap-x-2">
                     <Icon
-                      className={`shrink-0 ${detected ? "text-danger-strong" : "text-neutral-subdued"}`}
+                      className={`mt-0.5 shrink-0 ${detected ? "text-danger-strong" : "text-neutral-subdued"}`}
                       name={pitfall.icon as SymbolName}
                       size="md"
                     />

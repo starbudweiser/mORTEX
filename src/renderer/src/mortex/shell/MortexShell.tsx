@@ -17,6 +17,7 @@ import { ToastContainer } from "@/views/layout/ToastContainer";
 import { UIBlocker } from "@/views/layout/UIBlocker";
 
 import { useRecordPlays } from "../engine/usePlays";
+import { FxLayer } from "../fx/FxLayer";
 import { watchEngineModals } from "../ui/backdrop";
 import { IconSprite } from "../ui/icons";
 import { AgentApprovalSheet } from "./AgentApprovalSheet";
@@ -62,6 +63,7 @@ export const MortexShell: FC = () => {
             <IconSprite />
             <MenuBarLaunch />
             <PlayLog />
+            <FxLayer />
             <AgentsSheet />
             <SkseSheet />
             <AgentApprovalSheet />

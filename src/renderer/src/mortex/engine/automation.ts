@@ -4,6 +4,8 @@
  * cleanTarget) ; marche même si la page n'a jamais été ouverte : les en-têtes sont lus et
  * LOOT interrogé à la demande.
  */
+import i18next from "i18next";
+
 import { setPluginEnabled } from "@/extensions/gamebryo_plugin_management/actions/loadOrder";
 import type { IPluginLoadOrderEntry } from "@/extensions/gamebryo_plugin_management/types/IPluginLoadOrderEntry";
 import type {
@@ -24,6 +26,7 @@ import { buildFixes, type IFix, type IResolveActions, mastersToLookUp, type Undo
 import {
   analyseTarget,
   canClean,
+  CLEANER_UNSUPPORTED,
   cleanTarget,
   type ICleanTarget,
   undoCleaningBackup,
@@ -100,7 +103,7 @@ export async function loadPluginRows(api: IExtensionApi): Promise<IPluginRow[]> 
 
 async function cleanTargetFor(api: IExtensionApi, pluginId: string): Promise<ICleanTarget> {
   const gameId = requireGame(api);
-  if (!canClean(gameId)) throw new Error("The cleaner does not support this game");
+  if (!canClean(gameId)) throw new Error(i18next.t(CLEANER_UNSUPPORTED));
   const id = pluginId.toLowerCase();
   const pluginList = ((api.getState().session as any).plugins?.pluginList ?? {}) as IPlugins;
   const plugin = pluginList[id];
