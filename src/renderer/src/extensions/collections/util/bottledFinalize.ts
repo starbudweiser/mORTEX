@@ -34,7 +34,14 @@ export async function finalizeBottled(
   if (collection.attributes[ATTR_SUBSTITUTION_OFF] === true) return;
 
   try {
-    await runSafetyNet(api, gameId, collection);
+    const net = await runSafetyNet(api, gameId, collection);
+    // sans nouveau déploiement, les fichiers des mods désactivés (une DLL qui écrase celle de
+    // Bottled, par exemple) resteraient dans le jeu
+    if (net !== undefined && net.disabled.length > 0) {
+      await new Promise<void>((resolve) => {
+        api.events.emit("deploy-mods", () => resolve());
+      });
+    }
   } catch (err) {
     log("warn", "Bottled Shaders safety net failed", { error: getErrorMessageOrDefault(err) });
   }

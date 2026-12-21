@@ -65,6 +65,20 @@ export function buildFixes(
       return () => actions.setEnabled({ ...row, ghost: false }, true);
     };
   const leave: IChoice = { key: "leave", label: t("Leave as is") };
+  /** un plugin désactivé qu'on peut réactiver sans créer de nouveau master manquant : tous ses
+      masters, et les leurs, sont installés (sinon le réactiver ne fait que déplacer le problème) */
+  const standsAlone = (start: IPluginRow): boolean => {
+    const seen = new Set<string>();
+    const walk = (row: IPluginRow): boolean => {
+      if (seen.has(row.id)) return true;
+      seen.add(row.id);
+      return (row.masters ?? []).every((name) => {
+        const dep = byId.get(name.toLowerCase());
+        return dep !== undefined && walk(dep);
+      });
+    };
+    return walk(start);
+  };
 
   const out: IFix[] = [];
   const seenPairs = new Set<string>();
@@ -73,7 +87,21 @@ export function buildFixes(
       const masterRow = byId.get(master.toLowerCase());
       const provider = providers[master];
       const disableIt = { key: "disable", label: t("Disable the plugin"), run: disable(row) };
-      if (masterRow !== undefined) {
+      if (masterRow !== undefined && !standsAlone(masterRow)) {
+        out.push({
+          id: `master:${row.id}:${master.toLowerCase()}`,
+          kind: "master",
+          plugin: row.name,
+          pill: { kind: "conf", label: t("Missing master file"), warn: true },
+          text: t(
+            "It needs “{{master}}”, which is disabled and itself needs a file that is not installed. Without it, the game crashes on load.",
+            { master },
+          ),
+          fromLoot: false,
+          choices: [disableIt, leave],
+          initial: "disable",
+        });
+      } else if (masterRow !== undefined) {
         out.push({
           id: `master:${row.id}:${master.toLowerCase()}`,
           kind: "master",

@@ -64,7 +64,7 @@ describe("substituteCollection", () => {
         type: "nexus",
         modId: BOTTLED_MOD_ID,
         fileId: 777,
-        updatePolicy: "latest",
+        updatePolicy: "exact",
         tag: BOTTLED_TAG,
       },
     });
@@ -108,6 +108,29 @@ describe("substituteCollection", () => {
     expect(names).toContain("Terrain Blending");
     expect(names).toContain("EVLaS - Enhanced Volumetric Lighting and Shadows");
     expect(names).not.toContain("Some Weather");
+  });
+
+  it("sets aside Upscaling and the mods that bring their own Community Shaders build", () => {
+    const input = collection();
+    input.mods.push(
+      nexusMod("Upscaling", 156952),
+      nexusMod("Community Shaders Particle Lights", 166950),
+      nexusMod("CS Particle Patch", 147270),
+    );
+    const removed = substituteCollection(input, BOTTLED)?.mortexSubstitution?.removed ?? [];
+    expect(removed).toContainEqual({ name: "Upscaling", modId: 156952, reason: "feature" });
+    expect(removed).toContainEqual({
+      name: "Community Shaders Particle Lights",
+      modId: 166950,
+      reason: "incompatible",
+    });
+    expect(removed.map((mod) => mod.name)).not.toContain("CS Particle Patch");
+  });
+
+  it("asks for the exact latest Bottled version, never an older archive", () => {
+    const result = substituteCollection(collection(), BOTTLED);
+    const toBottled = result?.modRules.find((r) => r.reference.tag === BOTTLED_TAG)?.reference;
+    expect(toBottled?.versionMatch).toBe("1.0.25");
   });
 
   it("points the rules about Community Shaders at Bottled, and drops the ones about removed mods", () => {

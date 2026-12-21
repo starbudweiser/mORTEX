@@ -43,6 +43,9 @@ export interface ISafetyNetResult {
 const FEATURE_INI = /^shaders\/features\/[^/]+\.ini$/;
 /** DLL que Bottled Shaders refuse : il coupe alors tous ses effets au lancement du jeu */
 const INCOMPATIBLE_DLL = /^skse\/plugins\/evlas\.dll$/;
+/** la DLL de Community Shaders : un autre mod qui la déploie a écrasé celle de Bottled (Particle
+    Lights « PL3 » apporte sa propre build, essai du 21/12/2026) */
+const CS_DLL = /^skse\/plugins\/communityshaders\.dll$/;
 
 const normalize = (relPath: string) => relPath.replace(/\\/g, "/").toLowerCase();
 
@@ -123,7 +126,11 @@ export async function runSafetyNet(
     const manifest = await getManifest(api, "", gameId);
     const incompatible = new Set(
       manifest.files
-        .filter((file) => INCOMPATIBLE_DLL.test(normalize(file.relPath)))
+        .filter(
+          (file) =>
+            INCOMPATIBLE_DLL.test(normalize(file.relPath)) ||
+            (CS_DLL.test(normalize(file.relPath)) && file.source !== bottled.installationPath),
+        )
         .map((file) => file.source),
     );
     Object.values(mods)

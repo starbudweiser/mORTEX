@@ -226,6 +226,8 @@ try {
           args: Record<string, unknown>,
         ) => callback(id, command, args);
         ipcRenderer.on("mortex:control-request", listener);
+        // mORTEX : l'interface écoute ; avant ce signal, la CLI s'entend dire « encore en démarrage »
+        betterIpcRenderer.send("mortex:control-ready");
         return () => ipcRenderer.removeListener("mortex:control-request", listener);
       },
       reply: (id: string, ok: boolean, payload: unknown) =>

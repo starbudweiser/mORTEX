@@ -614,6 +614,14 @@ async function removeCollection(
     if (deleteProfile && ownProfile !== undefined && otherProfile !== undefined) {
       await removeCollectionProfile(api, ownProfile, otherProfile);
     }
+    // mORTEX : en déploiement automatique, le jeu suit tout de suite (sinon « à faire » restait affiché)
+    if (api.getState().settings.automation?.deploy === true) {
+      await toPromise((cb) => api.events.emit("deploy-mods", cb)).catch((err: unknown) =>
+        log("warn", "deployment after collection removal failed", {
+          error: unknownToError(err).message,
+        }),
+      );
+    }
     await deleteSnapshotsAfterRemoval(api, snapshots, result.input[DELETE_SNAPSHOTS]);
   } catch (err) {
     if (!(err instanceof UserCanceled)) {
@@ -1139,6 +1147,19 @@ function register(context: IExtensionContext, collectionsCB: ICallbackMap) {
     5,
     bbProm(testSupported),
     bbProm(makeInstall(context.api)),
+  );
+
+  // mORTEX : l'étape de l'installation (le bilan de fin attend « Terminé ») pour la CLI et le MCP
+  context.registerAPI(
+    "mortexCollectionInstallStep",
+    () => ({ step: driver?.step, collectionId: driver?.collection?.id }),
+    { minArguments: 0 },
+  );
+  context.registerAPI(
+    "mortexCollectionInstallContinue",
+    () =>
+      driver?.step === "review" && driver.collection !== undefined ? driver.continue() : undefined,
+    { minArguments: 0 },
   );
 
   context.registerAPI(

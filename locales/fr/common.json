@@ -4414,6 +4414,7 @@
   "Failed to clean the plugin": "Le nettoyage du plugin a échoué",
   "Failed to create the profile": "La création du profil a échoué",
   "It needs “{{master}}”, installed but disabled. Without it, the game crashes on load.": "Il lui faut « {{master}} », installé mais désactivé. Sans lui, le jeu plante au chargement.",
+  "It needs “{{master}}”, which is disabled and itself needs a file that is not installed. Without it, the game crashes on load.": "Il lui faut « {{master}} », désactivé, et qui réclame lui-même un fichier absent. Sans lui, le jeu plante au chargement.",
   "It needs “{{master}}”, which is not installed. Without it, the game crashes on load.": "Il lui faut « {{master}} », qui n'est pas installé. Sans lui, le jeu plante au chargement.",
   "It needs “{{master}}”, which the disabled mod “{{mod}}” provides. Without it, the game crashes on load.": "Il lui faut « {{master}} », fourni par le mod « {{mod}} », désactivé. Sans lui, le jeu plante au chargement.",
   "Keep both": "Garder les deux",

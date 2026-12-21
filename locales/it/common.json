@@ -4414,6 +4414,7 @@
   "Failed to clean the plugin": "Impossibile pulire il plugin",
   "Failed to create the profile": "Impossibile creare il profilo",
   "It needs “{{master}}”, installed but disabled. Without it, the game crashes on load.": "Gli serve «{{master}}», installato ma disattivato. Senza, il gioco va in crash al caricamento.",
+  "It needs “{{master}}”, which is disabled and itself needs a file that is not installed. Without it, the game crashes on load.": "Gli serve «{{master}}», che è disattivato e a sua volta richiede un file non installato. Senza, il gioco va in crash al caricamento.",
   "It needs “{{master}}”, which is not installed. Without it, the game crashes on load.": "Gli serve «{{master}}», che non è installato. Senza, il gioco va in crash al caricamento.",
   "It needs “{{master}}”, which the disabled mod “{{mod}}” provides. Without it, the game crashes on load.": "Gli serve «{{master}}», fornito dalla mod «{{mod}}», disattivata. Senza, il gioco va in crash al caricamento.",
   "Keep both": "Tieni entrambi",

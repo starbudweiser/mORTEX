@@ -126,6 +126,17 @@ function findCollection(api: IExtensionApi, query: string) {
   return match;
 }
 
+const FINISH_ID = "collection-finish";
+
+/** le bilan de fin d'installation d'une collection, s'il attend « Terminé » */
+function finishScreen(api: IExtensionApi): { collection: string; name: string } | undefined {
+  const info = (api.ext as any).mortexCollectionInstallStep?.();
+  if (info?.step !== "review" || info.collectionId === undefined) return undefined;
+  const { state, gameId } = context(api);
+  const mods = state.persistent.mods[gameId] ?? {};
+  return { collection: info.collectionId, name: modName(mods[info.collectionId]) };
+}
+
 function sessionSummary(session: any, mods: Record<string, any>) {
   if (session === undefined || session === null) return undefined;
   const members = Object.values(session.mods ?? {}) as Array<{ status: string; type: string }>;
@@ -492,12 +503,18 @@ export const COMMANDS: Record<string, Command> = {
     const { state, gameId } = context(api);
     const mods = state.persistent.mods[gameId] ?? {};
     const tracking = (state.session as any).collections ?? {};
+    const finish = finishScreen(api);
     const active = sessionSummary(tracking.activeSession, mods);
-    if (active !== undefined) return { active: true, ...active };
+    if (active !== undefined)
+      return { active: true, ...active, waitingForDone: finish !== undefined };
     const last = tracking.lastActiveSessionId
       ? tracking.sessionHistory?.[tracking.lastActiveSessionId]
       : undefined;
-    return { active: false, last: sessionSummary(last, mods) ?? null };
+    return {
+      active: false,
+      last: sessionSummary(last, mods) ?? null,
+      waitingForDone: finish !== undefined,
+    };
   },
 
   /** Le lien nxm:// d'une collection, à partir de son slug (jeu actif par défaut). */
@@ -594,7 +611,8 @@ export const COMMANDS: Record<string, Command> = {
 
   dialogs: (api) => {
     const dialogs: any[] = (api.getState() as IState).session.notifications.dialogs ?? [];
-    return dialogs.map((d) => ({
+    const finish = finishScreen(api);
+    const listed = dialogs.map((d) => ({
       id: d.id,
       type: d.type,
       title: d.title,
@@ -617,11 +635,34 @@ export const COMMANDS: Record<string, Command> = {
         value: c.value,
       })),
     }));
+    // le bilan de fin d'une collection n'est pas un dialogue Vortex : il attend « Done »
+    if (finish !== undefined) {
+      listed.push({
+        id: FINISH_ID,
+        type: "info",
+        title: "Collection installation complete",
+        text: `${finish.name} is installed. The summary waits for "Done".`,
+        actions: ["Done"],
+        defaultAction: "Done",
+        inputs: [],
+        checkboxes: [],
+        choices: [],
+      });
+    }
+    return listed;
   },
 
-  "dialog.answer": (api, args) => {
+  "dialog.answer": async (api, args) => {
     const dialogs: any[] = (api.getState() as IState).session.notifications.dialogs ?? [];
     const id = str(args, "id");
+    if (id === FINISH_ID || (id === undefined && dialogs.length === 0 && finishScreen(api))) {
+      if (finishScreen(api) === undefined) throw new CommandError(`no open dialog "${FINISH_ID}"`);
+      if (need(args, "action").toLowerCase() !== "done") {
+        throw new CommandError(`"${str(args, "action")}" is not a button of this dialog (Done)`);
+      }
+      await (api.ext as any).mortexCollectionInstallContinue?.();
+      return { answered: FINISH_ID, action: "Done" };
+    }
     const dialog = id === undefined ? dialogs[0] : dialogs.find((d) => d.id === id);
     if (dialog === undefined)
       throw new CommandError(id ? `no open dialog "${id}"` : "no dialog is open");

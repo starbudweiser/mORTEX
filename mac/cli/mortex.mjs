@@ -15,8 +15,30 @@ import http from "node:http";
 import os from "node:os";
 import path from "node:path";
 import readline from "node:readline";
+import { fileURLToPath } from "node:url";
 
-const VERSION = "1.0.0";
+/** Version de l'appli qui contient la CLI (Info.plist), à défaut celle du dépôt. */
+function appVersion() {
+  const candidates = [
+    path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "..", "Info.plist"),
+    path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "..", "package.json"),
+  ];
+  for (const file of candidates) {
+    try {
+      const text = fs.readFileSync(file, "utf8");
+      const plist = text.match(
+        /<key>CFBundleShortVersionString<\/key>\s*<string>([^<]+)<\/string>/,
+      );
+      if (plist) return plist[1];
+      const pkg = JSON.parse(text);
+      if (typeof pkg.version === "string") return pkg.version;
+    } catch {
+      // fichier absent : candidat suivant
+    }
+  }
+  return "dev";
+}
+const VERSION = appVersion();
 const BUNDLE_ID = "fr.stephan.mortex";
 const SUPPORT_DIRS = [
   process.env.MORTEX_SUPPORT_DIR,
@@ -883,7 +905,8 @@ function cliToCommand(rest, flags) {
     case "snapshots":
       return [verb, {}];
     case "game":
-      return ["game.switch", { id: arg }];
+      // sans identifiant : le jeu actif, et non une demande de changement de jeu vide
+      return arg ? ["game.switch", { id: arg }] : ["status", {}];
     case "profile": {
       const [action, ...rest2] = more;
       const target = rest2.join(" ");

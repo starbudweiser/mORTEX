@@ -372,6 +372,9 @@ export interface RendererChannels extends RendererCallbackChannels {
   // mORTEX: the renderer's answer to a "mortex:control-request"
   "mortex:control-reply": (id: string, ok: boolean, payload: unknown) => void;
 
+  // mORTEX: the renderer listens for control requests (sent once it is ready to answer them)
+  "mortex:control-ready": () => void;
+
   // Game folder check: cancel the check for a game, queued or running; nothing is submitted
   "game-folder-check:cancel": (gameId: VortexGameId) => void;
 }

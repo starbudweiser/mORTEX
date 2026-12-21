@@ -192,6 +192,18 @@ export const CollectionsPage: FC<IProps> = (props) => {
                   <h4 className="mx-nm" title={card.name}>
                     {card.name}
                   </h4>
+                  <button
+                    aria-label={t("More")}
+                    className="mx-ibtn mx-rowib"
+                    type="button"
+                    onClick={(evt) => {
+                      evt.stopPropagation();
+                      const box = evt.currentTarget.getBoundingClientRect();
+                      setMenu({ card, at: { x: box.right, y: box.bottom + 4 } });
+                    }}
+                  >
+                    <I name="more" />
+                  </button>
                 </div>
                 <div className="mx-meta">
                   {t("{{count}} mods", { count: card.total })} ·{" "}

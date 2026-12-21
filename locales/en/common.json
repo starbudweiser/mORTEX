@@ -887,6 +887,7 @@
   "Failed to clean the plugin": "Failed to clean the plugin",
   "Failed to create the profile": "Failed to create the profile",
   "It needs “{{master}}”, installed but disabled. Without it, the game crashes on load.": "It needs “{{master}}”, installed but disabled. Without it, the game crashes on load.",
+  "It needs “{{master}}”, which is disabled and itself needs a file that is not installed. Without it, the game crashes on load.": "It needs “{{master}}”, which is disabled and itself needs a file that is not installed. Without it, the game crashes on load.",
   "It needs “{{master}}”, which is not installed. Without it, the game crashes on load.": "It needs “{{master}}”, which is not installed. Without it, the game crashes on load.",
   "It needs “{{master}}”, which the disabled mod “{{mod}}” provides. Without it, the game crashes on load.": "It needs “{{master}}”, which the disabled mod “{{mod}}” provides. Without it, the game crashes on load.",
   "Keep both": "Keep both",

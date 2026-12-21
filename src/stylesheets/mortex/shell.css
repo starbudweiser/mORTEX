@@ -449,3 +449,35 @@ body.mx-legible .mx-win {
     letter-spacing: 0;
     white-space: nowrap;
 }
+
+/* bandeau en fenêtre étroite : « Aller à… » et les espaces se resserrent, le nom du jeu se coupe
+   proprement, rien ne sort de la fenêtre (JOUER reste entier) */
+.mx-band {
+    min-width: 0;
+    overflow: hidden;
+}
+.mx-band .mx-sp {
+    flex: 1 1 0;
+    min-width: 8px;
+}
+.mx-band .mx-field.mx-goto {
+    flex: 0 1 calc(280px * var(--mx-k));
+    width: auto;
+    min-width: calc(120px * var(--mx-k));
+}
+.mx-band .mx-menuhost:has(> [data-tour="game-chip"]) {
+    min-width: 0;
+    flex: 0 1 auto;
+}
+.mx-band [data-tour="game-chip"] {
+    min-width: 0;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.mx-band .mx-play,
+.mx-band .mx-avatar,
+.mx-band .mx-bell,
+.mx-band .mx-brand {
+    flex: none;
+}

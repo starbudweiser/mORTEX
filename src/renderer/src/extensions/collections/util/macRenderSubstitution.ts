@@ -57,6 +57,13 @@ export const CS_FEATURE_MODS: Readonly<Record<number, string>> = {
   139185: "Cloud Shadows",
   112739: "Wetness Effects",
   112762: "Water Effects",
+  156952: "Upscaling",
+};
+
+/** mods qui apportent leur propre build de Community Shaders (DLL et shaders) : déployés après
+    Bottled, ils l'écrasent. Particle Lights « PL3 » en fait partie (essai du 21/12/2026). */
+const INCOMPATIBLE_MODS: Readonly<Record<number, string>> = {
+  166950: "Community Shaders Particle Lights",
 };
 
 /**
@@ -104,6 +111,9 @@ export function removalReason(mod: ICollectionMod): RemovedReason | undefined {
   if (mod.source.modId !== undefined && CS_FEATURE_MODS[mod.source.modId] !== undefined) {
     return "feature";
   }
+  if (mod.source.modId !== undefined && INCOMPATIBLE_MODS[mod.source.modId] !== undefined) {
+    return "incompatible";
+  }
   if (INCOMPATIBLE_NAMES.test(mod.name)) return "incompatible";
   return CS_FEATURE_NAMES.test(mod.name.trim()) ? "feature" : undefined;
 }
@@ -127,7 +137,7 @@ function bottledReference(bottled: ISubstitution["bottled"]): IModReference {
   return {
     tag: bottled.tag,
     description: bottled.name,
-    versionMatch: "*",
+    versionMatch: bottled.version !== "" ? bottled.version : "*",
     repo: {
       repository: "nexus",
       gameId: SKYRIM_DOMAIN,
@@ -154,7 +164,8 @@ export function bottledEntry(
       type: "nexus",
       modId: bottled.modId,
       fileId: bottled.fileId,
-      updatePolicy: "latest",
+      // la version exacte : « la plus récente » se contentait d'une ancienne archive déjà téléchargée
+      updatePolicy: bottled.version !== "" ? "exact" : "latest",
       tag: bottled.tag,
     },
   };

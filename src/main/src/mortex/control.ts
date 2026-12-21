@@ -110,13 +110,16 @@ async function tailLog(args: Record<string, unknown>): Promise<string[]> {
   }
 }
 
+/** L'interface a branché son écoute des commandes : avant, une demande se perdrait. */
+let rendererListening = false;
+
 function toRenderer(
   host: IControlHost,
   command: string,
   args: Record<string, unknown>,
 ): Promise<{ ok: boolean; payload: unknown }> {
   const win = host.window();
-  if (win === null || win.isDestroyed()) {
+  if (win === null || win.isDestroyed() || !rendererListening) {
     return Promise.resolve({
       ok: false,
       payload: "mORTEX is still starting, try again in a moment.",
@@ -227,6 +230,10 @@ async function handle(
 export function startControlServer(host: IControlHost): void {
   if (server !== undefined) return;
   const token = randomBytes(24).toString("hex");
+
+  betterIpcMain.on("mortex:control-ready", () => {
+    rendererListening = true;
+  });
 
   betterIpcMain.on("mortex:control-reply", (_event, id: string, ok: boolean, payload: unknown) => {
     const entry = pending.get(id);

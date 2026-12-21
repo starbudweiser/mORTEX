@@ -66,7 +66,7 @@ This is a list of all modules leaked by Vortex to extensions. Any module listed 
 | got | 15.0.5 |
 | graphlib | 2.1.8 |
 | i18next | 21.10.0 |
-| i18next-fs-backend | 2.6.1 |
+| i18next-fs-backend | 2.6.13 |
 | icon-extract | link:../../packages/icon-extract |
 | iconv-lite | 0.5.2 |
 | immutability-helper | 3.1.1 |

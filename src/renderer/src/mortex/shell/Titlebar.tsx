@@ -185,8 +185,9 @@ const Play: FC = () => {
   const { t } = useTranslation();
   const play = usePlay();
   const deploy = useDeployment();
-  const showDeploy =
-    deploy.isDeploying || deploy.isPurged || (deploy.needToDeploy && !deploy.autoDeploy);
+  // un changement qui attend se déploie d'ici, même en déploiement automatique : retirer une
+  // collection, par exemple, ne le déclenche pas
+  const showDeploy = deploy.isDeploying || deploy.isPurged || deploy.needToDeploy;
   return (
     <>
       {showDeploy && (

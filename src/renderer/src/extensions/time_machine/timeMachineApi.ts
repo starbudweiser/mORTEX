@@ -236,7 +236,8 @@ export async function replaceSnapshots(api: IExtensionApi, previous: ISnapshot[]
 /** id de la case des boîtes de retrait de mods */
 export const DELETE_SNAPSHOTS = "delete_snapshots";
 
-/** case des boîtes de retrait de mods, cochée ; absente s'il n'y a pas d'instantané */
+/** case des boîtes de retrait de mods, décochée (le retrait reste annulable tant qu'on ne la coche pas) ;
+ * absente s'il n'y a pas d'instantané */
 export function deleteSnapshotsCheckbox(api: IExtensionApi, previous: ISnapshot[]) {
   return previous.length === 0
     ? []
@@ -247,7 +248,7 @@ export function deleteSnapshotsCheckbox(api: IExtensionApi, previous: ISnapshot[
             "Also delete the {{count}} previous Time Machine snapshots: they keep the files of removed mods, so the disk space is not freed (a new snapshot of the current state is taken)",
             { ns: "common", count: previous.length, replace: { count: previous.length } },
           ),
-          value: true,
+          value: false,
         },
       ];
 }
