@@ -23,6 +23,7 @@ import { IconSprite } from "../ui/icons";
 import { AgentApprovalSheet } from "./AgentApprovalSheet";
 import { AgentsSheet } from "./AgentsSheet";
 import { InspectorSlotContext } from "./inspector";
+import { PapyrusSheet } from "./PapyrusSheet";
 import { Sidebar } from "./Sidebar";
 import { SkseSheet } from "./SkseSheet";
 import { StatusBar } from "./StatusBar";
@@ -66,6 +67,7 @@ export const MortexShell: FC = () => {
             <FxLayer />
             <AgentsSheet />
             <SkseSheet />
+            <PapyrusSheet />
             <AgentApprovalSheet />
             <Titlebar />
             <InspectorSlotContext.Provider value={{ slot, setOpen: setInspectorOpen }}>

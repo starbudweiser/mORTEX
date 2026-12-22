@@ -2289,3 +2289,74 @@ body.skin-mat .mat-sheet > h3 {
         opacity: 0;
     }
 }
+
+/* ───────── Scripts Papyrus (pex) : source, comparaison, mention ───────── */
+.mx-sheet.mx-wide {
+    width: 860px;
+    margin-left: -430px;
+}
+.mx-sheet pre.mx-src {
+    margin: 0;
+    background: var(--sunken);
+    border-radius: var(--r-row);
+    padding: 12px 14px;
+    font:
+        12.5px/1.55 ui-monospace,
+        "SF Mono",
+        Menlo,
+        monospace;
+    color: var(--tx);
+    white-space: pre;
+    overflow: auto;
+    max-height: 420px;
+    user-select: text;
+}
+.mx-sheet pre.mx-src .mx-ln {
+    display: inline-block;
+    width: 30px;
+    margin-right: 12px;
+    text-align: right;
+    color: var(--muted);
+    opacity: 0.6;
+    user-select: none;
+}
+.mx-sheet pre.mx-src .mx-hl,
+.mx-sheet pre.mx-src .mx-add,
+.mx-sheet pre.mx-src .mx-del {
+    display: block;
+    margin: 0 -14px;
+    padding: 0 14px;
+}
+.mx-sheet pre.mx-src .mx-hl {
+    background: color-mix(in srgb, var(--acc) 20%, transparent);
+}
+.mx-sheet pre.mx-src .mx-add {
+    background: var(--p-ok-bg);
+}
+.mx-sheet pre.mx-src .mx-del {
+    background: var(--p-bad-bg);
+}
+.mx-sheet .mx-cmp {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+.mx-sheet .mx-cmp > div {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+}
+.mx-sheet .mx-cmp b {
+    color: var(--strong);
+    font-weight: 600;
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+.mx-sheet .mx-foot .mx-pexby {
+    margin-right: auto;
+    color: var(--muted);
+    font-size: calc(var(--mx-fs-1, 12px) * var(--mx-ts, 1));
+    align-self: center;
+}

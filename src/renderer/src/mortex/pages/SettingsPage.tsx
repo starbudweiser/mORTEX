@@ -90,8 +90,11 @@ import { useReduceMotion } from "@/util/reduceMotion";
 import type startupSettingsT from "@/util/startupSettings";
 
 import { nativeSettingsKey } from "../engine/nativeSettings";
+import { pexInstalled, PEX_VERSION, removePex } from "../engine/pex";
+import { PAPYRUS_CHANGED_EVENT } from "../engine/usePapyrus";
 import { useNexusAccount } from "../engine/useShell";
 import { FX_EFFECTS, useAppliedTheme } from "../fx/effects";
+import { openPapyrusSheet } from "../shell/PapyrusSheet";
 import { ACCENTS } from "../ui/accents";
 import { I, type IconName } from "../ui/icons";
 import { Button, FloatingMenu, PageHeader, Segmented, Switch } from "../ui/kit";
@@ -1014,6 +1017,49 @@ const MacTab: FC = () => {
 
 /* ───────── Avancé ───────── */
 
+/** pex, l'outil facultatif qui relit les scripts Papyrus : état et retrait. */
+const PexGroup: FC = () => {
+  const { t } = useTranslation();
+  const [installed, setInstalled] = useState(pexInstalled());
+  useEffect(() => {
+    const update = () => setInstalled(pexInstalled());
+    window.addEventListener(PAPYRUS_CHANGED_EVENT, update);
+    return () => window.removeEventListener(PAPYRUS_CHANGED_EVENT, update);
+  }, []);
+  return (
+    <Group title={t("Tools")}>
+      <Row
+        hint={
+          installed
+            ? t(
+                "Version {{version}}, by cecell (GPL-3.0). Reads your mods' Papyrus scripts, read-only.",
+                {
+                  version: PEX_VERSION,
+                },
+              )
+            : t("Not installed. mORTEX offers to download it from Home › Before you play.")
+        }
+        label={t("pex (Papyrus scripts)")}
+      >
+        <div className="mx-rowbtns">
+          {installed ? (
+            <Button
+              danger
+              onClick={() =>
+                void removePex().then(() => window.dispatchEvent(new Event(PAPYRUS_CHANGED_EVENT)))
+              }
+            >
+              {t("Remove")}
+            </Button>
+          ) : (
+            <Button onClick={openPapyrusSheet}>{t("Install…")}</Button>
+          )}
+        </div>
+      </Row>
+    </Group>
+  );
+};
+
 const AdvancedTab: FC = () => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
@@ -1047,6 +1093,8 @@ const AdvancedTab: FC = () => {
           )}
         </More>
       </Group>
+
+      <PexGroup />
 
       <Group title={t("Accounts")}>
         <Row

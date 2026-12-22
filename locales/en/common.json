@@ -1329,5 +1329,13 @@
   "mORTEX will keep evolving and will open to other games in the future. For now, the work is reserved for Skyrim, to bring the app to maturity.": "mORTEX will keep evolving and will open to other games in the future. For now, the work is reserved for Skyrim, to bring the app to maturity.",
   "Manage extensions that add features and game support to mORTEX.": "Manage extensions that add features and game support to mORTEX.",
   "Remove {{name}}": "Remove {{name}}",
-  "Drop an extension file here, or click to choose one.": "Drop an extension file here, or click to choose one."
+  "Drop an extension file here, or click to choose one.": "Drop an extension file here, or click to choose one.",
+  "(and {{count}} more)": "(and {{count}} more)",
+  "(and {{count}} more)_plural": "(and {{count}} more)",
+  "{{count}} more changes": "{{count}} more change",
+  "{{count}} more changes_plural": "{{count}} more changes",
+  "{{count}} scripts to watch": "{{count}} script to watch",
+  "{{count}} scripts to watch_plural": "{{count}} scripts to watch",
+  "{{word}} checks passed, the scripts are not checked yet.": "{{word}} check passed, the scripts are not checked yet.",
+  "{{word}} checks passed, the scripts are not checked yet._plural": "{{word}} checks passed, the scripts are not checked yet."
 }
