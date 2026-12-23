@@ -18,9 +18,9 @@ mORTEX Mods Manager is maintained by Starbudweiser & Claude Code (Anthropic). GP
 
 ## Demo
 
-Dashboard, mod list, DXMT workshop and Time Machine (42 s).
+Home, ⌘K "Go to…", mods and their details, cleaning a plugin then ⌘Z, "Resolve conflicts", connecting an AI agent and Time Machine (51 s).
 
-https://github.com/user-attachments/assets/030bfe92-60c8-4367-975b-e57c9e5bf3c8
+https://github.com/user-attachments/assets/1decc768-be1a-432d-b421-82b2a46c5dad
 
 ## Features
 
@@ -161,9 +161,9 @@ mORTEX est un portage macOS (Apple Silicon) non officiel de [Vortex](https://git
 
 ### Démo
 
-Tableau de bord, liste des mods, Atelier DXMT et Time Machine (42 s).
+Accueil, ⌘K « Aller à… », les mods et leur détail, nettoyage d'un plugin puis ⌘Z, « Résoudre les conflits », connexion d'un agent IA et Time Machine (51 s).
 
-https://github.com/user-attachments/assets/030bfe92-60c8-4367-975b-e57c9e5bf3c8
+https://github.com/user-attachments/assets/53939fb7-5c2f-4f66-a25e-d70aee269055
 
 ### Ce qui fonctionne
 
