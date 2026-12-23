@@ -37,4 +37,8 @@ Refaites sur la build 3.1.1 (profil de test vierge, aucun compte, 15 mods d'exem
 
 Mises à jour ensuite le même jour : `mods`, `time-machine`, `dxmt-workshop` (en seulement, page entière), `home-sand` (en seulement) et `palette-k`. Toutes les captures sont donc en 3.1.1 ; les démos de `videos/` aussi.
 
+Correction du 23/12 : `fr/home.png` montrait en fait Réglages › Apparence (presque identique à `fr/settings-appearance.png`, avec le pointeur sur « Accueil » dans la barre latérale). Il est renommé `fr/settings-appearance-survol-accueil.png`. Le même jour, `fr/home.png` a été refait sur la build 3.1.6 (profil de test vierge, 14 mods d'exemple, fenêtre au format des autres captures) : il montre la nouvelle vérification « Scripts Papyrus non vérifiés » dans « Avant de jouer », et rien n'est à faire.
+
 Défaut vu en français : le panneau « Résoudre les conflits » dit « Une problème sur une plugin » (genre à corriger : « Un problème sur un plugin »).
+
+`en/home.png` a aussi été refait sur la 3.1.6 le 23/12, dans le même état que la française. L'ancienne version (3.1.4, 15 mods, deux conflits à résoudre) est gardée sous `en/home-3.1.4.png`.
