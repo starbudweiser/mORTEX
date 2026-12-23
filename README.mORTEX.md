@@ -14,6 +14,10 @@ mORTEX est un portage macOS (Apple Silicon) non officiel de [Vortex](https://git
 
 Un clic nettoie un plugin, ⌘Z remet l'original.
 
+Accueil, ⌘K « Aller à… », les mods et leur détail, nettoyage d'un plugin puis ⌘Z, « Résoudre les conflits », connexion d'un agent IA et Time Machine (51 s).
+
+https://github.com/user-attachments/assets/53939fb7-5c2f-4f66-a25e-d70aee269055
+
 ## Ce qui fonctionne
 
 - Détection de Skyrim SE dans les bouteilles CrossOver, lancement du jeu et des outils dans la bouteille.
@@ -75,6 +79,10 @@ mORTEX is an unofficial macOS (Apple Silicon) port of [Vortex](https://github.co
 <p align="center"><img src="assets/demo/mortex-3.1.1-clean-undo-en.gif" width="720" alt="Cleaning a plugin in mORTEX, then undoing it with ⌘Z"></p>
 
 One click cleans a plugin, ⌘Z puts the original back.
+
+Home, ⌘K "Go to…", mods and their details, cleaning a plugin then ⌘Z, "Resolve conflicts", connecting an AI agent and Time Machine (51 s).
+
+https://github.com/user-attachments/assets/1decc768-be1a-432d-b421-82b2a46c5dad
 
 ### What works
 
