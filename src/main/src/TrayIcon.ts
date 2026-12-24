@@ -220,6 +220,9 @@ class TrayIcon {
     if (window === undefined || window.isDestroyed()) {
       return;
     }
+    if (process.env.VORTEX_E2E_HEADLESS === "1") {
+      return;
+    }
     if (window.isMinimized()) {
       window.restore();
     }

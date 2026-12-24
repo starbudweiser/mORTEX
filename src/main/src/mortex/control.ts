@@ -214,8 +214,11 @@ async function handle(
   }
   if (command === "window.show") {
     const win = host.window();
-    win?.show();
-    send(res, 200, { ok: true, result: { shown: win !== null } });
+    const shown = win !== null && process.env.VORTEX_E2E_HEADLESS !== "1";
+    if (shown) {
+      win.show();
+    }
+    send(res, 200, { ok: true, result: { shown } });
     return;
   }
 

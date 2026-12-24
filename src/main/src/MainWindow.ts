@@ -416,6 +416,9 @@ class MainWindow {
     if (!this.mShown || win === null || win.isDestroyed()) {
       return;
     }
+    if (process.env.VORTEX_E2E_HEADLESS === "1") {
+      return;
+    }
     if (win.isMinimized()) {
       win.restore();
     }

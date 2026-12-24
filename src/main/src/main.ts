@@ -50,6 +50,11 @@ if (process.env.VORTEX_E2E === "1") {
   }
 }
 
+// mORTEX : `--silencieux` (essais, pilotage) reprend le mode sans fenêtre des tests : rien ne passe au premier plan.
+if (process.argv.includes("--silencieux")) {
+  process.env.VORTEX_E2E_HEADLESS = "1";
+}
+
 import { NativePathResolver } from "@vortex/shared/filesystem";
 
 import Application from "./Application";
