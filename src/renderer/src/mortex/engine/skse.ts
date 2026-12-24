@@ -142,7 +142,7 @@ export function parsePe(buf: Buffer): IPeInfo | undefined {
   return info;
 }
 
-async function readPe(file: string): Promise<IPeInfo | undefined> {
+export async function readPe(file: string): Promise<IPeInfo | undefined> {
   const handle = await open(file, "r");
   try {
     const { size } = await handle.stat();
@@ -284,8 +284,18 @@ const exists = (p: string) =>
     () => false,
   );
 
-/** Analyse le dossier du jeu : version du jeu, de SKSE, Address Library, chaque DLL SKSE. */
-export async function checkSksePlugins(gamePath: string): Promise<ISkseReport> {
+export interface ISkseRuntime {
+  /** version du jeu, 4 nombres */
+  gameVersion?: number[];
+  /** version du jeu compactée, 0 si inconnue */
+  runtime: number;
+  /** version de SKSE, 4 nombres */
+  skse?: number[];
+  addressLibrary: boolean;
+}
+
+/** Version du jeu, de SKSE et présence de l'Address Library, lues dans le dossier du jeu. */
+export async function readSkseRuntime(gamePath: string): Promise<ISkseRuntime> {
   const exe = await readPe(path.join(gamePath, "SkyrimSE.exe")).catch(() => undefined);
   const gameVersion = exe?.fileVersion;
   const names = await readdir(gamePath).catch(() => [] as string[]);
@@ -313,23 +323,34 @@ export async function checkSksePlugins(gamePath: string): Promise<ISkseReport> {
             `version-${gameVersion[0]}-${gameVersion[1]}-${gameVersion[2]}-0.bin`,
           ),
         ))));
+  return { gameVersion, runtime, skse, addressLibrary };
+}
+
+/** Juge une DLL selon les règles de SKSE pour ce jeu ; tout passe si la version du jeu est inconnue. */
+export function judgeFor(file: string, pe: IPeInfo | undefined, rt: ISkseRuntime): ISksePlugin {
+  return rt.gameVersion === undefined
+    ? { file, loads: true }
+    : judge(
+        file,
+        pe,
+        rt.runtime,
+        rt.skse !== undefined ? packVersion(rt.skse) : undefined,
+        rt.addressLibrary,
+      );
+}
+
+/** Analyse le dossier du jeu : version du jeu, de SKSE, Address Library, chaque DLL SKSE. */
+export async function checkSksePlugins(gamePath: string): Promise<ISkseReport> {
+  const rt = await readSkseRuntime(gamePath);
+  const { gameVersion, skse, addressLibrary } = rt;
+  const pluginDir = path.join(gamePath, "Data", "SKSE", "Plugins");
   const files = (await readdir(pluginDir).catch(() => [] as string[]))
     .filter((n) => /\.dll$/i.test(n))
     .sort((a, b) => a.localeCompare(b));
   const plugins: ISksePlugin[] = [];
   for (const file of files) {
     const pe = await readPe(path.join(pluginDir, file)).catch(() => undefined);
-    plugins.push(
-      gameVersion === undefined
-        ? { file, loads: true }
-        : judge(
-            file,
-            pe,
-            runtime,
-            skse !== undefined ? packVersion(skse) : undefined,
-            addressLibrary,
-          ),
-    );
+    plugins.push(judgeFor(file, pe, rt));
   }
   return {
     game: gameVersion?.slice(0, 3).join("."),

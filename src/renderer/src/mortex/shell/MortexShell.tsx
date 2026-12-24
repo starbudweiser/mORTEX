@@ -22,6 +22,7 @@ import { watchEngineModals } from "../ui/backdrop";
 import { IconSprite } from "../ui/icons";
 import { AgentApprovalSheet } from "./AgentApprovalSheet";
 import { AgentsSheet } from "./AgentsSheet";
+import { FomodSkseSheet } from "./FomodSkseSheet";
 import { InspectorSlotContext } from "./inspector";
 import { PapyrusSheet } from "./PapyrusSheet";
 import { Sidebar } from "./Sidebar";
@@ -69,6 +70,7 @@ export const MortexShell: FC = () => {
             <SkseSheet />
             <PapyrusSheet />
             <AgentApprovalSheet />
+            <FomodSkseSheet />
             <Titlebar />
             <InspectorSlotContext.Provider value={{ slot, setOpen: setInspectorOpen }}>
               <div

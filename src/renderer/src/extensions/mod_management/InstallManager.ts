@@ -74,6 +74,16 @@ import {
   dismissNotification,
 } from "../../actions/notifications";
 import { log } from "../../logging";
+import {
+  applyFomodSkseChoice,
+  inspectFomodDlls,
+  otherInstalledFiles,
+  requestFomodSkseChoice,
+  runtimeLabel,
+  skseLabel,
+} from "../../mortex/engine/fomodSkse";
+import { readSkseRuntime } from "../../mortex/engine/skse";
+import { SKSE_GAMES } from "../../mortex/engine/useSkse";
 import type { ICollectionModInstallInfo } from "../../types/collections/ICollectionInstallSession";
 import type { ICheckbox, IDialogResult } from "../../types/IDialog";
 import type { IExtensionApi, ThunkStore } from "../../types/IExtensionContext";
@@ -160,6 +170,7 @@ import { isExtensionDownload } from "../extension_manager/queries";
 import { discoveryByGame } from "../gamemode_management/selectors";
 import type { IModType } from "../gamemode_management/types/IModType";
 import { getGame } from "../gamemode_management/util/getGame";
+import { NEXUS_BASE_URL } from "../nexus_integration/constants";
 import { convertGameIdReverse } from "../nexus_integration/util/convertGameId";
 import { setModEnabled, setModsEnabled } from "../profile_management/actions/profiles";
 import {
@@ -4522,19 +4533,66 @@ class InstallManager {
           installer: installer.id,
           enforced: forceInstaller !== undefined,
         });
-        const installerResult: IInstallResult & { installerId?: string } = await installer.install(
-          fileList,
-          tempPath,
-          gameId,
-          (perc: number) => {
-            log("info", "progress", perc);
-            progress([], perc);
-          },
-          installChoices,
-          unattended,
-          archivePath,
-          innerDetails,
-        );
+        const runInstaller = async (
+          choices: any,
+        ): Promise<IInstallResult & { installerId?: string }> =>
+          installer.install(
+            fileList,
+            tempPath,
+            gameId,
+            (perc: number) => {
+              log("info", "progress", perc);
+              progress([], perc);
+            },
+            choices,
+            unattended,
+            archivePath,
+            innerDetails,
+          );
+        let installerResult: IInstallResult & { installerId?: string } =
+          await runInstaller(installChoices);
+        // mORTEX : avant toute copie, une DLL SKSE qui ne se chargera pas sur ce jeu demande un choix
+        if (installer.id === "fomod" && !unattended && SKSE_GAMES.has(gameId)) {
+          const gamePath = discoveryByGame(api.store.getState(), gameId)?.path;
+          const runtime = gamePath !== undefined ? await readSkseRuntime(gamePath) : undefined;
+          while (runtime !== undefined && Array.isArray(installerResult.instructions)) {
+            const issues = await inspectFomodDlls(
+              tempPath,
+              installerResult.instructions,
+              fileList,
+              runtime,
+            );
+            if (issues.length === 0) break;
+            const others = otherInstalledFiles(installerResult.instructions, issues);
+            const nexusIds =
+              details?.archiveId != null
+                ? api.getState().persistent.downloads.files[details.archiveId]?.modInfo?.nexus?.ids
+                : undefined;
+            const choice = await requestFomodSkseChoice({
+              modName: path.basename(archivePath, path.extname(archivePath)),
+              game: runtimeLabel(runtime),
+              skse: skseLabel(runtime),
+              issues,
+              otherFiles: others.slice(0, 3),
+              otherCount: others.length,
+              modPage:
+                nexusIds?.gameId !== undefined && nexusIds?.modId !== undefined
+                  ? `${NEXUS_BASE_URL}/${nexusIds.gameId}/mods/${nexusIds.modId}`
+                  : undefined,
+            });
+            if (choice === "cancel") throw new UserCanceled();
+            if (choice === "back") {
+              installerResult = await runInstaller(undefined);
+              continue;
+            }
+            installerResult.instructions = applyFomodSkseChoice(
+              installerResult.instructions,
+              issues,
+              choice,
+            );
+            break;
+          }
+        }
         installerResult.installerId = installer.id;
         if (!installerResult.instructions) {
           return installerResult;
