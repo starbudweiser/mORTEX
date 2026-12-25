@@ -92,7 +92,7 @@ export function bsaIndexSize(header: Buffer): number {
 }
 
 /** Décompresse un bloc LZ4 (format brut) dans `out` à partir de `at` ; rend la nouvelle position. */
-function lz4Block(src: Buffer, out: Buffer, at: number): number {
+export function lz4Block(src: Buffer, out: Buffer, at: number): number {
   let i = 0;
   let o = at;
   while (i < src.length) {
@@ -177,6 +177,23 @@ export async function readFromBsa(bsaPath: string, inner: string): Promise<Buffe
     if (version === 105) return lz4Frame(raw.subarray(at + 4, length), original);
     length -= at;
     return inflateSync(raw.subarray(at + 4, at + length));
+  } finally {
+    await handle.close();
+  }
+}
+
+/** noms de tous les fichiers de l'archive (`dossier\fichier` en minuscules), sans rien décompresser */
+export async function listBsa(bsaPath: string): Promise<string[]> {
+  const handle = await open(bsaPath, "r");
+  try {
+    const header = Buffer.alloc(36);
+    await handle.read(header, 0, 36, 0);
+    if (header.toString("latin1", 0, 4) !== "BSA\0")
+      throw new Error("Ce n'est pas une archive BSA");
+    const size = bsaIndexSize(header);
+    const index = Buffer.alloc(size);
+    await handle.read(index, 0, size, 0);
+    return parseBsaIndex(index).entries.map((e) => e.name);
   } finally {
     await handle.close();
   }

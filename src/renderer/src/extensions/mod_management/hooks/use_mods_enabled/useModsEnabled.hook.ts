@@ -1,6 +1,7 @@
 import { useCallback, useState } from "react";
 import { useSelector } from "react-redux";
 
+import { warnDisabled } from "@/mortex/engine/saves/saveGuard";
 import type { IState } from "@/types/IState";
 
 import { activeProfile } from "../../../profile_management/selectors";
@@ -33,7 +34,11 @@ export const useModsEnabled = (
           return next;
         });
 
-      Promise.resolve(onSetModsEnabled(ids, enabled)).then(settle, settle);
+      Promise.resolve(onSetModsEnabled(ids, enabled)).then(() => {
+        settle();
+        // mORTEX : la partie en cours dépend-elle de ce qu'on vient de désactiver ?
+        if (!enabled) warnDisabled(ids);
+      }, settle);
     },
     [onSetModsEnabled],
   );

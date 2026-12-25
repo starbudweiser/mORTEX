@@ -27,6 +27,8 @@ export const READ_ONLY_COMMANDS = new Set([
   "tools",
   "settings",
   "crashes",
+  "saves",
+  "saves.mod",
   "bottle",
   "plugin.clean.check",
   "plugins.problems",

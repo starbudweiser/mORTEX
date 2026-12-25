@@ -5,6 +5,7 @@
  */
 import { generate as shortid } from "shortid";
 
+import { modUsage, refreshSaveIndex, SAVE_SCRIPT_GAMES } from "../../mortex/engine/saves/saveIndex";
 import type { IExtensionApi } from "../../types/IExtensionContext";
 import type { IState } from "../../types/IState";
 import * as fs from "../../util/fs";
@@ -337,6 +338,70 @@ export const DOMAIN_COMMANDS: Record<string, (api: IExtensionApi, args: Args) =>
         })),
       })),
     };
+  },
+
+  // ---- sauvegardes lues (lecture seule)
+  saves: async (api, args) => {
+    const { gameId } = ctx(api);
+    if (!SAVE_SCRIPT_GAMES.has(gameId))
+      throw new DomainError(`savegames are not read for ${gameId}`);
+    const index = await refreshSaveIndex(api);
+    const limit = Math.min(Math.max(Number(args.limit) || 20, 1), 500);
+    const reports = Object.values(index.reports)
+      .sort((a, b) => b.created - a.created)
+      .slice(0, limit);
+    return {
+      current: index.current,
+      loneCosaves: index.lonely.map((c) => ({ file: c.file, size: c.size })),
+      saves: reports.map((r) => ({
+        file: r.id,
+        character: r.character,
+        created: r.created > 0 ? new Date(r.created).toISOString() : undefined,
+        state:
+          r.contents === undefined
+            ? "unread"
+            : r.missing.length > 0
+              ? "missing-plugins"
+              : r.orphans.length > 0
+                ? "orphan-scripts"
+                : "ready",
+        plugins: r.pluginCount,
+        missingPlugins: r.missing.map((m) => ({
+          plugin: m.name,
+          mod: m.provider?.label,
+          modEnabled: m.provider?.enabled,
+        })),
+        scripts: r.scriptCount,
+        orphanScripts: r.orphans.length,
+        orphanInstances: r.orphanInstances,
+        orphanSources: r.groups.map((g) => ({
+          mod: g.source?.label,
+          kind: g.source?.kind ?? "unknown",
+          scripts: g.scripts.length,
+          instances: g.instances,
+        })),
+        skseCosave: r.cosave,
+      })),
+    };
+  },
+
+  "saves.mod": async (api, args) => {
+    const { gameId } = ctx(api);
+    if (!SAVE_SCRIPT_GAMES.has(gameId))
+      throw new DomainError(`savegames are not read for ${gameId}`);
+    const mod = findMod(api, need(args, "mod"));
+    const usage = await modUsage(api, mod.id, await refreshSaveIndex(api));
+    return usage === undefined
+      ? { mod: mod.id, usedByCurrentGame: false }
+      : {
+          mod: mod.id,
+          usedByCurrentGame: true,
+          character: usage.character,
+          savegames: usage.saves,
+          last: new Date(usage.last).toISOString(),
+          plugins: usage.plugins,
+          scriptInstances: usage.instances,
+        };
   },
 
   // ---- bouteille CrossOver

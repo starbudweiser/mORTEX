@@ -170,6 +170,12 @@ function snapshotId(now: number): string {
   return new Date(now).toISOString().replace(/[:.]/g, "-");
 }
 
+/** Clone un dossier (un mod gardé par un instantané) vers un dossier qui n'existe pas encore. */
+export async function cloneFolder(src: string, dst: string): Promise<void> {
+  if (await exists(dst)) throw new Error(`${dst} existe déjà`);
+  await cloneContents(src, dst);
+}
+
 export async function createSnapshot(root: string, input: ISnapshotInput): Promise<ISnapshot> {
   const created = input.now ?? Date.now();
   const id = snapshotId(created);

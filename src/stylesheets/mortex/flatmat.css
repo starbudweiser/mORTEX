@@ -2360,3 +2360,191 @@ body.skin-mat .mat-sheet > h3 {
     font-size: calc(var(--mx-fs-1, 12px) * var(--mx-ts, 1));
     align-self: center;
 }
+
+/* ───────── Sauvegardes lues : colonne État, détail enrichi, avertissements ───────── */
+.mx-svc {
+    grid-template-columns:
+        calc(76px * var(--mx-k)) minmax(0, 1fr) calc(166px * var(--mx-ts, 1))
+        calc(138px * var(--mx-ts, 1)) calc(84px * var(--mx-ts, 1)) 32px;
+}
+.mx-small {
+    color: var(--muted);
+    font-size: calc(var(--mx-fs-2) * var(--mx-ts, 1));
+}
+.mx-pagenote {
+    align-items: center;
+    margin: 0 24px 10px;
+    flex: none;
+}
+.mx-pagenote > div {
+    flex: 1;
+    min-width: 0;
+}
+.mx-scr {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+.mx-scr > div {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 30px;
+    padding: 0 10px;
+    border-radius: 8px;
+    background: var(--sunken);
+}
+.mx-scr > div span {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 12px;
+}
+.mx-scr > div b {
+    color: var(--muted);
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+}
+.mx-scr > p {
+    margin: 4px 0 0;
+}
+.mx-wait {
+    margin: 0 24px 10px;
+    padding: 10px 14px;
+    border-radius: var(--r-card);
+    background: color-mix(in srgb, var(--p-info-bg) 80%, transparent);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex: none;
+}
+.mx-wait-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+}
+.mx-wait-row b {
+    color: var(--strong);
+}
+.mx-wait .mx-small {
+    color: var(--tx);
+}
+.mx-wait-bar {
+    height: 6px;
+    border-radius: 3px;
+    background: var(--sunken);
+    overflow: hidden;
+}
+.mx-wait-bar i {
+    display: block;
+    height: 100%;
+    border-radius: 3px;
+    background: var(--p-info);
+    transition: width 0.3s;
+}
+.mx-uses {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: var(--sunken);
+    align-self: stretch;
+}
+.mx-uses > div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: baseline;
+}
+.mx-uses > div b {
+    color: var(--strong);
+    white-space: nowrap;
+}
+.mx-uses > div span {
+    color: var(--muted);
+    margin-left: auto;
+    white-space: nowrap;
+}
+.mx-insp .mx-uses > div,
+.mx-modsaves .mx-uses > div {
+    flex-direction: column;
+    gap: 0;
+}
+.mx-insp .mx-uses > div span,
+.mx-modsaves .mx-uses > div span {
+    white-space: normal;
+    margin-left: 0;
+}
+.mx-sheet .mx-chkrow {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--tx);
+    cursor: pointer;
+}
+.mx-sheet .mx-chkrow input {
+    accent-color: var(--acc);
+    width: 16px;
+    height: 16px;
+    margin: 0;
+}
+.mx-sheet .mx-files {
+    max-height: 210px;
+    overflow: auto;
+}
+.mx-foot.mx-even .mx-btn {
+    flex: 0 0 230px;
+    justify-content: center;
+}
+.mx-toast {
+    position: absolute;
+    z-index: 30;
+    right: 24px;
+    bottom: calc(40px * var(--mx-k) + 12px);
+    width: 440px;
+    border-radius: 16px;
+    padding: 12px 14px;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+}
+.mx-win:has(.mx-inslot:not([hidden])) .mx-toast,
+.mx-win:has(.mortex-inspector) .mx-toast {
+    right: calc(272px + 52px);
+}
+.mx-toast > div {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+.mx-toast b {
+    color: var(--strong);
+}
+.mx-toast > .mx-i {
+    color: var(--p-warn, var(--muted));
+    margin-top: 2px;
+}
+.mx-toast .mx-btn,
+.mx-toast .mx-ibtn {
+    flex: none;
+}
+.mx-modsaves {
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+}
+.mx-modsaves h6 {
+    margin: 2px 0 0;
+    color: var(--strong);
+    font-size: 12px;
+    font-weight: 600;
+}

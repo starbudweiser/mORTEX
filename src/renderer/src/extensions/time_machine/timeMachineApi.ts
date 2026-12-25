@@ -20,6 +20,7 @@ import type { IState } from "../../types/IState";
 import { bottleForPath } from "../../util/macos/bottles";
 import {
   canClone,
+  cloneFolder,
   cloneMethod,
   createSnapshot,
   deleteSnapshot,
@@ -33,7 +34,7 @@ import { gameDataPath, pluginPath } from "../gamebryo_plugin_management/util/gam
 import { discoveryByGame } from "../gamemode_management/selectors";
 import { getGame } from "../gamemode_management/util/getGame";
 import { iniFiles } from "../ini_prep/gameSupport";
-import { addMods, removeMod } from "../mod_management/actions/mods";
+import { addMod, addMods, removeMod } from "../mod_management/actions/mods";
 import { installPathForGame } from "../mod_management/selectors";
 import { getManifest } from "../mod_management/util/activationStore";
 import { setModEnabled } from "../profile_management/actions/profiles";
@@ -206,6 +207,40 @@ export async function restoreSnapshot(api: IExtensionApi, snapshot: ISnapshot): 
     restoring = false;
     api.events.emit(CHANGED_EVENT);
   }
+}
+
+/**
+ * Remet un seul mod tel qu'un instantané l'a gardé (un mod retiré depuis) : point de sécurité,
+ * clone de son dossier dans la préparation, mod ajouté et activé dans le profil, déploiement.
+ */
+export async function restoreModFromSnapshot(
+  api: IExtensionApi,
+  snapshot: ISnapshot,
+  modId: string,
+): Promise<void> {
+  const context = timeMachineContext(api);
+  const profile = activeProfile(api.getState());
+  const mod = snapshot.mods[modId] as { installationPath?: string } | undefined;
+  if (context === undefined || context.gameId !== snapshot.gameId || profile === undefined) {
+    throw new Error("The snapshot belongs to another game");
+  }
+  if (mod?.installationPath === undefined) throw new Error("The snapshot has no such mod");
+  if (api.getState().persistent.mods[snapshot.gameId]?.[modId] !== undefined) {
+    throw new Error("The mod is already installed");
+  }
+  await takeSnapshot(api, "restore");
+  await cloneFolder(
+    path.join(context.root, snapshot.id, "staging", mod.installationPath),
+    path.join(context.stagingPath, mod.installationPath),
+  );
+  batchDispatch(api.store, [
+    addMod(snapshot.gameId, snapshot.mods[modId] as never),
+    setModEnabled(profile.id, modId, true),
+  ]);
+  await asPromise((callback) =>
+    api.events.emit("deploy-mods", callback, undefined, undefined, { manual: true }),
+  );
+  log("info", "time machine restored one mod", { id: snapshot.id, modId });
 }
 
 export async function previousSnapshots(api: IExtensionApi): Promise<ISnapshot[]> {

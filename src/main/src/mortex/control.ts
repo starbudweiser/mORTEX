@@ -46,6 +46,8 @@ const QUICK_COMMANDS = new Set([
   "tools",
   "settings",
   "crashes",
+  "saves",
+  "saves.mod",
   "bottle",
   "plugins.problems",
 ]);

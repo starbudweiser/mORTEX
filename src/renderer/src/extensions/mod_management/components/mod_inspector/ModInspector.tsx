@@ -11,6 +11,7 @@ import { Image } from "@/ui/components/image/Image";
 import { getCurrentLanguage } from "@/util/i18n";
 import { bytesToString } from "@/util/util";
 
+import { ModSaves } from "../../../../mortex/shell/ModSaves";
 import { ModAssistant } from "../../../mortex_assistant/ModAssistant";
 import { ModCrashes } from "../../../mortex_crashes/ModCrashes";
 import type { IModWithState } from "../../types/IModProps";
@@ -160,6 +161,8 @@ export const ModInspector = ({
           <ModStatusPill mod={mod} />
         </div>
       )}
+
+      {matSkin && <ModSaves modId={mod.id} />}
 
       {matSkin && modHasUpdate(mod) && (
         <p className="mat-inspector-note">{t("A newer version is available on Nexus Mods.")}</p>

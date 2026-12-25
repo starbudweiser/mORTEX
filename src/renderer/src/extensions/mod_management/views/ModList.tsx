@@ -33,6 +33,7 @@ import OptionsFilter from "../../../controls/table/OptionsFilter";
 import TextFilter from "../../../controls/table/TextFilter";
 import { IconButton } from "../../../controls/TooltipControls";
 import ZoomableImage from "../../../controls/ZoomableImage";
+import { confirmRemoval } from "../../../mortex/engine/saves/saveGuard";
 import type { IActionDefinition } from "../../../types/IActionDefinition";
 import type {
   DialogActions,
@@ -1643,10 +1644,7 @@ class ModList extends ComponentEx<IProps, IComponentState> {
   }
 
   private removeSelected = (modIds: string[]) => {
-    const { t, onShowDialog } = this.props;
-
-    let doRemoveMods: boolean;
-    let removeArchive: boolean;
+    const { t } = this.props;
 
     const filteredIds = modIds
       .filter((modId) => this.state.modsWithState[modId] !== undefined)
@@ -1680,8 +1678,35 @@ class ModList extends ComponentEx<IProps, IComponentState> {
           { id: "archive", text: t("Delete Archive"), value: false },
         ];
 
-    const insert = " [style=dialog-danger-text]" + t("from all profiles") + "[/style]";
+    // mORTEX : un mod dont la partie en cours dépend passe par la feuille dédiée
+    const installedIds = filteredIds.filter(
+      (modId) => this.state.modsWithState[modId].state === "installed",
+    );
+    const guarded = allArchives ? Promise.resolve(undefined) : confirmRemoval(installedIds);
+    guarded
+      .then((choice) => {
+        if (choice === undefined) {
+          this.confirmRemoval(filteredIds, allArchives, modNames, checkboxes);
+        } else if (choice.remove) {
+          return this.removeSelectedImpl(filteredIds, true, !choice.keepArchive);
+        }
+        return undefined;
+      })
+      .catch((err) =>
+        this.context.api.showErrorNotification("Failed to remove selected mods", err),
+      );
+  };
 
+  private confirmRemoval = (
+    filteredIds: string[],
+    allArchives: boolean,
+    modNames: string[],
+    checkboxes: Array<{ id: string; text: string; value: boolean }>,
+  ) => {
+    const { t, onShowDialog } = this.props;
+    let doRemoveMods: boolean;
+    let removeArchive: boolean;
+    const insert = " [style=dialog-danger-text]" + t("from all profiles") + "[/style]";
     // mORTEX : les instantanés de la Time Machine gardent les fichiers des mods retirés
     let snapshots: ISnapshot[] = [];
     previousSnapshots(this.context.api)

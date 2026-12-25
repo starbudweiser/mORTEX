@@ -527,6 +527,23 @@ const TOOLS = [
     schema: { limit: { type: "integer", description: "How many, newest first (default 10)" } },
   },
   {
+    name: "mortex_list_saves",
+    command: "saves",
+    description:
+      "Skyrim SE savegames read by mORTEX (never written): state (ready, missing plugins, orphan scripts), plugins missing and the mod that ships them, scripts without their .pex and the mod they came from, SKSE co-saves left alone.",
+    readOnly: true,
+    schema: { limit: { type: "integer", description: "How many, newest first (default 20)" } },
+  },
+  {
+    name: "mortex_mod_used_by_saves",
+    command: "saves.mod",
+    description:
+      "Whether the current game (character of the newest savegame) depends on a mod: its plugins in those savegames, or instances of its scripts. Check before disabling or uninstalling a mod.",
+    readOnly: true,
+    schema: { mod: { type: "string", description: "Mod id or name, as in mortex_list_mods" } },
+    required: ["mod"],
+  },
+  {
     name: "mortex_bottle_health",
     command: "bottle",
     description:
@@ -852,6 +869,7 @@ Usage: mortex <command> [arguments] [--json]
   settings | set <key> on|off
   restore <point id> --yes        Time Machine
   crashes [--limit N] | bottle    sKYCRASH reports, CrossOver bottle health
+  saves [--limit N] | saves <mod>   savegames read (state, orphan scripts), whether the game needs a mod
   dialogs | answer <button> [--id X] | notifications
   fomod | fomod select <group> <option…> | fomod next|back|cancel
   screenshot [file.png] | log [--lines N] [--level WARN] [--search X]
@@ -998,6 +1016,8 @@ function cliToCommand(rest, flags) {
     }
     case "crashes":
       return ["crashes", { limit: flags.limit }];
+    case "saves":
+      return arg !== "" ? ["saves.mod", { mod: arg }] : ["saves", { limit: flags.limit }];
     case "bottle":
       return ["bottle", {}];
     case "restore":

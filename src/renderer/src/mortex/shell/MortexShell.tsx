@@ -25,6 +25,7 @@ import { AgentsSheet } from "./AgentsSheet";
 import { FomodSkseSheet } from "./FomodSkseSheet";
 import { InspectorSlotContext } from "./inspector";
 import { PapyrusSheet } from "./PapyrusSheet";
+import { SaveGuardLayer } from "./SaveGuardLayer";
 import { Sidebar } from "./Sidebar";
 import { SkseSheet } from "./SkseSheet";
 import { StatusBar } from "./StatusBar";
@@ -71,6 +72,7 @@ export const MortexShell: FC = () => {
             <PapyrusSheet />
             <AgentApprovalSheet />
             <FomodSkseSheet />
+            <SaveGuardLayer />
             <Titlebar />
             <InspectorSlotContext.Provider value={{ slot, setOpen: setInspectorOpen }}>
               <div
