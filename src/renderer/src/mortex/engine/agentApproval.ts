@@ -29,6 +29,7 @@ export const READ_ONLY_COMMANDS = new Set([
   "crashes",
   "saves",
   "saves.mod",
+  "versions",
   "bottle",
   "plugin.clean.check",
   "plugins.problems",
@@ -49,6 +50,7 @@ export const NO_SNAPSHOT_COMMANDS = new Set([
   "setting.set",
   "snapshot.create",
   "snapshot.restore",
+  "versions.restore",
   "play",
   "tool.run",
 ]);
@@ -265,6 +267,12 @@ export function describeChange(
       return {
         icon: "clock",
         label: t("Restore the restore point {{id}}", { id: s(a.id) }),
+        area: t("Time Machine"),
+      };
+    case "versions.restore":
+      return {
+        icon: "undo",
+        label: t("Put the game version {{id}} back", { id: s(a.id) }),
         area: t("Time Machine"),
       };
     case "setting.set":

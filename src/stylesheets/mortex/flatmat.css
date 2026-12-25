@@ -1508,6 +1508,25 @@
             56px * var(--mx-ts, 1)
         ) calc(80px * var(--mx-ts, 1)) 32px;
 }
+/* Time Machine › Versions du jeu */
+.mx-vgc {
+    grid-template-columns:
+        minmax(0, 1fr) calc(130px * var(--mx-ts, 1)) calc(150px * var(--mx-ts, 1))
+        calc(120px * var(--mx-ts, 1)) calc(110px * var(--mx-ts, 1)) 32px;
+}
+.mx-tmseg {
+    padding: 0 24px 12px;
+}
+.mx-vfoot {
+    padding: 12px 24px 16px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+.mx-vfoot .mx-grp {
+    width: 100%;
+}
 .mx-tr.mx-tall {
     height: calc(56px * var(--mx-k));
 }

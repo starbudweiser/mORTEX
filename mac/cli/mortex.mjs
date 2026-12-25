@@ -519,6 +519,27 @@ const TOOLS = [
     required: ["id", "confirm"],
   },
   {
+    name: "mortex_list_game_versions",
+    command: "versions",
+    description:
+      "Skyrim SE versions kept by mORTEX (copies of SkyrimSE.exe and the game's own files, APFS clones): the version in place, each kept copy, its SKSE and how many SKSE DLLs would load with it, and the Steam update setting.",
+    readOnly: true,
+    schema: {},
+  },
+  {
+    name: "mortex_restore_game_version",
+    command: "versions.restore",
+    description:
+      "Put a kept Skyrim version back (only the files that differ; the version in place is kept first, so it can be undone). steamLaunchOnly also switches Steam to update at launch only, closing Steam in the bottle. Needs confirm: true.",
+    destructive: true,
+    schema: {
+      id: { type: "string", description: "Version id from mortex_list_game_versions" },
+      steamLaunchOnly: { type: "boolean" },
+      confirm: { type: "boolean" },
+    },
+    required: ["id", "confirm"],
+  },
+  {
     name: "mortex_list_crashes",
     command: "crashes",
     description:
@@ -870,6 +891,7 @@ Usage: mortex <command> [arguments] [--json]
   restore <point id> --yes        Time Machine
   crashes [--limit N] | bottle    sKYCRASH reports, CrossOver bottle health
   saves [--limit N] | saves <mod>   savegames read (state, orphan scripts), whether the game needs a mod
+  versions | versions restore <id> --yes [--steam-launch-only]   kept game versions
   dialogs | answer <button> [--id X] | notifications
   fomod | fomod select <group> <option…> | fomod next|back|cancel
   screenshot [file.png] | log [--lines N] [--level WARN] [--search X]
@@ -893,6 +915,7 @@ function parseFlags(argv) {
     else if (a === "--revision") flags.revision = argv[++i];
     else if (a === "--yes" || a === "-y") flags.confirm = true;
     else if (a === "--check") flags.check = true;
+    else if (a === "--steam-launch-only") flags.steamLaunchOnly = true;
     else if (a === "--unresolved") flags.unresolved = true;
     else if (a === "--force") flags.force = true;
     else if (a === "--id") flags.id = argv[++i];
@@ -1018,6 +1041,17 @@ function cliToCommand(rest, flags) {
       return ["crashes", { limit: flags.limit }];
     case "saves":
       return arg !== "" ? ["saves.mod", { mod: arg }] : ["saves", { limit: flags.limit }];
+    case "versions":
+      return arg.startsWith("restore")
+        ? [
+            "versions.restore",
+            {
+              id: arg.replace(/^restore\s*/, ""),
+              confirm: flags.confirm,
+              steamLaunchOnly: flags.steamLaunchOnly === true,
+            },
+          ]
+        : ["versions", {}];
     case "bottle":
       return ["bottle", {}];
     case "restore":

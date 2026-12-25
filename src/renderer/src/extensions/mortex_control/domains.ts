@@ -5,6 +5,12 @@
  */
 import { generate as shortid } from "shortid";
 
+import { listVersions, readGameNow } from "../../mortex/engine/gameVersions/gameVersions";
+import {
+  dllStats,
+  performRestore,
+  versionContext,
+} from "../../mortex/engine/gameVersions/versionGuard";
 import { modUsage, refreshSaveIndex, SAVE_SCRIPT_GAMES } from "../../mortex/engine/saves/saveIndex";
 import type { IExtensionApi } from "../../types/IExtensionContext";
 import type { IState } from "../../types/IState";
@@ -402,6 +408,57 @@ export const DOMAIN_COMMANDS: Record<string, (api: IExtensionApi, args: Args) =>
           plugins: usage.plugins,
           scriptInstances: usage.instances,
         };
+  },
+
+  // ---- versions du jeu gardées
+  versions: async (api) => {
+    const { gameId } = ctx(api);
+    const vctx = versionContext(api);
+    if (vctx === undefined) throw new DomainError(`game versions are not kept for ${gameId}`);
+    const [now, kept] = await Promise.all([readGameNow(vctx.gamePath), listVersions(vctx.root)]);
+    const stats = await dllStats(vctx.gamePath, kept);
+    return {
+      inPlace: {
+        version: now.version,
+        exeSha256: now.exeSha,
+        skse: now.skse,
+        steam: now.steam,
+        steamBuild: now.build,
+        steamAutoUpdate: now.autoUpdate,
+        kept: kept.some((v) => v.exeSha === now.exeSha),
+      },
+      kept: kept.map((v, i) => ({
+        id: v.id,
+        version: v.version,
+        current: v.exeSha === now.exeSha,
+        skse: v.skse,
+        steamBuild: v.build,
+        reason: v.reason,
+        created: new Date(v.created).toISOString(),
+        lastGoodGame: v.lastGood !== undefined ? new Date(v.lastGood).toISOString() : undefined,
+        goodGames: v.plays,
+        files: v.files.length,
+        skseDllsLoading: stats[i].loads,
+        skseDlls: stats[i].total,
+      })),
+    };
+  },
+
+  "versions.restore": async (api, args) => {
+    const { gameId } = ctx(api);
+    const vctx = versionContext(api);
+    if (vctx === undefined) throw new DomainError(`game versions are not kept for ${gameId}`);
+    const id = need(args, "id");
+    if (!(await listVersions(vctx.root)).some((v) => v.id === id)) {
+      throw new DomainError(`no kept game version "${id}"`);
+    }
+    if (args.confirm !== true && args.confirm !== "true") {
+      throw new DomainError(
+        "putting a version back replaces game files (the version in place is kept first): pass confirm: true",
+      );
+    }
+    const steam = args.steamLaunchOnly === true || args.steamLaunchOnly === "true";
+    return { restored: id, ...(await performRestore(api, id, steam)) };
   },
 
   // ---- bouteille CrossOver

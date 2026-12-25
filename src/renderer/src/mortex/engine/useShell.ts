@@ -4,11 +4,11 @@
  * change ces mécanismes.
  */
 import { VortexGameId } from "@vortex/shared";
-import { useMemo } from "react";
+import { useCallback, useMemo } from "react";
 import { useDispatch, useSelector } from "react-redux";
 
 import { setOpenMainPage } from "@/actions";
-import { usePagesContext } from "@/contexts";
+import { useMainContext, usePagesContext } from "@/contexts";
 import { useDeployMods } from "@/extensions/mod_management/hooks/useDeployMods.hook";
 import {
   isLoggedIn as isLoggedInSelector,
@@ -27,6 +27,8 @@ import {
 import { useSpineContext } from "@/views/components/Spine/SpineContext";
 import { formatGameDisplayName } from "@/views/components/Spine/utils";
 import { useToolsContext } from "@/views/layout/menu/context/ToolsContext";
+
+import { checkGameVersion } from "./gameVersions/versionGuard";
 
 export const DOWNLOADS_PAGE = "Downloads";
 
@@ -140,7 +142,15 @@ export const useDeployment = useDeployMods;
 /** Lancement du jeu : à utiliser sous le ToolsProvider du moteur. */
 export function usePlay() {
   const tools = useToolsContext();
+  const { api } = useMainContext();
   const { isDeploying } = useDeployMods();
+  const { handlePlay } = tools;
+  // avant de lancer : la version du jeu a-t-elle changé depuis la dernière partie réussie ?
+  const play = useCallback(() => {
+    void checkGameVersion(api, true).then((go) => {
+      if (go) handlePlay();
+    });
+  }, [api, handlePlay]);
   return {
     gameName: tools.gameName,
     canPlay:
@@ -150,6 +160,6 @@ export function usePlay() {
       !isDeploying &&
       !!tools.primaryStarter,
     running: tools.isPrimaryRunning,
-    play: tools.handlePlay,
+    play,
   };
 }

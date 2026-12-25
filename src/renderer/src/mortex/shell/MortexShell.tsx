@@ -11,18 +11,20 @@ import { ModernContentPane } from "@/views/components/content_pane/ContentPane";
 import { SpineProvider } from "@/views/components/Spine/SpineContext";
 import { DialogLayer } from "@/views/layout/DialogLayer";
 import { LayoutContainer } from "@/views/layout/LayoutContainer";
-import { ToolsProvider, useToolsContext } from "@/views/layout/menu/context/ToolsContext";
+import { ToolsProvider } from "@/views/layout/menu/context/ToolsContext";
 import { ProfileSwitcher } from "@/views/layout/ProfileSwitcher";
 import { ToastContainer } from "@/views/layout/ToastContainer";
 import { UIBlocker } from "@/views/layout/UIBlocker";
 
 import { useRecordPlays } from "../engine/usePlays";
+import { usePlay } from "../engine/useShell";
 import { FxLayer } from "../fx/FxLayer";
 import { watchEngineModals } from "../ui/backdrop";
 import { IconSprite } from "../ui/icons";
 import { AgentApprovalSheet } from "./AgentApprovalSheet";
 import { AgentsSheet } from "./AgentsSheet";
 import { FomodSkseSheet } from "./FomodSkseSheet";
+import { GameVersionLayer } from "./GameVersionLayer";
 import { InspectorSlotContext } from "./inspector";
 import { PapyrusSheet } from "./PapyrusSheet";
 import { SaveGuardLayer } from "./SaveGuardLayer";
@@ -33,13 +35,13 @@ import { Titlebar } from "./Titlebar";
 
 /** « Lancer » depuis l'icône de mORTEX dans la barre des menus du Mac. */
 const MenuBarLaunch: FC = () => {
-  const { handlePlay } = useToolsContext();
+  const { play } = usePlay();
   useEffect(
     () =>
       window.api?.menu?.onActivityAction?.((action) => {
-        if (action === "launch") handlePlay();
+        if (action === "launch") play();
       }),
-    [handlePlay],
+    [play],
   );
   return null;
 };
@@ -73,6 +75,7 @@ export const MortexShell: FC = () => {
             <AgentApprovalSheet />
             <FomodSkseSheet />
             <SaveGuardLayer />
+            <GameVersionLayer />
             <Titlebar />
             <InspectorSlotContext.Provider value={{ slot, setOpen: setInspectorOpen }}>
               <div

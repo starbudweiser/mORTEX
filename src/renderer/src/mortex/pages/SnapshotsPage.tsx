@@ -7,16 +7,46 @@
  */
 import React, { type FC, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { useSelector } from "react-redux";
 
 import type { ISnapshot } from "@/util/macos/timeMachine";
+import { activeGameId } from "@/util/selectors";
 
+import { SAVE_SCRIPT_GAMES } from "../engine/saves/saveIndex";
 import { useTimeMachine } from "../engine/useTimeMachine";
 import { Inspector } from "../shell/inspector";
 import { dayTime } from "../ui/format";
 import { I } from "../ui/icons";
-import { Button, PageHeader } from "../ui/kit";
+import { Button, PageHeader, Segmented } from "../ui/kit";
+import { GameVersionsView } from "./GameVersionsView";
+
+type TmTab = "points" | "versions";
 
 export const SnapshotsPage: FC = () => {
+  const { t } = useTranslation();
+  const gameId = useSelector(activeGameId);
+  const withVersions = gameId !== undefined && SAVE_SCRIPT_GAMES.has(gameId);
+  const [tab, setTab] = useState<TmTab>("points");
+  const tabs = withVersions ? (
+    <div className="mx-tmseg">
+      <Segmented<TmTab>
+        items={[
+          { key: "points", label: t("Points") },
+          { key: "versions", label: t("Game versions") },
+        ]}
+        value={tab}
+        onChange={setTab}
+      />
+    </div>
+  ) : null;
+  return withVersions && tab === "versions" ? (
+    <GameVersionsView tabs={tabs} />
+  ) : (
+    <PointsView tabs={tabs} />
+  );
+};
+
+const PointsView: FC<{ tabs: React.ReactNode }> = ({ tabs }) => {
   const { t } = useTranslation();
   const tm = useTimeMachine();
   const [selectedId, setSelectedId] = useState<string | undefined>(undefined);
@@ -90,6 +120,7 @@ export const SnapshotsPage: FC = () => {
           {tm.busy === "take" ? t("Creating…") : t("Create a point")}
         </Button>
       </PageHeader>
+      {tabs}
 
       {!tm.available ? (
         <div className="mx-drop">
