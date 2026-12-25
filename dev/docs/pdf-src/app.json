@@ -1,0 +1,15 @@
+{
+  "nom": "mORTEX",
+  "lettre": 0,
+  "accent": "#d97706",
+  "version": "3.1.8",
+  "date": ["25 décembre 2026", "December 25, 2026"],
+  "collection": "SKYRIM MAC TOOLKIT",
+  "auteurs": "Starbudweiser & Claude Code (Anthropic)",
+  "licence": "GPL-3.0",
+  "depot": "github.com/starbudweiser/mORTEX",
+  "icone": "../../../assets/mORTEX_1024.png",
+  "img": "../img",
+  "sortie": "..",
+  "documents": ["presentation", "guide"]
+}

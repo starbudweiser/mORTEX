@@ -1,0 +1,2041 @@
+<!doctype html>
+<html lang="fr">
+    <head>
+        <meta charset="utf-8" />
+        <title>mORTEX · Guide de l'utilisateur / User guide</title>
+        <style>
+            @page {
+                size: 297mm 210mm;
+                margin: 0;
+            }
+            * {
+                box-sizing: border-box;
+            }
+            html {
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            body {
+                margin: 0;
+                background: #fff;
+                color: #26231e;
+                font:
+                    11.6pt/1.55 -apple-system,
+                    "SF Pro Text",
+                    "Helvetica Neue",
+                    Helvetica,
+                    sans-serif;
+            }
+            :root {
+                --paper: #f6f2ea;
+                --ink: #26231e;
+                --ink2: #4f493f;
+                --line: #ddd5c8;
+                --accent: #d97706;
+                --dark: #131316;
+                --card: #fffdf9;
+            }
+            .serif {
+                font-family: "Iowan Old Style", "Palatino", "Hoefler Text", Georgia, serif;
+            }
+            .m {
+                color: var(--accent);
+            }
+            .nm {
+                text-transform: none;
+                white-space: nowrap;
+            }
+            .side {
+                display: flex;
+                gap: 6mm;
+                align-items: flex-start;
+            }
+            .side > .shot {
+                flex: none;
+            }
+            .ident {
+                display: flex;
+                gap: 5mm;
+                align-items: center;
+                margin: 0 0 10px;
+            }
+            .ident img {
+                width: 16mm;
+                height: 16mm;
+            }
+            .page {
+                position: relative;
+                width: 297mm;
+                height: 210mm;
+                overflow: hidden;
+                page-break-after: always;
+                break-after: page;
+                background: var(--paper);
+                padding: 16mm 15mm 14mm 15mm;
+            }
+            .page:last-child {
+                page-break-after: auto;
+                break-after: auto;
+            }
+            .rh {
+                position: absolute;
+                left: 15mm;
+                right: 15mm;
+                top: 7mm;
+                display: flex;
+                justify-content: space-between;
+                font-size: 7.8pt;
+                letter-spacing: 0.14em;
+                text-transform: uppercase;
+                color: var(--ink2);
+            }
+            .rf {
+                position: absolute;
+                left: 15mm;
+                right: 15mm;
+                bottom: 6mm;
+                display: flex;
+                justify-content: space-between;
+                font-size: 7.8pt;
+                color: var(--ink2);
+            }
+            .rf b {
+                color: var(--ink);
+            }
+            .bi {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 0 12mm;
+                position: relative;
+            }
+            .bi::after {
+                content: "";
+                position: absolute;
+                left: 50%;
+                top: 0;
+                bottom: 0;
+                width: 0;
+                border-left: 0.5pt solid var(--line);
+            }
+            .bi > .col {
+                min-width: 0;
+            }
+            .tag {
+                display: inline-block;
+                font-size: 7.4pt;
+                letter-spacing: 0.16em;
+                text-transform: uppercase;
+                color: var(--ink2);
+                margin-bottom: 3px;
+            }
+            .kick {
+                font-size: 8.4pt;
+                letter-spacing: 0.2em;
+                text-transform: uppercase;
+                color: var(--accent);
+                font-weight: 700;
+                margin-bottom: 4px;
+            }
+            h1,
+            h2,
+            h3,
+            h4 {
+                font-family: "Iowan Old Style", "Palatino", Georgia, serif;
+                font-weight: 600;
+                line-height: 1.12;
+                margin: 0;
+                letter-spacing: -0.005em;
+            }
+            h2 {
+                font-size: 25pt;
+                margin-bottom: 8px;
+            }
+            h3 {
+                font-size: 15.5pt;
+                margin: 12px 0 5px;
+            }
+            h4 {
+                font-size: 12pt;
+                margin: 9px 0 3px;
+                font-family: -apple-system, "SF Pro Text", Helvetica, sans-serif;
+                font-weight: 700;
+            }
+            p {
+                margin: 0 0 8px;
+            }
+            .lead {
+                font-family: "Iowan Old Style", Palatino, Georgia, serif;
+                font-size: 14.5pt;
+                line-height: 1.45;
+                color: #2e2a23;
+            }
+            .drop::first-letter {
+                float: left;
+                font-family: "Iowan Old Style", Palatino, Georgia, serif;
+                font-size: 40pt;
+                line-height: 0.82;
+                padding: 3px 6px 0 0;
+                color: var(--accent);
+                font-weight: 600;
+            }
+            ul,
+            ol {
+                margin: 0 0 6px;
+                padding-left: 15px;
+            }
+            li {
+                margin: 1.5px 0;
+            }
+            code,
+            .mono {
+                font-family: "SF Mono", Menlo, monospace;
+                font-size: 9.6pt;
+            }
+            code {
+                background: #ece6da;
+                border-radius: 3px;
+                padding: 0 3px;
+            }
+            kbd {
+                font-family: "SF Mono", Menlo, monospace;
+                font-size: 9pt;
+                background: #fff;
+                border: 0.6pt solid #cfc6b6;
+                border-bottom-width: 1.2pt;
+                border-radius: 3px;
+                padding: 0 4px;
+            }
+            pre {
+                background: #1b1b1e;
+                color: #e8e6e3;
+                border-radius: 7px;
+                padding: 8px 10px;
+                font:
+                    9pt/1.45 "SF Mono",
+                    Menlo,
+                    monospace;
+                white-space: pre-wrap;
+                margin: 4px 0 8px;
+            }
+            table {
+                width: 100%;
+                border-collapse: collapse;
+                font-size: 10.4pt;
+                margin: 4px 0 8px;
+            }
+            th {
+                text-align: left;
+                font-weight: 700;
+                font-size: 8pt;
+                letter-spacing: 0.1em;
+                text-transform: uppercase;
+                color: var(--ink2);
+                border-bottom: 1pt solid var(--ink);
+                padding: 3px 6px 3px 0;
+            }
+            td {
+                padding: 4.4px 7px 4.4px 0;
+                border-bottom: 0.5pt solid var(--line);
+                vertical-align: top;
+            }
+            td:first-child {
+                font-weight: 600;
+                padding-right: 14px;
+            }
+            .note {
+                background: var(--card);
+                border-left: 2.4pt solid var(--accent);
+                border-radius: 0 8px 8px 0;
+                padding: 8px 12px;
+                margin: 8px 0 10px;
+                font-size: 10.8pt;
+            }
+            .note.dark {
+                background: var(--dark);
+                color: #eceae6;
+                border-left-color: #0a84ff;
+            }
+            .pull {
+                font-family: "Iowan Old Style", Palatino, Georgia, serif;
+                font-size: 19pt;
+                line-height: 1.22;
+                font-style: italic;
+                color: var(--ink);
+                border-top: 2pt solid var(--accent);
+                padding-top: 8px;
+                margin: 6px 0 10px;
+            }
+            .stats {
+                display: grid;
+                grid-auto-flow: column;
+                grid-auto-columns: 1fr;
+                gap: 0 8mm;
+                margin: 8px 0 10px;
+            }
+            .stat {
+                border-top: 1.4pt solid var(--ink);
+                padding-top: 5px;
+            }
+            .stat .v {
+                font-family: "Iowan Old Style", Palatino, Georgia, serif;
+                font-size: 27pt;
+                line-height: 1;
+                font-weight: 600;
+                white-space: nowrap;
+            }
+            .stat .v small {
+                font-size: 12pt;
+                color: var(--ink2);
+                font-weight: 400;
+            }
+            .stat .l {
+                font-size: 9.6pt;
+                color: var(--ink2);
+                margin-top: 3px;
+            }
+            figure {
+                margin: 6px 0 8px;
+            }
+            figure img,
+            figure svg {
+                display: block;
+                max-width: 100%;
+            }
+            figcaption {
+                font-size: 9pt;
+                color: var(--ink2);
+                font-style: italic;
+                margin-top: 5px;
+            }
+            .shot {
+                border-radius: 9px;
+                overflow: hidden;
+                box-shadow:
+                    0 1.2mm 4mm rgba(38, 35, 30, 0.22),
+                    0 0 0 0.4pt rgba(38, 35, 30, 0.25);
+                background: #000;
+            }
+            .shot img {
+                width: 100%;
+            }
+            .full {
+                grid-column: 1 / -1;
+            }
+            .band {
+                position: absolute;
+                left: 0;
+                right: 0;
+                background: var(--dark);
+                color: #fff;
+            }
+            .card {
+                background: var(--card);
+                border: 0.5pt solid var(--line);
+                border-radius: 9px;
+                padding: 8px 10px;
+            }
+            .card h4 {
+                margin-top: 0;
+            }
+            .grid2 {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 6px 8px;
+            }
+            .grid3 {
+                display: grid;
+                grid-template-columns: 1fr 1fr 1fr;
+                gap: 6px 8px;
+            }
+            .grid4 {
+                display: grid;
+                grid-template-columns: repeat(4, 1fr);
+                gap: 6px 8px;
+            }
+            .sw {
+                border-radius: 8px;
+                padding: 8px 8px 6px;
+                font-size: 8.6pt;
+                border: 0.5pt solid rgba(0, 0, 0, 0.12);
+            }
+            .sw b {
+                display: block;
+                font-size: 10pt;
+            }
+            .pillx {
+                display: inline-block;
+                border-radius: 99px;
+                background: #ece6da;
+                padding: 1px 9px;
+                font-size: 8pt;
+                font-weight: 600;
+            }
+            .mk {
+                position: absolute;
+                width: 18px;
+                height: 18px;
+                margin: -9px 0 0 -9px;
+                border-radius: 50%;
+                background: var(--accent);
+                color: #fff;
+                font-size: 9.6pt;
+                font-weight: 700;
+                line-height: 18px;
+                text-align: center;
+                box-shadow: 0 0 0 1.4pt #fff;
+            }
+            .legend {
+                counter-reset: lg;
+                list-style: none;
+                padding: 0;
+                margin: 0;
+                font-size: 10.4pt;
+            }
+            .legend li {
+                position: relative;
+                padding-left: 22px;
+                margin: 4px 0;
+            }
+            .legend li::before {
+                counter-increment: lg;
+                content: counter(lg);
+                position: absolute;
+                left: 0;
+                top: 1px;
+                width: 15px;
+                height: 15px;
+                border-radius: 50%;
+                background: var(--accent);
+                color: #fff;
+                font-size: 8.6pt;
+                font-weight: 700;
+                line-height: 15px;
+                text-align: center;
+            }
+
+            /* couverture */
+            .cover {
+                padding: 0;
+                background: var(--paper);
+            }
+            .cover .art {
+                position: absolute;
+                left: 127mm;
+                top: 0;
+                width: 170mm;
+                height: 210mm;
+                object-fit: cover;
+            }
+            .cover .plate {
+                position: absolute;
+                left: 15mm;
+                top: 15mm;
+                bottom: 15mm;
+                width: 100mm;
+                padding: 10mm 0 0;
+                display: flex;
+                flex-direction: column;
+            }
+            .cover h1 {
+                font-size: 60pt;
+                letter-spacing: -0.02em;
+                line-height: 1;
+                margin: 6px 0 8px;
+            }
+            .cover .kind {
+                font-family: "Iowan Old Style", Palatino, Georgia, serif;
+                font-size: 22pt;
+                font-style: italic;
+                line-height: 1.18;
+                margin-bottom: 10px;
+            }
+            .cover .sub p {
+                font-size: 11.6pt;
+                color: #3a352d;
+                margin-bottom: 5px;
+            }
+            .cover .meta {
+                margin-top: auto;
+                font-size: 8.8pt;
+                color: var(--ink2);
+                border-top: 0.6pt solid var(--line);
+                padding-top: 6px;
+            }
+            .cover .meta b {
+                color: var(--ink);
+            }
+
+            /* ouverture de chapitre */
+            .opener {
+                padding: 0;
+            }
+            .opener .art {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 112mm;
+                height: 210mm;
+                object-fit: cover;
+            }
+            .opener .txt {
+                position: absolute;
+                left: 126mm;
+                right: 15mm;
+                top: 34mm;
+                bottom: 14mm;
+            }
+            .opener .num {
+                font-family: "Iowan Old Style", Palatino, Georgia, serif;
+                font-size: 96pt;
+                line-height: 0.85;
+                color: var(--accent);
+                font-weight: 600;
+                margin-bottom: 8px;
+            }
+            .opener.right .art {
+                left: auto;
+                right: 0;
+            }
+            .opener .one {
+                min-width: 0;
+            }
+            .opener.right .txt {
+                left: 15mm;
+                right: 126mm;
+            }
+
+            /* sommaire */
+            .toc {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 0 12mm;
+            }
+            .toc .it {
+                display: grid;
+                grid-template-columns: 17mm 1fr auto;
+                align-items: baseline;
+                padding: 4.4px 0;
+                border-bottom: 0.5pt solid var(--line);
+            }
+            .toc .it .n {
+                font-family: "Iowan Old Style", Palatino, Georgia, serif;
+                font-size: 17pt;
+                color: var(--accent);
+            }
+            .toc .it .t {
+                font-size: 11.4pt;
+                font-weight: 600;
+            }
+            .toc .it .p {
+                font-size: 9.6pt;
+                color: var(--ink2);
+            }
+            .dark-page {
+                background: var(--dark);
+                color: #eceae6;
+            }
+            .dark-page .rh,
+            .dark-page .rf {
+                color: #8d8a85;
+            }
+            .dark-page .rf b {
+                color: #fff;
+            }
+            .dark-page h2,
+            .dark-page h3 {
+                color: #fff;
+            }
+            .dark-page td {
+                border-color: #2e2e33;
+            }
+            .dark-page th {
+                color: #9a978f;
+                border-color: #55534e;
+            }
+        </style>
+    </head>
+    <body>
+        <section class="page cover">
+            <img class="art" src="../img/cover-guide.jpg" alt="" />
+            <div class="plate">
+                <div class="kick">SKYRIM MAC TOOLKIT</div>
+                <h1>
+                    <span class="nm"><span class="m">m</span>ORTEX</span>
+                </h1>
+                <div class="kind">
+                    Guide de l'utilisateur<br /><span style="color: #5f594d">User guide</span>
+                </div>
+                <div class="sub">
+                    <p>
+                        Installer <span class="nm"><span class="m">m</span>ORTEX</span>, gérer les
+                        mods de Skyrim SE et revenir en arrière quand il le faut.
+                    </p>
+                    <p style="color: #4f493f">
+                        Install <span class="nm"><span class="m">m</span>ORTEX</span>, manage Skyrim
+                        SE mods and go back when you need to.
+                    </p>
+                </div>
+                <div class="meta">
+                    <b>Version 3.1.8</b> · 25 décembre 2026 · December 25, 2026<br />Starbudweiser
+                    &amp; Claude Code (Anthropic) · GPL-3.0 · github.com/starbudweiser/mORTEX
+                </div>
+            </div>
+        </section>
+        <section class="page">
+            <div class="kick">Sommaire · Contents</div>
+            <h2>Sommaire <span style="color: #5f594d; font-style: italic">/ Contents</span></h2>
+            <div class="toc" style="margin-top: 10px">
+                <div class="it">
+                    <span class="n">1</span
+                    ><span class="t"
+                        >Prise en main<br /><span style="font-weight: 400; color: #5f594d"
+                            >Getting started</span
+                        ></span
+                    ><span class="p">3</span>
+                </div>
+                <div class="it">
+                    <span class="n">2</span
+                    ><span class="t"
+                        >Les mods<br /><span style="font-weight: 400; color: #5f594d"
+                            >Mods</span
+                        ></span
+                    ><span class="p">6</span>
+                </div>
+                <div class="it">
+                    <span class="n">3</span
+                    ><span class="t"
+                        >Plugins et conflits<br /><span style="font-weight: 400; color: #5f594d"
+                            >Plugins and conflicts</span
+                        ></span
+                    ><span class="p">9</span>
+                </div>
+                <div class="it">
+                    <span class="n">4</span
+                    ><span class="t"
+                        >Avant de jouer<br /><span style="font-weight: 400; color: #5f594d"
+                            >Before you play</span
+                        ></span
+                    ><span class="p">12</span>
+                </div>
+                <div class="it">
+                    <span class="n">5</span
+                    ><span class="t"
+                        >Revenir en arrière<br /><span style="font-weight: 400; color: #5f594d"
+                            >Going back</span
+                        ></span
+                    ><span class="p">15</span>
+                </div>
+                <div class="it">
+                    <span class="n">6</span
+                    ><span class="t"
+                        >Propre au Mac<br /><span style="font-weight: 400; color: #5f594d"
+                            >Made for the Mac</span
+                        ></span
+                    ><span class="p">18</span>
+                </div>
+                <div class="it">
+                    <span class="n">7</span
+                    ><span class="t"
+                        >Réglages et agents<br /><span style="font-weight: 400; color: #5f594d"
+                            >Settings and agents</span
+                        ></span
+                    ><span class="p">21</span>
+                </div>
+                <div class="it">
+                    <span class="n">8</span
+                    ><span class="t"
+                        >Dépannage et licence<br /><span style="font-weight: 400; color: #5f594d"
+                            >Troubleshooting and license</span
+                        ></span
+                    ><span class="p">25</span>
+                </div>
+            </div>
+            <div
+                style="
+                    margin-top: 10mm;
+                    height: 78mm;
+                    border-radius: 10px;
+                    background: #ead5ba url(../img/cover-guide.jpg) center/cover no-repeat;
+                "
+            ></div>
+            <div class="rf"><span>SKYRIM MAC TOOLKIT · v3.1.8</span><b>2</b></div>
+        </section>
+        <section class="page opener">
+            <img class="art" src="../img/install.jpg" alt="" />
+            <div class="txt">
+                <div class="num">1</div>
+                <div class="one">
+                    <div class="col">
+                        <div class="kick">Démarrer · Getting started</div>
+                        <h2 style="font-size: 30pt">Prise en main</h2>
+                        <h2
+                            style="
+                                font-size: 20pt;
+                                color: #5f594d;
+                                font-style: italic;
+                                margin-bottom: 12px;
+                            "
+                        >
+                            Getting started
+                        </h2>
+                        <p class="lead">Installer l'application et la relier à votre jeu.</p>
+                        <p class="lead" style="color: #5f594d">
+                            Install the app and connect it to your game.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section class="page">
+            <div class="rh">
+                <span
+                    ><span class="nm"><span class="m">m</span>ORTEX</span> · Guide de l'utilisateur
+                    · User guide</span
+                ><span>Démarrer · Getting started</span>
+            </div>
+            <div class="bi" style="margin-bottom: 6px">
+                <div class="col">
+                    <div class="kick">Démarrer · Getting started</div>
+                    <h2>Installer</h2>
+                </div>
+                <div class="col">
+                    <div class="kick" style="color: #5f594d">&nbsp;</div>
+                    <h2 style="color: #5a5448">Install</h2>
+                </div>
+            </div>
+            <div class="bi">
+                <div class="col" lang="fr">
+                    <div style="display: flex; gap: 9px; margin: 5px 0">
+                        <span
+                            class="serif m"
+                            style="font-size: 25pt; line-height: 0.9; min-width: 20px"
+                            >1</span
+                        >
+                        <div>
+                            <b>Vérifier le Mac.</b> Il faut un Mac Apple Silicon sous macOS 14
+                            Sonoma ou plus récent, CrossOver et Skyrim Special Edition installé dans
+                            une bouteille.
+                        </div>
+                    </div>
+                    <div style="display: flex; gap: 9px; margin: 5px 0">
+                        <span
+                            class="serif m"
+                            style="font-size: 25pt; line-height: 0.9; min-width: 20px"
+                            >2</span
+                        >
+                        <div>
+                            <b>Télécharger.</b> Prenez la dernière version notarisée sur
+                            github.com/starbudweiser/mORTEX, rubrique Releases, décompressez-la et
+                            déplacez <b>mORTEX.app</b> dans Applications.
+                        </div>
+                    </div>
+                    <div style="display: flex; gap: 9px; margin: 5px 0">
+                        <span
+                            class="serif m"
+                            style="font-size: 25pt; line-height: 0.9; min-width: 20px"
+                            >3</span
+                        >
+                        <div>
+                            <b>Choisir le jeu.</b>
+                            <span class="nm"><span class="m">m</span>ORTEX</span> détecte Skyrim SE
+                            dans les bouteilles CrossOver. Gérez-le depuis la page Jeux.
+                        </div>
+                    </div>
+                    <div style="display: flex; gap: 9px; margin: 5px 0">
+                        <span
+                            class="serif m"
+                            style="font-size: 25pt; line-height: 0.9; min-width: 20px"
+                            >4</span
+                        >
+                        <div>
+                            <b>Se connecter à Nexus Mods (facultatif).</b> Menu du compte, puis
+                            collez la clé API personnelle prise sur la page des clés API du site.
+                            Elle sert aux téléchargements et aux collections.
+                        </div>
+                    </div>
+                </div>
+                <div class="col" lang="en">
+                    <div style="display: flex; gap: 9px; margin: 5px 0">
+                        <span
+                            class="serif m"
+                            style="font-size: 25pt; line-height: 0.9; min-width: 20px"
+                            >1</span
+                        >
+                        <div>
+                            <b>Check your Mac.</b> You need an Apple Silicon Mac with macOS 14
+                            Sonoma or later, CrossOver, and Skyrim Special Edition installed in a
+                            bottle.
+                        </div>
+                    </div>
+                    <div style="display: flex; gap: 9px; margin: 5px 0">
+                        <span
+                            class="serif m"
+                            style="font-size: 25pt; line-height: 0.9; min-width: 20px"
+                            >2</span
+                        >
+                        <div>
+                            <b>Download.</b> Get the latest notarized release from
+                            github.com/starbudweiser/mORTEX, under Releases, unzip it and move
+                            <b>mORTEX.app</b> to Applications.
+                        </div>
+                    </div>
+                    <div style="display: flex; gap: 9px; margin: 5px 0">
+                        <span
+                            class="serif m"
+                            style="font-size: 25pt; line-height: 0.9; min-width: 20px"
+                            >3</span
+                        >
+                        <div>
+                            <b>Choose the game.</b>
+                            <span class="nm"><span class="m">m</span>ORTEX</span> detects Skyrim SE
+                            in your CrossOver bottles. Manage it from the Games page.
+                        </div>
+                    </div>
+                    <div style="display: flex; gap: 9px; margin: 5px 0">
+                        <span
+                            class="serif m"
+                            style="font-size: 25pt; line-height: 0.9; min-width: 20px"
+                            >4</span
+                        >
+                        <div>
+                            <b>Sign in to Nexus Mods (optional).</b> Open the account menu and paste
+                            the personal API key from the site's API keys page. Downloads and
+                            collections need it.
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="bi">
+                <div class="col" lang="fr">
+                    <div class="note">
+                        Le dossier des mods doit être sur le même disque que le jeu pour le
+                        déploiement par liens physiques.
+                    </div>
+                </div>
+                <div class="col" lang="en">
+                    <div class="note">
+                        For hardlink deployment, the mods folder has to be on the same disk as the
+                        game.
+                    </div>
+                </div>
+            </div>
+            <div class="rf"><span>SKYRIM MAC TOOLKIT · v3.1.8</span><b>4</b></div>
+        </section>
+        <section class="page">
+            <div class="rh">
+                <span
+                    ><span class="nm"><span class="m">m</span>ORTEX</span> · Guide de l'utilisateur
+                    · User guide</span
+                ><span>Démarrer · Getting started</span>
+            </div>
+            <div class="bi" style="margin-bottom: 6px">
+                <div class="col">
+                    <div class="kick">Démarrer · Getting started</div>
+                    <h2>L'Accueil</h2>
+                </div>
+                <div class="col">
+                    <div class="kick" style="color: #5f594d">&nbsp;</div>
+                    <h2 style="color: #5a5448">The Home page</h2>
+                </div>
+            </div>
+            <div class="bi">
+                <div class="col" lang="fr">
+                    <div style="position: relative">
+                        <div class="shot"><img src="../img/accueil-fr.png" alt="" /></div>
+                        <span class="mk" style="left: 20%; top: 20%">1</span
+                        ><span class="mk" style="left: 20%; top: 33%">2</span
+                        ><span class="mk" style="left: 20%; top: 63%">3</span
+                        ><span class="mk" style="left: 67%; top: 20%">4</span
+                        ><span class="mk" style="left: 67%; top: 61%">5</span
+                        ><span class="mk" style="left: 84%; top: 3%">6</span>
+                    </div>
+                    <div style="margin-top: 9px">
+                        <ol class="legend">
+                            <li>À faire : mises à jour, conflits, changements à déployer.</li>
+                            <li>Avant de jouer : les vérifications.</li>
+                            <li>Activité récente, avec annulation.</li>
+                            <li>La bouteille et la recherche de doublons.</li>
+                            <li>Le dernier point Time Machine.</li>
+                            <li>« Aller à… » (⌘K) et, à droite, JOUER.</li>
+                        </ol>
+                    </div>
+                </div>
+                <div class="col" lang="en">
+                    <div style="position: relative">
+                        <div class="shot"><img src="../img/accueil-en.png" alt="" /></div>
+                        <span class="mk" style="left: 20%; top: 20%">1</span
+                        ><span class="mk" style="left: 20%; top: 33%">2</span
+                        ><span class="mk" style="left: 20%; top: 63%">3</span
+                        ><span class="mk" style="left: 67%; top: 20%">4</span
+                        ><span class="mk" style="left: 67%; top: 61%">5</span
+                        ><span class="mk" style="left: 84%; top: 3%">6</span>
+                    </div>
+                    <div style="margin-top: 9px">
+                        <ol class="legend">
+                            <li>To do: updates, conflicts, changes to deploy.</li>
+                            <li>Before you play: the checks.</li>
+                            <li>Recent activity, with undo.</li>
+                            <li>The bottle and the duplicate search.</li>
+                            <li>The latest Time Machine point.</li>
+                            <li>“Go to…” (⌘K) and, on the right, PLAY.</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+            <div class="rf"><span>SKYRIM MAC TOOLKIT · v3.1.8</span><b>5</b></div>
+        </section>
+        <section class="page opener right">
+            <img class="art" src="../img/order.jpg" alt="" />
+            <div class="txt">
+                <div class="num">2</div>
+                <div class="one">
+                    <div class="col">
+                        <div class="kick">Mods · Mods</div>
+                        <h2 style="font-size: 30pt">Les mods</h2>
+                        <h2
+                            style="
+                                font-size: 20pt;
+                                color: #5f594d;
+                                font-style: italic;
+                                margin-bottom: 12px;
+                            "
+                        >
+                            Mods
+                        </h2>
+                        <p class="lead">Ajouter, activer, déployer.</p>
+                        <p class="lead" style="color: #5f594d">Add, enable, deploy.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section class="page">
+            <div class="rh">
+                <span
+                    ><span class="nm"><span class="m">m</span>ORTEX</span> · Guide de l'utilisateur
+                    · User guide</span
+                ><span>Mods · Mods</span>
+            </div>
+            <div class="bi" style="margin-bottom: 6px">
+                <div class="col">
+                    <div class="kick">Mods · Mods</div>
+                    <h2>La page Mods</h2>
+                </div>
+                <div class="col">
+                    <div class="kick" style="color: #5f594d">&nbsp;</div>
+                    <h2 style="color: #5a5448">The Mods page</h2>
+                </div>
+            </div>
+            <div class="bi">
+                <div class="col" lang="fr">
+                    <figure>
+                        <div class="shot"><img src="../img/mods-fr.png" alt="" style="" /></div>
+                        <figcaption>La liste, ses filtres et le détail du mod choisi.</figcaption>
+                    </figure>
+                </div>
+                <div class="col" lang="en">
+                    <figure>
+                        <div class="shot"><img src="../img/mods-en.png" alt="" style="" /></div>
+                        <figcaption>
+                            The list, its filters and the details of the selected mod.
+                        </figcaption>
+                    </figure>
+                </div>
+            </div>
+            <div class="rf"><span>SKYRIM MAC TOOLKIT · v3.1.8</span><b>7</b></div>
+        </section>
+        <section class="page">
+            <div class="rh">
+                <span
+                    ><span class="nm"><span class="m">m</span>ORTEX</span> · Guide de l'utilisateur
+                    · User guide</span
+                ><span>Mods · Mods</span>
+            </div>
+            <div class="bi" style="margin-bottom: 6px">
+                <div class="col">
+                    <div class="kick">Mods · Mods</div>
+                    <h2>Ajouter et déployer</h2>
+                </div>
+                <div class="col">
+                    <div class="kick" style="color: #5f594d">&nbsp;</div>
+                    <h2 style="color: #5a5448">Add and deploy</h2>
+                </div>
+            </div>
+            <div class="bi">
+                <div class="col" lang="fr">
+                    <ul>
+                        <li>
+                            « Ajouter un mod » accepte un fichier, un lien, Nexus Mods, ou plusieurs
+                            archives déposées ensemble.
+                        </li>
+                        <li>
+                            Sur nexusmods.com, « Mod Manager Download » envoie le fichier à
+                            <span class="nm"><span class="m">m</span>ORTEX</span>.
+                        </li>
+                        <li>Le bouton Déployer apparaît quand des changements attendent.</li>
+                        <li>La purge retire les fichiers déployés du dossier du jeu.</li>
+                        <li>
+                            Réglages › Déploiement choisit la méthode : liens physiques, ou clones
+                            APFS.
+                        </li>
+                        <li>
+                            Un installateur FOMOD prévient avant la copie si une DLL SKSE choisie ne
+                            se chargera pas sur votre jeu.
+                        </li>
+                    </ul>
+                </div>
+                <div class="col" lang="en">
+                    <ul>
+                        <li>
+                            “Add a mod” takes a file, a link, Nexus Mods, or several archives
+                            dropped together.
+                        </li>
+                        <li>
+                            On nexusmods.com, “Mod Manager Download” sends the file to
+                            <span class="nm"><span class="m">m</span>ORTEX</span>.
+                        </li>
+                        <li>The Deploy button appears when changes are waiting.</li>
+                        <li>Purging removes the deployed files from the game folder.</li>
+                        <li>Settings › Deployment picks the method: hardlinks, or APFS clones.</li>
+                        <li>
+                            A FOMOD installer warns before copying if a chosen SKSE DLL will not
+                            load on your game.
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="bi">
+                <div class="col" lang="fr"><h3>Téléchargements, collections, profils</h3></div>
+                <div class="col" lang="en"><h3>Downloads, collections, profiles</h3></div>
+            </div>
+            <div class="bi">
+                <div class="col" lang="fr">
+                    <ul>
+                        <li>
+                            Téléchargements : coller un lien nxm://, déposer une archive, mettre en
+                            pause, effacer les terminés.
+                        </li>
+                        <li>
+                            Collections : collez le lien d'une collection ou parcourez Nexus Mods
+                            (compte connecté).
+                        </li>
+                        <li>
+                            Profils : chaque profil a sa liste de mods et son ordre de chargement ;
+                            il peut partir de zéro ou copier un autre.
+                        </li>
+                    </ul>
+                </div>
+                <div class="col" lang="en">
+                    <ul>
+                        <li>
+                            Downloads: paste an nxm:// link, drop an archive, pause, clear the
+                            finished ones.
+                        </li>
+                        <li>
+                            Collections: paste a collection link or browse Nexus Mods (signed in).
+                        </li>
+                        <li>
+                            Profiles: each has its own mod list and load order; it can start empty
+                            or copy another one.
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="rf"><span>SKYRIM MAC TOOLKIT · v3.1.8</span><b>8</b></div>
+        </section>
+        <section class="page opener">
+            <img class="art" src="../img/why.jpg" alt="" />
+            <div class="txt">
+                <div class="num">3</div>
+                <div class="one">
+                    <div class="col">
+                        <div class="kick">Plugins · Plugins</div>
+                        <h2 style="font-size: 30pt">Plugins et conflits</h2>
+                        <h2
+                            style="
+                                font-size: 20pt;
+                                color: #5f594d;
+                                font-style: italic;
+                                margin-bottom: 12px;
+                            "
+                        >
+                            Plugins and conflicts
+                        </h2>
+                        <p class="lead">
+                            L'ordre de chargement, les maîtres manquants et le nettoyage.
+                        </p>
+                        <p class="lead" style="color: #5f594d">
+                            Load order, missing masters and cleaning.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section class="page">
+            <div class="rh">
+                <span
+                    ><span class="nm"><span class="m">m</span>ORTEX</span> · Guide de l'utilisateur
+                    · User guide</span
+                ><span>Plugins · Plugins</span>
+            </div>
+            <div class="bi" style="margin-bottom: 6px">
+                <div class="col">
+                    <div class="kick">Plugins · Plugins</div>
+                    <h2>Trier et résoudre</h2>
+                </div>
+                <div class="col">
+                    <div class="kick" style="color: #5f594d">&nbsp;</div>
+                    <h2 style="color: #5a5448">Sort and resolve</h2>
+                </div>
+            </div>
+            <div class="bi">
+                <div class="col" lang="fr">
+                    <figure>
+                        <div class="shot"><img src="../img/conflits-fr.png" alt="" style="" /></div>
+                        <figcaption>
+                            « Résoudre les conflits » : maîtres manquants ou désactivés,
+                            incompatibilités et erreurs LOOT. ⌘Z annule tout.
+                        </figcaption>
+                    </figure>
+                </div>
+                <div class="col" lang="en">
+                    <figure>
+                        <div class="shot"><img src="../img/conflits-en.png" alt="" style="" /></div>
+                        <figcaption>
+                            “Resolve conflicts”: missing or disabled masters, incompatibilities and
+                            LOOT errors. ⌘Z undoes it all.
+                        </figcaption>
+                    </figure>
+                </div>
+            </div>
+            <div class="rf"><span>SKYRIM MAC TOOLKIT · v3.1.8</span><b>10</b></div>
+        </section>
+        <section class="page">
+            <div class="rh">
+                <span
+                    ><span class="nm"><span class="m">m</span>ORTEX</span> · Guide de l'utilisateur
+                    · User guide</span
+                ><span>Plugins · Plugins</span>
+            </div>
+            <div class="bi" style="margin-bottom: 6px">
+                <div class="col">
+                    <div class="kick">Plugins · Plugins</div>
+                    <h2>Nettoyer un plugin</h2>
+                </div>
+                <div class="col">
+                    <div class="kick" style="color: #5f594d">&nbsp;</div>
+                    <h2 style="color: #5a5448">Clean a plugin</h2>
+                </div>
+            </div>
+            <div class="bi">
+                <div class="col" lang="fr">
+                    <figure>
+                        <div class="shot">
+                            <img src="../img/nettoyeur-fr.png" alt="" style="" />
+                        </div>
+                        <figcaption>
+                            Le nettoyeur retire les enregistrements identiques au maître et rétablit
+                            les références supprimées. L'original est sauvegardé.
+                        </figcaption>
+                    </figure>
+                </div>
+                <div class="col" lang="en">
+                    <figure>
+                        <div class="shot">
+                            <img src="../img/nettoyeur-en.png" alt="" style="" />
+                        </div>
+                        <figcaption>
+                            The cleaner removes records identical to the master and restores deleted
+                            references. The original is backed up.
+                        </figcaption>
+                    </figure>
+                </div>
+            </div>
+            <div class="bi">
+                <div class="col" lang="fr">
+                    <div class="note">
+                        Les navmesh supprimés sont signalés et restent à corriger à la main.
+                    </div>
+                </div>
+                <div class="col" lang="en">
+                    <div class="note">
+                        Deleted navmeshes are reported and have to be fixed by hand.
+                    </div>
+                </div>
+            </div>
+            <div class="rf"><span>SKYRIM MAC TOOLKIT · v3.1.8</span><b>11</b></div>
+        </section>
+        <section class="page opener right">
+            <img class="art" src="../img/brief.jpg" alt="" />
+            <div class="txt">
+                <div class="num">4</div>
+                <div class="one">
+                    <div class="col">
+                        <div class="kick">Vérifier · Checks</div>
+                        <h2 style="font-size: 30pt">Avant de jouer</h2>
+                        <h2
+                            style="
+                                font-size: 20pt;
+                                color: #5f594d;
+                                font-style: italic;
+                                margin-bottom: 12px;
+                            "
+                        >
+                            Before you play
+                        </h2>
+                        <p class="lead">
+                            Ce que <span class="nm"><span class="m">m</span>ORTEX</span> contrôle,
+                            et les sauvegardes qu'il protège.
+                        </p>
+                        <p class="lead" style="color: #5f594d">
+                            What <span class="nm"><span class="m">m</span>ORTEX</span> checks, and
+                            the savegames it protects.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section class="page">
+            <div class="rh">
+                <span
+                    ><span class="nm"><span class="m">m</span>ORTEX</span> · Guide de l'utilisateur
+                    · User guide</span
+                ><span>Vérifier · Checks</span>
+            </div>
+            <div class="bi" style="margin-bottom: 6px">
+                <div class="col">
+                    <div class="kick">Vérifier · Checks</div>
+                    <h2>Les vérifications</h2>
+                </div>
+                <div class="col">
+                    <div class="kick" style="color: #5f594d">&nbsp;</div>
+                    <h2 style="color: #5a5448">The checks</h2>
+                </div>
+            </div>
+            <div class="bi">
+                <div class="col" lang="fr">
+                    <table>
+                        <tr>
+                            <th>Vérification</th>
+                            <th>Ce qu'elle dit</th>
+                        </tr>
+                        <tr>
+                            <td>Déploiement</td>
+                            <td>Les mods activés sont bien dans le jeu.</td>
+                        </tr>
+                        <tr>
+                            <td>Ordre de chargement</td>
+                            <td>Il est trié par LOOT.</td>
+                        </tr>
+                        <tr>
+                            <td>SKSE64 et Address Library</td>
+                            <td>Ils sont présents.</td>
+                        </tr>
+                        <tr>
+                            <td>Plugins SKSE</td>
+                            <td>Lesquels ne se chargeront pas, et pourquoi.</td>
+                        </tr>
+                        <tr>
+                            <td>Scripts Papyrus</td>
+                            <td>Erreurs et avertissements des scripts de vos mods.</td>
+                        </tr>
+                        <tr>
+                            <td>Bouteille</td>
+                            <td>CrossOver est prête.</td>
+                        </tr>
+                    </table>
+                </div>
+                <div class="col" lang="en">
+                    <table>
+                        <tr>
+                            <th>Check</th>
+                            <th>What it tells you</th>
+                        </tr>
+                        <tr>
+                            <td>Deployment</td>
+                            <td>Enabled mods are in the game.</td>
+                        </tr>
+                        <tr>
+                            <td>Load order</td>
+                            <td>It is sorted by LOOT.</td>
+                        </tr>
+                        <tr>
+                            <td>SKSE64 and Address Library</td>
+                            <td>Both are present.</td>
+                        </tr>
+                        <tr>
+                            <td>SKSE plugins</td>
+                            <td>Which ones will not load, and why.</td>
+                        </tr>
+                        <tr>
+                            <td>Papyrus scripts</td>
+                            <td>Errors and warnings in your mods' scripts.</td>
+                        </tr>
+                        <tr>
+                            <td>Bottle</td>
+                            <td>CrossOver is ready.</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+            <div class="bi">
+                <div class="col" lang="fr">
+                    <div class="note">
+                        Les scripts sont lus avec pex, de cecell (GPL-3.0).
+                        <span class="nm"><span class="m">m</span>ORTEX</span> le télécharge à votre
+                        clic seulement, vérifie son empreinte et le lance en lecture seule.
+                    </div>
+                </div>
+                <div class="col" lang="en">
+                    <div class="note">
+                        Scripts are read with pex, by cecell (GPL-3.0).
+                        <span class="nm"><span class="m">m</span>ORTEX</span> downloads it only when
+                        you click, checks its fingerprint and runs it read-only.
+                    </div>
+                </div>
+            </div>
+            <div class="rf"><span>SKYRIM MAC TOOLKIT · v3.1.8</span><b>13</b></div>
+        </section>
+        <section class="page">
+            <div class="rh">
+                <span
+                    ><span class="nm"><span class="m">m</span>ORTEX</span> · Guide de l'utilisateur
+                    · User guide</span
+                ><span>Vérifier · Checks</span>
+            </div>
+            <div class="bi" style="margin-bottom: 6px">
+                <div class="col">
+                    <div class="kick">Vérifier · Checks</div>
+                    <h2>Sauvegardes de parties</h2>
+                </div>
+                <div class="col">
+                    <div class="kick" style="color: #5f594d">&nbsp;</div>
+                    <h2 style="color: #5a5448">Savegames</h2>
+                </div>
+            </div>
+            <div class="bi">
+                <div class="col" lang="fr">
+                    <span class="tag">Français</span>
+                    <p class="">
+                        <span class="nm"><span class="m">m</span>ORTEX</span> lit les plugins et les
+                        scripts de chaque sauvegarde de Skyrim SE, sans écrire dans le fichier. La
+                        colonne État indique « Prête », des plugins manquants ou des scripts
+                        orphelins.
+                    </p>
+                </div>
+                <div class="col" lang="en">
+                    <span class="tag">English</span>
+                    <p class="">
+                        <span class="nm"><span class="m">m</span>ORTEX</span> reads the plugins and
+                        scripts of each Skyrim SE savegame without writing to the file. The State
+                        column says “Ready”, missing plugins or orphan scripts.
+                    </p>
+                </div>
+            </div>
+            <div class="bi">
+                <div class="col" lang="fr">
+                    <ul>
+                        <li>
+                            Le détail nomme le mod d'un script disparu, quand
+                            <span class="nm"><span class="m">m</span>ORTEX</span> le connaît, et
+                            propose de le remettre.
+                        </li>
+                        <li>
+                            Avant de désinstaller un mod utilisé par la partie en cours, une feuille
+                            le signale et un point Time Machine est pris.
+                        </li>
+                        <li>
+                            Les co-sauvegardes SKSE restées seules peuvent partir à la Corbeille.
+                        </li>
+                        <li>Les sauvegardes d'un autre profil s'importent.</li>
+                    </ul>
+                </div>
+                <div class="col" lang="en">
+                    <ul>
+                        <li>
+                            The details name the mod of a vanished script, when
+                            <span class="nm"><span class="m">m</span>ORTEX</span> knows it, and
+                            offer to bring it back.
+                        </li>
+                        <li>
+                            Before uninstalling a mod your current game uses, a sheet says so and a
+                            Time Machine point is taken.
+                        </li>
+                        <li>Lone SKSE co-saves can be moved to the Trash.</li>
+                        <li>Savegames can be imported from another profile.</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="rf"><span>SKYRIM MAC TOOLKIT · v3.1.8</span><b>14</b></div>
+        </section>
+        <section class="page opener">
+            <img class="art" src="../img/safety.jpg" alt="" />
+            <div class="txt">
+                <div class="num">5</div>
+                <div class="one">
+                    <div class="col">
+                        <div class="kick">Revenir · Go back</div>
+                        <h2 style="font-size: 30pt">Revenir en arrière</h2>
+                        <h2
+                            style="
+                                font-size: 20pt;
+                                color: #5f594d;
+                                font-style: italic;
+                                margin-bottom: 12px;
+                            "
+                        >
+                            Going back
+                        </h2>
+                        <p class="lead">La Time Machine pour vos mods et pour la version du jeu.</p>
+                        <p class="lead" style="color: #5f594d">
+                            The Time Machine for your mods and for the game version.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section class="page">
+            <div class="rh">
+                <span
+                    ><span class="nm"><span class="m">m</span>ORTEX</span> · Guide de l'utilisateur
+                    · User guide</span
+                ><span>Revenir · Go back</span>
+            </div>
+            <div class="bi" style="margin-bottom: 6px">
+                <div class="col">
+                    <div class="kick">Revenir · Go back</div>
+                    <h2>Points de restauration</h2>
+                </div>
+                <div class="col">
+                    <div class="kick" style="color: #5f594d">&nbsp;</div>
+                    <h2 style="color: #5a5448">Restore points</h2>
+                </div>
+            </div>
+            <div class="bi">
+                <div class="col" lang="fr">
+                    <figure>
+                        <div class="shot">
+                            <img src="../img/timemachine-fr.png" alt="" style="" />
+                        </div>
+                        <figcaption>
+                            Un point avant chaque déploiement. Tous ceux des dernières 24 h sont
+                            gardés, puis un par jour jusqu'à 14 jours.
+                        </figcaption>
+                    </figure>
+                </div>
+                <div class="col" lang="en">
+                    <figure>
+                        <div class="shot">
+                            <img src="../img/timemachine-en.png" alt="" style="" />
+                        </div>
+                        <figcaption>
+                            One point before each deployment. All those of the last 24 hours are
+                            kept, then one per day up to 14 days.
+                        </figcaption>
+                    </figure>
+                </div>
+            </div>
+            <div class="bi">
+                <div class="col" lang="fr">
+                    <div class="note">
+                        Le jeu, le dossier des mods et la bouteille doivent être sur le même disque
+                        APFS.
+                    </div>
+                </div>
+                <div class="col" lang="en">
+                    <div class="note">
+                        The game, its mods folder and the bottle must be on the same APFS disk.
+                    </div>
+                </div>
+            </div>
+            <div class="rf"><span>SKYRIM MAC TOOLKIT · v3.1.8</span><b>16</b></div>
+        </section>
+        <section class="page">
+            <div class="rh">
+                <span
+                    ><span class="nm"><span class="m">m</span>ORTEX</span> · Guide de l'utilisateur
+                    · User guide</span
+                ><span>Revenir · Go back</span>
+            </div>
+            <div class="bi" style="margin-bottom: 6px">
+                <div class="col">
+                    <div class="kick">Revenir · Go back</div>
+                    <h2>La version du jeu</h2>
+                </div>
+                <div class="col">
+                    <div class="kick" style="color: #5f594d">&nbsp;</div>
+                    <h2 style="color: #5a5448">The game version</h2>
+                </div>
+            </div>
+            <div class="bi">
+                <div class="col" lang="fr">
+                    <span class="tag">Français</span>
+                    <p class="">
+                        Après une partie de plus de 5 minutes sans plantage,
+                        <span class="nm"><span class="m">m</span>ORTEX</span> garde une copie des
+                        fichiers de Skyrim SE (exe, DLL de Steam et de Bink, maîtres et BSA
+                        d'origine). Ce sont des clones APFS. Vos mods n'en font pas partie.
+                    </p>
+                </div>
+                <div class="col" lang="en">
+                    <span class="tag">English</span>
+                    <p class="">
+                        After a game of more than 5 minutes without a crash,
+                        <span class="nm"><span class="m">m</span>ORTEX</span> keeps a copy of Skyrim
+                        SE's own files (exe, Steam and Bink DLLs, original masters and BSAs). These
+                        are APFS clones. Your mods are not part of it.
+                    </p>
+                </div>
+            </div>
+            <div class="bi">
+                <div class="col" lang="fr">
+                    <ul>
+                        <li>
+                            Time Machine › Versions du jeu montre chaque copie et le nombre de vos
+                            DLL SKSE qui se chargeraient avec elle.
+                        </li>
+                        <li>
+                            Si SkyrimSE.exe a changé, une feuille le dit à l'ouverture et avant
+                            JOUER.
+                        </li>
+                        <li>
+                            Remettre une version ne copie que les fichiers différents, après avoir
+                            gardé celle en place.
+                        </li>
+                        <li>
+                            Si Steam a installé le jeu, un réglage limite ses mises à jour au
+                            lancement. <span class="nm"><span class="m">m</span>ORTEX</span> ne
+                            télécharge rien chez Steam.
+                        </li>
+                    </ul>
+                </div>
+                <div class="col" lang="en">
+                    <ul>
+                        <li>
+                            Time Machine › Game versions shows each copy and how many of your SKSE
+                            DLLs would load with it.
+                        </li>
+                        <li>If SkyrimSE.exe changed, a sheet says so at launch and before PLAY.</li>
+                        <li>
+                            Putting a version back copies only the files that differ, after keeping
+                            the one in place.
+                        </li>
+                        <li>
+                            If Steam installed the game, a setting limits its updates to launch
+                            time. <span class="nm"><span class="m">m</span>ORTEX</span> downloads
+                            nothing from Steam.
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="rf"><span>SKYRIM MAC TOOLKIT · v3.1.8</span><b>17</b></div>
+        </section>
+        <section class="page opener right">
+            <img class="art" src="../img/mac.jpg" alt="" />
+            <div class="txt">
+                <div class="num">6</div>
+                <div class="one">
+                    <div class="col">
+                        <div class="kick">Mac · Mac</div>
+                        <h2 style="font-size: 30pt">Propre au Mac</h2>
+                        <h2
+                            style="
+                                font-size: 20pt;
+                                color: #5f594d;
+                                font-style: italic;
+                                margin-bottom: 12px;
+                            "
+                        >
+                            Made for the Mac
+                        </h2>
+                        <p class="lead">Bouteille, fichiers INI et recherche de fichiers.</p>
+                        <p class="lead" style="color: #5f594d">
+                            Bottle, INI files and file search.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section class="page">
+            <div class="rh">
+                <span
+                    ><span class="nm"><span class="m">m</span>ORTEX</span> · Guide de l'utilisateur
+                    · User guide</span
+                ><span>Mac · Mac</span>
+            </div>
+            <div class="bi" style="margin-bottom: 6px">
+                <div class="col">
+                    <div class="kick">Mac · Mac</div>
+                    <h2>Atelier DXMT</h2>
+                </div>
+                <div class="col">
+                    <div class="kick" style="color: #5f594d">&nbsp;</div>
+                    <h2 style="color: #5a5448">DXMT workshop</h2>
+                </div>
+            </div>
+            <figure style="margin: 4px auto 8px; width: 66%">
+                <div class="shot"><img src="../img/dxmt-en.png" alt="" /></div>
+                <figcaption>
+                    <b>L'Atelier DXMT vérifie la bouteille (capture de l'interface anglaise).</b>
+                    &nbsp;·&nbsp; The DXMT workshop checks the bottle.
+                </figcaption>
+            </figure>
+            <div class="bi">
+                <div class="col" lang="fr">
+                    <span class="tag">Français</span>
+                    <p class="">
+                        Il contrôle le moteur graphique et les composants utiles (mDLSS bridge, SSE
+                        Display Tweaks, Community Shaders). « Vérifier l'installation » ne déplace
+                        et ne modifie rien.
+                    </p>
+                </div>
+                <div class="col" lang="en">
+                    <span class="tag">English</span>
+                    <p class="">
+                        It checks the graphics backend and the related components (mDLSS bridge, SSE
+                        Display Tweaks, Community Shaders). “Check the installation” moves and
+                        changes nothing.
+                    </p>
+                </div>
+            </div>
+            <div class="rf"><span>SKYRIM MAC TOOLKIT · v3.1.8</span><b>19</b></div>
+        </section>
+        <section class="page">
+            <div class="rh">
+                <span
+                    ><span class="nm"><span class="m">m</span>ORTEX</span> · Guide de l'utilisateur
+                    · User guide</span
+                ><span>Mac · Mac</span>
+            </div>
+            <div class="bi" style="margin-bottom: 6px">
+                <div class="col">
+                    <div class="kick">Mac · Mac</div>
+                    <h2>Réglages du jeu et fichiers</h2>
+                </div>
+                <div class="col">
+                    <div class="kick" style="color: #5f594d">&nbsp;</div>
+                    <h2 style="color: #5a5448">Game settings and files</h2>
+                </div>
+            </div>
+            <div class="bi">
+                <div class="col" lang="fr"><h3>Éditeur de réglages</h3></div>
+                <div class="col" lang="en"><h3>Settings editor</h3></div>
+            </div>
+            <div class="bi">
+                <div class="col" lang="fr">
+                    <ul>
+                        <li>
+                            Modifie les réglages des fichiers INI de Skyrim SE. Rien n'est écrit
+                            sans confirmation, et une copie permet d'annuler.
+                        </li>
+                        <li>Change les touches du clavier du jeu.</li>
+                        <li>Enregistrer est refusé tant que le jeu tourne.</li>
+                    </ul>
+                </div>
+                <div class="col" lang="en">
+                    <ul>
+                        <li>
+                            Edits the settings in Skyrim SE's INI files. Nothing is written without
+                            confirmation, and a backup lets you undo.
+                        </li>
+                        <li>Remaps the game's keyboard controls.</li>
+                        <li>Saving is refused while the game is running.</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="bi">
+                <div class="col" lang="fr"><h3>Page Fichiers</h3></div>
+                <div class="col" lang="en"><h3>Files page</h3></div>
+            </div>
+            <div class="bi">
+                <div class="col" lang="fr">
+                    <ul>
+                        <li>
+                            Cherche un fichier parmi ceux que voit le jeu, archives comprises, et
+                            dit quel mod le fournit.
+                        </li>
+                        <li>Extrait un fichier vers un dossier du Mac ou vers un nouveau mod.</li>
+                    </ul>
+                </div>
+                <div class="col" lang="en">
+                    <ul>
+                        <li>
+                            Searches the files the game sees, archives included, and tells which mod
+                            provides each one.
+                        </li>
+                        <li>Extracts a file to a folder on the Mac or into a new mod.</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="rf"><span>SKYRIM MAC TOOLKIT · v3.1.8</span><b>20</b></div>
+        </section>
+        <section class="page opener">
+            <img class="art" src="../img/why.jpg" alt="" />
+            <div class="txt">
+                <div class="num">7</div>
+                <div class="one">
+                    <div class="col">
+                        <div class="kick">Réglages · Settings</div>
+                        <h2 style="font-size: 30pt">Réglages et agents</h2>
+                        <h2
+                            style="
+                                font-size: 20pt;
+                                color: #5f594d;
+                                font-style: italic;
+                                margin-bottom: 12px;
+                            "
+                        >
+                            Settings and agents
+                        </h2>
+                        <p class="lead">
+                            L'apparence, les raccourcis et le pilotage par un agent IA.
+                        </p>
+                        <p class="lead" style="color: #5f594d">
+                            Appearance, shortcuts and control by an AI agent.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section class="page">
+            <div class="rh">
+                <span
+                    ><span class="nm"><span class="m">m</span>ORTEX</span> · Guide de l'utilisateur
+                    · User guide</span
+                ><span>Réglages · Settings</span>
+            </div>
+            <div class="bi" style="margin-bottom: 6px">
+                <div class="col">
+                    <div class="kick">Réglages · Settings</div>
+                    <h2>Apparence</h2>
+                </div>
+                <div class="col">
+                    <div class="kick" style="color: #5f594d">&nbsp;</div>
+                    <h2 style="color: #5a5448">Appearance</h2>
+                </div>
+            </div>
+            <div class="bi">
+                <div class="col" lang="fr">
+                    <figure>
+                        <div class="shot"><img src="../img/reglages-fr.png" alt="" style="" /></div>
+                        <figcaption>
+                            Thème sombre ou sable, couleur d'accent, taille de l'interface et du
+                            texte.
+                        </figcaption>
+                    </figure>
+                </div>
+                <div class="col" lang="en">
+                    <figure>
+                        <div class="shot"><img src="../img/reglages-en.png" alt="" style="" /></div>
+                        <figcaption>
+                            Dark or sand theme, accent colour, interface and text size.
+                        </figcaption>
+                    </figure>
+                </div>
+            </div>
+            <div class="rf"><span>SKYRIM MAC TOOLKIT · v3.1.8</span><b>22</b></div>
+        </section>
+        <section class="page">
+            <div class="rh">
+                <span
+                    ><span class="nm"><span class="m">m</span>ORTEX</span> · Guide de l'utilisateur
+                    · User guide</span
+                ><span>Réglages · Settings</span>
+            </div>
+            <div class="bi" style="margin-bottom: 6px">
+                <div class="col">
+                    <div class="kick">Réglages · Settings</div>
+                    <h2>Aller à et raccourcis</h2>
+                </div>
+                <div class="col">
+                    <div class="kick" style="color: #5f594d">&nbsp;</div>
+                    <h2 style="color: #5a5448">Go to and shortcuts</h2>
+                </div>
+            </div>
+            <div class="bi">
+                <div class="col" lang="fr">
+                    <figure>
+                        <div class="shot"><img src="../img/palette-fr.png" alt="" style="" /></div>
+                        <figcaption>
+                            ⌘K trouve les pages, les mods installés et les actions.
+                        </figcaption>
+                    </figure>
+                </div>
+                <div class="col" lang="en">
+                    <figure>
+                        <div class="shot"><img src="../img/palette-en.png" alt="" style="" /></div>
+                        <figcaption>⌘K finds pages, installed mods and actions.</figcaption>
+                    </figure>
+                </div>
+            </div>
+            <div class="bi">
+                <div class="col" lang="fr">
+                    <table>
+                        <tr>
+                            <th>Touches</th>
+                            <th>Effet</th>
+                        </tr>
+                        <tr>
+                            <td><kbd>⌘K</kbd></td>
+                            <td>Aller à…</td>
+                        </tr>
+                        <tr>
+                            <td><kbd>⌘Z</kbd></td>
+                            <td>Annuler (nettoyage, conflits résolus)</td>
+                        </tr>
+                        <tr>
+                            <td><kbd>⌘⇧B</kbd></td>
+                            <td>Envoyer un retour, après avoir vu ce qui part</td>
+                        </tr>
+                        <tr>
+                            <td><kbd>⌘+</kbd> <kbd>⌘−</kbd> <kbd>⌘0</kbd></td>
+                            <td>Taille de l'interface</td>
+                        </tr>
+                    </table>
+                </div>
+                <div class="col" lang="en">
+                    <table>
+                        <tr>
+                            <th>Keys</th>
+                            <th>Effect</th>
+                        </tr>
+                        <tr>
+                            <td><kbd>⌘K</kbd></td>
+                            <td>Go to…</td>
+                        </tr>
+                        <tr>
+                            <td><kbd>⌘Z</kbd></td>
+                            <td>Undo (cleaning, resolved conflicts)</td>
+                        </tr>
+                        <tr>
+                            <td><kbd>⌘⇧B</kbd></td>
+                            <td>Send feedback, after seeing what will be sent</td>
+                        </tr>
+                        <tr>
+                            <td><kbd>⌘+</kbd> <kbd>⌘−</kbd> <kbd>⌘0</kbd></td>
+                            <td>Interface size</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+            <div class="rf"><span>SKYRIM MAC TOOLKIT · v3.1.8</span><b>23</b></div>
+        </section>
+        <section class="page">
+            <div class="rh">
+                <span
+                    ><span class="nm"><span class="m">m</span>ORTEX</span> · Guide de l'utilisateur
+                    · User guide</span
+                ><span>Réglages · Settings</span>
+            </div>
+            <div class="bi" style="margin-bottom: 6px">
+                <div class="col">
+                    <div class="kick">Réglages · Settings</div>
+                    <h2>Connecter un agent IA</h2>
+                </div>
+                <div class="col">
+                    <div class="kick" style="color: #5f594d">&nbsp;</div>
+                    <h2 style="color: #5a5448">Connect an AI agent</h2>
+                </div>
+            </div>
+            <div class="bi">
+                <div class="col" lang="fr">
+                    <figure>
+                        <div class="shot"><img src="../img/agents-fr.png" alt="" style="" /></div>
+                        <figcaption>Menu du compte ou ⌘K, « Connecter un agent IA… ».</figcaption>
+                    </figure>
+                </div>
+                <div class="col" lang="en">
+                    <figure>
+                        <div class="shot"><img src="../img/agents-en.png" alt="" style="" /></div>
+                        <figcaption>Account menu or ⌘K, “Connect an AI agent…”.</figcaption>
+                    </figure>
+                </div>
+            </div>
+            <div class="bi">
+                <div class="col" lang="fr">
+                    <span class="tag">Français</span>
+                    <p class="">
+                        L'agent lit librement. Avec « Demander mon accord avant chaque changement »,
+                        activé par défaut, il attend « Appliquer » et un point Time Machine est pris
+                        avant. La commande <code>mortex help</code> liste les commandes.
+                    </p>
+                </div>
+                <div class="col" lang="en">
+                    <span class="tag">English</span>
+                    <p class="">
+                        The agent reads freely. With “Ask for my approval before every change”, on
+                        by default, it waits for “Apply” and a Time Machine point is taken first.
+                        <code>mortex help</code> lists the commands.
+                    </p>
+                </div>
+            </div>
+            <div class="rf"><span>SKYRIM MAC TOOLKIT · v3.1.8</span><b>24</b></div>
+        </section>
+        <section class="page">
+            <div class="rh">
+                <span
+                    ><span class="nm"><span class="m">m</span>ORTEX</span> · Guide de l'utilisateur
+                    · User guide</span
+                ><span>Aide · Help</span>
+            </div>
+            <div class="bi" style="margin-bottom: 6px">
+                <div class="col">
+                    <div class="kick">Aide · Help</div>
+                    <h2>Dépannage</h2>
+                </div>
+                <div class="col">
+                    <div class="kick" style="color: #5f594d">&nbsp;</div>
+                    <h2 style="color: #5a5448">Troubleshooting</h2>
+                </div>
+            </div>
+            <div class="bi">
+                <div class="col" lang="fr">
+                    <table>
+                        <tr>
+                            <th>Problème</th>
+                            <th>À faire</th>
+                        </tr>
+                        <tr>
+                            <td>Le déploiement est impossible</td>
+                            <td>
+                                Mettre le dossier des mods sur le disque du jeu, ou choisir les
+                                clones APFS (même disque APFS).
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>La Time Machine reste vide</td>
+                            <td>
+                                Vérifier que jeu, mods et bouteille sont sur le même disque APFS,
+                                puis déployer.
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                Les liens de Chrome n'ouvrent pas
+                                <span class="nm"><span class="m">m</span>ORTEX</span>
+                            </td>
+                            <td>
+                                Réglages › Téléchargements, liens dans Chrome, « Réparer », Chrome
+                                fermé.
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Un installateur FOMOD en C#</td>
+                            <td>Non pris en charge.</td>
+                        </tr>
+                        <tr>
+                            <td>
+                                Mettre à jour <span class="nm"><span class="m">m</span>ORTEX</span>
+                            </td>
+                            <td>Réglages › Général. Rien ne s'installe sans votre clic.</td>
+                        </tr>
+                    </table>
+                </div>
+                <div class="col" lang="en">
+                    <table>
+                        <tr>
+                            <th>Problem</th>
+                            <th>What to do</th>
+                        </tr>
+                        <tr>
+                            <td>Deployment is not possible</td>
+                            <td>
+                                Put the mods folder on the game's disk, or choose APFS clones (same
+                                APFS disk).
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>The Time Machine stays empty</td>
+                            <td>
+                                Check that game, mods and bottle are on the same APFS disk, then
+                                deploy.
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                Chrome links do not open
+                                <span class="nm"><span class="m">m</span>ORTEX</span>
+                            </td>
+                            <td>
+                                Settings › Downloads, links in Chrome, “Repair”, with Chrome closed.
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>A C# FOMOD installer</td>
+                            <td>Not supported.</td>
+                        </tr>
+                        <tr>
+                            <td>
+                                Updating <span class="nm"><span class="m">m</span>ORTEX</span>
+                            </td>
+                            <td>Settings › General. Nothing installs without your click.</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+            <div class="rf"><span>SKYRIM MAC TOOLKIT · v3.1.8</span><b>25</b></div>
+        </section>
+        <section class="page">
+            <div class="rh">
+                <span
+                    ><span class="nm"><span class="m">m</span>ORTEX</span> · Guide de l'utilisateur
+                    · User guide</span
+                ><span>Licence · License</span>
+            </div>
+            <div class="bi" style="margin-bottom: 6px">
+                <div class="col">
+                    <div class="kick">Licence et soutien · License and support</div>
+                    <h2>Libre et gratuit</h2>
+                </div>
+                <div class="col">
+                    <div class="kick" style="color: #5f594d">&nbsp;</div>
+                    <h2 style="color: #5a5448">Free and open source</h2>
+                </div>
+            </div>
+            <div class="bi">
+                <div class="col" lang="fr">
+                    <div class="ident">
+                        <img src="../../../assets/mORTEX_1024.png" alt="" />
+                        <div class="lead" style="font-size: 13pt">
+                            <span class="nm"><span class="m">m</span>ORTEX</span> fait partie du
+                            Skyrim Mac Toolkit.
+                        </div>
+                    </div>
+                </div>
+                <div class="col" lang="en">
+                    <div class="ident">
+                        <img src="../../../assets/mORTEX_1024.png" alt="" />
+                        <div class="lead" style="font-size: 13pt">
+                            <span class="nm"><span class="m">m</span>ORTEX</span> is part of the
+                            Skyrim Mac Toolkit.
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="bi">
+                <div class="col" lang="fr">
+                    <span class="tag">Français</span>
+                    <p class="">
+                        Licence <b>GPL-3.0</b>, comme Vortex. Portage non officiel, sans lien avec
+                        Nexus Mods. Code : <b>github.com/starbudweiser/mORTEX</b>.
+                    </p>
+                </div>
+                <div class="col" lang="en">
+                    <span class="tag">English</span>
+                    <p class="">
+                        <b>GPL-3.0</b> license, like Vortex. Unofficial port, not linked to Nexus
+                        Mods. Code: <b>github.com/starbudweiser/mORTEX</b>.
+                    </p>
+                </div>
+            </div>
+            <div class="bi">
+                <div class="col" lang="fr">
+                    <div class="note"><b>Aide et communauté</b> : discord.gg/jRS4rvynx6.</div>
+                </div>
+                <div class="col" lang="en">
+                    <div class="note"><b>Support and community</b>: discord.gg/jRS4rvynx6.</div>
+                </div>
+            </div>
+            <div class="rf"><span>SKYRIM MAC TOOLKIT · v3.1.8</span><b>26</b></div>
+        </section>
+    </body>
+</html>
