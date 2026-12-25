@@ -13,6 +13,7 @@ import { getGame } from "@/extensions/gamemode_management/util/getGame";
 import type { IState } from "@/types/IState";
 import { activeGameId } from "@/util/selectors";
 
+import { onPluginsPlayEnded, onPluginsPlayStarted } from "../plugins/uncheckedGuard";
 import {
   type IGameNow,
   type IKeptVersion,
@@ -142,11 +143,13 @@ export function useKeepVersionAfterPlay(): void {
       .filter(([exeId]) => isGame(exeId))
       .map(([, tool]) => tool.started);
     if (starts.length > 0) {
+      if (playStart.current === undefined) void onPluginsPlayStarted(api, Math.min(...starts));
       playStart.current = Math.min(playStart.current ?? Infinity, ...starts);
     } else if (playStart.current !== undefined) {
       const started = playStart.current;
       playStart.current = undefined;
       void onPlayEnded(api, started);
+      void onPluginsPlayEnded(api);
     }
   }, [running, gameId, gamePath, api]);
 }

@@ -5,12 +5,18 @@
  */
 import { generate as shortid } from "shortid";
 
+import { measureDisk } from "../../mortex/engine/disk/diskUsage";
+import { checkState, runCheck } from "../../mortex/engine/files/checkRun";
+import { searchFiles } from "../../mortex/engine/files/fileIndex";
+import { fileIndex, sourceLabel } from "../../mortex/engine/files/filesApi";
+import { runWeight, weightState } from "../../mortex/engine/files/textureWeight";
 import { listVersions, readGameNow } from "../../mortex/engine/gameVersions/gameVersions";
 import {
   dllStats,
   performRestore,
   versionContext,
 } from "../../mortex/engine/gameVersions/versionGuard";
+import { collectParts, createReport } from "../../mortex/engine/report/problemReport";
 import { modUsage, refreshSaveIndex, SAVE_SCRIPT_GAMES } from "../../mortex/engine/saves/saveIndex";
 import type { IExtensionApi } from "../../types/IExtensionContext";
 import type { IState } from "../../types/IState";
@@ -408,6 +414,129 @@ export const DOMAIN_COMMANDS: Record<string, (api: IExtensionApi, args: Args) =>
           plugins: usage.plugins,
           scriptInstances: usage.instances,
         };
+  },
+
+  // ---- fichiers vus par le jeu
+  "files.find": async (api, args) => {
+    const { gameId } = ctx(api);
+    const pending = fileIndex(api);
+    if (pending === undefined)
+      throw new DomainError(`the Files page is not available for ${gameId}`);
+    const query = need(args, "query");
+    if (query.trim().length < 2) throw new DomainError("query needs at least 2 characters");
+    const limit = Math.min(Math.max(Number(args.limit) || 20, 1), 200);
+    const { hits, total } = searchFiles(await pending, query, "all", limit);
+    const label = (s: Parameters<typeof sourceLabel>[1]) =>
+      sourceLabel(api, s, (k) =>
+        k === "Skyrim (base game)" ? "Skyrim (base game)" : "game folder",
+      );
+    return {
+      total,
+      files: hits.map((f) => ({
+        path: f.path,
+        winner: {
+          provider: label(f.sources[0]),
+          mod: f.sources[0].modId,
+          where: f.sources[0].kind === "bsa" ? f.sources[0].archive : "loose",
+        },
+        overridden: f.sources.slice(1).map((s) => ({
+          provider: label(s),
+          mod: s.modId,
+          where: s.kind === "bsa" ? s.archive : "loose",
+        })),
+      })),
+    };
+  },
+
+  "files.check": async (api) => {
+    const { gameId } = ctx(api);
+    if (fileIndex(api) === undefined) {
+      throw new DomainError(`files are not checked for ${gameId}`);
+    }
+    const s = checkState().finished === undefined ? await runCheck(api) : checkState();
+    const mods = api.getState().persistent.mods[gameId] ?? {};
+    return {
+      running: s.running,
+      checkedAt: s.finished !== undefined ? new Date(s.finished).toISOString() : undefined,
+      files: s.checked,
+      mods: s.mods,
+      crash: s.issues.filter((r) => r.issue.level === "crash").length,
+      watch: s.issues.filter((r) => r.issue.level === "watch").length,
+      issues: s.issues.slice(0, 200).map((r) => ({
+        path: r.relPath,
+        mod: r.modId,
+        modName: mods[r.modId]?.attributes?.name ?? r.modId,
+        rule: r.issue.rule,
+        level: r.issue.level,
+        data: r.issue.data,
+      })),
+    };
+  },
+
+  "textures.weight": async (api) => {
+    const { gameId } = ctx(api);
+    if (fileIndex(api) === undefined) {
+      throw new DomainError(`texture weight is not measured for ${gameId}`);
+    }
+    const s = weightState().finished === undefined ? await runWeight(api) : weightState();
+    const mods = api.getState().persistent.mods[gameId] ?? {};
+    return {
+      running: s.running,
+      textures: s.textures,
+      videoMemoryBytes: s.totalBytes,
+      macMemoryBytes: s.memory,
+      mods: s.mods.slice(0, 20).map((m) => ({
+        id: m.modId,
+        name: mods[m.modId]?.attributes?.name ?? m.modId,
+        textures: m.count,
+        textures4kOrMore: m.big,
+        bytes: m.bytes,
+        format: m.format,
+        heaviest: m.top.map((w) => ({
+          path: w.path,
+          bytes: w.bytes,
+          width: w.width,
+          height: w.height,
+          format: w.format,
+        })),
+      })),
+    };
+  },
+
+  "disk.usage": async (api) => {
+    ctx(api);
+    const u = await measureDisk(api);
+    if (u === undefined) throw new DomainError("no staging folder for this game");
+    return {
+      volume: u.volume,
+      freeBytes: u.free,
+      enabledModsBytes: u.activeBytes,
+      disabledModsBytes: u.disabledBytes,
+      downloadsBytes: u.downloadBytes,
+      disabledMods: u.mods
+        .filter((m) => !m.enabled)
+        .map((m) => ({ id: m.id, name: m.name, bytes: m.bytes })),
+      orphanDownloads: u.downloads
+        .filter((d) => d.kind === "orphan")
+        .map((d) => ({ name: d.name, bytes: d.bytes })),
+      oldDownloads: u.downloads
+        .filter((d) => d.kind === "old")
+        .map((d) => ({ name: d.name, bytes: d.bytes, replacedBy: d.replacedBy })),
+      biggestMods: u.mods
+        .slice(0, 20)
+        .map((m) => ({ name: m.name, bytes: m.bytes, enabled: m.enabled })),
+    };
+  },
+
+  "report.create": async (api, args) => {
+    ctx(api);
+    const parts = await collectParts(api);
+    const withIni = args.ini === true || args.ini === "true";
+    const chosen = new Set(
+      parts.filter((p) => p.defaultOn || (withIni && p.id === "ini")).map((p) => p.id),
+    );
+    const res = await createReport(api, parts, chosen);
+    return { zip: res.zip, files: res.files, maskedPaths: res.masked, bytes: res.bytes };
   },
 
   // ---- versions du jeu gardées

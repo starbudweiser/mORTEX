@@ -16,11 +16,13 @@ import type { IExtensionApi } from "@/types/IExtensionContext";
 import { modLabel, useHomeData } from "../engine/useHomeData";
 import { usePapyrus } from "../engine/usePapyrus";
 import { useSkse } from "../engine/useSkse";
-import { FxAurora } from "../fx/FxLayer";
+import { openPatchesSheet, usePatchState } from "../shell/FomodPatchesLayer";
 import { openPapyrusSheet } from "../shell/PapyrusSheet";
+import { openFreezeSheet, openReportSheet } from "../shell/PluginsReportLayer";
 import { openSkseSheet } from "../shell/SkseSheet";
 import { ago, count, dayTime, numberWord, size, speed } from "../ui/format";
 import { I } from "../ui/icons";
+import { requestDamagedFilter, useCheckState } from "./FilesDamaged";
 
 /** « A et B », « A et 2 autres » */
 function names(list: string[], t: (k: string, o?: object) => string): string {
@@ -82,6 +84,8 @@ function DuplicatesRow({ api }: { api: IExtensionApi }) {
 export const HomePage: FC = () => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
+  const fileCheck = useCheckState();
+  const patches = usePatchState().mods.reduce((n, m) => n + m.options.length, 0);
   const home = useHomeData();
   const skse = useSkse().view;
   const papyrus = usePapyrus().view;
@@ -179,6 +183,36 @@ export const HomePage: FC = () => {
           : t("Automatic LOOT sorting is off"),
     },
   ];
+  const crashing = fileCheck.issues.filter((r) => r.issue.level === "crash").length;
+  if (fileCheck.finished !== undefined) {
+    checks.push({
+      key: "files",
+      ok: crashing === 0,
+      label:
+        crashing === 0
+          ? t("No damaged file that crashes the game")
+          : t("{{count}} damaged files crash the game", { count: crashing }),
+      action:
+        crashing === 0
+          ? undefined
+          : () => {
+              requestDamagedFilter();
+              dispatch(setOpenMainPage("mortex_files", false));
+            },
+    });
+  }
+  if (patches > 0) {
+    checks.push({
+      key: "patches",
+      ok: false,
+      pending: true,
+      label: t("{{count}} recommended patches are not installed", {
+        count: patches,
+        n: count(patches),
+      }),
+      action: openPatchesSheet,
+    });
+  }
   if (home.scriptExtender !== undefined) {
     const se = home.scriptExtender;
     checks.push({
@@ -256,7 +290,6 @@ export const HomePage: FC = () => {
 
   return (
     <div className="mx-page mx-own">
-      <FxAurora />
       <div className="mx-ph">
         <div className="mx-tt">
           <h2>{t("Home")}</h2>
@@ -324,6 +357,16 @@ export const HomePage: FC = () => {
                 )}
               </div>
             ))}
+            <div className="mx-chk">
+              <I name="info" />
+              <span>{t("A problem in game?")}</span>
+              <button className="mx-btn" type="button" onClick={openFreezeSheet}>
+                {t("It froze?")}
+              </button>
+              <button className="mx-btn" type="button" onClick={openReportSheet}>
+                {t("Prepare a report…")}
+              </button>
+            </div>
             {!deployOk && (
               <button
                 className="mx-btn mx-pri"

@@ -519,6 +519,49 @@ const TOOLS = [
     required: ["id", "confirm"],
   },
   {
+    name: "mortex_find_file",
+    command: "files.find",
+    description:
+      "Find a file the game sees (loose or inside a loaded BSA) by name or part of its path, e.g. a file named in a crash log: which mod provides it, loose or in which archive, and the sources it overrides.",
+    readOnly: true,
+    schema: {
+      query: { type: "string", description: "File name or part of a path, e.g. skeleton.nif" },
+      limit: { type: "integer", description: "How many results (default 20)" },
+    },
+    required: ["query"],
+  },
+  {
+    name: "mortex_check_files",
+    command: "files.check",
+    description:
+      "Damaged files in the enabled mods, read from their header: truncated or unreadable DDS, meshes from the old Skyrim (LE NIF, Bethesda version 83), unreadable NIF (they crash the game), and textures to keep an eye on (sides not multiples of 4, no mipmaps). Each with its mod. Nothing is changed.",
+    readOnly: true,
+    schema: {},
+  },
+  {
+    name: "mortex_texture_weight",
+    command: "textures.weight",
+    description:
+      "Video memory taken by the textures the game loads from the enabled mods (from the DDS headers, mipmaps included): total, the Mac's memory, and per mod the count, 4K or more, bytes and heaviest textures. Read only.",
+    readOnly: true,
+    schema: {},
+  },
+  {
+    name: "mortex_disk_usage",
+    command: "disk.usage",
+    description:
+      "Disk space taken by the game's mods and downloads (allocated blocks, hard links counted once): enabled and disabled mods, downloads no installed mod comes from, old versions replaced by a newer installed one, the biggest mods, free space. Read only.",
+    readOnly: true,
+    schema: {},
+  },
+  {
+    name: "mortex_create_report",
+    command: "report.create",
+    description:
+      "Create a problem report zip in Downloads (load order, mod list, SKSE logs including those lost in My Games/Skyrim.INI, latest crashes, bottle state; INI files with ini: true). Personal paths are masked. Nothing is sent anywhere.",
+    schema: { ini: { type: "boolean", description: "Also include the game INI files" } },
+  },
+  {
     name: "mortex_list_game_versions",
     command: "versions",
     description:
@@ -892,6 +935,11 @@ Usage: mortex <command> [arguments] [--json]
   crashes [--limit N] | bottle    sKYCRASH reports, CrossOver bottle health
   saves [--limit N] | saves <mod>   savegames read (state, orphan scripts), whether the game needs a mod
   versions | versions restore <id> --yes [--steam-launch-only]   kept game versions
+  file <name or path> [--limit N]   which mod provides a file the game sees
+  files check                     damaged .dds and .nif files in the enabled mods
+  textures                        video memory taken by the mods' textures
+  report [--ini]                  problem report zip in Downloads (paths masked)
+  disk                            disk space: disabled mods, orphan and old downloads
   dialogs | answer <button> [--id X] | notifications
   fomod | fomod select <group> <option…> | fomod next|back|cancel
   screenshot [file.png] | log [--lines N] [--level WARN] [--search X]
@@ -916,6 +964,7 @@ function parseFlags(argv) {
     else if (a === "--yes" || a === "-y") flags.confirm = true;
     else if (a === "--check") flags.check = true;
     else if (a === "--steam-launch-only") flags.steamLaunchOnly = true;
+    else if (a === "--ini") flags.ini = true;
     else if (a === "--unresolved") flags.unresolved = true;
     else if (a === "--force") flags.force = true;
     else if (a === "--id") flags.id = argv[++i];
@@ -1041,6 +1090,16 @@ function cliToCommand(rest, flags) {
       return ["crashes", { limit: flags.limit }];
     case "saves":
       return arg !== "" ? ["saves.mod", { mod: arg }] : ["saves", { limit: flags.limit }];
+    case "file":
+      return ["files.find", { query: arg, limit: flags.limit }];
+    case "files":
+      return ["files.check", {}];
+    case "textures":
+      return ["textures.weight", {}];
+    case "disk":
+      return ["disk.usage", {}];
+    case "report":
+      return ["report.create", { ini: flags.ini === true }];
     case "versions":
       return arg.startsWith("restore")
         ? [

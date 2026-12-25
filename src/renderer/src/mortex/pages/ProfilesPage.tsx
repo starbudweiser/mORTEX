@@ -10,6 +10,7 @@ import { type IProfileCard, useProfiles } from "../engine/useProfiles";
 import { dayAgo } from "../ui/format";
 import { I } from "../ui/icons";
 import { Button, FloatingMenu, PageHeader, Pill } from "../ui/kit";
+import { CompareProfilesSheet } from "./CompareProfilesSheet";
 
 /** Les initiales du nom, comme la tuile de la maquette (« LORERIM » → « L », « Tests visuels » → « TV »). */
 function mono(name: string): string {
@@ -31,6 +32,7 @@ export const ProfilesPage: FC = () => {
     at: { x: number; y: number; alignRight?: boolean };
   }>();
   const closeMenu = useCallback(() => setMenu(undefined), []);
+  const [comparing, setComparing] = useState<IProfileCard>();
 
   const newProfile = async () => {
     const actions =
@@ -132,11 +134,22 @@ export const ProfilesPage: FC = () => {
         </button>
       </div>
 
+      {comparing !== undefined && (
+        <CompareProfilesSheet
+          base={comparing}
+          others={p.cards.filter((c) => c.id !== comparing.id)}
+          onClose={() => setComparing(undefined)}
+        />
+      )}
+
       {menu !== undefined && (
         <FloatingMenu
           at={menu.at}
           items={[
             { label: t("Rename…"), onSelect: () => void p.rename(menu.card.id) },
+            ...(p.cards.length > 1
+              ? [{ label: t("Compare…"), onSelect: () => setComparing(menu.card) }]
+              : []),
             "sep",
             { label: t("Delete…"), danger: true, onSelect: () => void p.remove(menu.card.id) },
           ]}

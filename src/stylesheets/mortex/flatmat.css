@@ -1508,6 +1508,507 @@
             56px * var(--mx-ts, 1)
         ) calc(80px * var(--mx-ts, 1)) 32px;
 }
+/* Fichiers */
+.mx-fgc {
+    grid-template-columns: minmax(0, 1fr) calc(240px * var(--mx-ts, 1)) calc(64px * var(--mx-ts, 1));
+}
+.mx-files .mx-tb .mx-field {
+    width: calc(300px * var(--mx-ts, 1));
+}
+.mx-ih h3.mx-fname {
+    overflow-wrap: anywhere;
+}
+.mx-fsplit {
+    display: flex;
+    flex: 1;
+    min-height: 0;
+    padding: 0 24px 16px;
+}
+.mx-tree {
+    width: calc(196px * var(--mx-ts, 1));
+    flex: none;
+    border-right: 1px solid var(--line);
+    padding: 4px 10px 0 0;
+    margin-right: 14px;
+    overflow: auto;
+}
+.mx-tree button {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    height: calc(30px * var(--mx-k));
+    padding: 0 8px;
+    border-radius: var(--r-row);
+    color: var(--tx);
+    font-size: var(--mx-fs-3);
+    text-align: left;
+}
+.mx-tree button:hover {
+    background: var(--hov);
+}
+.mx-tree button .mx-i {
+    width: 15px;
+    height: 15px;
+    flex: none;
+}
+.mx-tree button span {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.mx-tree button em {
+    font-style: normal;
+    color: var(--muted);
+    font-size: var(--mx-fs-2);
+    font-variant-numeric: tabular-nums;
+}
+.mx-tree button.mx-on {
+    background: var(--sel);
+    color: var(--strong);
+}
+.mx-tree button.mx-on em {
+    color: var(--tx);
+}
+.mx-fmain {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+.mx-fmain .mx-tbl {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+}
+.mx-crumb {
+    font-size: var(--mx-fs-2);
+    color: var(--muted);
+    padding: 0 0 8px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.mx-crumb b {
+    color: var(--tx);
+    font-weight: 500;
+}
+.mx-fnone {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    align-items: center;
+    text-align: center;
+    padding: 40px 24px;
+}
+.mx-fnone b {
+    color: var(--strong);
+}
+.mx-srcs {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+.mx-provider {
+    display: grid;
+    grid-template-columns: 18px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 10px;
+    border-radius: var(--r-row);
+    background: var(--sunken);
+    font-size: var(--mx-fs-2);
+}
+.mx-provider .mx-i {
+    width: 15px;
+    height: 15px;
+}
+.mx-provider > div {
+    min-width: 0;
+}
+.mx-provider b {
+    display: block;
+    font-weight: 600;
+    color: var(--strong);
+    overflow-wrap: anywhere;
+}
+.mx-provider small {
+    display: block;
+    color: var(--muted);
+    overflow-wrap: anywhere;
+}
+.mx-provider > span:last-child {
+    color: var(--muted);
+}
+.mx-provider.mx-win1 {
+    background: var(--sel);
+}
+.mx-provider.mx-win1 small,
+.mx-provider.mx-win1 > span:last-child {
+    color: var(--tx);
+}
+.mx-fnote {
+    margin-top: 8px;
+}
+.mx-radio {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 6px 0 10px;
+}
+.mx-radio label {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    padding: 10px 12px;
+    border-radius: var(--r-row);
+    background: var(--sunken);
+    color: var(--strong);
+    cursor: pointer;
+}
+.mx-radio label.mx-on {
+    background: var(--sel);
+}
+.mx-radio small {
+    display: block;
+    color: var(--muted);
+    margin-top: 2px;
+}
+.mx-radio label.mx-on small {
+    color: var(--tx);
+}
+/* Fichiers › Abîmés */
+.mx-agc {
+    grid-template-columns: minmax(0, 1fr) calc(240px * var(--mx-ts, 1)) calc(
+            150px * var(--mx-ts, 1)
+        );
+}
+.mx-scan {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0 24px 12px;
+    padding: 10px 14px;
+    border-radius: var(--r-row);
+    background: var(--sunken);
+    font-size: var(--mx-fs-2);
+    color: var(--tx);
+}
+.mx-scan > .mx-i {
+    width: 16px;
+    height: 16px;
+    flex: none;
+}
+.mx-scan b {
+    color: var(--strong);
+    font-weight: 600;
+}
+.mx-bar {
+    flex: 1;
+    height: 6px;
+    border-radius: 3px;
+    background: var(--line);
+    overflow: hidden;
+}
+.mx-bar i {
+    display: block;
+    height: 100%;
+    background: var(--acc);
+    transition: width 0.3s;
+}
+.mx-ftbl {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    margin: 0 24px 16px;
+}
+.mx-why {
+    padding: 10px 12px;
+    border-radius: var(--r-row);
+    background: var(--sunken);
+    font-size: var(--mx-fs-2);
+    color: var(--tx);
+    line-height: 1.45;
+}
+/* Fichiers › Poids */
+.mx-tgc {
+    grid-template-columns:
+        minmax(0, 1fr) calc(100px * var(--mx-ts, 1)) calc(110px * var(--mx-ts, 1))
+        calc(160px * var(--mx-ts, 1));
+}
+.mx-vbar {
+    height: 5px;
+    margin-top: 4px;
+    border-radius: 3px;
+    background: var(--line);
+    overflow: hidden;
+}
+.mx-vbar i {
+    display: block;
+    height: 100%;
+    background: var(--acc);
+}
+.mx-heavy {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+.mx-heavy > div {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 2px 10px;
+    padding: 8px 10px;
+    border-radius: var(--r-row);
+    background: var(--sunken);
+    font-size: var(--mx-fs-2);
+    color: var(--tx);
+    cursor: pointer;
+}
+.mx-heavy b {
+    color: var(--strong);
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+.mx-heavy small {
+    grid-column: 1 / -1;
+    color: var(--muted);
+    overflow-wrap: anywhere;
+}
+.mx-plist .mx-log {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    font-family: ui-monospace, monospace;
+    color: var(--muted);
+}
+/* cases à cocher des feuilles et des listes */
+.mx-own input[type="checkbox"] {
+    appearance: none;
+    display: inline-grid;
+    place-content: center;
+    width: 16px;
+    height: 16px;
+    flex: none;
+    margin: 0;
+    border: 1.5px solid var(--muted);
+    border-radius: 5px;
+    background: transparent;
+    cursor: pointer;
+}
+.mx-own input[type="checkbox"]:checked,
+.mx-own input[type="checkbox"]:indeterminate {
+    border-color: var(--accfill);
+    background: var(--accfill);
+}
+.mx-own input[type="checkbox"]:checked::after {
+    content: "";
+    width: 9px;
+    height: 5px;
+    border-bottom: 2px solid var(--onacc);
+    border-left: 2px solid var(--onacc);
+    transform: translateY(-1px) rotate(-45deg);
+}
+.mx-own input[type="checkbox"]:indeterminate::after {
+    content: "";
+    width: 8px;
+    height: 2px;
+    border: 0;
+    background: var(--onacc);
+    transform: none;
+}
+.mx-own input[type="checkbox"]:focus-visible {
+    outline: 2px solid var(--acc);
+    outline-offset: 2px;
+}
+.mx-own input[type="checkbox"]:disabled {
+    opacity: 0.5;
+    cursor: default;
+}
+/* Patchs FOMOD : une liste par mod */
+.mx-patches {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    max-height: calc(340px * var(--mx-k));
+    overflow: auto;
+    margin: 4px 0 12px;
+}
+.mx-patches section {
+    flex: none;
+}
+.mx-patches .mx-inc {
+    margin: 0;
+}
+.mx-patches .mx-inc label {
+    padding-block: 7px;
+}
+.mx-ghead {
+    display: grid;
+    grid-template-columns: 16px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 10px;
+    padding: 0 12px 8px;
+    font-size: var(--mx-fs-2);
+    color: var(--muted);
+    cursor: pointer;
+}
+.mx-ghead b {
+    color: var(--strong);
+    font-weight: 600;
+}
+/* Plugins décochés, rapport de problème */
+.mx-plist {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin: 4px 0 10px;
+    max-height: calc(300px * var(--mx-k));
+    overflow: auto;
+}
+.mx-plist > div {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 4px 10px;
+    padding: 10px 12px;
+    border-radius: var(--r-row);
+    background: var(--sunken);
+    font-size: var(--mx-fs-2);
+    color: var(--tx);
+}
+.mx-plist b {
+    color: var(--strong);
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+.mx-plist small {
+    grid-column: 1 / -1;
+    color: var(--muted);
+}
+.mx-inc {
+    display: flex;
+    flex-direction: column;
+    margin: 4px 0 10px;
+    border-radius: var(--r-row);
+    background: var(--sunken);
+}
+.mx-inc label {
+    display: grid;
+    grid-template-columns: 16px minmax(0, 1fr) auto;
+    gap: 10px;
+    align-items: center;
+    padding: 9px 12px;
+    font-size: var(--mx-fs-2);
+    color: var(--strong);
+    cursor: pointer;
+}
+.mx-inc label + label {
+    border-top: 1px solid var(--line);
+}
+.mx-inc label small {
+    display: block;
+    color: var(--muted);
+    margin-top: 2px;
+    font-size: var(--mx-fs-1);
+}
+.mx-inc label > span:last-child {
+    max-width: 230px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: var(--muted);
+    font-size: var(--mx-fs-1);
+    white-space: nowrap;
+}
+.mx-mask {
+    font-family: ui-monospace, Menlo, monospace;
+    font-size: 11.5px;
+    line-height: 1.5;
+    padding: 10px 12px;
+    border-radius: var(--r-row);
+    background: var(--sunken);
+    color: var(--tx);
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    margin: 4px 0 10px;
+}
+/* Espace disque */
+.mx-dgc {
+    grid-template-columns: 28px minmax(0, 1fr) calc(190px * var(--mx-ts, 1)) calc(
+            96px * var(--mx-ts, 1)
+        );
+}
+label.mx-tr.mx-dgc {
+    cursor: pointer;
+}
+.mx-dgc input {
+    margin: 0;
+}
+.mx-strong {
+    color: var(--strong);
+}
+.mx-stack {
+    margin: 0 24px 14px;
+}
+.mx-sbar {
+    display: flex;
+    height: 14px;
+    border-radius: 7px;
+    overflow: hidden;
+    background: var(--sunken);
+}
+.mx-sbar i {
+    display: block;
+    height: 100%;
+}
+.mx-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 18px;
+    margin-top: 10px;
+    font-size: var(--mx-fs-2);
+    color: var(--tx);
+}
+.mx-legend span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+.mx-legend i {
+    width: 10px;
+    height: 10px;
+    border-radius: 3px;
+    display: inline-block;
+}
+.mx-legend b {
+    color: var(--strong);
+    font-weight: 600;
+}
+.mx-dfoot {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 24px 16px;
+    border-top: 1px solid var(--line);
+    font-size: var(--mx-fs-2);
+    color: var(--tx);
+}
+.mx-dfoot span {
+    flex: 1;
+}
+.mx-dfoot b {
+    color: var(--strong);
+}
+.mx-dupv {
+    margin: 0 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+.mx-acts.mx-left {
+    justify-content: flex-start;
+}
 /* Time Machine › Versions du jeu */
 .mx-vgc {
     grid-template-columns:

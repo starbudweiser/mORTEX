@@ -30,6 +30,10 @@ export const READ_ONLY_COMMANDS = new Set([
   "saves",
   "saves.mod",
   "versions",
+  "files.find",
+  "files.check",
+  "textures.weight",
+  "disk.usage",
   "bottle",
   "plugin.clean.check",
   "plugins.problems",
@@ -51,6 +55,7 @@ export const NO_SNAPSHOT_COMMANDS = new Set([
   "snapshot.create",
   "snapshot.restore",
   "versions.restore",
+  "report.create",
   "play",
   "tool.run",
 ]);
@@ -268,6 +273,12 @@ export function describeChange(
         icon: "clock",
         label: t("Restore the restore point {{id}}", { id: s(a.id) }),
         area: t("Time Machine"),
+      };
+    case "report.create":
+      return {
+        icon: "down",
+        label: t("Create a problem report in Downloads"),
+        area: t("Diagnosis"),
       };
     case "versions.restore":
       return {

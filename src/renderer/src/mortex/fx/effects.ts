@@ -5,7 +5,7 @@
  */
 import { useSyncExternalStore } from "react";
 
-export type FxKey = "aurora" | "spot" | "tilt" | "ember" | "depth" | "grain" | "stagger";
+export type FxKey = "spot" | "tilt" | "ember" | "depth" | "grain" | "stagger";
 
 export interface FxEffect {
   key: FxKey;
@@ -16,12 +16,6 @@ export interface FxEffect {
 }
 
 export const FX_EFFECTS: readonly FxEffect[] = [
-  {
-    key: "aurora",
-    label: "Northern lights",
-    hint: "An aurora behind the Home title. It rises for five seconds, then stays still.",
-    light: false,
-  },
   {
     key: "spot",
     label: "Light under the pointer",

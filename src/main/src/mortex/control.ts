@@ -49,6 +49,10 @@ const QUICK_COMMANDS = new Set([
   "saves",
   "saves.mod",
   "versions",
+  "files.find",
+  "files.check",
+  "textures.weight",
+  "disk.usage",
   "bottle",
   "plugins.problems",
 ]);

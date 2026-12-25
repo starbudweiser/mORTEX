@@ -3082,6 +3082,7 @@ class ExtensionManager {
       move_activator: () => require("./extensions/move_activator/index.ts"),
       mortex_assistant: () => require("./extensions/mortex_assistant/index.ts"),
       mortex_crashes: () => require("./extensions/mortex_crashes/index.ts"),
+      mortex_files: () => require("./extensions/mortex_files/index.ts"),
       mortex_dashlet: () => require("./extensions/mortex_dashlet/index.ts"),
       news_dashlet: () => require("./extensions/news_dashlet/index.ts"),
       nexus_integration: () => require("./extensions/nexus_integration/index.tsx"),

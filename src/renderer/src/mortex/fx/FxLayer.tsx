@@ -9,8 +9,7 @@ import { useSelector } from "react-redux";
 import type { IState } from "@/types/IState";
 import { isReduceMotionActive } from "@/util/reduceMotion";
 
-import { Aurora } from "./aurora";
-import { activeEffects, fxOn, useAppliedTheme, useFx } from "./effects";
+import { activeEffects, fxOn, useAppliedTheme } from "./effects";
 import { watchPointer } from "./pointer";
 import { ignite } from "./sparks";
 
@@ -84,31 +83,4 @@ export const FxLayer: FC = () => {
   }, [ember]);
 
   return null;
-};
-
-/** Aurore derrière le titre d'une page (Accueil) ; rien tant que l'effet est coupé. */
-export const FxAurora: FC = () => {
-  const on = useFx("aurora");
-  const ref = useRef<HTMLCanvasElement>(null);
-
-  useEffect(() => {
-    const canvas = ref.current;
-    if (!on || canvas === null) return undefined;
-    const aurora = new Aurora(canvas, isReduceMotionActive);
-    const page = canvas.parentElement;
-    const onMove = (e: PointerEvent) => {
-      const box = canvas.getBoundingClientRect();
-      aurora.pointer((e.clientX - box.left) / box.width, 1 - (e.clientY - box.top) / box.height);
-    };
-    const onLeave = () => aurora.pointer(0.5, 0.5);
-    page?.addEventListener("pointermove", onMove, { passive: true });
-    page?.addEventListener("pointerleave", onLeave);
-    return () => {
-      page?.removeEventListener("pointermove", onMove);
-      page?.removeEventListener("pointerleave", onLeave);
-      aurora.destroy();
-    };
-  }, [on]);
-
-  return on ? <canvas aria-hidden="true" className="mx-fx-aurora" ref={ref} /> : null;
 };

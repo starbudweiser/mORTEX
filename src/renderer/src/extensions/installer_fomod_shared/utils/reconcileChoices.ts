@@ -275,7 +275,7 @@ export function reconcileChoices(recorded: IChoices, structure: IStepStructure[]
 
 // ---- reading the installer's structure -------------------------------------------------------
 
-function decode(data: Buffer): string {
+export function decode(data: Buffer): string {
   const bom16 = (data[0] === 0xff && data[1] === 0xfe) || (data[0] === 0xfe && data[1] === 0xff);
   if (bom16) {
     return iconv.decode(data, "utf-16");

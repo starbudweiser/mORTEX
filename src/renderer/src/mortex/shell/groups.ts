@@ -11,6 +11,7 @@ export const SIDEBAR_GROUPS: Array<{ title: string; ids: string[] }> = [
     ids: [
       "Mods",
       "gamebryo-plugins",
+      "mortex_files",
       "Collections",
       "game-profiles",
       "gamebryo-savegames",
@@ -18,7 +19,10 @@ export const SIDEBAR_GROUPS: Array<{ title: string; ids: string[] }> = [
     ],
   },
   { title: "Nexus Mods", ids: ["Browse Nexus Mods", "Downloads"] },
-  { title: "Mac special", ids: ["DXMT workshop", "Time Machine", "Settings editor"] },
+  {
+    title: "Mac special",
+    ids: ["DXMT workshop", "Time Machine", "Settings editor", "mortex_disk"],
+  },
   { title: "Application", ids: ["Games", "Extensions", "application_settings"] },
 ];
 
@@ -32,6 +36,8 @@ export const PAGE_ICONS: Record<string, IconName> = {
   Dashboard: "home",
   Mods: "cube",
   "gamebryo-plugins": "list",
+  mortex_files: "folder",
+  mortex_disk: "disk",
   Collections: "grid",
   "game-profiles": "user",
   "gamebryo-savegames": "box",

@@ -1645,7 +1645,10 @@ class InstallManager {
                         }
 
                         const activeSession = getCollectionActiveSession(api.getState());
-                        if (!activeSession) {
+                        // mORTEX : une réinstallation silencieuse qui fournit ses choix (patchs
+                        // FOMOD ajoutés) veut justement ceux-là
+                        const givenChoices = unattended === true && info?.choices !== undefined;
+                        if (!activeSession && !givenChoices) {
                           // When user chooses to replace or create a variant, clear any pre-set
                           // installer options so they get a fresh installation experience
                           delete fullInfo.choices;

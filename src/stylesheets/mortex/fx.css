@@ -44,26 +44,6 @@
     initial-value: 0px;
 }
 
-/* ───────── Aurore boréale (canvas WebGL derrière le titre de l'Accueil) ───────── */
-:root[data-fx~="aurora"] .mx-page:has(> .mx-fx-aurora) {
-    position: relative;
-}
-.mx-fx-aurora {
-    position: absolute;
-    left: 0;
-    top: 0;
-    width: 100%;
-    height: 160px;
-    pointer-events: none;
-    z-index: 0;
-    -webkit-mask-image: linear-gradient(#000 50%, transparent);
-    mask-image: linear-gradient(#000 50%, transparent);
-}
-:root[data-fx~="aurora"] .mx-page:has(> .mx-fx-aurora) > :not(.mx-fx-aurora) {
-    position: relative;
-    z-index: 1;
-}
-
 /* ───────── Lumière du curseur : halo sur la carte, bord qui s'allume en ambre ───────── */
 :root[data-fx~="spot"] :is(.mx-home .mx-card, .mx-cgrid .mx-cc) {
     position: relative;

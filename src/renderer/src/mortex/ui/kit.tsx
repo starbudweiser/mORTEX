@@ -95,7 +95,7 @@ export function Segmented<K extends string>({
           onClick={() => onChange(item.key)}
         >
           {item.label}
-          {item.count !== undefined && <em className="mx-tnum">{item.count}</em>}
+          {item.count !== undefined && <em className="mx-tnum">{item.count.toLocaleString()}</em>}
         </button>
       ))}
     </div>

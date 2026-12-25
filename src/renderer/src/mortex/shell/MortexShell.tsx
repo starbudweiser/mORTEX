@@ -23,10 +23,12 @@ import { watchEngineModals } from "../ui/backdrop";
 import { IconSprite } from "../ui/icons";
 import { AgentApprovalSheet } from "./AgentApprovalSheet";
 import { AgentsSheet } from "./AgentsSheet";
+import { FomodPatchesLayer } from "./FomodPatchesLayer";
 import { FomodSkseSheet } from "./FomodSkseSheet";
 import { GameVersionLayer } from "./GameVersionLayer";
 import { InspectorSlotContext } from "./inspector";
 import { PapyrusSheet } from "./PapyrusSheet";
+import { PluginsReportLayer } from "./PluginsReportLayer";
 import { SaveGuardLayer } from "./SaveGuardLayer";
 import { Sidebar } from "./Sidebar";
 import { SkseSheet } from "./SkseSheet";
@@ -74,8 +76,10 @@ export const MortexShell: FC = () => {
             <PapyrusSheet />
             <AgentApprovalSheet />
             <FomodSkseSheet />
+            <FomodPatchesLayer />
             <SaveGuardLayer />
             <GameVersionLayer />
+            <PluginsReportLayer />
             <Titlebar />
             <InspectorSlotContext.Provider value={{ slot, setOpen: setInspectorOpen }}>
               <div
