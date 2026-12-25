@@ -40,10 +40,6 @@ https://github.com/user-attachments/assets/1decc768-be1a-432d-b421-82b2a46c5dad
 - Dark and sand themes, the logo orange or six other accent colours, sizes from 90 to 150 %, and experimental effects (all off by default).
 - Feedback form (⌘⇧B) that shows exactly what will be sent.
 
-### Sidebar in your order
-
-Grab a sidebar entry and move it up or down within its group; the other entries slide aside to make room, and the order is kept between launches. Option + right-click an entry to give it a colour; "Original colour" puts it back.
-
 ### Known limits
 
 - C# FOMOD scripts are not supported (XML FOMOD only).
@@ -182,10 +178,6 @@ https://github.com/user-attachments/assets/53939fb7-5c2f-4f66-a25e-d70aee269055
 - Commande `mortex` et serveur MCP pour piloter mORTEX depuis un script ou un agent IA. L'agent demande d'abord : un panneau montre ce qu'il va faire, et un point de restauration Time Machine est pris avant.
 - Thèmes sombre et sable, l'orange du logo ou six autres couleurs d'accent, tailles de 90 à 150 %, et des effets expérimentaux (tous désactivés par défaut).
 - Formulaire de retour (⌘⇧B) qui montre exactement ce qui sera envoyé.
-
-### Barre latérale à votre ordre
-
-Saisissez une entrée de la barre latérale et faites-la monter ou descendre dans son groupe : les autres entrées glissent pour lui faire place, et l'ordre est retenu d'un lancement à l'autre. Option + clic droit sur une entrée lui donne une couleur ; « Couleur d'origine » la rend comme avant.
 
 ### Limites connues
 
