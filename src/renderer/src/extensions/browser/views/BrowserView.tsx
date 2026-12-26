@@ -1,6 +1,6 @@
 import * as nodeUrl from "url";
 
-import { getErrorMessageOrDefault, redactUrlForLog } from "@vortex/shared";
+import { getErrorMessageOrDefault, redactUrlForLog } from "@mortex/shared";
 import PromiseBB from "bluebird";
 import * as _ from "lodash";
 import * as React from "react";

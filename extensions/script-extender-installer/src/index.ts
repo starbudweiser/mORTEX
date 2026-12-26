@@ -36,7 +36,7 @@ async function onCheckModVersion(
     return;
   }
 
-  //If the script extender has a Nexus Mods page. Exit here as Vortex can check itself.
+  //If the script extender has a Nexus Mods page. Exit here as mORTEX can check itself.
   if (!!gameSupport.nexusMods) {
     return;
   }
@@ -290,7 +290,7 @@ async function testMisconfiguredPrimaryTool(api: types.IExtensionApi): Promise<t
     //   description: {
     //     short: 'Misconfigured Script Extender Tool',
     //     long: t('Your primary tool/starter for this game is a Script Extender, but it appears to be misconfigured. '
-    //           + 'Vortex should be able to automatically fix this issue for you by re-configuring it to launch using:[br][/br][br][/br]'
+    //           + 'mORTEX should be able to automatically fix this issue for you by re-configuring it to launch using:[br][/br][br][/br]'
     //           + '{{valid}}[br][/br][br][/br] instead of:[br][/br][br][/br] {{invalid}}[br][/br][br][/br]'
     //           + 'For more information about where/how to install script extenders, please see our wiki article:[br][/br]'
     //           + '[url]https://wiki.nexusmods.com/index.php/Tool_Setup:_Script_Extenders[/url]', {

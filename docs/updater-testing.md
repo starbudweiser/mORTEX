@@ -19,7 +19,7 @@ Updates need two versions. Pick a version far above real releases (e.g.
 and build each from the repo root:
 
 ```powershell
-pnpm -F "@vortex/main" version 9.0.0 --no-git-tag-version --no-git-checks --allow-same-version
+pnpm -F "@mortex/main" version 9.0.0 --no-git-tag-version --no-git-checks --allow-same-version
 pnpm package:nosign     # root script; the src/main package scripts fail standalone
 node scripts/verify-packaged-asar.mjs   # gate: nested dep versions survived packaging
 ```
@@ -34,7 +34,7 @@ If `pnpm package:nosign` dies unexplained right after electron-builder prints
 direct invocation worked), the equivalent direct path is:
 
 ```powershell
-$env:NODE_ENV = "production"; pnpm nx run @vortex/main:publish
+$env:NODE_ENV = "production"; pnpm nx run @mortex/main:publish
 cd src/main/dist
 node node_modules/electron-builder/cli.js --config ./electron-builder.config.json --publish never
 ```
@@ -84,7 +84,7 @@ blockmap 404s, which exercises the full-download fallback. Add `--throttle 20`
 (megabytes per second) when you want to watch the progress UI; from localhost
 an untouched 365 MB download finishes in a couple of seconds.
 
-## 5. Point Vortex at it
+## 5. Point mORTEX at it
 
 Two env vars redirect the resolver and the downloads:
 
@@ -101,7 +101,7 @@ user-level:
 [Environment]::SetEnvironmentVariable("VORTEX_UPDATER_DOWNLOAD_BASE", "http://localhost:9877", "User")
 ```
 
-Clear them (set to `$null`) before using a real Vortex again. A production
+Clear them (set to `$null`) before using a real mORTEX again. A production
 build with these set would look for updates on localhost.
 
 To test against a real GitHub repo rather than the mock feed, use
@@ -144,7 +144,7 @@ installs, delete the `publisherName` block from
 
 - Needs an elevated editor/shell (Program Files); an un-elevated save fails
   silently.
-- Restart Vortex afterwards; the file is read once per session.
+- Restart mORTEX afterwards; the file is read once per session.
 - Re-strip after every updater-driven install; each install rewrites it.
 
 That this fails closed is the signature gate working. Never weaken it in the
@@ -163,8 +163,8 @@ config, only in the locally installed copy.
 ## 8. Test recipes
 
 - Patch flow: install the older build and launch. Expect a silent
-  differential download, "Vortex will update on restart", then Restart Now
-  (or quit), UAC, the visible installer, and "Vortex was updated to {v}" on
+  differential download, "mORTEX will update on restart", then Restart Now
+  (or quit), UAC, the visible installer, and "mORTEX was updated to {v}" on
   relaunch.
 - Downgrade flow: install/update to the newer build and feed the downgrade
   fixture. Switch the channel away and back to Stable for the offer. Decline

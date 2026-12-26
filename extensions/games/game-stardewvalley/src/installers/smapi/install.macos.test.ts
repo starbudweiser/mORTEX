@@ -4,12 +4,12 @@
 import { beforeEach, describe, expect, test } from "vitest";
 
 import { smapiInstallerArchiveEntries } from "./fixtures/archiveListings";
-import { extractFullMock, resetVortexApiMocks } from "./fixtures/vortexApi.mock";
+import { extractFullMock, resetMortexApiMocks } from "./fixtures/mortexApi.mock";
 import { installSMAPI, macosSMAPIPlatform } from "./index";
 
 describe("installers/smapi installSMAPI (macOS)", () => {
   beforeEach(() => {
-    resetVortexApiMocks();
+    resetMortexApiMocks();
   });
 
   test("fails with a clear macOS stub message", async () => {

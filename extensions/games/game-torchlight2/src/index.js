@@ -14,7 +14,7 @@ const extension = process.platform == "linux" ? ".bin.x86" : ".exe";
 
 function modPath() {
   return path.join(
-    util.getVortexPath("documents"),
+    util.getMortexPath("documents"),
     "My Games",
     "runic games",
     "torchlight 2",

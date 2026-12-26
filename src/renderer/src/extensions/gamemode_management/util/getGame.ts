@@ -1,6 +1,6 @@
 import * as path from "path";
 
-import type { VortexGameId } from "@vortex/shared";
+import type { MortexGameId } from "@mortex/shared";
 
 import type { IExtensionDownloadInfo } from "../../../types/extensions";
 import type { IGame } from "../../../types/IGame";
@@ -86,7 +86,7 @@ export function getGame(gameId: string): IGame {
 }
 
 /** Whether a game extension registered the game; getGame also returns stubs, which can't be managed. */
-export function isGameRegistered(gameId: VortexGameId): boolean {
+export function isGameRegistered(gameId: MortexGameId): boolean {
   return $.extensionGames.some((iter) => iter.id === gameId);
 }
 

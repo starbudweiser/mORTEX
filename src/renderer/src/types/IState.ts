@@ -1,7 +1,7 @@
+import type { GameUid, NexusGameDomain, NexusGameId, MortexGameId } from "@mortex/shared";
+import type { IParameters } from "@mortex/shared/cli";
+import type { DownloadCheckpoint } from "@mortex/shared/download";
 import type { EndorsedStatus, ICollection, IRevision } from "@nexusmods/nexus-api";
-import type { GameUid, NexusGameDomain, NexusGameId, VortexGameId } from "@vortex/shared";
-import type { IParameters } from "@vortex/shared/cli";
-import type { DownloadCheckpoint } from "@vortex/shared/download";
 
 import type { ICategoryDictionary } from "@/extensions/category_management/types/ICategoryDictionary";
 import type { IDownload } from "@/extensions/download_management/types/IDownload";
@@ -22,11 +22,11 @@ import type { ExtensionType, IAvailableExtension, IExtension } from "./extension
 import type { IAttributeState } from "./IAttributeState";
 import type { IDialog } from "./IDialog";
 import type { INotification } from "./INotification";
-import type { VortexInstallType } from "./VortexInstallType";
+import type { MortexInstallType } from "./MortexInstallType";
 
 // re-export these to keep the imports from extensions local
 export type { IDownload, IDiscoveryResult, IGameStored, IMod, IProfile };
-import type { IDimensions, IPosition, IWindow } from "@vortex/shared/state";
+import type { IDimensions, IPosition, IWindow } from "@mortex/shared/state";
 export type { IDimensions, IPosition, IWindow };
 
 /**
@@ -176,7 +176,7 @@ export interface IExtensionState {
 }
 
 /**
- * settings relating to the vortex application itself
+ * settings relating to the mORTEX application itself
  */
 export interface IApp {
   instanceId: string;
@@ -184,7 +184,7 @@ export interface IApp {
   appVersion: string;
   extensions: { [id: string]: IExtensionState };
   warnedAdmin: number;
-  installType: VortexInstallType;
+  installType: MortexInstallType;
   /** Whether the updater runs at all. Decided in main, see isUpdaterActive. */
   updaterActive: boolean;
   migrations: string[];
@@ -256,11 +256,11 @@ export interface ISettingsInterface {
     order?: { [gameId: string]: string[] };
     pinned?: { [gameId: string]: { [toolId: string]: boolean } };
     // keyed by game id, then tool id: whether the tool's executable was found
-    valid?: Record<VortexGameId, { [toolId: string]: boolean }>;
+    valid?: Record<MortexGameId, { [toolId: string]: boolean }>;
   };
   primaryTool?: { [gameId: string]: string };
   /** The last page open on Home and in each game. The spine reopens it, also after a restart. */
-  lastPages?: { home?: string; games?: Record<VortexGameId, string> };
+  lastPages?: { home?: string; games?: Record<MortexGameId, string> };
 }
 
 export interface ISettingsAutomation {
@@ -414,7 +414,7 @@ export interface IManualInstallerPreferences {
 export interface IGameUidRetirement {
   retired: GameUid;
   current: GameUid;
-  /** when Vortex learned of the retirement, ms since epoch */
+  /** when mORTEX learned of the retirement, ms since epoch */
   recordedAt: number;
 }
 
@@ -426,7 +426,7 @@ export interface IStateGameMode {
   };
 
   /**
-   * Every uid retirement Vortex has learned of, oldest first. Append-only: stored uids are never
+   * Every uid retirement mORTEX has learned of, oldest first. Append-only: stored uids are never
    * rewritten, `currentGameUid` resolves them through this list.
    */
   gameUidHistory: IGameUidRetirement[];

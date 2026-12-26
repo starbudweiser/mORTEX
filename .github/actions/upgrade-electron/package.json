@@ -1,6 +1,6 @@
 {
   "$schema": "https://www.schemastore.org/package.json",
-  "name": "@vortex/upgrade-electron-action",
+  "name": "@mortex/upgrade-electron-action",
   "version": "0.0.0",
   "private": true,
   "type": "commonjs",

@@ -2,7 +2,7 @@ import type { IExtensionApi, ISupportedResult } from "../../types/api";
 import { log } from "../../util/log";
 import type { ITestSupportedDetails } from "../mod_management/types/TestSupported";
 import { createConnectionStrategies } from "./utils/connectionStrategy";
-import { VortexIPCConnection } from "./utils/VortexIPCConnection";
+import { MortexIPCConnection } from "./utils/MortexIPCConnection";
 
 /**
  * Test if files are supported by the FOMOD installer
@@ -27,11 +27,11 @@ export const testSupported = async (
     };
   }
 
-  let connection: VortexIPCConnection | null = null;
+  let connection: MortexIPCConnection | null = null;
 
   try {
     const strategies = createConnectionStrategies();
-    connection = new VortexIPCConnection(api, strategies, 10000);
+    connection = new MortexIPCConnection(api, strategies, 10000);
     await connection.initialize();
 
     const result = await connection.testSupported(files, ["CSharpScript"]);

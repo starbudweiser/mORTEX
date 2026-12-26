@@ -1,4 +1,4 @@
-import type { Chunk } from "@vortex/shared/download";
+import type { Chunk } from "@mortex/shared/download";
 import { describe, it, expect, beforeEach } from "vitest";
 
 import { ProgressReporter } from "./progress";

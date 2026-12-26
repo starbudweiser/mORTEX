@@ -7,9 +7,9 @@ const { Builder, parseStringPromise } = require("xml2js");
 const GAME_ID = "wolcenlordsofmayhem";
 const APPID = 424370;
 
-// These help Vortex install mods correctly. This list should contain directories and files
+// These help mORTEX install mods correctly. This list should contain directories and files
 // that are expected to appear in the top-level of the mod directory (Wolcen\Game)
-// Vortex can use that information to figure out the correct location to install mods into
+// mORTEX can use that information to figure out the correct location to install mods into
 const STOP_PATTERNS = ["levels", "Lib", "Loot", "Objects", "Umbra"];
 
 function toWordExp(input) {

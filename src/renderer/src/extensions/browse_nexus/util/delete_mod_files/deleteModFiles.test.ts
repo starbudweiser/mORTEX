@@ -1,4 +1,4 @@
-import { NexusGameDomain, VortexGameId } from "@vortex/shared";
+import { NexusGameDomain, MortexGameId } from "@mortex/shared";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import type { IDownload } from "@/extensions/download_management/types/IDownload";
@@ -34,7 +34,7 @@ vi.mock("@/extensions/browse_nexus/hooks/use_mod_install_state/modInstallSelecto
     new Map([["skyrimspecialedition/1", { mods: ["skyui", "skyui-lite"], downloads: [] }]]),
 }));
 
-const gameId = VortexGameId("skyrimse");
+const gameId = MortexGameId("skyrimse");
 
 const mod = (id: string, overrides: Partial<IMod> = {}): IMod =>
   ({
@@ -158,7 +158,7 @@ describe("ownedModFiles", () => {
     ]);
   });
 
-  it("marks an installed mod whose download Vortex no longer has", () => {
+  it("marks an installed mod whose download mORTEX no longer has", () => {
     const files = ownedOf({
       mods: { gone: mod("gone", { archiveId: "dl-gone" }), local: mod("local") },
       downloads: {},
@@ -275,7 +275,7 @@ describe("deleteModFiles", () => {
     expect(deletedDownloads()).toEqual(["dl-skyui"]);
   });
 
-  it("doesn't delete a download Vortex no longer has", async () => {
+  it("doesn't delete a download mORTEX no longer has", async () => {
     await deleteModFiles(api, gameId, [{ ...installedFile, hasDownload: false }], {
       deleteArchives: true,
     });

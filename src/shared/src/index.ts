@@ -7,11 +7,11 @@ export type { Assert, MutuallyAssignable } from "./types/typeChecks";
 export * from "./types/stagingFolders";
 export * from "./types/logging";
 
-export { CAUSE_SEPARATOR, VortexError } from "./errors/base";
+export { CAUSE_SEPARATOR, MortexError } from "./errors/base";
 export type {
-  VortexErrorData,
-  VortexErrorKind,
-  VortexErrorKindMap,
+  MortexErrorData,
+  MortexErrorKind,
+  MortexErrorKindMap,
   FileSystemErrorData,
   OsErrorData,
 } from "./errors/base.ts";

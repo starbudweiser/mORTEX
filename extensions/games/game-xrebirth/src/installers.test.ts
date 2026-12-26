@@ -1,6 +1,6 @@
 import path from "node:path";
 
-import { setReadFileResolver } from "@vortex/extension-test-mocks";
+import { setReadFileResolver } from "@mortex/extension-test-mocks";
 import { describe, expect, it, beforeEach } from "vitest";
 
 import {

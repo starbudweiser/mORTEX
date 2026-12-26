@@ -6,7 +6,7 @@ import { GAME_ID } from "./common";
 import { MAX_MOD_NAME_LENGTH } from "./edition";
 import { installContent, testSupportedContent } from "./installers";
 
-// Built with the host's separators, as the file lists Vortex passes in are.
+// Built with the host's separators, as the file lists mORTEX passes in are.
 const SCRIPT = path.join("content", "scripts", "x.ws");
 const STAGING = path.join(path.parse(process.cwd()).root, "staging");
 

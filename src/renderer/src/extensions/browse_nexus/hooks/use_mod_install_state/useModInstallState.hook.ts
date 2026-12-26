@@ -1,4 +1,4 @@
-import { VortexGameId } from "@vortex/shared";
+import { MortexGameId } from "@mortex/shared";
 import { shallowEqual, useSelector } from "react-redux";
 
 import type { IMod } from "@/extensions/mod_management/types/IMod";
@@ -30,7 +30,7 @@ export const useModInstallState = (ref: INexusModRef): ModInstallState =>
       return NONE;
     }
 
-    const gameId = VortexGameId(active);
+    const gameId = MortexGameId(active);
 
     return groupedModInstallState(
       groups,

@@ -1,4 +1,4 @@
-import type { FileSystem } from "@vortex/shared/filesystem";
+import type { FileSystem } from "@mortex/shared/filesystem";
 
 let instance: FileSystem | undefined;
 

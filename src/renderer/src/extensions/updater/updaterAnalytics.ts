@@ -1,4 +1,4 @@
-import type { UpdaterState } from "@vortex/shared/ipc";
+import type { UpdaterState } from "@mortex/shared/ipc";
 
 import type { IExtensionApi } from "../../types/IExtensionContext";
 import {

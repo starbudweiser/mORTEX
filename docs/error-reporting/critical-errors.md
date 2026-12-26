@@ -19,7 +19,7 @@ Same button set. **"Report and Quit"** calls `reportCrash("Crash", errorToReport
 
 ### Extension Disable Flow
 
-When `error.extension` is set, after the main dialog the user is asked whether to disable the extension. Confirmed → writes `<temp>/__disable_<extension>` marker file; Vortex skips the extension on next startup.
+When `error.extension` is set, after the main dialog the user is asked whether to disable the extension. Confirmed → writes `<temp>/__disable_<extension>` marker file; mORTEX skips the extension on next startup.
 
 ## Renderer-Process Crash
 

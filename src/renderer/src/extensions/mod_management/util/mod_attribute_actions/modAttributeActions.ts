@@ -1,4 +1,4 @@
-import type { VortexGameId } from "@vortex/shared";
+import type { MortexGameId } from "@mortex/shared";
 import type { Action } from "redux";
 
 import { setDownloadModInfo } from "@/extensions/download_management/actions/state";
@@ -20,7 +20,7 @@ export type ModEditableAttribute = keyof typeof DOWNLOAD_KEYS;
  * one's download, as a mod that's only downloaded has no entry of its own to keep it in yet.
  */
 export const modAttributeActions = (
-  gameId: VortexGameId,
+  gameId: MortexGameId,
   mods: IMod[],
   attribute: ModEditableAttribute,
   value: string | undefined,

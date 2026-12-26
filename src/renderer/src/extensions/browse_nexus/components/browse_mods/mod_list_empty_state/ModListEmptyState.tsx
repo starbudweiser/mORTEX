@@ -36,10 +36,10 @@ const stateText = (
       const title = t("You've reached the end");
 
       if (searchText) {
-        return { title, message: t("That's every mod Vortex can show for this search.") };
+        return { title, message: t("That's every mod mORTEX can show for this search.") };
       }
 
-      return { title, message: t("That's every mod Vortex can show for this view.") };
+      return { title, message: t("That's every mod mORTEX can show for this view.") };
     }
     case "search_only":
       return {
@@ -92,7 +92,7 @@ interface IModListEmptyStateProps {
 /**
  * Why Browse's mod list is empty, or that it's reached its end, with the ways out: removing the
  * filters, clearing the search, or the same search on the website, on a dark panel. Notes that
- * Vortex hides some mods.
+ * mORTEX hides some mods.
  */
 export const ModListEmptyState = ({
   kind,

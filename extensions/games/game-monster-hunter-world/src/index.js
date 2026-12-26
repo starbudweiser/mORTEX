@@ -83,7 +83,7 @@ function prepareForModding(discovery, api) {
               {
                 text:
                   'Monster Hunter: World requires "Stracker\'s Loader" for most mods to install and function correctly.\n' +
-                  "Vortex is able to install Stracker's Loader automatically (as a mod) but please ensure it is enabled\n" +
+                  "mORTEX is able to install Stracker's Loader automatically (as a mod) but please ensure it is enabled\n" +
                   "and deployed at all times.",
               },
               [
@@ -132,7 +132,7 @@ function main(context) {
           {
             message: api.translate(
               "You're attempting to install what appears to be a ReShade mod, but " +
-                "Vortex is unable to confirm whether\n ReShade is installed. \n\nThe mod " +
+                "mORTEX is unable to confirm whether\n ReShade is installed. \n\nThe mod " +
                 "will still be installed, but please keep in mind that this mod will " +
                 "not function without ReShade.",
               { ns: I18N_NAMESPACE },

@@ -8,7 +8,7 @@ import { initReactI18next } from "react-i18next";
 
 import { isValidBcp47 } from "../bcp47";
 import type { IExtension } from "../types/extensions";
-import getVortexPath from "./getVortexPath";
+import getMortexPath from "./getMortexPath";
 
 /** @public */
 export type { i18n };
@@ -184,20 +184,23 @@ class HighlightPP implements PostProcessorModule {
 
 let mortexListeners = false;
 
-// « Vortex », le nom de l'appli, mais pas dans un chemin ou un mot plus long (…/Vortex/, VortexStaging)
+// « mORTEX », le nom de l'appli, mais pas dans un chemin ou un mot plus long (…/Vortex/, VortexStaging)
 const BRAND = /(?<![/\w])Vortex(?![\w/])/g;
-// … et « le vortex » d'un pack qui l'écrit en nom commun
+// … et « le mORTEX » d'un pack qui l'écrit en nom commun
 const BRAND_NOUN = /(?<![/\w])[Ll]e vortex(?![\w/])/g;
 
 /**
  * mORTEX : les textes (y compris les clés imbriquées comme « browse.modsComingSoon.description »)
  * qui nomment « Vortex » le nomment « mORTEX ». Renvoie seulement ce qui change, ou undefined.
  */
+/** la mention d'origine (« À propos ») nomme le moteur de mORTEX : elle reste telle quelle */
+const CREDIT = "Black Tree Gaming";
+
 export function renameBrand(strings: Record<string, unknown>): Record<string, unknown> | undefined {
   let changed: Record<string, unknown> | undefined;
   for (const [key, value] of Object.entries(strings)) {
     let next: unknown;
-    if (typeof value === "string") {
+    if (typeof value === "string" && !value.includes(CREDIT)) {
       const renamed = value.replace(BRAND_NOUN, "mORTEX").replace(BRAND, "mORTEX");
       next = renamed !== value ? renamed : undefined;
     } else if (value !== null && typeof value === "object") {
@@ -243,7 +246,7 @@ function mergeMortexStrings(i18nObj: i18n, bundled: string, lng: string) {
     const strings = data[ns] as Record<string, unknown>;
     const alias: Record<string, string> = {};
     for (const [key, value] of Object.entries(strings)) {
-      if (typeof value === "string" && key.includes("Vortex")) {
+      if (typeof value === "string" && key.includes("Vortex") && !key.includes(CREDIT)) {
         const renamed = key.replace(/Vortex/g, "mORTEX");
         if (strings[renamed] === undefined) {
           alias[renamed] = value.replace(/Vortex/g, "mORTEX");
@@ -282,7 +285,7 @@ export async function init(
 
   i18nObj.use(MultiBackend).use(initReactI18next);
 
-  const bundledLocales = getVortexPath("locales");
+  const bundledLocales = getMortexPath("locales");
   if (!mortexListeners) {
     mortexListeners = true;
     i18nObj.on("loaded", (loaded: Record<string, unknown>) => {
@@ -352,7 +355,7 @@ export async function init(
 
       backend: {
         bundled: bundledLocales,
-        user: path.normalize(path.join(getVortexPath("userData"), "locales")),
+        user: path.normalize(path.join(getMortexPath("userData"), "locales")),
         translationExts,
       } satisfies BackendOptions,
     });

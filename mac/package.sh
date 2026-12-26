@@ -10,7 +10,7 @@ cd "$APP_DIR"
 export NODE_ENV=production
 [ "${SKIP_BUILD:-0}" = 1 ] || pnpm run build
 cd src/main
-pnpm nx run @vortex/main:publish
+pnpm nx run @mortex/main:publish
 cd dist
 # 7zz et FOMOD natif (étape 3) : absents des paquets amont pour darwin
 "$APP_DIR/mac/install_7zz.sh" "$PWD/node_modules/7z-bin"

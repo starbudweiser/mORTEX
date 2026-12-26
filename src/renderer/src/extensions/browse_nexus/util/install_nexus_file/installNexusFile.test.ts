@@ -1,5 +1,5 @@
-import { VortexGameId } from "@vortex/shared";
-import { VortexError } from "@vortex/shared/errors";
+import { MortexGameId } from "@mortex/shared";
+import { MortexError } from "@mortex/shared/errors";
 import type { TFunction } from "i18next";
 import { describe, expect, it, vi } from "vitest";
 
@@ -38,7 +38,7 @@ const nexusFile = {
 
 describe("installNexusFile", () => {
   it("downloads and installs the file when it should install", async () => {
-    const gameId = VortexGameId("skyrimse");
+    const gameId = MortexGameId("skyrimse");
     await installNexusFile(api, { mod, fileId: "42", gameId, shouldInstall: true });
 
     expect(mocks.install).toHaveBeenCalledWith(api, nexusFile);
@@ -46,7 +46,7 @@ describe("installNexusFile", () => {
   });
 
   it("only downloads the file when it shouldn't install", async () => {
-    const gameId = VortexGameId("skyrimse");
+    const gameId = MortexGameId("skyrimse");
     await installNexusFile(api, { mod, fileId: "42", gameId, shouldInstall: false });
 
     expect(mocks.download).toHaveBeenCalledWith(api, nexusFile);
@@ -74,7 +74,7 @@ describe("reportInstallFailure", () => {
 
   it.each(["user-canceled", "process-canceled"] as const)("stays quiet when %s", (kind) => {
     const notify = vi.fn();
-    const error = new VortexError("canceled", { kind, skipped: false });
+    const error = new MortexError("canceled", { kind, skipped: false });
     reportInstallFailure({ showErrorNotification: notify } as unknown as IExtensionApi, {
       t,
       mod,

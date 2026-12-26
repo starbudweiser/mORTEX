@@ -1,6 +1,6 @@
 import { homedir, tmpdir } from "node:os";
 
-import { NativePathResolver, QualifiedPath } from "@vortex/shared/filesystem";
+import { NativePathResolver, QualifiedPath } from "@mortex/shared/filesystem";
 import { describe, expect, it } from "vitest";
 
 import { WindowsPathProvider } from "./paths.windows";

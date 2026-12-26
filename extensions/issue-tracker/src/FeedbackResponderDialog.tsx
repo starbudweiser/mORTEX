@@ -523,12 +523,12 @@ class FeedbackResponderDialog extends ComponentEx<IProps, IComponentState> {
   }
 
   private attachNetLog() {
-    this.attachFile(path.join(util.getVortexPath("userData"), "network.log"), "log");
+    this.attachFile(path.join(util.getMortexPath("userData"), "network.log"), "log");
   }
 
   private attachLog() {
-    this.attachFile(path.join(util.getVortexPath("userData"), "vortex.log"), "log");
-    this.attachFile(path.join(util.getVortexPath("userData"), "vortex1.log"), "log");
+    this.attachFile(path.join(util.getMortexPath("userData"), "vortex.log"), "log");
+    this.attachFile(path.join(util.getMortexPath("userData"), "vortex1.log"), "log");
   }
 
   private addFeedbackFile(file: IFeedbackFile) {

@@ -25,7 +25,7 @@ export function downloadModFilePageUrl(
     return nexusFilePageUrl(nxmPageId(state, ids.gameId), ids.modId, ids.fileId);
   }
 
-  // the metadata has no domain, so the download's own game, a Vortex game id, is joined to one
+  // the metadata has no domain, so the download's own game, a mORTEX game id, is joined to one
   const details = download.modInfo?.meta?.details;
   const gameId = getDownloadGames(download)[0];
   if (details?.modId === undefined || details.fileId === undefined || gameId === undefined) {

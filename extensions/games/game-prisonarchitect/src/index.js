@@ -7,9 +7,9 @@ const executable = process.platform === "linux" ? "PrisonArchitect" : "Prison Ar
 
 const MODS_LOCAL =
   process.platform === "linux"
-    ? path.join(util.getVortexPath("home"), ".Prison Architect", "mods")
+    ? path.join(util.getMortexPath("home"), ".Prison Architect", "mods")
     : path.resolve(
-        util.getVortexPath("appData"),
+        util.getMortexPath("appData"),
         "..",
         "Local",
         "Introversion",

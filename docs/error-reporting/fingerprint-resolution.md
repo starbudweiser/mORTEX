@@ -1,6 +1,6 @@
 # Fingerprint Resolution Tracking
 
-Vortex telemetry tags every reported error with a short fingerprint of its stack trace. Identical bugs share the same fingerprint, so the dashboard groups them — one row `a1b2c3d4 — 50 occurrences` instead of fifty separate copies of the same crash.
+mORTEX telemetry tags every reported error with a short fingerprint of its stack trace. Identical bugs share the same fingerprint, so the dashboard groups them — one row `a1b2c3d4 — 50 occurrences` instead of fifty separate copies of the same crash.
 
 **What goes wrong without this:** the dashboard fills up with errors that are already fixed. A bug you shipped a fix for weeks ago keeps appearing next to whatever broke today, and real new bugs hide in the noise.
 
@@ -12,7 +12,7 @@ Vortex telemetry tags every reported error with a short fingerprint of its stack
 flowchart TD
     subgraph reporting["Reporting flow"]
         direction TB
-        VC[Vortex client] -->|"error with fingerprint = a1b2c3d4"| TEL[Telemetry → OTLP collector]
+        VC[mORTEX client] -->|"error with fingerprint = a1b2c3d4"| TEL[Telemetry → OTLP collector]
     end
 
     subgraph resolution["Resolution flow"]
@@ -100,7 +100,7 @@ src/
 dist/index.js         bundled by @vercel/ncc, committed for runtime
 ```
 
-- Self-contained pnpm setup (own `pnpm-workspace.yaml`) so the action stays isolated from the root Vortex workspace.
+- Self-contained pnpm setup (own `pnpm-workspace.yaml`) so the action stays isolated from the root mORTEX workspace.
 - Uses the official [`@clickhouse/client`](https://www.npmjs.com/package/@clickhouse/client). DELETE is parameterized via `query_params` (`Array(String)` binding) — no string interpolation into SQL.
 - Fingerprint format (`^[a-f0-9]{8}$/i`) is validated at every layer: input parsing, action entry, and pre-query.
 

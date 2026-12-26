@@ -1,6 +1,6 @@
 import type { DuckDBConnection } from "@duckdb/node-api";
-import { parseError } from "@vortex/shared";
-import { DataInvalid } from "@vortex/shared/errors";
+import { parseError } from "@mortex/shared";
+import { DataInvalid } from "@mortex/shared/errors";
 import { assert, describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 
 vi.mock("../logging", () => ({ log: vi.fn() }));
@@ -11,7 +11,7 @@ const mockSingleton = vi.hoisted(() => ({
   attachDatabase: vi.fn<(path: string, alias: string) => Promise<unknown>>(),
 }));
 vi.mock("./DuckDBSingleton", () => ({ default: { getInstance: () => mockSingleton } }));
-vi.mock("../getVortexPath", () => ({ getVortexPath: vi.fn().mockReturnValue("/base") }));
+vi.mock("../getMortexPath", () => ({ getMortexPath: vi.fn().mockReturnValue("/base") }));
 
 import { log } from "../logging";
 import LevelPersist from "./LevelPersist";

@@ -1,4 +1,4 @@
-import { NexusGameDomain } from "@vortex/shared";
+import { NexusGameDomain } from "@mortex/shared";
 import React from "react";
 import { useTranslation } from "react-i18next";
 

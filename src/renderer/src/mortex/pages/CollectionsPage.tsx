@@ -4,7 +4,7 @@
  * ajouter une. « Ouvrir » affiche le détail de Vortex dans la coque, en attendant un écran
  * mORTEX dessiné pour lui.
  */
-import { unknownToError } from "@vortex/shared";
+import { unknownToError } from "@mortex/shared";
 import React, {
   type ComponentProps,
   type FC,
@@ -51,7 +51,7 @@ export const CollectionsPage: FC<IProps> = (props) => {
     dispatch(setOpenMainPage("Browse Nexus Mods", false));
   }, [dispatch]);
 
-  // le détail de Vortex s'ouvre sur la collection choisie ; son bouton retour ramène aux cartes
+  // le détail de mORTEX s'ouvre sur la collection choisie ; son bouton retour ramène aux cartes
   useEffect(() => {
     if (opened === undefined) return undefined;
     api.events.emit("view-collection", opened);

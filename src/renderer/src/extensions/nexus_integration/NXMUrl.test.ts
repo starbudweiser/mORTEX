@@ -36,7 +36,7 @@ describe("NXMUrl", () => {
       expect(url.userId).toBe(42);
     });
 
-    it("leaves the authorisation undefined on a link Vortex built itself", () => {
+    it("leaves the authorisation undefined on a link mORTEX built itself", () => {
       const url = new NXMUrl("nxm://Fallout4/mods/1/files/2");
       expect(url.key).toBeUndefined();
       expect(url.expires).toBeUndefined();

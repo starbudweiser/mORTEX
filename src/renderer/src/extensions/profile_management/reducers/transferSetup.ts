@@ -1,4 +1,4 @@
-import type { VortexGameId } from "@vortex/shared";
+import type { MortexGameId } from "@mortex/shared";
 
 import { actionsToReducerSpec } from "../../../reducers/builder";
 import * as actions from "../actions/transferSetup";
@@ -12,7 +12,7 @@ export interface IProfileConnectionEnd {
 
 /** The profiles the mod transfer dialog transfers between, and their game. */
 export interface IProfileTransferDialog {
-  gameId: VortexGameId;
+  gameId: MortexGameId;
   source: string;
   target: string;
 }

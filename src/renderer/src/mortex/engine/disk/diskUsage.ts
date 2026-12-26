@@ -16,6 +16,8 @@ import { activeGameId } from "@/util/selectors";
 
 import { modLabel } from "../useHomeData";
 
+const PARALLEL = 32;
+
 /** blocs alloués sous `dir`, en ne comptant chaque inode qu'une fois */
 export async function allocatedBytes(dir: string, seen = new Set<string>()): Promise<number> {
   let total = 0;
@@ -27,7 +29,13 @@ export async function allocatedBytes(dir: string, seen = new Set<string>()): Pro
   total += st.blocks * 512;
   if (!st.isDirectory()) return total;
   const names = await readdir(dir).catch(() => [] as string[]);
-  for (const n of names) total += await allocatedBytes(path.join(dir, n), seen);
+  // par paquets : une lecture après l'autre prend des dizaines de secondes sur un gros dossier
+  for (let i = 0; i < names.length; i += PARALLEL) {
+    const sizes = await Promise.all(
+      names.slice(i, i + PARALLEL).map((n) => allocatedBytes(path.join(dir, n), seen)),
+    );
+    for (const s of sizes) total += s;
+  }
   return total;
 }
 
@@ -156,6 +164,9 @@ export async function measureDisk(
   const list = Object.values(mods).filter((m) => m.installationPath !== undefined);
   const total = list.length + Object.keys(downloads).length;
   let done = 0;
+  const step = () => {
+    if (++done % 200 === 0 || done === total) onProgress?.(done, total);
+  };
   const outMods: IDiskMod[] = [];
   for (const m of list) {
     outMods.push({
@@ -164,14 +175,14 @@ export async function measureDisk(
       bytes: await allocatedBytes(path.join(staging, m.installationPath), seen),
       enabled: enabledSomewhere(m.id),
     });
-    onProgress?.(++done, total);
+    step();
   }
   const outDl: IDiskDownload[] = [];
   // les archives utilisées d'abord : un même fichier inscrit deux fois ne compte que chez elles
   const inUseFirst = Object.entries(downloads).sort(
     ([a], [b]) => Number(kinds.get(a)?.kind !== "used") - Number(kinds.get(b)?.kind !== "used"),
   );
-  for (const [id, d] of inUseFirst) {
+  const measure = async ([id, d]: [string, IDownloadLike]) => {
     const file = path.join(dlPath, d.localPath!);
     const k = kinds.get(id) ?? { kind: "orphan" as const };
     outDl.push({
@@ -182,8 +193,19 @@ export async function measureDisk(
       kind: k.kind,
       replacedBy: k.replacedBy,
     });
-    onProgress?.(++done, total);
+    step();
+  };
+  // d'abord les utilisés, en entier : un même fichier ne compte que chez eux
+  const used = inUseFirst.filter(([id]) => kinds.get(id)?.kind === "used");
+  const others = inUseFirst.filter(([id]) => kinds.get(id)?.kind !== "used");
+  for (const group of [used, others]) {
+    for (let i = 0; i < group.length; i += PARALLEL) {
+      await Promise.all(group.slice(i, i + PARALLEL).map(measure));
+    }
   }
+  // une archive qu'une fiche utilisée désigne aussi n'est jamais proposée
+  const usedPaths = new Set(outDl.filter((d) => d.kind === "used").map((d) => d.path));
+  const listed = outDl.filter((d) => d.kind === "used" || !usedPaths.has(d.path));
   outMods.sort((a, b) => b.bytes - a.bytes);
   outDl.sort((a, b) => b.bytes - a.bytes);
   const fs = await statfs(staging).catch(() => undefined);
@@ -193,7 +215,7 @@ export async function measureDisk(
     volume,
     free: fs !== undefined ? fs.bavail * fs.bsize : 0,
     mods: outMods,
-    downloads: outDl.filter((d) => d.bytes > 0),
+    downloads: listed.filter((d) => d.bytes > 0),
     activeBytes: sum(outMods.filter((m) => m.enabled)),
     disabledBytes: sum(outMods.filter((m) => !m.enabled)),
     downloadBytes: sum(outDl),

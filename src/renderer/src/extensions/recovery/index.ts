@@ -1,6 +1,6 @@
-// features to help restore vortex to a working state
+// features to help restore mORTEX to a working state
 
-import { getErrorMessageOrDefault } from "@vortex/shared";
+import { getErrorMessageOrDefault } from "@mortex/shared";
 
 import { setModEnabled } from "../../actions";
 import { createFullStateBackup } from "../../store/store";

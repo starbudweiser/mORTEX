@@ -1,4 +1,4 @@
-import type { VortexGameId } from "@vortex/shared";
+import type { MortexGameId } from "@mortex/shared";
 import type { Action } from "redux";
 
 import type { IMod } from "@/extensions/mod_management/types/IMod";
@@ -9,7 +9,7 @@ import { modAttributeActions } from "@/extensions/mod_management/util/mod_attrib
  * sends undefined to clear the category, and a category id may arrive as a number.
  */
 export const categoryChangeActions = (
-  gameId: VortexGameId,
+  gameId: MortexGameId,
   mods: IMod[],
   value: string | number | undefined,
 ): Action[] =>

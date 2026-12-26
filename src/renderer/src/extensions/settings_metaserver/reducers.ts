@@ -2,7 +2,7 @@ import { actionsToReducerSpec } from "@/reducers/builder";
 
 import * as actions from "./actions";
 
-/** a meta server Vortex queries for mod meta data */
+/** a meta server mORTEX queries for mod meta data */
 export interface IMetaserver {
   url: string;
   cacheDurationSec: number;

@@ -41,10 +41,10 @@ const PatchesSheet: FC<{ onClose: () => void }> = ({ onClose }) => {
     .filter((m) => m.options.length > 0);
   const total = mods.reduce((n, m) => n + m.options.length, 0);
   const chosen = picks.reduce((n, m) => n + m.options.length, 0);
-  const title = t("{{count}} recommended patches are not installed", {
-    count: total,
-    n: count(total),
-  });
+  const title =
+    total === 0
+      ? t("No patch to suggest")
+      : t("{{count}} recommended patches are not installed", { count: total, n: count(total) });
 
   const toggle = (keys: string[], on: boolean) =>
     setSkipped((prev) => {
@@ -84,72 +84,92 @@ const PatchesSheet: FC<{ onClose: () => void }> = ({ onClose }) => {
       <div aria-label={title} className="mx-sheet mx-flo" role="dialog">
         <SheetChrome disabled={busy} onClose={onClose} />
         <h3>{title}</h3>
-        <p className="mx-help">
-          {t(
-            "Their installers recommend them for content you have active. Checked ones are added, your other choices are kept.",
-          )}
-        </p>
-        <div className="mx-patches">
-          {mods.map((m) => {
-            const keys = m.options.map((o) => patchKey(m.modId, o));
-            const on = keys.filter((k) => !skipped.has(k)).length;
-            return (
-              <section key={m.modId}>
-                <label className="mx-ghead">
-                  <input
-                    checked={on === keys.length}
-                    disabled={busy}
-                    ref={(el) => {
-                      if (el !== null) el.indeterminate = on > 0 && on < keys.length;
-                    }}
-                    type="checkbox"
-                    onChange={() => toggle(keys, on < keys.length)}
-                  />
-                  <b>{m.name}</b>
-                  <span className="mx-tnum">{`${count(on)} / ${count(keys.length)}`}</span>
-                </label>
-                <div className="mx-inc">
-                  {m.options.map((o, i) => (
-                    <label key={keys[i]} title={o.plugins.join(", ")}>
+        {total === 0 ? (
+          <>
+            <p className="mx-help">
+              {t("Every patch your installers recommend is already there, or you set it aside.")}
+            </p>
+            <div className="mx-foot">
+              <Button primary onClick={onClose}>
+                {t("Close")}
+              </Button>
+            </div>
+          </>
+        ) : (
+          <>
+            <p className="mx-help">
+              {t(
+                "Their installers recommend them for content you have active. Checked ones are added, your other choices are kept.",
+              )}
+            </p>
+            <div className="mx-patches">
+              {mods.map((m) => {
+                const keys = m.options.map((o) => patchKey(m.modId, o));
+                const on = keys.filter((k) => !skipped.has(k)).length;
+                return (
+                  <section key={m.modId}>
+                    <label className="mx-ghead">
                       <input
-                        checked={!skipped.has(keys[i])}
+                        checked={on === keys.length}
                         disabled={busy}
+                        ref={(el) => {
+                          if (el !== null) el.indeterminate = on > 0 && on < keys.length;
+                        }}
                         type="checkbox"
-                        onChange={(evt) => toggle([keys[i]], evt.currentTarget.checked)}
+                        onChange={() => toggle(keys, on < keys.length)}
                       />
-                      <div>{o.name}</div>
-                      <span>{o.plugins.join(", ")}</span>
+                      <b>{m.name}</b>
+                      <span className="mx-tnum">{`${count(on)} / ${count(keys.length)}`}</span>
                     </label>
-                  ))}
-                </div>
-              </section>
-            );
-          })}
-        </div>
-        <div className="mx-note mx-ok">
-          <I name="clock" />
-          <div>
-            {applying !== undefined
-              ? t("Reinstalling {{mod}}…", { mod: applying })
-              : t("A Time Machine point is taken first. Mods to reinstall: {{n}}.", {
-                  n: count(picks.length),
-                })}
-          </div>
-        </div>
-        <div className="mx-foot mx-even">
-          <Button
-            disabled={busy || chosen === 0}
-            onClick={() => {
-              ignorePatches(picks.flatMap((m) => m.options.map((o) => patchKey(m.modId, o))));
-              onClose();
-            }}
-          >
-            {t("Never suggest these")}
-          </Button>
-          <Button disabled={busy || chosen === 0} icon="plus" primary onClick={() => void apply()}>
-            {t("Add {{count}} patches", { count: chosen, n: count(chosen) })}
-          </Button>
-        </div>
+                    <div className="mx-inc">
+                      {m.options.map((o, i) => (
+                        <label key={keys[i]} title={o.plugins.join(", ")}>
+                          <input
+                            checked={!skipped.has(keys[i])}
+                            disabled={busy}
+                            type="checkbox"
+                            onChange={(evt) => toggle([keys[i]], evt.currentTarget.checked)}
+                          />
+                          <div>{o.name}</div>
+                          <span>{o.plugins.join(", ")}</span>
+                        </label>
+                      ))}
+                    </div>
+                  </section>
+                );
+              })}
+            </div>
+            <div className="mx-note mx-ok">
+              <I name="clock" />
+              <div>
+                {applying !== undefined
+                  ? t("Reinstalling {{mod}}…", { mod: applying })
+                  : t("A Time Machine point is taken first. Mods to reinstall: {{n}}.", {
+                      n: count(picks.length),
+                    })}
+              </div>
+            </div>
+            <div className="mx-foot mx-even">
+              <Button
+                disabled={busy || chosen === 0}
+                onClick={() => {
+                  ignorePatches(picks.flatMap((m) => m.options.map((o) => patchKey(m.modId, o))));
+                  onClose();
+                }}
+              >
+                {t("Never suggest these")}
+              </Button>
+              <Button
+                disabled={busy || chosen === 0}
+                icon="plus"
+                primary
+                onClick={() => void apply()}
+              >
+                {t("Add {{count}} patches", { count: chosen, n: count(chosen) })}
+              </Button>
+            </div>
+          </>
+        )}
       </div>
     </div>
   );

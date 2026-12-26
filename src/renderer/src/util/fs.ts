@@ -9,7 +9,7 @@
  *   they can provide a useful backtrace to where the function was called
  *   (for many error cases the original function didn't have a stack trace in the first place)
  * - retrying on functions that commonly fail temporarily due to external applications
- *   (virus scanners, functions called from vortex) locking files.
+ *   (virus scanners, functions called from mORTEX) locking files.
  * - ignoring ENOENT error when deleting a file.
  */
 
@@ -22,7 +22,7 @@ import {
   getErrorNativeCode,
   isErrorWithSystemCode,
   unknownToError,
-} from "@vortex/shared";
+} from "@mortex/shared";
 import PromiseBB from "bluebird";
 import { dialog as dialogIn } from "electron";
 import * as fs from "fs-extra";

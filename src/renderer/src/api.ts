@@ -17,19 +17,21 @@ export { actions, PromiseBB as Promise, fs, log, selectors, types, util };
 
 export * from "./views/api";
 
-export { VortexError } from "@vortex/shared";
+export { MortexError } from "@mortex/shared";
+/** ancien nom, encore importé par des extensions tierces */
+export { MortexError as VortexError } from "@mortex/shared";
 export type {
-  VortexErrorKind,
-  VortexErrorData,
-  VortexErrorKindMap,
+  MortexErrorKind,
+  MortexErrorData,
+  MortexErrorKindMap,
   FileSystemErrorData,
   OsErrorData,
-} from "@vortex/shared";
+} from "@mortex/shared";
 
 export {
-  VortexGameId,
-  VortexProfileId,
+  MortexGameId,
+  MortexProfileId,
   NexusGameId,
   NexusGameDomain,
   GameUid,
-} from "@vortex/shared";
+} from "@mortex/shared";

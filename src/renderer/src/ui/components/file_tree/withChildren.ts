@@ -1,5 +1,5 @@
+import { MortexError } from "@mortex/shared";
 import type { RelativePath } from "@nexusmods/paths";
-import { VortexError } from "@vortex/shared";
 
 import { compareNodes, type FileTreeEntry } from "./buildTree";
 import type { IFileTreeNode } from "./types";
@@ -27,14 +27,14 @@ export function childNodes(
 
   for (const { path } of entries) {
     if (!isDirectChild(parent, path)) {
-      throw new VortexError(`"${path}" is not directly inside "${parent}"`, {
+      throw new MortexError(`"${path}" is not directly inside "${parent}"`, {
         kind: "argument-invalid",
         argument: "entries",
       });
     }
 
     if (seen.has(path)) {
-      throw new VortexError(`"${path}" is listed more than once`, {
+      throw new MortexError(`"${path}" is listed more than once`, {
         kind: "argument-invalid",
         argument: "entries",
       });
@@ -56,7 +56,7 @@ function replaceChildren(
 
     if (node.path === parent) {
       if (node.kind === "file") {
-        throw new VortexError(`"${parent}" is a file and can't have children`, {
+        throw new MortexError(`"${parent}" is a file and can't have children`, {
           kind: "argument-invalid",
           argument: "parent",
         });
@@ -101,7 +101,7 @@ export function withChildren(
   const result = replaceChildren(nodes, parent, children);
 
   if (result === undefined) {
-    throw new VortexError(`"${parent}" is not in the tree`, {
+    throw new MortexError(`"${parent}" is not in the tree`, {
       kind: "argument-invalid",
       argument: "parent",
     });

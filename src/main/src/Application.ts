@@ -8,18 +8,18 @@ import {
   parseError,
   redactArgvForLog,
   unknownToError,
-} from "@vortex/shared";
-import type { IParameters, ISetItem } from "@vortex/shared/cli";
+} from "@mortex/shared";
+import type { IParameters, ISetItem } from "@mortex/shared/cli";
 import {
   DataInvalid,
   DocumentsPathMissing,
   ProcessCanceled,
   UserCanceled,
-} from "@vortex/shared/errors";
-import type { AppInitMetadata } from "@vortex/shared/ipc";
-import { installerRetours } from "@vortex/shared/mloop-main";
-import type { IWindow } from "@vortex/shared/state";
-import { currentStatePath } from "@vortex/shared/state";
+} from "@mortex/shared/errors";
+import type { AppInitMetadata } from "@mortex/shared/ipc";
+import { installerRetours } from "@mortex/shared/mloop-main";
+import type { IWindow } from "@mortex/shared/state";
+import { currentStatePath } from "@mortex/shared/state";
 import { app, dialog, ipcMain, protocol, safeStorage, shell } from "electron";
 import contextMenu from "electron-context-menu";
 import isAdmin from "is-admin";
@@ -28,6 +28,7 @@ import permissions from "permissions";
 import * as semver from "semver";
 import uuidpkg from "uuid";
 
+import { DATA_DIR_NAME } from "./macos/migrateDataDir";
 import { startControlServer } from "./mortex/control";
 const { v4: uuidv4 } = uuidpkg;
 import winapi from "winapi-bindings";
@@ -40,7 +41,7 @@ import { disableErrorReporting, reportCrash } from "./errorReporting";
 import { setupMainExtensions } from "./extensions";
 import { isUpdaterActive } from "./extensions/updater";
 import { validateFiles } from "./fileValidation";
-import { getVortexPath, setVortexPath } from "./getVortexPath";
+import { getMortexPath, setMortexPath } from "./getMortexPath";
 import { shutdownHashWorker } from "./hash/host";
 import { betterIpcMain } from "./ipc";
 import { log, setupLogging, changeLogPath } from "./logging";
@@ -100,7 +101,7 @@ class Application {
     }
 
     if (err.message === "Object has been destroyed") {
-      // This happens when Vortex crashed because of something else so there is no point
+      // This happens when mORTEX crashed because of something else so there is no point
       // reporting this, it might otherwise obfuscate the actual problem
       return true;
     }
@@ -164,8 +165,8 @@ class Application {
     this.mBasePath = app.getPath("userData");
     mkdirSync(this.mBasePath, { recursive: true });
 
-    setVortexPath("temp", path.join(getVortexPath("userData"), "temp"));
-    const tempPath = getVortexPath("temp");
+    setMortexPath("temp", path.join(getMortexPath("userData"), "temp"));
+    const tempPath = getMortexPath("temp");
     mkdirSync(path.join(tempPath, "dumps"), { recursive: true });
 
     this.mStartupLogPath = path.join(tempPath, "startup.log");
@@ -251,7 +252,7 @@ class Application {
     }
 
     app.on("window-all-closed", () => {
-      log("info", "Vortex closing");
+      log("info", "mORTEX closing");
       finalizeMainWrite()
         .then(() => this.waitForRendererExit())
         .then(() => {
@@ -340,7 +341,7 @@ class Application {
         app.dock?.hide();
       }
 
-      const vortexPath = process.env.NODE_ENV === "development" ? "vortex_devel" : "vortex";
+      const mortexPath = process.env.NODE_ENV === "development" ? "vortex_devel" : "vortex";
 
       // if userData specified, use it
       let userData =
@@ -350,7 +351,12 @@ class Application {
           ? path.join(process.env.ProgramData, "vortex")
           : // this allows the development build to access data from the
             // production version and vice versa
-            path.resolve(app.getPath("userData"), "..", vortexPath));
+            // mORTEX : le dossier de données migré garde son nom (voir macos/dataDir)
+            path.resolve(
+              app.getPath("userData"),
+              "..",
+              path.basename(app.getPath("userData")) === DATA_DIR_NAME ? DATA_DIR_NAME : mortexPath,
+            ));
       userData = path.join(userData, currentStatePath);
 
       // handle nxm:// internally
@@ -383,6 +389,14 @@ class Application {
       }
     };
 
+    if (process.platform === "darwin") {
+      app.setAboutPanelOptions({
+        applicationName: "mORTEX",
+        credits:
+          "mORTEX est basé sur le moteur de Vortex (© Black Tree Gaming Ltd., GPL-3.0), presque entièrement réécrit pour le Mac.",
+      });
+    }
+
     app
       .whenReady()
       .then(onReady)
@@ -393,7 +407,7 @@ class Application {
     });
 
     app.on("browser-window-created", (_, window) => {
-      // The session is being ended, so we should not try to relaunch Vortex
+      // The session is being ended, so we should not try to relaunch mORTEX
       window.on("session-end", (event) => {
         log("info", "Windows session ending", { reasons: event.reasons });
         markQuitting();
@@ -521,7 +535,7 @@ class Application {
 
   private async regularStartInner(args: IParameters): Promise<void> {
     log("info", "--------------------------");
-    log("info", "Vortex Version", app.getVersion());
+    log("info", "mORTEX Version", app.getVersion());
     log("info", "Parameters", redactArgvForLog(process.argv).join(" "));
 
     this.testUserEnvironment();
@@ -586,7 +600,7 @@ class Application {
 
     // Collect metadata before creating the main window — the renderer
     // fetches it via getInitMetadata() early in its boot.
-    log("debug", "checking how Vortex was installed");
+    log("debug", "checking how mORTEX was installed");
     await this.identifyInstallType();
     // the renderer's updater extension gates on this; it cannot work it out itself because
     // VORTEX_DEV_UPDATER is read at runtime and only NODE_ENV is inlined into its bundle
@@ -689,7 +703,7 @@ class Application {
      */
 
     try {
-      await stat(path.join(getVortexPath("application"), "Uninstall Vortex.exe"));
+      await stat(path.join(getMortexPath("application"), "Uninstall Vortex.exe"));
       // Collect metadata - renderer will dispatch the action
       this.mAppMetadata!.installType = "regular";
     } catch {
@@ -719,7 +733,7 @@ class Application {
     const result = await this.showDialog({
       title: "Admin rights detected",
       message:
-        `Vortex has detected that it is being run with administrator rights. It is strongly
+        `mORTEX has detected that it is being run with administrator rights. It is strongly
           advised to not run any application with admin rights as adverse effects may include
           permission issues or even security risks. Continue at your own risk` +
         (!uacEnabled
@@ -771,7 +785,7 @@ class Application {
       const res = await this.showDialog({
         type: "warning",
         title: "Downgrade detected",
-        message: `You're using a version of Vortex that is older than the version you ran previously.
+        message: `You're using a version of mORTEX that is older than the version you ran previously.
       Active version: (${currentVersion}) Previously run: (${lastVersion}). Continuing to run this
       older version may cause irreversible damage to your application state and setup. Continue at your own risk. `,
         buttons: ["Quit", "Continue at your own risk"],
@@ -783,7 +797,7 @@ class Application {
         throw new UserCanceled();
       }
     } else if (semver.gt(currentVersion, lastVersion)) {
-      log("info", "Vortex was updated, checking for necessary migrations");
+      log("info", "mORTEX was updated, checking for necessary migrations");
       // Note: migrate() still uses store for now - this may need refactoring
       // if migrations need to be run before the renderer loads
     }
@@ -1071,7 +1085,7 @@ class Application {
       } else if (multiUser) {
         dataPath = this.multiUserPath();
       }
-      setVortexPath("userData", dataPath);
+      setMortexPath("userData", dataPath);
       this.mBasePath = dataPath;
 
       let created = false;
@@ -1093,10 +1107,10 @@ class Application {
       // 4. If multi-user or custom userData, create new LevelPersist for actual data path
       let finalPersistor = levelPersistor;
       if (multiUser || this.mArgs.userData !== undefined) {
-        log("info", "all further logging will happen in", path.join(dataPath, "vortex.log"));
+        log("info", "all further logging will happen in", path.join(dataPath, "mortex.log"));
         changeLogPath(dataPath);
         log("info", "--------------------------");
-        log("info", "Vortex Version", app.getVersion());
+        log("info", "mORTEX Version", app.getVersion());
 
         const newLevelPersistor = await LevelPersist.create(
           path.join(dataPath, currentStatePath),
@@ -1205,7 +1219,7 @@ class Application {
           this.mMainWindow?.show(maximized ?? false, startMinimized);
         } catch (err) {
           if (this.mMainWindow === null) {
-            // It's possible for the user to forcefully close Vortex just
+            // It's possible for the user to forcefully close mORTEX just
             //  as it attempts to show the main window and obviously cause
             //  the app to crash if we don't handle the exception.
             log("error", "failed to show main window", err);
@@ -1278,7 +1292,7 @@ class Application {
   }
 
   private async validateFiles(): Promise<void> {
-    const validation = await validateFiles(getVortexPath("assets_unpacked"));
+    const validation = await validateFiles(getMortexPath("assets_unpacked"));
     if (validation.changed.length === 0 && validation.missing.length === 0) return;
 
     const { response } = await dialog.showMessageBox(null, {
@@ -1303,9 +1317,9 @@ class Application {
   private async applyArguments(args: IParameters): Promise<void> {
     if (!args.download && !args.install && !args.installArchive) {
       if (this.mMainWindow) {
-        // Vortex's executable has been run without download/install arguments;
-        //  this is potentially down to the user not realizing that Vortex is minimized
-        //  leading him to try to start up Vortex again - we just display the main
+        // mORTEX's executable has been run without download/install arguments;
+        //  this is potentially down to the user not realizing that mORTEX is minimized
+        //  leading him to try to start up mORTEX again - we just display the main
         //  window in this case.
         this.showMainWindow(args.startMinimized);
       }
@@ -1321,7 +1335,7 @@ class Application {
 
     await delay;
     if (!this.mMainWindow) {
-      // TODO: this instructions aren't very correct because we know Vortex doesn't have
+      // TODO: this instructions aren't very correct because we know mORTEX doesn't have
       // a UI and needs to be shut down from the task manager
       dialog.showErrorBox(
         "mORTEX unresponsive",

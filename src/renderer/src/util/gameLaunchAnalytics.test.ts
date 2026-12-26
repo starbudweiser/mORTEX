@@ -5,7 +5,7 @@
  * exit; the id resolution is mock-fixed here and supportTier reads real state (the function
  * itself is covered by supportTier.test.ts).
  */
-import { NexusGameDomain, NexusGameId } from "@vortex/shared";
+import { NexusGameDomain, NexusGameId } from "@mortex/shared";
 import { describe, expect, it, vi } from "vitest";
 
 import type {

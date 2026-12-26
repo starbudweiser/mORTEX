@@ -12,7 +12,7 @@ import type { IPluginLoadOrderEntry } from "./IPluginLoadOrderEntry";
 export interface IPlugin {
   /**
    * name of the mod that installed this plugin
-   * may be undefined if this plugin was not installed with Vortex
+   * may be undefined if this plugin was not installed with mORTEX
    *
    * @type {string}
    * @memberOf IPlugin

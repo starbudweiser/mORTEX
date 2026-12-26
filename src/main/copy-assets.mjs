@@ -18,7 +18,7 @@ async function copy(src, dest) {
   console.log(`copied ${src} to ${dest}`);
 }
 
-// @vortex/stylesheets compiled outputs
+// @mortex/stylesheets compiled outputs
 for (const file of ["loadingScreen.css", "tailwind-v4.css"]) {
   await copy(join(WORKSPACE, "src/stylesheets/dist", file), join(BUILD, "assets/css", file));
 }
@@ -48,7 +48,7 @@ await copy(
 );
 
 // node-loot runtime pieces, resolved from the renderer's deps: loot must stay out
-// of @vortex/main's tree, or electron-rebuild force-rebuilds it against electron
+// of @mortex/main's tree, or electron-rebuild force-rebuilds it against electron
 // headers and the link fails where libloot is absent. The install-time node-gyp
 // build targets napi, so electron loads it without a rebuild. The package layout
 // is preserved so async.js's relative require of build/Release/node-loot resolves,

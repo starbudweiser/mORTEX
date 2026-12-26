@@ -1,4 +1,4 @@
-import { getErrorMessageOrDefault, isPromiseLike } from "@vortex/shared";
+import { getErrorMessageOrDefault, isPromiseLike } from "@mortex/shared";
 
 import type { ITableAttribute } from "@/types/ITableAttribute";
 import type { TFunction } from "@/util/i18n";

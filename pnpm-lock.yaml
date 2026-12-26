@@ -1943,12 +1943,12 @@ importers:
 
   extensions/games/game-darksouls2:
     devDependencies:
+      '@mortex/extension-test-mocks':
+        specifier: workspace:*
+        version: link:../../../packages/extension-test-mocks
       '@nexusmods/vortex-api':
         specifier: workspace:*
         version: link:../../../packages/vortex-api
-      '@vortex/extension-test-mocks':
-        specifier: workspace:*
-        version: link:../../../packages/extension-test-mocks
 
   extensions/games/game-dawnofman:
     devDependencies:
@@ -2384,7 +2384,7 @@ importers:
 
   extensions/games/game-stardewvalley:
     dependencies:
-      '@vortex/shared':
+      '@mortex/shared':
         specifier: workspace:*
         version: link:../../../src/shared
       react:
@@ -2560,6 +2560,9 @@ importers:
         specifier: 'catalog:'
         version: 7.7.4
     devDependencies:
+      '@mortex/extension-test-mocks':
+        specifier: workspace:*
+        version: link:../../../packages/extension-test-mocks
       '@nexusmods/nexus-api':
         specifier: 'catalog:'
         version: https://codeload.github.com/Nexus-Mods/node-nexus-api/tar.gz/f3f9728b409dd2b6eb6c81ba5d0fbe76a0a2c914
@@ -2581,9 +2584,6 @@ importers:
       '@types/semver':
         specifier: 'catalog:'
         version: 7.7.1
-      '@vortex/extension-test-mocks':
-        specifier: workspace:*
-        version: link:../../../packages/extension-test-mocks
       bluebird:
         specifier: 'catalog:'
         version: 3.7.2
@@ -2660,18 +2660,18 @@ importers:
         specifier: 'catalog:'
         version: 0.5.0
     devDependencies:
+      '@mortex/extension-test-mocks':
+        specifier: workspace:*
+        version: link:../../../packages/extension-test-mocks
+      '@mortex/game-extension-test':
+        specifier: workspace:*
+        version: link:../../../packages/game-extension-test
       '@nexusmods/vortex-api':
         specifier: workspace:*
         version: link:../../../packages/vortex-api
       '@types/xml2js':
         specifier: 'catalog:'
         version: 0.4.14
-      '@vortex/extension-test-mocks':
-        specifier: workspace:*
-        version: link:../../../packages/extension-test-mocks
-      '@vortex/game-extension-test':
-        specifier: workspace:*
-        version: link:../../../packages/game-extension-test
 
   extensions/issue-tracker:
     devDependencies:
@@ -2942,6 +2942,9 @@ importers:
 
   extensions/mod-dependency-manager:
     devDependencies:
+      '@mortex/shared':
+        specifier: workspace:*
+        version: link:../../src/shared
       '@nexusmods/vortex-api':
         specifier: workspace:*
         version: link:../../packages/vortex-api
@@ -2975,9 +2978,6 @@ importers:
       '@types/semver':
         specifier: 'catalog:'
         version: 7.7.1
-      '@vortex/shared':
-        specifier: workspace:*
-        version: link:../../src/shared
       bluebird:
         specifier: 'catalog:'
         version: 3.7.2
@@ -3874,6 +3874,9 @@ importers:
 
   packages/game-extension-test:
     devDependencies:
+      '@mortex/extension-test-mocks':
+        specifier: workspace:*
+        version: link:../extension-test-mocks
       '@nexusmods/nexus-api':
         specifier: 'catalog:'
         version: https://codeload.github.com/Nexus-Mods/node-nexus-api/tar.gz/f3f9728b409dd2b6eb6c81ba5d0fbe76a0a2c914
@@ -3883,9 +3886,6 @@ importers:
       '@types/node':
         specifier: 24.12.2
         version: 24.12.2
-      '@vortex/extension-test-mocks':
-        specifier: workspace:*
-        version: link:../extension-test-mocks
       limiter:
         specifier: 'catalog:'
         version: 3.0.0
@@ -4057,6 +4057,12 @@ importers:
       '@headlessui/react':
         specifier: 'catalog:'
         version: 2.2.10(react-dom@18.3.1)(react@18.3.1)
+      '@mortex/nexus-api-v3':
+        specifier: workspace:*
+        version: link:../../packages/nexus-api-v3
+      '@mortex/shared':
+        specifier: workspace:*
+        version: link:../shared
       '@msgpack/msgpack':
         specifier: 'catalog:'
         version: 2.8.0
@@ -4123,12 +4129,6 @@ importers:
       '@types/uuid':
         specifier: 'catalog:'
         version: 3.4.13
-      '@vortex/nexus-api-v3':
-        specifier: workspace:*
-        version: link:../../packages/nexus-api-v3
-      '@vortex/shared':
-        specifier: workspace:*
-        version: link:../shared
       bbcode-to-react:
         specifier: 'catalog:'
         version: https://codeload.github.com/TanninOne/bbcode-to-react/tar.gz/c67356006470e5066ea447e04a3968dca367339d(react@18.3.1)
@@ -4574,7 +4574,7 @@ importers:
 
   src/preload:
     devDependencies:
-      '@vortex/shared':
+      '@mortex/shared':
         specifier: workspace:*
         version: link:../shared
       electron:
@@ -4614,6 +4614,12 @@ importers:
       '@headlessui/react':
         specifier: 'catalog:'
         version: 2.2.10(react-dom@18.3.1)(react@18.3.1)
+      '@mortex/nexus-api-v3':
+        specifier: workspace:*
+        version: link:../../packages/nexus-api-v3
+      '@mortex/shared':
+        specifier: workspace:*
+        version: link:../shared
       '@msgpack/msgpack':
         specifier: 'catalog:'
         version: 2.8.0
@@ -4812,12 +4818,6 @@ importers:
       '@vitejs/plugin-react':
         specifier: 'catalog:'
         version: 6.0.3(vite@8.1.3)
-      '@vortex/nexus-api-v3':
-        specifier: workspace:*
-        version: link:../../packages/nexus-api-v3
-      '@vortex/shared':
-        specifier: workspace:*
-        version: link:../shared
       '@welldone-software/why-did-you-render':
         specifier: 'catalog:'
         version: 7.0.1(react@18.3.1)

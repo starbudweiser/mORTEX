@@ -4,7 +4,7 @@ export class GamesPage {
   readonly page: Page;
   /**
    * "Games detected", or "New games detected" when it has games the user hasn't
-   * seen: installed games Vortex found but the user hasn't added.
+   * seen: installed games mORTEX found but the user hasn't added.
    */
   readonly detectedSection: Locator;
   /** "Added games": the games the user is managing. */

@@ -8,7 +8,7 @@ import {
   OptionsFilter,
   selectors,
   util,
-  VortexGameId,
+  MortexGameId,
 } from "@nexusmods/vortex-api";
 import * as React from "react";
 
@@ -29,7 +29,7 @@ import { applyToManifest } from "./util";
 // Master chef collection
 class MasterChiefCollectionGame implements types.IGame {
   public context: types.IExtensionContext;
-  public id: VortexGameId;
+  public id: MortexGameId;
   public name: string;
   public shortName: string;
   public logo: string;

@@ -33,10 +33,10 @@ Les mesures couvrent 15 pages, 20 combinaisons de zoom et de taille de texte, av
 ## Défauts trouvés par les essais, corrigés
 
 - Texte blanc sur l'orange en thème sable (contraste 2,15:1) : le texte reste foncé.
-- Étiquettes d'état de Vortex en jaune saturé, illisibles : aplat pastel.
-- Texte collé au bord : onglets de l'Éditeur de réglages, note de Time Machine, zones de dépôt de Vortex, boutons Vortex.
+- Étiquettes d'état de mORTEX en jaune saturé, illisibles : aplat pastel.
+- Texte collé au bord : onglets de l'Éditeur de réglages, note de Time Machine, zones de dépôt de mORTEX, boutons Vortex.
 - Barre latérale masquée en petite fenêtre : la liste défile, le bloc de la bouteille reste visible.
-- Réglages de Vortex : interrupteurs à droite du libellé.
+- Réglages de mORTEX : interrupteurs à droite du libellé.
 
 ## Limites connues
 
@@ -54,7 +54,7 @@ cd /Volumes/SKYRIM/TOOLS/MAC/mORTEX
 rm src/renderer/src/mortex/ui/primitives.tsx src/renderer/src/mortex/ui/MIcon.tsx src/stylesheets/mortex/ui.css src/renderer/src/mortex/engine/cleaner/diag.real.test.ts
 ```
 
-- Plus tard, avec les anciennes pages de Vortex qui ne servent plus : `src/renderer/src/views/layout/ClassicLayout.tsx` et les pages d'origine passées en argument de `withMortexPage`.
+- Plus tard, avec les anciennes pages de mORTEX qui ne servent plus : `src/renderer/src/views/layout/ClassicLayout.tsx` et les pages d'origine passées en argument de `withMortexPage`.
 
 ## Release
 

@@ -27,7 +27,7 @@ Open Visual Studio Installer and select:
 - C++ MFC for latest v143 build tools (x86 & x64)
 - Windows 11 SDK (10.0.22621.0)
 
-The default workload is not enough by itself. Vortex uses native Node modules,
+The default workload is not enough by itself. mORTEX uses native Node modules,
 so `node-gyp` needs ATL, MFC, and Windows 11 SDK.
 
 You can [follow the instructions for installing from a configuration file](https://learn.microsoft.com/en-us/visualstudio/install/import-export-installation-configurations?view=visualstudio#import-a-configuration-using-the-visual-studio-installer) and use the `.vsconfig` file located in the root of the repository.
@@ -69,7 +69,7 @@ winget install --id Microsoft.DotNet.SDK.9 -e
 
 ### Node.js (Optional)
 
-Vortex does not need this. `pnpm` downloads the pinned `node.js` version during
+mORTEX does not need this. `pnpm` downloads the pinned `node.js` version during
 [Shared Setup], and that version is used regardless of what is on your `PATH`.
 Install it only if you want `node` and `npm` available for other projects:
 

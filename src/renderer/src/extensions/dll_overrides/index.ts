@@ -6,7 +6,7 @@
  * Différé de quelques secondes et un seul à la fois : `regedit` démarre la bouteille (jusqu'à
  * 15 s à froid), le déploiement n'attend pas.
  */
-import { getErrorMessageOrDefault } from "@vortex/shared";
+import { getErrorMessageOrDefault } from "@mortex/shared";
 
 import { log } from "../../logging";
 import type { IExtensionApi, IExtensionContext } from "../../types/IExtensionContext";

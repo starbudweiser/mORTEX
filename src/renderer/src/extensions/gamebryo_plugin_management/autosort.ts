@@ -1,8 +1,8 @@
 import { stat } from "node:fs/promises";
 import * as path from "path";
 
-import { getErrorMessageOrDefault, parseError } from "@vortex/shared";
-import { ProcessCanceled, UserCanceled, VortexError } from "@vortex/shared/errors";
+import { getErrorMessageOrDefault, parseError } from "@mortex/shared";
+import { ProcessCanceled, UserCanceled, MortexError } from "@mortex/shared/errors";
 import Bluebird from "bluebird";
 import getVersion from "exe-version";
 import type i18next from "i18next";
@@ -16,7 +16,7 @@ import type { IExtensionApi } from "../../types/IExtensionContext";
 import { fileMD5 } from "../../util/checksum";
 import { recordErrorSpan } from "../../util/errorHandling";
 import * as fs from "../../util/fs";
-import getVortexPath from "../../util/getVortexPath";
+import getMortexPath from "../../util/getMortexPath";
 import { getSafe } from "../../util/storeHelper";
 import { batchDispatch } from "../../util/util";
 import { webpackRequireHack } from "../../util/webpack-hacks";
@@ -59,9 +59,9 @@ const basename = (filePath: string) => path.basename(filePath);
 type SortOutcome =
   | { result: "sorted"; sorted: string[] }
   | { result: "deferred" | "skipped" | "nothing-to-sort" | "interrupted" }
-  | { result: "failed"; error: VortexError };
+  | { result: "failed"; error: MortexError };
 
-const failed = (error: VortexError): SortOutcome => ({ result: "failed", error });
+const failed = (error: MortexError): SortOutcome => ({ result: "failed", error });
 
 /** How a sort that ran ended. */
 export type FinishedSortResult = Exclude<SortOutcome["result"], "deferred">;
@@ -83,7 +83,7 @@ let LootAsyncClass: typeof LootAsync | undefined;
 function getLootAsync(): typeof LootAsync {
   if (LootAsyncClass === undefined) {
     const lootModule = webpackRequireHack(
-      path.join(getVortexPath("assets_unpacked"), "loot", "index.js"),
+      path.join(getMortexPath("assets_unpacked"), "loot", "index.js"),
     ) as typeof import("loot");
     LootAsyncClass = lootModule.LootAsync;
   }
@@ -181,7 +181,7 @@ class LootInterface {
   }
 
   public async downloadMasterlist(gameMode: string): Promise<void> {
-    const paths = listPaths(getVortexPath("userData"), gameMode);
+    const paths = listPaths(getMortexPath("userData"), gameMode);
     try {
       await downloadPrelude(paths.prelude);
       await downloadMasterlist(this.convertGameId(gameMode, true), paths.masterlist);
@@ -286,12 +286,12 @@ class LootInterface {
       case "failed":
         throw outcome.error;
       case "deferred":
-        throw new VortexError("a mod operation is running, sort again once it finishes", {
+        throw new MortexError("a mod operation is running, sort again once it finishes", {
           kind: "process-canceled",
         });
       case "skipped":
       case "interrupted":
-        throw new VortexError("LOOT stopped before the sort finished", {
+        throw new MortexError("LOOT stopped before the sort finished", {
           kind: "process-canceled",
         });
     }
@@ -322,7 +322,7 @@ class LootInterface {
       if (gameMode !== game) {
         // a game switch is tearing this instance down; the new game's activation sorts again
         return failed(
-          new VortexError("LOOT is initializing for a different game", {
+          new MortexError("LOOT is initializing for a different game", {
             kind: "process-canceled",
           }),
         );
@@ -333,14 +333,14 @@ class LootInterface {
         pluginFilePaths === undefined ? gameSupported(gameMode) : knownGame(gameMode);
       if (!supported) {
         return failed(
-          new VortexError("plugin sorting is not supported for this game", {
+          new MortexError("plugin sorting is not supported for this game", {
             kind: "not-supported",
             feature: "plugin sorting",
           }),
         );
       }
       if (loot === undefined || loot.isClosed()) {
-        return failed(new VortexError("LOOT is uninitialized/closed", { kind: "loot:failed" }));
+        return failed(new MortexError("LOOT is uninitialized/closed", { kind: "loot:failed" }));
       }
       // ensure no other sort is in progress
       try {
@@ -482,7 +482,7 @@ class LootInterface {
       if (sorted === undefined) {
         // loot return an undefined result? how?
         log("error", "failed to sort plugins, empty loot result");
-        return failed(new VortexError("LOOT returned no result", { kind: "loot:failed" }));
+        return failed(new MortexError("LOOT returned no result", { kind: "loot:failed" }));
       }
       log("debug", "sorting plugins finished", {
         elapsedMS: Date.now() - timeBefore,
@@ -691,7 +691,7 @@ class LootInterface {
     }
 
     const result: IPluginsLoot = {};
-    let error: VortexError;
+    let error: MortexError;
     let pluginsLoaded = false;
     const state = this.mExtensionApi.store.getState();
     const pluginList: IPlugins = state.session.plugins.pluginList;
@@ -827,7 +827,7 @@ class LootInterface {
    * in memory and never re-reads on its own.
    */
   private ensureLists = async (gameMode: string, loot: LootAsync) => {
-    const paths = listPaths(getVortexPath("userData"), gameMode);
+    const paths = listPaths(getMortexPath("userData"), gameMode);
     try {
       if (await this.mLists.ensureLoaded(paths, loot)) {
         log("info", "loaded loot lists", { gameMode, ...paths });
@@ -903,11 +903,11 @@ class LootInterface {
             this.fork(modulePath, args, () => loot?.isClosed() === true, workerEnded),
         ),
         workerExit.then((): never => {
-          throw new VortexError("LOOT process ended", { kind: "loot:process-died", call: "init" });
+          throw new MortexError("LOOT process ended", { kind: "loot:process-died", call: "init" });
         }),
       ]);
     } catch (rawErr) {
-      const err = rawErr instanceof VortexError ? rawErr : toLootError(rawErr);
+      const err = rawErr instanceof MortexError ? rawErr : toLootError(rawErr);
       log("error", "failed to initialize LOOT", { kind: err.data.kind, error: err.message });
       // a lost pipe says nothing of the worker, so the report says whether it ended, and how
       const worker: SpanAttributes =
@@ -930,7 +930,7 @@ class LootInterface {
       log("warn", "another process opened the LOOT pipe", { gameMode, count });
       recordErrorSpan(
         "Another process opened the LOOT pipe",
-        new VortexError("another process opened the LOOT pipe", {
+        new MortexError("another process opened the LOOT pipe", {
           kind: "loot:stray-connection",
           count,
         }),
@@ -1003,7 +1003,7 @@ class LootInterface {
         // a clean exit or a signal is no error to runExecutable, yet a worker not closed has died
         if (exit !== undefined && !wasClosed()) {
           this.workerDied(
-            new VortexError("LOOT process ended", { kind: "loot:process-died" }),
+            new MortexError("LOOT process ended", { kind: "loot:process-died" }),
             context,
           );
         }
@@ -1014,13 +1014,13 @@ class LootInterface {
         ended(context);
         // the exit code and the worker's last words are all this side ever learns about the crash
         this.workerDied(
-          new VortexError(err.message, { kind: "loot:process-died" }, { cause: err }),
+          new MortexError(err.message, { kind: "loot:process-died" }, { cause: err }),
           context,
         );
       });
   };
 
-  private workerDied(err: VortexError, context: SpanAttributes) {
+  private workerDied(err: MortexError, context: SpanAttributes) {
     const restarting = this.mRestarts > 0;
     lootErrorReporter.report(this.mExtensionApi, err, LootPhase.Worker, {
       recovering: restarting,

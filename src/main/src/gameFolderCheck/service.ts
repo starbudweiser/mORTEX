@@ -2,8 +2,8 @@
  * Runs game folder checks one at a time, at most one per game; a check can be cancelled while
  * queued or running.
  */
-import type { VortexGameId } from "@vortex/shared";
-import type { IGameFolderCheckInput } from "@vortex/shared/ipc";
+import type { MortexGameId } from "@mortex/shared";
+import type { IGameFolderCheckInput } from "@mortex/shared/ipc";
 
 import { runGameFolderCheck, type IRunOutput } from "./run";
 
@@ -45,7 +45,7 @@ export class GameFolderCheckService {
     return promise;
   }
 
-  cancel(gameId: VortexGameId): void {
+  cancel(gameId: MortexGameId): void {
     for (const job of this.#queue.filter((iter) => iter.input.gameId === gameId)) {
       job.resolve(undefined);
     }

@@ -15,7 +15,7 @@ import * as path from "node:path";
 
 import type { IExtensionApi } from "../../../types/IExtensionContext";
 import type { IState } from "../../../types/IState";
-import getVortexPath from "../../../util/getVortexPath";
+import getMortexPath from "../../../util/getMortexPath";
 import { log } from "../../../util/log";
 import type { IMod } from "../../mod_management/types/IMod";
 import renderModName from "../../mod_management/util/modName";
@@ -74,7 +74,7 @@ export async function removeCollectionProfile(
 
   // le dossier du profil (plugins.txt, ordre de chargement…) est mis de côté pour « Annuler »
   const folder = profilePath(profile);
-  const kept = path.join(getVortexPath("userData"), profile.gameId, "removed profiles", profile.id);
+  const kept = path.join(getMortexPath("userData"), profile.gameId, "removed profiles", profile.id);
   let hasCopy = false;
   try {
     await rm(kept, { recursive: true, force: true });

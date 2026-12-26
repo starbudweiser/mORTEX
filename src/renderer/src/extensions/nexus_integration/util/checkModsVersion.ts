@@ -283,7 +283,7 @@ function updateFileAttributes(
       //  since the mod author might be providing multiple main files.
       //
       // This is fine - the user will be told that there's a new update and that
-      //  Vortex can't ascertain which file to download - the update column will
+      //  mORTEX can't ascertain which file to download - the update column will
       //  link the user to the mod page so that the user can select the right update
       //  manually.
       const latestUpdate =

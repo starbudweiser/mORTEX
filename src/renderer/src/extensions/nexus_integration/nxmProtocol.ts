@@ -1,8 +1,8 @@
+import { type NexusGameDomain, getErrorMessageOrDefault } from "@mortex/shared";
+import { parseError, redactUrlForLog } from "@mortex/shared";
 import type { IDownloadURL, IFileUpdate, IRevision, IRevisionQuery } from "@nexusmods/nexus-api";
 import type NexusT from "@nexusmods/nexus-api";
 import { HTTPError as NexusHTTPError, NexusError } from "@nexusmods/nexus-api";
-import { type NexusGameDomain, getErrorMessageOrDefault } from "@vortex/shared";
-import { parseError, redactUrlForLog } from "@vortex/shared";
 import type { Action } from "redux";
 
 import { setDownloadModInfo } from "../../actions";
@@ -234,7 +234,7 @@ export class NxmProtocol {
 
   /** Installs or shows a site link that is an extension; false for a modding tool to download. */
   async #handleSiteLink(nxmUrl: NXMUrl, install: boolean): Promise<boolean> {
-    // a link that starts Vortex arrives before the catalog has been fetched
+    // a link that starts mORTEX arrives before the catalog has been fetched
     await this.#api.emitAndAwait("await-extension-catalog");
 
     if (!this.#isExtensionAvailable(nxmUrl.modId)) {
@@ -658,7 +658,7 @@ export class NxmProtocol {
         return undefined;
       }
       // DataInvalid indicates invalid user input or invalid data from remote, so it's
-      // presumably not a bug in Vortex
+      // presumably not a bug in mORTEX
       if (err instanceof DataInvalid) {
         this.#api.showErrorNotification("Failed to start download", url, { allowReport: false });
         return undefined;

@@ -7,7 +7,7 @@ import { appendFileSync } from "node:fs";
 import { writeFile } from "node:fs/promises";
 import path from "node:path";
 
-import { VortexError } from "@vortex/shared";
+import { MortexError } from "@mortex/shared";
 import {
   fromWire,
   toWire,
@@ -16,14 +16,14 @@ import {
   type StatResult,
   type Status,
   type StatusTime,
-} from "@vortex/shared/filesystem";
+} from "@mortex/shared/filesystem";
 import type {
   EnumerateEntryWire,
   HashAlgorithm,
   TemporalWire,
-  VortexPaths,
-} from "@vortex/shared/ipc";
-import type { SerializableMenuItem } from "@vortex/shared/preload";
+  MortexPaths,
+} from "@mortex/shared/ipc";
+import type { SerializableMenuItem } from "@mortex/shared/preload";
 import type {
   IpcMainInvokeEvent,
   JumpListCategory,
@@ -49,7 +49,7 @@ import {
 
 import { diffFiles as bsdiffDiff, patchFiles as bsdiffPatch } from "./bsdiff/host";
 import { relaunch } from "./cli";
-import { getVortexPath } from "./getVortexPath";
+import { getMortexPath } from "./getMortexPath";
 import { hashFile } from "./hash/host";
 import { betterIpcMain } from "./ipc";
 import { popupMenu } from "./macos/popupMenu";
@@ -69,35 +69,35 @@ export interface GlobalWithRedux {
 export function init(fs: FileSystem) {
   // Build paths lazily so that paths overridden later (e.g. "temp" in
   // Application constructor) are resolved at call time, not at init time.
-  function resolveVortexPaths(): VortexPaths {
-    const paths: VortexPaths = {
-      base: getVortexPath("base"),
-      base_unpacked: getVortexPath("base_unpacked"),
-      assets: getVortexPath("assets"),
-      assets_unpacked: getVortexPath("assets_unpacked"),
-      modules: getVortexPath("modules"),
-      modules_unpacked: getVortexPath("modules_unpacked"),
-      bundledPlugins: getVortexPath("bundledPlugins"),
-      locales: getVortexPath("locales"),
-      package: getVortexPath("package"),
-      package_unpacked: getVortexPath("package_unpacked"),
-      application: getVortexPath("application"),
-      userData: getVortexPath("userData"),
-      appData: getVortexPath("appData"),
-      localAppData: getVortexPath("localAppData"),
-      temp: getVortexPath("temp"),
-      home: getVortexPath("home"),
-      documents: getVortexPath("documents"),
-      exe: getVortexPath("exe"),
-      desktop: getVortexPath("desktop"),
+  function resolveMortexPaths(): MortexPaths {
+    const paths: MortexPaths = {
+      base: getMortexPath("base"),
+      base_unpacked: getMortexPath("base_unpacked"),
+      assets: getMortexPath("assets"),
+      assets_unpacked: getMortexPath("assets_unpacked"),
+      modules: getMortexPath("modules"),
+      modules_unpacked: getMortexPath("modules_unpacked"),
+      bundledPlugins: getMortexPath("bundledPlugins"),
+      locales: getMortexPath("locales"),
+      package: getMortexPath("package"),
+      package_unpacked: getMortexPath("package_unpacked"),
+      application: getMortexPath("application"),
+      userData: getMortexPath("userData"),
+      appData: getMortexPath("appData"),
+      localAppData: getMortexPath("localAppData"),
+      temp: getMortexPath("temp"),
+      home: getMortexPath("home"),
+      documents: getMortexPath("documents"),
+      exe: getMortexPath("exe"),
+      desktop: getMortexPath("desktop"),
     };
 
     // Normalize all paths to use consistent separators. This is necessary
-    // because the scoped package name "@vortex/main" contains a forward slash
+    // because the scoped package name "@mortex/main" contains a forward slash
     // which Electron preserves in app.getPath("userData"), producing mixed
     // separators that break symlink detection (readlink returns OS-normalized paths).
     for (const [key, value] of Object.entries(paths)) {
-      paths[key as keyof VortexPaths] = path.normalize(value);
+      paths[key as keyof MortexPaths] = path.normalize(value);
     }
 
     return paths;
@@ -116,10 +116,10 @@ export function init(fs: FileSystem) {
   /**
    * Returns the executable path and arguments for protocol client registration.
    *
-   * Matching Vortex 1.x, the handler is registered without a --user-data
+   * Matching mORTEX 1.x, the handler is registered without a --user-data
    * argument, so the registry entry is identical regardless of which userdata
    * directory the running instance was launched with. When a nxm:// link fires
-   * while Vortex is already running, the secondary launch forwards its argv to
+   * while mORTEX is already running, the secondary launch forwards its argv to
    * the running instance via the single-instance lock (see Application.ts
    * "second-instance"), so the active profile handles the link rather than
    * anything baked into the registry. udPath is accepted but intentionally
@@ -216,7 +216,7 @@ export function init(fs: FileSystem) {
         " [ERRO] [RENDERER] [diag] " +
         message.replace(/\r?\n/g, "\\n") +
         "\n";
-      appendFileSync(path.join(app.getPath("userData"), "vortex.log"), line);
+      appendFileSync(path.join(app.getPath("userData"), "mortex.log"), line);
     } catch {
       // diagnostics must never throw
     }
@@ -260,7 +260,7 @@ export function init(fs: FileSystem) {
   });
 
   betterIpcMain.handle("app:getPath", (_event: IpcMainInvokeEvent, name) => {
-    return getVortexPath(name);
+    return getMortexPath(name);
   });
 
   betterIpcMain.handle(
@@ -280,7 +280,7 @@ export function init(fs: FileSystem) {
   });
 
   betterIpcMain.handle("app:getVortexPaths", () => {
-    return resolveVortexPaths();
+    return resolveMortexPaths();
   });
 
   // ============================================================================
@@ -802,7 +802,7 @@ export function init(fs: FileSystem) {
   betterIpcMain.handle("fs:enumerate-next", async (_event, handle: number, max: number) => {
     const session = enumerations.get(handle);
     if (session === undefined) {
-      throw new VortexError(`No enumeration session for handle ${handle}`, {
+      throw new MortexError(`No enumeration session for handle ${handle}`, {
         kind: "argument-invalid",
         argument: "handle",
       });
@@ -883,7 +883,7 @@ export function init(fs: FileSystem) {
 
   betterIpcMain.handle("fs:stream-open", async (event, inputPath, mode, options) => {
     if (mode !== "r" && mode !== "w") {
-      throw new VortexError(`Unknown stream mode '${String(mode)}' for '${inputPath.path}'`, {
+      throw new MortexError(`Unknown stream mode '${String(mode)}' for '${inputPath.path}'`, {
         kind: "argument-invalid",
         argument: "mode",
       });
@@ -911,13 +911,13 @@ export function init(fs: FileSystem) {
   betterIpcMain.handle("fs:stream-read", async (_event, handle: number, max: number) => {
     const session = streams.get(handle);
     if (session === undefined) {
-      throw new VortexError(`No stream session for handle ${handle}`, {
+      throw new MortexError(`No stream session for handle ${handle}`, {
         kind: "argument-invalid",
         argument: "handle",
       });
     }
     if (session.kind !== "read") {
-      throw new VortexError(`Stream session ${handle} is a write stream`, {
+      throw new MortexError(`Stream session ${handle} is a write stream`, {
         kind: "argument-invalid",
         argument: "handle",
       });
@@ -951,13 +951,13 @@ export function init(fs: FileSystem) {
   betterIpcMain.handle("fs:stream-write", async (_event, handle: number, bytes: Uint8Array) => {
     const session = streams.get(handle);
     if (session === undefined) {
-      throw new VortexError(`No stream session for handle ${handle}`, {
+      throw new MortexError(`No stream session for handle ${handle}`, {
         kind: "argument-invalid",
         argument: "handle",
       });
     }
     if (session.kind !== "write") {
-      throw new VortexError(`Stream session ${handle} is a read stream`, {
+      throw new MortexError(`Stream session ${handle} is a read stream`, {
         kind: "argument-invalid",
         argument: "handle",
       });

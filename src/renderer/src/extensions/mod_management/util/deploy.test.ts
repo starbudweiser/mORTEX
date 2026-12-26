@@ -4,7 +4,7 @@ import * as path from "node:path";
 import { expect, vi } from "vitest";
 
 // util/Steam reads paths at import time and there is no ApplicationData here
-vi.mock("../../../util/getVortexPath", () => ({ default: vi.fn(() => "/tmp") }));
+vi.mock("../../../util/getMortexPath", () => ({ default: vi.fn(() => "/tmp") }));
 
 import { makeDeploymentMethod } from "../../../test-utils/builders";
 import { makeHalfPurgedGame } from "../../../test-utils/deployedGame";

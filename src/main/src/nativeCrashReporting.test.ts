@@ -32,11 +32,11 @@ vi.mock("./telemetry/crashContext", () => ({
   errorContextForDump: telemetry.contextForDump,
   getRendererErrorContext: () => ({}),
 }));
-vi.mock("@vortex/shared/telemetry", () => ({
+vi.mock("@mortex/shared/telemetry", () => ({
   recordErrorOnSpan: telemetry.recordError,
   SanitizingSpanExporter: class {},
 }));
-vi.mock("./telemetry/resources", () => ({ createVortexResource: () => ({}) }));
+vi.mock("./telemetry/resources", () => ({ createMortexResource: () => ({}) }));
 vi.mock("@opentelemetry/exporter-trace-otlp-http", () => ({ OTLPTraceExporter: class {} }));
 vi.mock("@opentelemetry/sdk-trace-base", () => ({
   SimpleSpanProcessor: class {},

@@ -4,7 +4,7 @@ import type {
   DownloadProgress,
   DownloadStatus,
   Progress,
-} from "@vortex/shared/download";
+} from "@mortex/shared/download";
 
 /** @internal */
 export class ProgressReporter {

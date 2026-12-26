@@ -1,4 +1,4 @@
-import { DataInvalid } from "@vortex/shared/errors";
+import { DataInvalid } from "@mortex/shared/errors";
 /**
  * Analytics integration tests for InstallContext: drive the REAL InstallContext (via the
  * makeInstallContext harness) through startInstallCB/finishInstallCB and assert the per-mod

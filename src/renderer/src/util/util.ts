@@ -18,8 +18,8 @@ import {
 } from "../extensions/nexus_integration/constants";
 import { log } from "../logging";
 import { TimeoutError } from "./CustomErrors";
+import getMortexPath from "./getMortexPath";
 import type { Normalize } from "./getNormalizeFunc";
-import getVortexPath from "./getVortexPath";
 
 /**
  * count the elements in an array for which the predicate matches
@@ -233,7 +233,7 @@ export function makeQueue<T>() {
 export function spawnSelf(args: string[]) {
   if (process.execPath.toLowerCase().endsWith("electron.exe")) {
     // development version
-    args = [getVortexPath("package")].concat(args);
+    args = [getMortexPath("package")].concat(args);
   }
   spawn(process.execPath, args, {
     detached: true,
@@ -391,7 +391,7 @@ export function isReservedDirectory(dirPath: string, normalize?: Normalize): boo
   const normalized = normalize(dirPath);
   const trimmed = normalized.endsWith(path.sep) ? normalized.slice(0, -1) : normalized;
 
-  const vortexAppData = getVortexPath("userData");
+  const mortexAppData = getMortexPath("userData");
   const invalidDirs = [
     "blob_storage",
     "Cache",
@@ -407,8 +407,8 @@ export function isReservedDirectory(dirPath: string, normalize?: Normalize): boo
     "state.v2",
     "temp",
     "VideoDecodeStats",
-  ].map((inv) => normalize(path.join(vortexAppData, inv)));
-  invalidDirs.push(normalize(vortexAppData));
+  ].map((inv) => normalize(path.join(mortexAppData, inv)));
+  invalidDirs.push(normalize(mortexAppData));
 
   return invalidDirs.includes(trimmed);
 }

@@ -52,8 +52,8 @@ export const webpackHacksModule = {
   webpackRequireHack: () => ({ LootAsync: { create: createLootMock } }),
 };
 
-// ../../util/getVortexPath: every vortex path keyed under the per-test temp root
-export const getVortexPathModule = {
+// ../../util/getVortexPath: every mORTEX path keyed under the per-test temp root
+export const getMortexPathModule = {
   default: (key: string) => path.join(seams.base, key),
 };
 

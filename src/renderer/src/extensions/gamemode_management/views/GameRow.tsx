@@ -1,4 +1,4 @@
-import { VortexGameId } from "@vortex/shared";
+import { MortexGameId } from "@mortex/shared";
 import type { TFunction } from "i18next";
 import * as React from "react";
 import { ListGroupItem, Media } from "react-bootstrap";
@@ -192,10 +192,10 @@ class GameRow extends ComponentEx<IProps, {}> {
     dispatch(clearGameAddStore());
     dispatch(setGameAddOrigin(game.id, source));
     dispatch(setGameAddExtension(game.extension ?? null));
-    // Discovery's store wins, as on the tile: it's the copy Vortex will manage.
+    // Discovery's store wins, as on the tile: it's the copy mORTEX will manage.
     const store = discovery?.store ?? detectedStore;
     if (source === "detected_list" && store !== undefined) {
-      dispatch(setGameAddStore(VortexGameId(game.id), store));
+      dispatch(setGameAddStore(MortexGameId(game.id), store));
     }
   };
 
@@ -227,7 +227,7 @@ class GameRow extends ComponentEx<IProps, {}> {
       placement,
       action,
       game_id: numericNexusGameId(game.id),
-      // Discovery's store wins, as on the tile: it's the copy Vortex will manage.
+      // Discovery's store wins, as on the tile: it's the copy mORTEX will manage.
       game_store: discovery?.store ?? detectedStore ?? null,
     });
   }

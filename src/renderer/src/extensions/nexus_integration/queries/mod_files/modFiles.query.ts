@@ -1,5 +1,5 @@
+import { NexusGameDomain } from "@mortex/shared";
 import { queryOptions } from "@tanstack/react-query";
-import { NexusGameDomain } from "@vortex/shared";
 
 import type { ModSummary } from "@/extensions/nexus_integration/queries/mod_search/modSearch.query";
 import type { IExtensionApi } from "@/types/IExtensionContext";

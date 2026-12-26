@@ -1,5 +1,5 @@
+import { getErrorMessageOrDefault } from "@mortex/shared";
 import type * as fomodT from "@nexusmods/fomod-installer-native";
-import { getErrorMessageOrDefault } from "@vortex/shared";
 
 import type { IExtensionApi } from "../../../types/IExtensionContext";
 import { log } from "../../../util/log";

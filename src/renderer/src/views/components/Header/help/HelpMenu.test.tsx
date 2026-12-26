@@ -40,7 +40,7 @@ describe("HelpMenu", () => {
     emit.mockClear();
   });
 
-  it("lists the support bundle row among Vortex's own help rows", async () => {
+  it("lists the support bundle row among mORTEX's own help rows", async () => {
     await openMenu();
 
     expect(screen.getByRole("menuitem", { name: "View logs" })).toBeInTheDocument();

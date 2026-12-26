@@ -3,7 +3,7 @@ import { pathToFileURL } from "url";
 
 import { BrowserWindow, screen } from "electron";
 
-import { getVortexPath } from "./getVortexPath";
+import { getMortexPath } from "./getMortexPath";
 import { log } from "./logging";
 
 // Règle Socle « Splash animé » : fenêtre principale à t = 2 s, sortie du splash à t = 3 s (600 ms)
@@ -119,7 +119,7 @@ class SplashScreen {
 
       this.mWindow
         .loadURL(
-          pathToFileURL(path.join(getVortexPath("base"), "splash.html")).href +
+          pathToFileURL(path.join(getMortexPath("base"), "splash.html")).href +
             `?disableGPU=${disableGPU ? 1 : 0}`,
         )
         .catch((err: unknown) => log("error", "failed to load splash screen URL", err));

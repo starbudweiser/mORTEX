@@ -8,7 +8,7 @@ import { ILoadOrder } from "./types";
 import LoadOrder from "./views/LoadOrder";
 
 const poe2LocalLowPath = path.resolve(
-  util.getVortexPath("appData"),
+  util.getMortexPath("appData"),
   "..",
   "LocalLow",
   "Obsidian Entertainment",

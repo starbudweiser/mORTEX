@@ -35,7 +35,7 @@ describe("rate limiting", () => {
   });
 
   describe("handleGraphError", () => {
-    // a rate limit is not a Vortex bug, so it must not reach the user with a Report button
+    // a rate limit is not a mORTEX bug, so it must not reach the user with a Report button
     test("warns about a rate limit rather than raising a reportable error", ({ makeApi }) => {
       const harness = makeApi();
 

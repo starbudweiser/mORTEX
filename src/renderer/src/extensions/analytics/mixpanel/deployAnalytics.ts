@@ -14,7 +14,7 @@ export interface ModsDeployedInfo {
   enabledModCount: number;
   /** A user-triggered deploy rather than an automatic one. */
   manual: boolean;
-  /** The deploy Vortex runs while finishing a collection install. */
+  /** The deploy mORTEX runs while finishing a collection install. */
   isCollectionPostprocess: boolean;
   /** From the deployment activity starting to the end of post-deployment. */
   durationMs: number;

@@ -2,7 +2,7 @@
  * mORTEX (macOS) : ce que montrent la barre des menus et le Dock, calculé depuis l'état.
  * Fonction pure : la traduction est injectée.
  */
-import type { MacActivity } from "@vortex/shared/ipc";
+import type { MacActivity } from "@mortex/shared/ipc";
 
 import type { INotification } from "../../types/INotification";
 import type { IDownload } from "../download_management/types/IDownload";

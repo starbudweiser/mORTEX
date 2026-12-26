@@ -1,4 +1,4 @@
-import { unknownToError } from "@vortex/shared";
+import { unknownToError } from "@mortex/shared";
 
 import type { IGameDetail } from "../../../types/IExtensionContext";
 import type { IGame } from "../../../types/IGame";

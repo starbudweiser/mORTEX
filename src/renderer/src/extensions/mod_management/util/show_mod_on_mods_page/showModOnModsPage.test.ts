@@ -1,4 +1,4 @@
-import { VortexModId } from "@vortex/shared";
+import { MortexModId } from "@mortex/shared";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import type { IExtensionApi } from "@/types/IExtensionContext";
@@ -6,7 +6,7 @@ import type { IExtensionApi } from "@/types/IExtensionContext";
 import { focusModsTableMod } from "../../actions/session";
 import { showDownloadOnModsPage, showModOnModsPage } from "./showModOnModsPage";
 
-const SKYUI = VortexModId("skyui");
+const SKYUI = MortexModId("skyui");
 
 const apiWith = (betaTable: boolean, useModernLayout?: boolean) => {
   const api = {
@@ -61,7 +61,7 @@ describe("showDownloadOnModsPage", () => {
 
     showDownloadOnModsPage(api as unknown as IExtensionApi, "dl-1");
 
-    expect(api.store.dispatch).toHaveBeenCalledWith(focusModsTableMod(VortexModId("dl-1")));
+    expect(api.store.dispatch).toHaveBeenCalledWith(focusModsTableMod(MortexModId("dl-1")));
     expect(api.events.emit).toHaveBeenCalledWith("show-main-page", "Mods");
   });
 });

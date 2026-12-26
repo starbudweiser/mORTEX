@@ -1,6 +1,6 @@
 # Analytics
 
-How Vortex reports usage to Mixpanel: the properties every event carries, how IDs resolve
+How mORTEX reports usage to Mixpanel: the properties every event carries, how IDs resolve
 to names, and how to add tracking to an extension. The code is in
 `src/renderer/src/extensions/analytics/`.
 
@@ -14,7 +14,7 @@ Registered in `src/renderer/src/extensions/analytics/mixpanel/MixpanelAnalytics.
 | `user_type`     | `premium`, `supporter` or `registered`   | at start, from the logged-in membership |
 | `platform_type` | always `app`                             | at start                                |
 | `app_name`      | always `Vortex`                          | at start                                |
-| `app_version`   | the running Vortex version               | at start                                |
+| `app_version`   | the running mORTEX version               | at start                                |
 | `game_id`       | numeric Nexus game id of the active game | on game or profile switch               |
 | `profile_id`    | the active profile's id                  | on game or profile switch               |
 

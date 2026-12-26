@@ -24,7 +24,7 @@ vi.mock("@/extensions/health_check/utils/modRequirements/modFiles", () => ({
   getModFilesWithCache: vi.fn(() => Promise.resolve([{ fileId: 1 }])),
 }));
 vi.mock("@/extensions/nexus_integration/util/UIDs", () => ({
-  VORTEX_MOD_UID: "9856949944321",
+  MORTEX_MOD_UID: "9856949944321",
   makeModUID: vi.fn((repoInfo: { gameId: string; modId: string }) =>
     // "site" + modId "1" is the one case the check cares about; everything else just
     // needs to be distinct per (gameId, modId) pair.
@@ -34,7 +34,7 @@ vi.mock("@/extensions/nexus_integration/util/UIDs", () => ({
   ),
 }));
 
-import { NexusGameDomain } from "@vortex/shared";
+import { NexusGameDomain } from "@mortex/shared";
 
 import type { IMod } from "@/extensions/mod_management/types/IMod";
 import { numericGameIdToDomainName } from "@/extensions/nexus_integration/util";
@@ -56,7 +56,7 @@ describe("resolveRequirementTarget", () => {
     mockDomainName.mockReset();
   });
 
-  it("treats a requirement resolving to the Vortex mod page (site/1) as having no target", () => {
+  it("treats a requirement resolving to the mORTEX mod page (site/1) as having no target", () => {
     mockDomainName.mockReturnValue(NexusGameDomain("site"));
     const target = resolveRequirementTarget({ modId: "1", gameId: "2295" }, "skyrimse");
     expect(target).toBeNull();
@@ -76,7 +76,7 @@ describe("resolveRequirementTarget", () => {
     expect(target?.domainName).toBe("skyrimse");
   });
 
-  it("gives a requirement with no game the requiring game's Nexus domain, not its Vortex id", () => {
+  it("gives a requirement with no game the requiring game's Nexus domain, not its mORTEX id", () => {
     const target = resolveRequirementTarget({ modId: "2" }, "skyrimse");
     expect(target?.domainName).toBe("skyrimspecialedition");
     // the UID is still keyed as before
@@ -85,7 +85,7 @@ describe("resolveRequirementTarget", () => {
 });
 
 describe("checkModRequirements", () => {
-  it("links the requiring mod under its game's Nexus domain, not its Vortex id", async () => {
+  it("links the requiring mod under its game's Nexus domain, not its mORTEX id", async () => {
     const mod = {
       id: "mod-1",
       attributes: { modId: 100, source: "nexus", downloadGame: "skyrimse" },

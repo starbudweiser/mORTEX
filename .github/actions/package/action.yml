@@ -81,7 +81,7 @@ runs:
 
     - name: Bump versions
       shell: pwsh
-      run: pnpm -F "@vortex/main" -F "@nexusmods/vortex-api" version ${{ steps.setOutputs.outputs.rawVersion }} --no-git-tag-version --no-git-checks --allow-same-version
+      run: pnpm -F "@mortex/main" -F "@nexusmods/vortex-api" version ${{ steps.setOutputs.outputs.rawVersion }} --no-git-tag-version --no-git-checks --allow-same-version
 
     - name: Install dependencies
       shell: pwsh
@@ -108,7 +108,7 @@ runs:
       env:
         NODE_ENV: production
         VORTEX_ELECTRON_REBUILD: "skip"
-      run: pnpm nx run @vortex/main:publish
+      run: pnpm nx run @mortex/main:publish
 
     - name: Cache packaged Electron native rebuild outputs
       id: packaged-native-cache
@@ -145,12 +145,12 @@ runs:
         $signingAvailable = -not [string]::IsNullOrWhiteSpace($env:ES_USERNAME)
         $wantSigning = "${{ inputs.use-codesigning }}" -eq "true"
         if ($wantSigning -and $signingAvailable) {
-          pnpm -F @vortex/main run package
+          pnpm -F @mortex/main run package
         } else {
           if ($wantSigning -and -not $signingAvailable) {
             Write-Warning "::warning::Codesigning requested but secrets unavailable - building unsigned"
           }
-          pnpm -F @vortex/main run package:nosign
+          pnpm -F @mortex/main run package:nosign
         }
 
     - name: Validate Package Creation

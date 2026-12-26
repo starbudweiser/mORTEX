@@ -2,18 +2,18 @@ import { randomUUID } from "node:crypto";
 import { access, copyFile, mkdir, rename, rm, stat } from "node:fs/promises";
 import * as path from "node:path";
 
-import { redactUrlForLog, unknownToError } from "@vortex/shared";
+import { redactUrlForLog, unknownToError } from "@mortex/shared";
 import {
   AlreadyDownloaded,
-  deserializeVortexError,
-  type SerializedVortexError,
+  deserializeMortexError,
+  type SerializedMortexError,
   UserCanceled,
-} from "@vortex/shared/errors";
+} from "@mortex/shared/errors";
 import type {
   WireDownloadCheckpoint,
   WireDownloadState,
   WireResolvedResource,
-} from "@vortex/shared/ipc";
+} from "@mortex/shared/ipc";
 import { z } from "zod";
 
 import { clearDownloadCheckpoint, setDownloadCheckpoint } from "./actions/downloads";
@@ -59,13 +59,13 @@ import { activeGameId } from "./extensions/profile_management/selectors";
 import { log } from "./logging";
 import type { IExtensionApi } from "./types/IExtensionContext";
 import type { IState } from "./types/IState";
-import getVortexPath from "./util/getVortexPath";
+import getMortexPath from "./util/getMortexPath";
 import { batchDispatch, flatten } from "./util/util";
 
 function rehydrateDownloadError(state: WireDownloadState): Error | null {
   if (state.status === "canceled") return new UserCanceled();
   if (state.status !== "failed" || state.error === null) return null;
-  return deserializeVortexError(state.error as unknown as SerializedVortexError);
+  return deserializeMortexError(state.error as unknown as SerializedMortexError);
 }
 
 type ProtocolHandler = (
@@ -787,7 +787,7 @@ export class IPCDownloadAdapter {
 
       const { dlPath, gameIds } = await this.#resolveDownloadTarget(modInfo);
 
-      const blobPath = path.join(getVortexPath("temp"), `${fileName}.tmp`);
+      const blobPath = path.join(getMortexPath("temp"), `${fileName}.tmp`);
       const finalName = await freeDownloadName(dlPath, fileName);
       const finalPath = path.join(dlPath, finalName);
       await copyFile(blobPath, finalPath);

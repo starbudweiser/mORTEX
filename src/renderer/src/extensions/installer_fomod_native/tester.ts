@@ -2,9 +2,9 @@ import type {
   ISupportedResult,
   ITestSupportedDetails,
 } from "../mod_management/types/TestSupported";
-import { VortexModTester } from "./utils/VortexModTester";
+import { MortexModTester } from "./utils/MortexModTester";
 
-let testerInstance: VortexModTester | null = null;
+let testerInstance: MortexModTester | null = null;
 
 /**
  * Test if files are supported by the FOMOD installer
@@ -22,7 +22,7 @@ export const testSupported = async (
   }
 
   if (testerInstance === null) {
-    testerInstance = await VortexModTester.create();
+    testerInstance = await MortexModTester.create();
     if (testerInstance === null) return Promise.resolve({ supported: false, requiredFiles: [] });
   }
 

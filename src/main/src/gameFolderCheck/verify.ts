@@ -1,6 +1,6 @@
 /**
  * Checks Steam's files against the depot manifests. Works from the manifests alone, so it runs
- * alongside the folder walk. Where Vortex deployed over a Steam file, the original is in
+ * alongside the folder walk. Where mORTEX deployed over a Steam file, the original is in
  * `<file>.vortex_backup` and that is what gets checked.
  *
  * Every file's size is checked by path, which doesn't make antivirus scan it. Opening a file to
@@ -14,7 +14,7 @@ import type {
   IGameFolderCheckLimits,
   GameFolderDetection,
   GameFolderPartStatus,
-} from "@vortex/shared/ipc";
+} from "@mortex/shared/ipc";
 
 import { diskPath, type IBaseline } from "./baseline";
 import { DEPOT_FLAG, type IDepotChunk, type IDepotFile } from "./depotManifest";

@@ -1,4 +1,4 @@
-import { VortexError } from "../errors/base";
+import { MortexError } from "../errors/base";
 
 declare const brand: unique symbol;
 
@@ -21,7 +21,7 @@ export function make<B extends AnyBrand>(validate?: (value: BaseOf<B>) => void):
 export function validateNonEmptyString(value: string): void {
   // untyped state can hand us a non-string at runtime
   if (typeof value === "string" && value.length > 0) return;
-  throw new VortexError("Must be a non-empty string!", {
+  throw new MortexError("Must be a non-empty string!", {
     kind: "argument-invalid",
     argument: "value",
   });

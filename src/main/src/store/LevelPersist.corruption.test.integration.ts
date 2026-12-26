@@ -8,7 +8,7 @@
  * corrupt key is injected at the byte level with `leveldown`, then read and
  * deleted through `LevelPersist` as the persistence layer does.
  *
- * Requires the extension binary: `pnpm --filter @vortex/main run
+ * Requires the extension binary: `pnpm --filter @mortex/main run
  * download-duckdb-extensions`.
  */
 import { existsSync, mkdtempSync, rmSync } from "node:fs";
@@ -120,7 +120,7 @@ describe("LevelPersist corrupt-key removal (LAZ-788)", () => {
     const corrupt = fileEntries(await persist.getAllKVs()).find((kv) => kv.key[3] !== HEALTHY_ID);
     expect(corrupt).toBeDefined();
 
-    // Vortex's repair path: read the key back, then removeItem(it).
+    // mORTEX's repair path: read the key back, then removeItem(it).
     await persist.removeItem(corrupt!.key);
 
     const afterFiles = fileEntries(await persist.getAllKVs());

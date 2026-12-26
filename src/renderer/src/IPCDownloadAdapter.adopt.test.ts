@@ -8,7 +8,7 @@ import { afterEach, beforeEach, describe, expect, vi } from "vitest";
 // migrate.test.ts and the main adapter suite) it's mocked. It points at a real temp dir here so
 // adoption's file copy/hash/cleanup run against a real filesystem rather than mocks.
 const paths = vi.hoisted(() => ({ root: "" }));
-vi.mock("./util/getVortexPath", () => ({ default: () => paths.root }));
+vi.mock("./util/getMortexPath", () => ({ default: () => paths.root }));
 
 import { finishDownload } from "./extensions/download_management/actions/state";
 import { downloadPathForGame } from "./extensions/download_management/selectors";

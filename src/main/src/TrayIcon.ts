@@ -1,10 +1,10 @@
 import path from "node:path";
 
-import type { MacActivity } from "@vortex/shared/ipc";
+import type { MacActivity } from "@mortex/shared/ipc";
 import { app, BrowserWindow, Menu, type MenuItemConstructorOptions, Tray } from "electron";
 
 import { markQuitting } from "./errorHandling";
-import { getVortexPath } from "./getVortexPath";
+import { getMortexPath } from "./getMortexPath";
 import { log } from "./logging";
 import { type PresenceMode, shouldHideOnToggle, showsDock, showsMenuBar } from "./macos/presence";
 
@@ -58,7 +58,7 @@ class TrayIcon {
         : process.platform === "darwin"
           ? "tray.png"
           : "vortex.png";
-    this.mImagePath = path.resolve(getVortexPath("assets"), "images", trayImage);
+    this.mImagePath = path.resolve(getMortexPath("assets"), "images", trayImage);
     this.mMenuItems = [{ label: "Quit", click: quitApplication }];
     this.applyDock();
     if (this.wantsTray()) {

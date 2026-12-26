@@ -2,8 +2,8 @@ import { access } from "node:fs/promises";
 import { homedir, tmpdir } from "node:os";
 import { win32 as pathWin32 } from "node:path";
 
-import type { WindowsPathBase, IWindowsPathProvider } from "@vortex/shared/filesystem";
-import { PathProviderError, QualifiedPath } from "@vortex/shared/filesystem";
+import type { WindowsPathBase, IWindowsPathProvider } from "@mortex/shared/filesystem";
+import { PathProviderError, QualifiedPath } from "@mortex/shared/filesystem";
 
 /**
  * Node-backed implementation of {@link IWindowsPathProvider}.

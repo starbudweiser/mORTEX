@@ -1,5 +1,5 @@
+import { MortexError } from "@mortex/shared";
 import type { RelativePath } from "@nexusmods/paths";
-import { VortexError } from "@vortex/shared";
 
 import { fileTreeNodeName, type IFileTreeNode } from "./types";
 
@@ -47,7 +47,7 @@ export function buildFileTree(entries: readonly FileTreeEntry[]): IFileTreeNode[
 
   for (const { path, kind } of entries) {
     if (path === "") {
-      throw new VortexError("A tree entry must have a path", {
+      throw new MortexError("A tree entry must have a path", {
         kind: "argument-invalid",
         argument: "entries",
       });
@@ -71,7 +71,7 @@ export function buildFileTree(entries: readonly FileTreeEntry[]): IFileTreeNode[
         node = { path: nodePath, kind: nodeKind, children: new Map() };
         siblings.set(nodePath, node);
       } else if (node.kind !== nodeKind) {
-        throw new VortexError(
+        throw new MortexError(
           isLast
             ? `"${path}" is listed as both a file and a directory`
             : `"${nodePath}" is a file but "${path}" is beneath it`,

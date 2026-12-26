@@ -1,12 +1,12 @@
-import type { IGameListEntry } from "@nexusmods/nexus-api";
 import {
   GameUid,
   NexusGameDomain,
   NexusGameId,
   RecordedGameUid,
-  VortexError,
-  VortexGameId,
-} from "@vortex/shared";
+  MortexError,
+  MortexGameId,
+} from "@mortex/shared";
+import type { IGameListEntry } from "@nexusmods/nexus-api";
 import { describe, expect, expectTypeOf, it } from "vitest";
 
 import type { IGameStored, IGameUidRetirement, ITierZeroGame } from "@/types/IState";
@@ -25,11 +25,11 @@ import type { IDiscoveryResult } from "./types/IDiscoveryResult";
 
 // Dummy games. A and B are extension games, the tier zero game is managed without an
 // extension, and the two shared games are on one Nexus Mods page.
-const gameA = VortexGameId("game-a");
-const gameB = VortexGameId("game-b");
-const tierZeroGame = VortexGameId("tier-0-1001");
-const sharedA = VortexGameId("shared-a");
-const sharedB = VortexGameId("shared-b");
+const gameA = MortexGameId("game-a");
+const gameB = MortexGameId("game-b");
+const tierZeroGame = MortexGameId("tier-0-1001");
+const sharedA = MortexGameId("shared-a");
+const sharedB = MortexGameId("shared-b");
 
 const domainA = NexusGameDomain("domain-a");
 const domainB = NexusGameDomain("domain-b");
@@ -57,15 +57,15 @@ const nexusTierZero = { gameId: numericTierZero, gameDomain: tierZeroDomain };
 const nexusShared = { gameId: numericShared, gameDomain: sharedDomain };
 
 /** A known game, with the Nexus Mods game it is for if it is for one. */
-const game = (id: VortexGameId, nexus?: IGameStored["nexus"]): IGameStored =>
+const game = (id: MortexGameId, nexus?: IGameStored["nexus"]): IGameStored =>
   makeGameStored({ id, name: id, nexus });
 
 /** Data that knows games with these ids, none of which is for a Nexus Mods game. */
-const knownGames = (...ids: VortexGameId[]): IGameData =>
+const knownGames = (...ids: MortexGameId[]): IGameData =>
   gameData({ known: ids.map((id) => game(id)) });
 
 /** Discovery results that found each game on disk. */
-const installed = (...ids: VortexGameId[]): Record<VortexGameId, IDiscoveryResult> =>
+const installed = (...ids: MortexGameId[]): Record<MortexGameId, IDiscoveryResult> =>
   Object.fromEntries(ids.map((id) => [id, { path: `C:/Games/${id}` }]));
 
 const listed = (id: NexusGameId, domain: NexusGameDomain): IGameListEntry => ({
@@ -113,7 +113,7 @@ describe("findGame", () => {
     });
 
     it("does not match on the id's case", () => {
-      expect(findGame(knownGames(gameA), { vortexGameId: VortexGameId("GAME-A") })).toBeUndefined();
+      expect(findGame(knownGames(gameA), { vortexGameId: MortexGameId("GAME-A") })).toBeUndefined();
     });
   });
 
@@ -141,7 +141,7 @@ describe("findGame", () => {
     });
 
     it("does not find a game by an id that happens to equal the domain", () => {
-      const known = [game(VortexGameId("domain-a"))];
+      const known = [game(MortexGameId("domain-a"))];
 
       expect(findGame(gameData({ known }), { gameDomain: domainA })).toBeUndefined();
     });
@@ -185,7 +185,7 @@ describe("findGame", () => {
       });
 
       it("does not count a discovery result without a path as installed", () => {
-        const discovered: Record<VortexGameId, IDiscoveryResult> = {
+        const discovered: Record<MortexGameId, IDiscoveryResult> = {
           [sharedB]: { hidden: true },
         };
 
@@ -277,10 +277,10 @@ describe("convertId", () => {
     });
 
     it("is undefined for a game that is for no Nexus Mods game, whatever its id", () => {
-      const noNexus = gameData({ known: [game(VortexGameId("domain-a"))] });
+      const noNexus = gameData({ known: [game(MortexGameId("domain-a"))] });
 
       expect(
-        convertId(noNexus, { vortexGameId: VortexGameId("domain-a") }, "gameDomain"),
+        convertId(noNexus, { vortexGameId: MortexGameId("domain-a") }, "gameDomain"),
       ).toBeUndefined();
     });
 
@@ -346,12 +346,12 @@ describe("convertId", () => {
 
     it("is undefined for a game that is for no Nexus Mods game, whatever its id", () => {
       const noNexus = gameData({
-        known: [game(VortexGameId("domain-a"))],
+        known: [game(MortexGameId("domain-a"))],
         nexusGames: [listed(numericA, domainA)],
       });
 
       expect(
-        convertId(noNexus, { vortexGameId: VortexGameId("domain-a") }, "gameId"),
+        convertId(noNexus, { vortexGameId: MortexGameId("domain-a") }, "gameId"),
       ).toBeUndefined();
     });
   });
@@ -403,12 +403,12 @@ describe("nexusGameData", () => {
   it("does not take a domain from a game id that happens to equal a listed domain", () => {
     const data = gameData({ nexusGames: [listed(numericA, domainA)] });
 
-    expect(nexusGameData(data, VortexGameId("domain-a"))).toBeUndefined();
+    expect(nexusGameData(data, MortexGameId("domain-a"))).toBeUndefined();
   });
 });
 
 describe("storedGameQuery", () => {
-  it("is a known game's Vortex id", () => {
+  it("is a known game's mORTEX id", () => {
     expect(storedGameQuery(knownGames(gameA), "game-a")).toEqual({ vortexGameId: gameA });
   });
 
@@ -480,7 +480,7 @@ describe("game uid history", () => {
     const data = history(retirement("x", "y"), retirement("y", "x"));
 
     expect(() => gameUidChain(data, x)).toThrow(/loops: x -> y -> x/);
-    expect(() => currentGameUid(data, x)).toThrow(VortexError);
+    expect(() => currentGameUid(data, x)).toThrow(MortexError);
     // a uid outside the loop still resolves
     expect(currentGameUid(data, RecordedGameUid("other"))).toBe("other");
   });

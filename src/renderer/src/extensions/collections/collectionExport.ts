@@ -1,8 +1,8 @@
 import * as path from "path";
 
+import { V3ApiError } from "@mortex/nexus-api-v3";
+import { getErrorCode, unknownToError } from "@mortex/shared";
 import type { ICreateCollectionResult, IGraphErrorDetail } from "@nexusmods/nexus-api";
-import { V3ApiError } from "@vortex/nexus-api-v3";
-import { getErrorCode, unknownToError } from "@vortex/shared";
 import Bluebird from "bluebird";
 import * as _ from "lodash";
 import Zip from "node-7z";

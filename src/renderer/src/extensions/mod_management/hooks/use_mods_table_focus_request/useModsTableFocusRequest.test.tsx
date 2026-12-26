@@ -1,5 +1,5 @@
+import { MortexModId } from "@mortex/shared";
 import { act, renderHook } from "@testing-library/react";
-import { VortexModId } from "@vortex/shared";
 import React, { type ReactNode } from "react";
 import { Provider } from "react-redux";
 import { describe, expect, it, vi } from "vitest";
@@ -32,7 +32,7 @@ const render = ({
 }) => {
   const store = makeModsTableStore({
     focusedGroupId,
-    focusedModId: focusedModId === undefined ? undefined : VortexModId(focusedModId),
+    focusedModId: focusedModId === undefined ? undefined : MortexModId(focusedModId),
   });
   const setSearch = vi.fn();
   const clearFilters = vi.fn();

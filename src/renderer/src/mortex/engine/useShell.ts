@@ -3,7 +3,7 @@
  * compteurs, compte Nexus, déploiement et lancement du jeu. Seul endroit à réajuster si Vortex
  * change ces mécanismes.
  */
-import { VortexGameId } from "@vortex/shared";
+import { MortexGameId } from "@mortex/shared";
 import { useCallback, useMemo } from "react";
 import { useDispatch, useSelector } from "react-redux";
 
@@ -77,18 +77,45 @@ export function useNavigation() {
     openPage: (id: string) =>
       id === DOWNLOADS_PAGE ? selectDownloads(gameId) : dispatch(setOpenMainPage(id, false)),
     openGlobalPage: (id: string) => selectGlobalPage(id),
-    switchGame: (id: string) => selectGame(VortexGameId(id)),
+    switchGame: (id: string) => selectGame(MortexGameId(id)),
   };
 }
 
 /** Compteurs de la barre latérale et de la barre d'état. */
+const downloadCounts = new WeakMap<object, Map<string, { archives: number; active: number }>>();
+
+/** archives du jeu et téléchargements en cours, comptés une fois par état */
+function countDownloads(
+  files: Record<string, { game?: string[]; state?: string }> | undefined,
+  gameId: string | undefined,
+) {
+  if (files === undefined) return { archives: 0, active: 0 };
+  let byGame = downloadCounts.get(files);
+  if (byGame === undefined) downloadCounts.set(files, (byGame = new Map()));
+  let counts = byGame.get(gameId ?? "");
+  if (counts === undefined) {
+    counts = { archives: 0, active: 0 };
+    for (const dl of Object.values(files)) {
+      if (gameId !== undefined && (dl?.game ?? []).includes(gameId)) counts.archives++;
+      if (dl?.state === "started" || dl?.state === "paused") counts.active++;
+    }
+    byGame.set(gameId ?? "", counts);
+  }
+  return counts;
+}
+
 export function useCounts() {
   const gameId = useSelector(activeGameId);
   const profile = useSelector(activeProfile);
   const mods = useSelector((state: IState) =>
     gameId === undefined ? undefined : state.persistent.mods[gameId],
   );
-  const downloads = useSelector((state: IState) => state.persistent.downloads?.files);
+  const archives = useSelector(
+    (state: IState) => countDownloads(state.persistent.downloads?.files, gameId).archives,
+  );
+  const activeDownloads = useSelector(
+    (state: IState) => countDownloads(state.persistent.downloads?.files, gameId).active,
+  );
   const collectionsCount = useSelector((state: IState) =>
     gameId === undefined
       ? 0
@@ -118,14 +145,10 @@ export function useCounts() {
       plugins,
       profiles: profileCount,
       saves,
-      archives: Object.values(downloads ?? {}).filter(
-        (dl) => gameId !== undefined && (dl?.game ?? []).includes(gameId),
-      ).length,
-      activeDownloads: Object.values(downloads ?? {}).filter(
-        (dl) => dl?.state === "started" || dl?.state === "paused",
-      ).length,
+      archives,
+      activeDownloads,
     };
-  }, [mods, downloads, gameId, profile, collectionsCount, plugins, profileCount, saves]);
+  }, [mods, archives, activeDownloads, profile, collectionsCount, plugins, profileCount, saves]);
 }
 
 /** Compte Nexus Mods. */

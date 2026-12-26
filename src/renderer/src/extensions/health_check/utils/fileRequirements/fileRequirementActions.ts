@@ -1,4 +1,4 @@
-import { type NexusGameDomain, NexusGameId, VortexGameId } from "@vortex/shared";
+import { type NexusGameDomain, NexusGameId, MortexGameId } from "@mortex/shared";
 
 import { knownGames } from "@/extensions/gamemode_management/selectors";
 import renderModName from "@/extensions/mod_management/util/modName";
@@ -70,7 +70,7 @@ export async function downloadFileRequirement(
     return false;
   }
 
-  // The downloader keys downloads on Vortex's internal game id, not the Nexus domain.
+  // The downloader keys downloads on mORTEX's internal game id, not the Nexus domain.
   const internalGameId = convertGameIdReverse(knownGames(api.getState()), domain) || domain;
 
   try {
@@ -84,7 +84,7 @@ export async function downloadFileRequirement(
       async () => {
         const modId = await downloadAndInstallNexusFile(api, {
           gameDomain: domain,
-          gameId: VortexGameId(internalGameId),
+          gameId: MortexGameId(internalGameId),
           modId: String(mod.id),
           fileId: String(file.id),
           name: candidate.fileName,
@@ -252,7 +252,7 @@ export function openFilePage(_api: IExtensionApi, ref: INexusFileRef): void {
 }
 
 /**
- * The mod-list row to reveal for an installed file. Vortex collapses a mod's installed
+ * The mod-list row to reveal for an installed file. mORTEX collapses a mod's installed
  * versions into one row (the enabled one), so a disabled version has no row of its own;
  * fall back to the enabled sibling of the same mod so the scroll / highlight lands.
  */

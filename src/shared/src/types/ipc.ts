@@ -2,7 +2,7 @@
 // Everything in here is compile-time only, meaning the interfaces you find here
 // are never used to create an object. They are only used for type inferrence.
 
-import type { SerializedVortexError } from "../errors/serialization";
+import type { SerializedMortexError } from "../errors/serialization";
 import type { FileSystem, Status } from "../fs/filesystem";
 import type { QualifiedPathWire } from "../fs/paths";
 import type { SerializedSpan } from "../telemetry/types";
@@ -25,7 +25,7 @@ import type {
 } from "./electron";
 import type { FeatureFlag } from "./flags";
 import type { IGameFolderCheckInput, GameFolderCheckResult } from "./gameFolderCheck";
-import type { VortexGameId } from "./ids";
+import type { MortexGameId } from "./ids";
 import type { Level } from "./logging";
 import type { PersistedHive, PersistedState } from "./state";
 
@@ -112,7 +112,7 @@ export interface UpdaterSnapshot {
   state: UpdaterState;
   /**
    * Set on the first launch after an update: the version that was running
-   * before. Drives the one-time "Vortex was updated" notice; orthogonal to
+   * before. Drives the one-time "mORTEX was updated" notice; orthogonal to
    * the state machine.
    */
   justUpdatedFrom?: string;
@@ -131,8 +131,8 @@ export interface UpdaterStatusResponse {
   changes: UpdaterSnapshot[];
 }
 
-/** Vortex application paths */
-export type VortexPaths = {
+/** mORTEX application paths */
+export type MortexPaths = {
   base: string;
   base_unpacked: string;
   assets: string;
@@ -222,7 +222,7 @@ export type WireUploadProgress = {
  */
 export type WireReply<T> =
   | { data: T; error?: undefined }
-  | { data?: undefined; error: SerializedVortexError };
+  | { data?: undefined; error: SerializedMortexError };
 
 export interface CallbackChannels {
   "example:ping": (ping: string) => Promise<{ pong: string }>;
@@ -376,7 +376,7 @@ export interface RendererChannels extends RendererCallbackChannels {
   "mortex:control-ready": () => void;
 
   // Game folder check: cancel the check for a game, queued or running; nothing is submitted
-  "game-folder-check:cancel": (gameId: VortexGameId) => void;
+  "game-folder-check:cancel": (gameId: MortexGameId) => void;
 }
 
 /** Type containing all known channels used by the main process to send messages to a renderer process */
@@ -501,8 +501,8 @@ export interface InvokeChannels {
   "app:getInitMetadata": () => Promise<AppInitMetadata>;
 
   // App path channels
-  "app:getPath": (name: keyof VortexPaths) => Promise<string>;
-  "app:setPath": (name: keyof VortexPaths, value: string) => Promise<void>;
+  "app:getPath": (name: keyof MortexPaths) => Promise<string>;
+  "app:setPath": (name: keyof MortexPaths, value: string) => Promise<void>;
 
   // File icon extraction
   "app:extractFileIcon": (exePath: string, iconPath: string) => Promise<void>;
@@ -579,8 +579,8 @@ export interface InvokeChannels {
   // App version - async alternative to app:getVersionSync
   "app:getVersion": () => Promise<string>;
 
-  // Vortex paths - async alternative to vortex:getPathsSync
-  "app:getVortexPaths": () => Promise<VortexPaths>;
+  // mORTEX paths - async alternative to mORTEX:getPathsSync
+  "app:getVortexPaths": () => Promise<MortexPaths>;
 
   // Additional window operations
   "window:getPosition": (windowId: number) => Promise<[number, number]>;

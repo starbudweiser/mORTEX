@@ -1,5 +1,5 @@
+import { MortexGameId } from "@mortex/shared";
 import type Nexus from "@nexusmods/nexus-api";
-import { VortexGameId } from "@vortex/shared";
 import type { TFunction } from "i18next";
 import * as React from "react";
 import { useSelector } from "react-redux";
@@ -141,7 +141,7 @@ function createEndorsedIcon(
   }
 
   const downloadGame: string | undefined = mod.attributes?.downloadGame;
-  const gameId = downloadGame ? VortexGameId(downloadGame) : activeGameId(store.getState());
+  const gameId = downloadGame ? MortexGameId(downloadGame) : activeGameId(store.getState());
   if (endorsed !== undefined) {
     return (
       <EndorseModButton

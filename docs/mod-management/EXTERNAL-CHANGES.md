@@ -2,9 +2,9 @@
 
 ## What it does
 
-Vortex deploys mods by creating links (hardlinks/symlinks) from a **staging folder** (where mod files are stored) into the **game folder** (where the game reads them). It keeps a **deployment manifest** — a record of every file it deployed and what it linked to.
+mORTEX deploys mods by creating links (hardlinks/symlinks) from a **staging folder** (where mod files are stored) into the **game folder** (where the game reads them). It keeps a **deployment manifest** — a record of every file it deployed and what it linked to.
 
-Before each new deployment, Vortex compares the current state of the game folder against that manifest. If something changed since the last deployment — a user edited a file, another tool deleted one, etc. — those are **external changes**. The dialog asks the user what to do about them.
+Before each new deployment, mORTEX compares the current state of the game folder against that manifest. If something changed since the last deployment — a user edited a file, another tool deleted one, etc. — those are **external changes**. The dialog asks the user what to do about them.
 
 ## Trigger flow
 
@@ -21,7 +21,7 @@ Before each new deployment, Vortex compares the current state of the game folder
 
 Every detected change has a `type` that describes _what happened_. Understanding these requires knowing the two locations involved:
 
-- **Staging file** = the "source of truth" copy in Vortex's mod staging folder
+- **Staging file** = the "source of truth" copy in mORTEX's mod staging folder
 - **Deployed file** = the link/copy in the game folder
 
 | Type         | What happened                                                                                       | Meaning                                                                                                                                                                                                          |

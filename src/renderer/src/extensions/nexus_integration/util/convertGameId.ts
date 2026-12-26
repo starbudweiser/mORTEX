@@ -1,6 +1,6 @@
 import { inspect } from "util";
 
-import { NexusGameDomain, getErrorMessageOrDefault, VortexGameId } from "@vortex/shared";
+import { NexusGameDomain, getErrorMessageOrDefault, MortexGameId } from "@mortex/shared";
 
 import { log } from "@/logging";
 
@@ -60,7 +60,7 @@ export function nexusGameId(
 /**
  * get our internal game id for a nexus page id
  */
-export function convertGameIdReverse(knownGames: IGameStored[], input: string): VortexGameId {
+export function convertGameIdReverse(knownGames: IGameStored[], input: string): MortexGameId {
   // an empty string is no game id either, and branding one would throw
   if (input?.toLowerCase === undefined || input === "") {
     return undefined;
@@ -76,16 +76,16 @@ export function convertGameIdReverse(knownGames: IGameStored[], input: string): 
   const game = validGames.find((iter) => iter.id === input.toLowerCase());
   // the stored games are keyed by the id their extension registered
   if (game !== undefined) {
-    return VortexGameId(game.id);
+    return MortexGameId(game.id);
   }
 
   // Alternatively - there may be a nexus page id match.
   if (validGames.length > 0) {
-    return VortexGameId(validGames[0].id);
+    return MortexGameId(validGames[0].id);
   }
 
   // no known game matches: assume an extension game that isn't registered (yet) uses the domain as its id
-  return VortexGameId(
+  return MortexGameId(
     {
       skyrimspecialedition: "skyrimse",
       newvegas: "falloutnv",
@@ -96,7 +96,7 @@ export function convertGameIdReverse(knownGames: IGameStored[], input: string): 
 
 /**
  * the nexus page id (domain) for the game an nxm url names, mapping the link's game id through
- * the games Vortex knows about
+ * the games mORTEX knows about
  */
 export function nxmPageId(state: IState, nxmGameId: string): NexusGameDomain {
   const gameId = convertNXMIdReverse(knownGames(state), nxmGameId);
@@ -106,14 +106,14 @@ export function nxmPageId(state: IState, nxmGameId: string): NexusGameDomain {
 /**
  * get our internal game id for a nxm link id
  */
-export function convertNXMIdReverse(knownGames: IGameStored[], input: string): VortexGameId {
+export function convertNXMIdReverse(knownGames: IGameStored[], input: string): MortexGameId {
   if (input === undefined || input === "") {
     return undefined;
   }
 
   const clearGameMatch = knownGames.find((iter) => iter.id === input.toLowerCase());
   if (clearGameMatch) {
-    return VortexGameId(clearGameMatch.id);
+    return MortexGameId(clearGameMatch.id);
   }
 
   const game = knownGames.find(
@@ -123,10 +123,10 @@ export function convertNXMIdReverse(knownGames: IGameStored[], input: string): V
   );
 
   if (game !== undefined) {
-    return VortexGameId(game.id);
+    return MortexGameId(game.id);
   }
 
-  return VortexGameId(input.toLowerCase());
+  return MortexGameId(input.toLowerCase());
 }
 
 /**

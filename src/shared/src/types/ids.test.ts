@@ -1,28 +1,28 @@
 import { describe, expect, expectTypeOf, it } from "vitest";
 
-import { VortexError } from "../errors/base";
-import { VortexModId, VortexProfileId } from "./ids";
+import { MortexError } from "../errors/base";
+import { MortexModId, MortexProfileId } from "./ids";
 
 describe("id brands", () => {
   it("keep the id they are given", () => {
-    expect(VortexModId("mod-1")).toBe("mod-1");
-    expect(VortexProfileId("profile-1")).toBe("profile-1");
+    expect(MortexModId("mod-1")).toBe("mod-1");
+    expect(MortexProfileId("profile-1")).toBe("profile-1");
   });
 
   it("reject an empty string", () => {
-    expect(() => VortexModId("")).toThrow(VortexError);
-    expect(() => VortexProfileId("")).toThrow(VortexError);
+    expect(() => MortexModId("")).toThrow(MortexError);
+    expect(() => MortexProfileId("")).toThrow(MortexError);
   });
 
   it("reject a value that is not a string", () => {
     // oxlint-disable-next-line typescript/no-unsafe-type-assertion
-    expect(() => VortexModId(undefined as unknown as string)).toThrow(VortexError);
+    expect(() => MortexModId(undefined as unknown as string)).toThrow(MortexError);
   });
 
   it("are not made from a plain string or from another kind of id", () => {
-    expectTypeOf<string>().not.toExtend<VortexModId>();
-    expectTypeOf<VortexProfileId>().not.toExtend<VortexModId>();
-    expectTypeOf<VortexModId>().not.toExtend<VortexProfileId>();
-    expectTypeOf<VortexModId>().toExtend<string>();
+    expectTypeOf<string>().not.toExtend<MortexModId>();
+    expectTypeOf<MortexProfileId>().not.toExtend<MortexModId>();
+    expectTypeOf<MortexModId>().not.toExtend<MortexProfileId>();
+    expectTypeOf<MortexModId>().toExtend<string>();
   });
 });

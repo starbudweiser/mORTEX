@@ -1,7 +1,7 @@
 import { createHash } from "crypto";
 import { copyFile, rename, unlink } from "node:fs/promises";
 
-import { getErrorCode, unknownToError } from "@vortex/shared";
+import { getErrorCode, unknownToError } from "@mortex/shared";
 import PromiseBB from "bluebird";
 import { file } from "tmp";
 

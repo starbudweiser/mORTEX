@@ -3,7 +3,7 @@
  * Handles auto-update functionality in the main process
  */
 
-import { getErrorMessageOrDefault } from "@vortex/shared";
+import { getErrorMessageOrDefault } from "@mortex/shared";
 import { app } from "electron";
 
 import { log } from "../logging";

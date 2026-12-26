@@ -5,13 +5,13 @@ import { mergeConfig, defineConfig } from "vitest/config";
 import baseConfig from "../../vitest.base.config";
 
 const require_ = createRequire(import.meta.url);
-const VORTEX_API_MOCK = require_.resolve("@vortex/extension-test-mocks");
+const MORTEX_API_MOCK = require_.resolve("@mortex/extension-test-mocks");
 
 export default mergeConfig(
   baseConfig,
   defineConfig({
     resolve: {
-      alias: [{ find: /^@nexusmods\/vortex-api$/, replacement: VORTEX_API_MOCK }],
+      alias: [{ find: /^@nexusmods\/vortex-api$/, replacement: MORTEX_API_MOCK }],
     },
     test: {
       environment: "node",

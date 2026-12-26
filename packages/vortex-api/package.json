@@ -44,7 +44,7 @@
         "dependsOn": [
           {
             "target": "api:dts",
-            "projects": "@vortex/renderer"
+            "projects": "@mortex/renderer"
           }
         ],
         "cache": false,

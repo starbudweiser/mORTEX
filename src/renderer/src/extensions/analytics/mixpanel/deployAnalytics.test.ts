@@ -7,7 +7,7 @@
  */
 import { EventEmitter } from "events";
 
-import { NexusGameId } from "@vortex/shared";
+import { NexusGameId } from "@mortex/shared";
 import { describe, expect, it, vi } from "vitest";
 
 import type { IExtensionApi } from "../../../types/IExtensionContext";

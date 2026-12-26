@@ -1,5 +1,5 @@
 /**
- * Renders Stardew Valley extension settings controls in the Vortex UI.
+ * Renders Stardew Valley extension settings controls in the mORTEX UI.
  */
 import type { types } from "@nexusmods/vortex-api";
 import { Toggle, More, selectors } from "@nexusmods/vortex-api";

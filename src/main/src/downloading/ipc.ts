@@ -1,12 +1,12 @@
-import type { DownloadState, ResolvedEndpoint, ResolvedResource } from "@vortex/shared/download";
-import { staticChunker } from "@vortex/shared/download";
-import { toWireError } from "@vortex/shared/errors";
-import type { Serializable } from "@vortex/shared/ipc";
+import type { DownloadState, ResolvedEndpoint, ResolvedResource } from "@mortex/shared/download";
+import { staticChunker } from "@mortex/shared/download";
+import { toWireError } from "@mortex/shared/errors";
+import type { Serializable } from "@mortex/shared/ipc";
 import type {
   WireDownloadCheckpoint,
   WireEndpoint,
   WireResolvedResource,
-} from "@vortex/shared/ipc";
+} from "@mortex/shared/ipc";
 import type { WebContents } from "electron";
 
 import { betterIpcMain } from "../ipc";

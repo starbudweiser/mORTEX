@@ -14,7 +14,7 @@ import Image from "../../../controls/Image";
 import * as tooltip from "../../../controls/TooltipControls";
 import type { IState } from "../../../types/IState";
 import { UserCanceled } from "../../../util/CustomErrors";
-import getVortexPath from "../../../util/getVortexPath";
+import getMortexPath from "../../../util/getMortexPath";
 import { showError } from "../../../util/message";
 import { truthy } from "../../../util/util";
 import { clearOAuthCredentials, setUserAPIKey } from "../actions/account";
@@ -122,7 +122,7 @@ class LoginIcon extends ComponentEx<IProps, {}> {
 
     const loggedIn = this.isLoggedIn();
 
-    const fallback = pathToFileURL(path.join(getVortexPath("assets"), "..", FALLBACK_AVATAR)).href;
+    const fallback = pathToFileURL(path.join(getMortexPath("assets"), "..", FALLBACK_AVATAR)).href;
 
     const profileIcon = truthy(userInfo?.profileUrl)
       ? `${userInfo.profileUrl}?r_${START_TIME}`

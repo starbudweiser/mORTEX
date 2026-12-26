@@ -7,7 +7,7 @@ import { defineConfig } from "vitest/config";
  * `test.concurrent` invocation handles one Nexus file.
  */
 const require_ = createRequire(import.meta.url);
-const VORTEX_API_MOCK = require_.resolve("@vortex/extension-test-mocks");
+const MORTEX_API_MOCK = require_.resolve("@mortex/extension-test-mocks");
 
 // Each fixture makes at least two HTTP calls (listModFiles + manifest); a slow
 // Nexus response can easily exceed vitest's 5s default.
@@ -19,7 +19,7 @@ const FIXTURE_MAX_CONCURRENCY = 24;
 
 export default defineConfig({
   resolve: {
-    alias: [{ find: /^@nexusmods\/vortex-api$/, replacement: VORTEX_API_MOCK }],
+    alias: [{ find: /^@nexusmods\/vortex-api$/, replacement: MORTEX_API_MOCK }],
   },
   test: {
     environment: "node",

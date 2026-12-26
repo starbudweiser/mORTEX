@@ -1,8 +1,8 @@
 import { homedir, tmpdir } from "node:os";
 import { join } from "node:path/posix";
 
-import type { ILinuxPathProvider, LinuxPathBase } from "@vortex/shared/filesystem";
-import { QualifiedPath, PathProviderError, XDG } from "@vortex/shared/filesystem";
+import type { ILinuxPathProvider, LinuxPathBase } from "@mortex/shared/filesystem";
+import { QualifiedPath, PathProviderError, XDG } from "@mortex/shared/filesystem";
 
 /**
  * Node-backed implementation of {@link ILinuxPathProvider}.

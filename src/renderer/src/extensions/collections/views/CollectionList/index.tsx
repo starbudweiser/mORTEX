@@ -1,5 +1,5 @@
+import { getErrorCode, unknownToError } from "@mortex/shared";
 import type { IRating, IRevision } from "@nexusmods/nexus-api";
-import { getErrorCode, unknownToError } from "@vortex/shared";
 import type { TFunction } from "i18next";
 import * as React from "react";
 import type { WithTranslation } from "react-i18next";

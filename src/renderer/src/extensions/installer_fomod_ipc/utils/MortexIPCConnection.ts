@@ -5,7 +5,7 @@ import { BaseIPCConnection } from "@nexusmods/fomod-installer-ipc";
 
 import type { IExtensionApi } from "../../../types/api";
 import { statAsync } from "../../../util/fs";
-import getVortexPath from "../../../util/getVortexPath";
+import getMortexPath from "../../../util/getMortexPath";
 import { log } from "../../../util/log";
 import type { IChoices } from "../../installer_fomod_shared/types/interface";
 import type { IInstallResult } from "../../mod_management/types/IInstallResult";
@@ -13,18 +13,18 @@ import type { ISupportedResult } from "../../mod_management/types/TestSupported"
 
 /**
  * Vortex-specific IPC connection implementation
- * Extends BaseIPCConnection with Vortex API integration:
- * - Vortex logging system
- * - Vortex file system (fs) utilities
- * - Vortex path resolution (getVortexPath)
- * - Vortex dialog system (showDialog/closeDialog)
+ * Extends BaseIPCConnection with mORTEX API integration:
+ * - mORTEX logging system
+ * - mORTEX file system (fs) utilities
+ * - mORTEX path resolution (getVortexPath)
+ * - mORTEX dialog system (showDialog/closeDialog)
  * - FOMOD-specific commands (testSupported, install)
  */
-export class VortexIPCConnection extends BaseIPCConnection {
+export class MortexIPCConnection extends BaseIPCConnection {
   /**
-   * Create a new Vortex IPC connection with fallback strategies
+   * Create a new mORTEX IPC connection with fallback strategies
    *
-   * @param api Vortex API for showing dialogs and translations
+   * @param api mORTEX API for showing dialogs and translations
    * @param strategies Array of transport-launcher pairs to try (in order)
    * @param connectionTimeout Timeout in milliseconds (default: 10000)
    * @param modName Optional mod name for dialog display purposes
@@ -41,7 +41,7 @@ export class VortexIPCConnection extends BaseIPCConnection {
     connectionTimeout: number = 10000,
     modName?: string,
   ) {
-    // Create timeout options with Vortex dialog integration
+    // Create timeout options with mORTEX dialog integration
     const timeoutOptions: TimeoutOptions = {
       showDialog: !!api,
       onTimeoutDialog: api
@@ -88,7 +88,7 @@ export class VortexIPCConnection extends BaseIPCConnection {
     const paths = super.getExecutablePaths(exeName);
     paths.push(
       path.join(
-        getVortexPath("package_unpacked"),
+        getMortexPath("package_unpacked"),
         "node_modules",
         "@nexusmods/fomod-installer-ipc",
         "dist",
@@ -99,14 +99,14 @@ export class VortexIPCConnection extends BaseIPCConnection {
   }
 
   /**
-   * Implement logging using Vortex log system
+   * Implement logging using mORTEX log system
    */
   protected log(level: "debug" | "info" | "warn" | "error", message: string, metadata?: any): void {
     log(level, message, metadata);
   }
 
   /**
-   * Implement file existence check using Vortex fs utilities
+   * Implement file existence check using mORTEX fs utilities
    */
   protected async fileExists(filePath: string): Promise<boolean> {
     try {

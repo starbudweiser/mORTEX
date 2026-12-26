@@ -1,4 +1,4 @@
-import type { VortexGameId } from "@vortex/shared";
+import type { MortexGameId } from "@mortex/shared";
 import * as reduxAct from "redux-act";
 
 import safeCreateAction from "../../../actions/safeCreateAction";
@@ -70,5 +70,5 @@ export const setPresence = safeCreateAction("SET_PRESENCE_MODE", (mode: string) 
  */
 export const setLastPage = reduxAct.createAction(
   "SET_LAST_PAGE",
-  (page: { pageId: string; gameId?: VortexGameId }) => page,
+  (page: { pageId: string; gameId?: MortexGameId }) => page,
 );

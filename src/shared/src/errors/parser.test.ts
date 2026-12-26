@@ -1,6 +1,6 @@
 import { assert, describe, expect, expectTypeOf, it, test } from "vitest";
 
-import { VortexError } from "./base";
+import { MortexError } from "./base";
 import { parseError, parseNodeSystemErrorData } from "./parser";
 
 /** Creates a minimal Node.js SystemError-shaped Error. */
@@ -23,7 +23,7 @@ function socketHangUp(): Error {
 
 describe("parseError", () => {
   it("passes a VortexError through unchanged, with data typed as the full union", () => {
-    const original = new VortexError("already typed", { kind: "user-canceled", skipped: false });
+    const original = new MortexError("already typed", { kind: "user-canceled", skipped: false });
     const parsed = parseError(original);
 
     expect(parsed).toBe(original);
@@ -119,7 +119,7 @@ describe("parseError", () => {
 
     it("is not called when passing a VortexError directly", () => {
       let called = false;
-      const original = new VortexError("already typed", { kind: "user-canceled", skipped: false });
+      const original = new MortexError("already typed", { kind: "user-canceled", skipped: false });
       parseError(original, undefined, () => {
         called = true;
         return undefined;

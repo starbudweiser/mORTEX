@@ -7,9 +7,9 @@
  * for persistence to LevelDB.
  */
 
-import { getErrorMessageOrDefault } from "@vortex/shared";
-import type { DiffOperation } from "@vortex/shared/ipc";
-import type { PersistedHive } from "@vortex/shared/state";
+import { getErrorMessageOrDefault } from "@mortex/shared";
+import type { DiffOperation } from "@mortex/shared/ipc";
+import type { PersistedHive } from "@mortex/shared/state";
 import type { Middleware, MiddlewareAPI, Dispatch, AnyAction } from "redux";
 
 import { log } from "../logging";

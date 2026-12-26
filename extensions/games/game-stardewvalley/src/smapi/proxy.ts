@@ -1,7 +1,7 @@
 import * as https from "https";
 
 /**
- * Adapts SMAPI.io compatibility data into Vortex modmeta lookup responses.
+ * Adapts SMAPI.io compatibility data into mORTEX modmeta lookup responses.
  */
 import type { IFileInfo } from "@nexusmods/nexus-api";
 import type { types } from "@nexusmods/vortex-api";
@@ -15,16 +15,16 @@ import { coerce, semverCompare } from "./version";
 
 /**
  * Adapter for querying SMAPI.io compatibility metadata and translating results
- * into Vortex modmeta lookup responses.
+ * into mORTEX modmeta lookup responses.
  */
 export class SMAPIProxy {
   private mAPI: types.IExtensionApi;
   private mOptions: https.RequestOptions;
 
   /**
-   * Creates a proxy bound to a Vortex extension API instance.
+   * Creates a proxy bound to a mORTEX extension API instance.
    *
-   * @param api Vortex extension API (`types.IExtensionApi`) used for Nexus
+   * @param api mORTEX extension API (`types.IExtensionApi`) used for Nexus
    * fallback metadata lookups.
    */
   constructor(api: types.IExtensionApi) {
@@ -45,7 +45,7 @@ export class SMAPIProxy {
    *
    * @param query Modmeta query (`IQuery`) containing mod name and version
    * constraints.
-   * @returns Lookup results (`ILookupResult[]`) used by Vortex metadata
+   * @returns Lookup results (`ILookupResult[]`) used by mORTEX metadata
    * pipelines.
    */
   public async find(query: IQuery): Promise<ILookupResult[]> {

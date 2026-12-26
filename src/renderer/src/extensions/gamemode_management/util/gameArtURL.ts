@@ -6,7 +6,7 @@ import { gameTileImageURL } from "@/extensions/nexus_integration/util/gameImageU
 import type { IGameStored } from "../types/IGameStored";
 
 /**
- * The art a game tile shows: the Nexus tile image where there is one, so Vortex matches
+ * The art a game tile shows: the Nexus tile image where there is one, so mORTEX matches
  * the website, and the extension's own logo where there isn't.
  *
  * Returns something an `<img>` can load, so a local path comes back as a file URL.

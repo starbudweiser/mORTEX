@@ -1,6 +1,6 @@
+import { NexusGameDomain, type MortexGameId, MortexModId } from "@mortex/shared";
 import type { IFileInfo } from "@nexusmods/nexus-api";
 import { useIsMutating, useMutation } from "@tanstack/react-query";
-import { NexusGameDomain, type VortexGameId, VortexModId } from "@vortex/shared";
 import numeral from "numeral";
 import React, { useId } from "react";
 import { useTranslation } from "react-i18next";
@@ -79,7 +79,7 @@ export const MainFileCard = ({ api, mod, file, onLeave }: IMainFileCardProps) =>
 
   const install = useMutation({
     mutationKey: installKey,
-    mutationFn: (gameId: VortexGameId) =>
+    mutationFn: (gameId: MortexGameId) =>
       installNexusFile(api, {
         mod,
         fileId: String(file.file_id),
@@ -135,7 +135,7 @@ export const MainFileCard = ({ api, mod, file, onLeave }: IMainFileCardProps) =>
     }
 
     if (state.kind === "installed") {
-      const modId = VortexModId(state.mod.id);
+      const modId = MortexModId(state.mod.id);
 
       return (
         <Button

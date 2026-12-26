@@ -1,8 +1,8 @@
+import { MortexGameId, MortexModStagingFolder } from "@mortex/shared";
+import { QualifiedPath } from "@mortex/shared/filesystem";
 import { relativePath } from "@nexusmods/paths";
 import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { VortexGameId, VortexModStagingFolder } from "@vortex/shared";
-import { QualifiedPath } from "@vortex/shared/filesystem";
 import React from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -32,7 +32,7 @@ const archive = [directory("Top"), file("Top/new.dll"), file("Top/Game.esm")];
 
 const request = (overrides: Partial<IManualInstallerRequest> = {}): IManualInstallerRequest => ({
   id: "request",
-  gameId: VortexGameId("game"),
+  gameId: MortexGameId("game"),
   modName: "My Mod",
   remaining: 0,
   gameFolder: "/game",
@@ -624,7 +624,7 @@ describe("ManualInstallerDialog", () => {
   });
 
   it("marks a file another mod deployed as conflicting, and one of the mod's own as its", async () => {
-    const own = VortexModStagingFolder("own-mod");
+    const own = MortexModStagingFolder("own-mod");
     renderDialog(
       { ownStagingFolders: [own], files: [file("new.dll"), file("Game.esm")] },
       vi.fn().mockResolvedValue(
@@ -670,7 +670,7 @@ describe("ManualInstallerDialog", () => {
     const user = userEvent.setup();
     const props = {
       loadManifest: vi.fn().mockResolvedValue(manifest()),
-      modNames: new Map<VortexModStagingFolder, string>(),
+      modNames: new Map<MortexModStagingFolder, string>(),
       onAnswer: vi.fn(),
     };
 

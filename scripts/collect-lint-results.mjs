@@ -1,7 +1,7 @@
 /**
  * Collects the per-project `.lint-results.json` files written by
  * scripts/strict-lint.mjs (APP-537) after `nx run-many -t lint:strict`
- * and stages them for upload to the Vortex reports bucket (PLAENG-845):
+ * and stages them for upload to the mORTEX reports bucket (PLAENG-845):
  *
  *   .lint-staging/<date>-<runid>.json                  per-run index
  *   .lint-staging/raw/<date>-<runid>/<projectName>.json  raw oxlint JSON
@@ -73,7 +73,7 @@ mkdirSync(rawDir, { recursive: true });
 
 const projectNames = resultFiles.map((file) => {
   const projectName = JSON.parse(readFileSync(path.join(file, "..", "package.json"), "utf8")).name;
-  // Project names contain slashes ("@vortex/main"); keep them nested so the
+  // Project names contain slashes ("@mortex/main"); keep them nested so the
   // staged tree matches the S3 keys raw/<runPrefix>/<projectName>.json.
   const dest = path.join(rawDir, `${projectName}.json`);
   mkdirSync(path.dirname(dest), { recursive: true });

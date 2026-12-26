@@ -25,7 +25,7 @@ export type { IProtocolRegistrationOptions } from "./types";
 /**
  * Register protocol handling for the current platform.
  *
- * Returns `true` when Vortex was not already the default handler and registration
+ * Returns `true` when mORTEX was not already the default handler and registration
  * was required; returns `false` when no default-handler change was needed.
  */
 export async function registerProtocolHandler(

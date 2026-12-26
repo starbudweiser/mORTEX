@@ -1,7 +1,7 @@
 import { matches, type Pattern } from "@nexusmods/paths";
 import type { QualifiedPath } from "@nexusmods/paths";
 
-import { VortexError } from "../errors/base";
+import { MortexError } from "../errors/base";
 import type { DirectoryStatus, FileStatus, FileSystem, StatResult, Status } from "./filesystem";
 import type { Node, DirNode, FileNode, SymlinkNode, WalkFailure } from "./in-memory-store";
 import { DEFAULT_TIMES, InMemoryStore, MAX_SYMLINK_DEPTH } from "./in-memory-store";
@@ -46,7 +46,7 @@ export class InMemoryFS implements FileSystem {
       const parent = this.#store.lookup(target.parent());
       if (!parent.ok) return throwFsFailure(parent.failure);
       if (parent.node.type !== "dir") {
-        throw new VortexError(`Cannot move to '${target.value}': parent is not a directory`, {
+        throw new MortexError(`Cannot move to '${target.value}': parent is not a directory`, {
           kind: "fs:not-a-directory",
           path: target.value,
         });
@@ -120,7 +120,7 @@ export class InMemoryFS implements FileSystem {
 
     if (existing !== undefined) {
       if (existing.type !== "file") {
-        throw new VortexError(`Cannot write to '${target.value}': not a file`, {
+        throw new MortexError(`Cannot write to '${target.value}': not a file`, {
           kind: "fs:not-a-file",
           path: target.value,
         });
@@ -154,7 +154,7 @@ export class InMemoryFS implements FileSystem {
 
     const node = lookup.node;
     if (node.type !== "file") {
-      throw new VortexError(`Cannot read '${path.value}': not a file`, {
+      throw new MortexError(`Cannot read '${path.value}': not a file`, {
         kind: "fs:not-a-file",
         path: path.value,
       });
@@ -233,7 +233,7 @@ export class InMemoryFS implements FileSystem {
     if (!resolved.ok) return throwFsFailure(resolved.failure);
 
     if (resolved.node.type !== "dir") {
-      throw new VortexError(`Cannot enumerate '${path.value}': not a directory`, {
+      throw new MortexError(`Cannot enumerate '${path.value}': not a directory`, {
         kind: "fs:not-a-directory",
         path: path.value,
       });
@@ -304,7 +304,7 @@ export class InMemoryFS implements FileSystem {
 
       const node = lookup.node;
       if (node.type !== "file") {
-        throw new VortexError(`Cannot create stream for '${path.value}': not a file`, {
+        throw new MortexError(`Cannot create stream for '${path.value}': not a file`, {
           kind: "fs:not-a-file",
           path: path.value,
         });
@@ -326,7 +326,7 @@ export class InMemoryFS implements FileSystem {
       const { target, existing } = this.#writeTarget(path);
 
       if (existing !== undefined && existing.type !== "file") {
-        throw new VortexError(`Cannot create stream for '${target.value}': not a file`, {
+        throw new MortexError(`Cannot create stream for '${target.value}': not a file`, {
           kind: "fs:not-a-file",
           path: target.value,
         });
@@ -415,7 +415,7 @@ export class InMemoryFS implements FileSystem {
     let current = path;
     for (let depth = 0; ; depth++) {
       if (depth > MAX_SYMLINK_DEPTH) {
-        throw new VortexError(`Symlink loop while writing '${path.value}'`, {
+        throw new MortexError(`Symlink loop while writing '${path.value}'`, {
           kind: "os:generic",
           originalCode: "ELOOP",
         });
@@ -428,7 +428,7 @@ export class InMemoryFS implements FileSystem {
         const parent = this.#store.lookup(current.parent());
         if (!parent.ok) return throwFsFailure(parent.failure);
         if (parent.node.type !== "dir") {
-          throw new VortexError(`Cannot write to '${current.value}': parent is not a directory`, {
+          throw new MortexError(`Cannot write to '${current.value}': parent is not a directory`, {
             kind: "fs:not-a-directory",
             path: current.value,
           });
@@ -452,29 +452,29 @@ function throwFsFailure(failure: WalkFailure): never {
   const path = failure.path.value;
   switch (failure.type) {
     case "missing-entry":
-      throw new VortexError(`Path '${path}' does not exist`, { kind: "fs:not-found", path });
+      throw new MortexError(`Path '${path}' does not exist`, { kind: "fs:not-found", path });
     case "not-a-directory":
-      throw new VortexError(`Path '${path}' is not a directory`, {
+      throw new MortexError(`Path '${path}' is not a directory`, {
         kind: "fs:not-a-directory",
         path,
       });
     case "not-empty":
-      throw new VortexError(`Directory at '${path}' is not empty`, {
+      throw new MortexError(`Directory at '${path}' is not empty`, {
         kind: "fs:directory-not-empty",
         path,
       });
     case "no-parent":
-      throw new VortexError(`Path '${path}' has no parent entry`, {
+      throw new MortexError(`Path '${path}' has no parent entry`, {
         kind: "fs:invalid-path",
         path,
       });
     case "target-exists":
-      throw new VortexError(`Path '${path}' already exists`, {
+      throw new MortexError(`Path '${path}' already exists`, {
         kind: "fs:already-exists",
         path,
       });
     case "symlink-loop":
-      throw new VortexError(`Symlink loop at '${path}'`, {
+      throw new MortexError(`Symlink loop at '${path}'`, {
         kind: "os:generic",
         originalCode: "ELOOP",
       });

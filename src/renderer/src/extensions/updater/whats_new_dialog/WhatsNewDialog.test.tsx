@@ -116,7 +116,7 @@ describe("WhatsNewDialog", () => {
 
   it("says a new version is available when an update has no notes", async () => {
     renderDialog({ version: "2.7.0", action: "download" });
-    expect(screen.getByRole("dialog")).toHaveTextContent("A new version of Vortex is available.");
+    expect(screen.getByRole("dialog")).toHaveTextContent("A new version of mORTEX is available.");
 
     await settleTransitions();
   });

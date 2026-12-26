@@ -65,7 +65,7 @@ export const GameCard = ({ detectedStore, game, onRefreshGameInfo, section }: IG
   const discoveredStore = useSelector(
     (state: IState) => state.settings.gameMode.discovered[game.id]?.store,
   );
-  // Discovery's store is the copy Vortex will manage, so it wins. A game whose extension
+  // Discovery's store is the copy mORTEX will manage, so it wins. A game whose extension
   // isn't installed hasn't been through discovery, which leaves the detected store.
   const store = discoveredStore ?? detectedStore;
 

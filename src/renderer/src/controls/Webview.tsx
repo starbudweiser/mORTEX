@@ -3,7 +3,7 @@
  * WebViewOverlay uses the electron BrowserView api, sized automatically to be positioned inside
  * a div in the DOM.
  * Browser functionality seems to be perfect, but it is rendered as a fully separate view on top
- * of the rest of Vortex and can thus not be overlayed. As such it will also not disappear until
+ * of the rest of mORTEX and can thus not be overlayed. As such it will also not disappear until
  * unmounted (or set to an empty url).
  * Thus care has to be taken how this is utilized or it will appear broken and janky
  *

@@ -138,7 +138,7 @@ function migrate020(api, oldVersion) {
                     text: api.translate(
                       "As part of implementing the Load Order system for " +
                         "Blade and Sorcery 8.4, we were forced to change the way " +
-                        "we install BaS mods (again). Vortex has just attempted to migrate " +
+                        "we install BaS mods (again). mORTEX has just attempted to migrate " +
                         "your existing mods to the new file structure but failed. " +
                         "These will have to be re-installed manually in order to " +
                         "function properly. The mods that require re-installation are:\n\n" +

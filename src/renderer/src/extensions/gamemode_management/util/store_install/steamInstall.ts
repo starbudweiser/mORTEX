@@ -1,4 +1,4 @@
-import { QualifiedPath } from "@vortex/shared/filesystem";
+import { QualifiedPath } from "@mortex/shared/filesystem";
 
 import type { IGame } from "@/types/IGame";
 import type { IGameStoreEntry } from "@/types/IGameStoreEntry";
@@ -24,7 +24,7 @@ function gameSteamAppIds(game: IGame | undefined): Set<string> {
 }
 
 /** Install data per appmanifest, read again only when the manifest changed: Steam may
-    update a game while Vortex runs. */
+    update a game while mORTEX runs. */
 const readInstallData = cachedFileParser(installDataFromManifest);
 
 /** The Steam install of the game, from the manifests at its folder (`atPath`) or,

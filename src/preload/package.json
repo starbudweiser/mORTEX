@@ -1,6 +1,6 @@
 {
   "$schema": "https://www.schemastore.org/package.json",
-  "name": "@vortex/preload",
+  "name": "@mortex/preload",
   "version": "1.0.0",
   "private": true,
   "type": "commonjs",
@@ -22,7 +22,7 @@
     }
   },
   "devDependencies": {
-    "@vortex/shared": "workspace:*",
+    "@mortex/shared": "workspace:*",
     "electron": "catalog:"
   }
 }

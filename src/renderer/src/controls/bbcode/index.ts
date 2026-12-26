@@ -40,7 +40,7 @@ export interface IBBCodeContext {
   /**
    * if enabled, [link] or [url] tags may link to local files, which then get opened
    * through window.api.shell.
-   * This should only be set for bbcode hard coded into Vortex, not bbcode taken from a
+   * This should only be set for bbcode hard coded into mORTEX, not bbcode taken from a
    * website or anything for security reasons
    */
   allowLocal?: boolean;

@@ -29,7 +29,7 @@ export type DiagnosticsTeardown = (testInfo: TestInfo, failed?: boolean) => Prom
 type StopTracing = (testInfo: TestInfo, traceName: string) => Promise<void>;
 
 /**
- * A short account of what the Vortex window is showing — headings, open dialogs
+ * A short account of what the mORTEX window is showing — headings, open dialogs
  * and notifications — for error messages. CI artifacts are encrypted, but the
  * error text shows up in the run log and as a PR annotation, so a step that
  * waits on a page change can say what was on screen instead.
@@ -86,7 +86,7 @@ export async function startTracing(page: Page): Promise<StopTracing | undefined>
 }
 
 /**
- * Instrument a Vortex instance before a window is available: returns a teardown
+ * Instrument a mORTEX instance before a window is available: returns a teardown
  * that attaches vortex.log from disk on failure. Requires only the userDataDir,
  * so it is safe to register before launching the Electron process and will still
  * fire if setupMainWindow (or even app launch) throws.
@@ -94,7 +94,7 @@ export async function startTracing(page: Page): Promise<StopTracing | undefined>
  * All attachment names are prefixed so a single test can hold artifacts from
  * multiple instrumented surfaces without name collisions.
  */
-export function instrumentVortexInstance(userDataDir: string, prefix: string): DiagnosticsTeardown {
+export function instrumentMortexInstance(userDataDir: string, prefix: string): DiagnosticsTeardown {
   return async (testInfo, failed = false) => {
     if (shouldDiagnose(testInfo, failed)) {
       const logPath = path.join(userDataDir, "userData", "vortex.log");
@@ -104,7 +104,7 @@ export function instrumentVortexInstance(userDataDir: string, prefix: string): D
 }
 
 /**
- * Instrument a Vortex Electron window: start tracing immediately and return a
+ * Instrument a mORTEX Electron window: start tracing immediately and return a
  * teardown that attaches the trace and, on failure, a screenshot. Log attachment
  * is handled separately by instrumentVortexInstance, which must always be called
  * alongside this one.
@@ -113,7 +113,7 @@ export function instrumentVortexInstance(userDataDir: string, prefix: string): D
  * multiple instrumented surfaces (snapshot build, its own window, the nexus
  * browser) without name collisions.
  */
-export async function instrumentVortexWindow(
+export async function instrumentMortexWindow(
   app: ElectronApplication,
   window: Page,
   prefix: string,

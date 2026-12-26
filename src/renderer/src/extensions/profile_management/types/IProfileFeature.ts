@@ -5,7 +5,7 @@ export interface IProfileFeature {
   // the type of the value.
   // This can be anything but only supported types will provide generic means to edit
   // and custom rendering
-  // as of Vortex 1.4, only 'boolean' and 'text' have such handling, everything else will
+  // as of mORTEX 1.4, only 'boolean' and 'text' have such handling, everything else will
   // be displayed with value.toString() and not editable (unless your extension provides something)
   type: string;
   description: string;

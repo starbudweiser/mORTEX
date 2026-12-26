@@ -1,4 +1,4 @@
-import type { UpdaterSnapshot } from "@vortex/shared/ipc";
+import type { UpdaterSnapshot } from "@mortex/shared/ipc";
 
 import { actionsToReducerSpec, setField } from "../../reducers/builder";
 import type { ISettingsUpdate } from "../../types/IState";

@@ -1,6 +1,6 @@
 # The Auto-Updater
 
-How Vortex decides that an update exists, what it does about it, and what the
+How mORTEX decides that an update exists, what it does about it, and what the
 user sees at every step. For local testing of any of this, see
 [updater-testing.md](./updater-testing.md) and, for the signed end-to-end run
 against real GitHub, [updater-rehearsal.md](./updater-rehearsal.md); for how
@@ -9,7 +9,7 @@ see [publishing-releases.md](./publishing-releases.md).
 
 ## Install types
 
-`installType` decides whether Vortex updates itself at all. `identifyInstallType`
+`installType` decides whether mORTEX updates itself at all. `identifyInstallType`
 (`Application.ts`) sets it at startup from one probe: if `Uninstall Vortex.exe` sits next to the
 app it is `regular`, otherwise `managed`.
 
@@ -31,7 +31,7 @@ so every check without the opt-in would fail after spending a real GitHub reques
 
 ## How an update is found
 
-Vortex resolves releases itself instead of trusting electron-updater's GitHub
+mORTEX resolves releases itself instead of trusting electron-updater's GitHub
 provider (which picks the newest by publish date, the root cause of the old
 "offers a downgrade that's really an upgrade" bug). The resolver
 (`src/main/src/extensions/autoupdater/releaseResolver.ts`) queries the GitHub
@@ -54,8 +54,8 @@ and running the installer.
 
 | Kind              | Example                                                       | Download                         | User sees                                                                                                                                                                                                                       |
 | ----------------- | ------------------------------------------------------------- | -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Patch**         | 2.6.0 → 2.6.1                                                 | automatic, silent                | Nothing until staged, then "Vortex will update on restart" with [Restart Now]. Installs on quit or on the button.                                                                                                               |
-| **Minor / major** | 2.6.x → 2.7.0                                                 | waits for the user               | "Vortex {v} is available to download" with [What's New] [Download]; while downloading, "Downloading Vortex {v} (p%)" with a progress bar and no buttons; then "Vortex {v} is ready to install" with [What's New] [Restart Now]. |
+| **Patch**         | 2.6.0 → 2.6.1                                                 | automatic, silent                | Nothing until staged, then "mORTEX will update on restart" with [Restart Now]. Installs on quit or on the button.                                                                                                               |
+| **Minor / major** | 2.6.x → 2.7.0                                                 | waits for the user               | "mORTEX {v} is available to download" with [What's New] [Download]; while downloading, "Downloading mORTEX {v} (p%)" with a progress bar and no buttons; then "mORTEX {v} is ready to install" with [What's New] [Restart Now]. |
 | **Downgrade**     | on stable channel, running a version newer than stable-latest | only after explicit confirmation | See below.                                                                                                                                                                                                                      |
 
 Two rules govern all the feedback:
@@ -79,12 +79,12 @@ A lower version is never presented as an update. The only flow that offers
 one is the user purposefully switching the update channel to Stable while
 running something newer (e.g. leaving beta). Then:
 
-- "Vortex {v} is a downgrade and older than your current version" appears,
+- "mORTEX {v} is a downgrade and older than your current version" appears,
   with a [More] button that opens a dialog spelling out the risk.
 - **Stay on current version** clears the offer; only another purposeful
   switch to Stable raises it again.
 - **Downgrade to {v}** downloads (visible, with progress) and stages it:
-  "Vortex will update on restart". Nothing installs without the user
+  "mORTEX will update on restart". Nothing installs without the user
   restarting or quitting. A one-shot marker suppresses the "Downgrade
   detected" startup warning for the version the user knowingly chose.
   Unexpected downgrades still warn.
@@ -92,19 +92,19 @@ running something newer (e.g. leaving beta). Then:
 ## Installing
 
 Installs always run the visible NSIS wizard (auto-update mode: no choices,
-straight to install, finish page relaunches Vortex), never a silent
-background install. Vortex is a per-machine install, so Windows shows a UAC
+straight to install, finish page relaunches mORTEX), never a silent
+background install. mORTEX is a per-machine install, so Windows shows a UAC
 prompt first. The same visible install runs whether the user clicks Restart
-Now or simply quits Vortex with an update staged. A staged installer is only
+Now or simply quits mORTEX with an update staged. A staged installer is only
 run for the version currently on offer, never a stale one.
 
-On the first launch after an update, "Vortex was updated to {v}" appears with
+On the first launch after an update, "mORTEX was updated to {v}" appears with
 a [View changes] button showing the release notes for every version the
 update spanned.
 
 ## Failures
 
-- A failed download raises "Vortex update failed" (details behind [More]) and
+- A failed download raises "mORTEX update failed" (details behind [More]) and
   returns the update to a downloadable state so the user can retry. A patch
   whose automatic download failed is not retried automatically for 15
   minutes; it is offered like a regular update instead.
@@ -154,7 +154,7 @@ nothing) is still delivered, not sampled past. The poller
 (`src/renderer/src/extensions/updater/updaterStatus.ts`) runs at 200 ms while
 the updater is busy or for a couple of seconds after a request to main, then
 stops. Every updater activity starts in the renderer, so it is always awake
-before anything can happen; an idle Vortex makes no updater IPC at all.
+before anything can happen; an idle mORTEX makes no updater IPC at all.
 
 ```mermaid
 stateDiagram-v2

@@ -9,7 +9,7 @@ import { open, stat } from "node:fs/promises";
 import { homedir } from "node:os";
 import path from "node:path";
 
-import type { CrashEvent, CrashReadResult } from "@vortex/shared/ipc";
+import type { CrashEvent, CrashReadResult } from "@mortex/shared/ipc";
 
 import { parseCrashLine } from "./schema";
 

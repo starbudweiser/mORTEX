@@ -42,8 +42,8 @@ const VERSION = appVersion();
 const BUNDLE_ID = "fr.stephan.mortex";
 const SUPPORT_DIRS = [
   process.env.MORTEX_SUPPORT_DIR,
-  path.join(os.homedir(), "Library", "Application Support", "Vortex"),
   path.join(os.homedir(), "Library", "Application Support", "mORTEX"),
+  path.join(os.homedir(), "Library", "Application Support", "Vortex"),
   path.join(os.homedir(), "Library", "Application Support", "@vortex", "main"),
 ].filter(Boolean);
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));

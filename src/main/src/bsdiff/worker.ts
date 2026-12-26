@@ -10,7 +10,7 @@ import * as fs from "node:fs";
 import * as path from "node:path";
 import { parentPort } from "node:worker_threads";
 
-import { getErrorMessageOrDefault } from "@vortex/shared";
+import { getErrorMessageOrDefault } from "@mortex/shared";
 
 import { applyPatchFile, createPatchFile } from "./patch";
 import type { BsdiffJob, BsdiffResult } from "./protocol";

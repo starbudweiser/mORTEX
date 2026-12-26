@@ -1,4 +1,4 @@
-import type { NexusGameId } from "@vortex/shared";
+import type { NexusGameId } from "@mortex/shared";
 import memoizeOne from "memoize-one";
 import { createCachedSelector } from "re-reselect";
 import { createSelector } from "reselect";

@@ -6,7 +6,7 @@ export interface IHoldFBLoadOrderPayload {
   profileId: string;
   loadOrderId: string;
   loadOrder: LoadOrder;
-  // the Vortex mod ids being replaced; the hold lasts until the game lists them again
+  // the mORTEX mod ids being replaced; the hold lasts until the game lists them again
   awaitedVortexModIds: string[];
 }
 

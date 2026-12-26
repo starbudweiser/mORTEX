@@ -12,7 +12,7 @@ vi.mock("electron", () => ({ app: { getPath: () => userData } }));
 vi.mock("../logging", () => ({ log: vi.fn() }));
 // vi.resetModules below would load the real package twice, which its error
 // module refuses
-vi.mock("@vortex/shared", () => ({
+vi.mock("@mortex/shared", () => ({
   getErrorCode: (err: unknown) => (err as { code?: string }).code ?? null,
   getErrorMessageOrDefault: (err: unknown) => String(err),
 }));

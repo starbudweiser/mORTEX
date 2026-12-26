@@ -8,7 +8,7 @@ import type { IState } from "@/types/IState";
 
 const { staging } = vi.hoisted(() => ({ staging: { current: "" } }));
 
-// The real selector resolves placeholders against Vortex's own paths.
+// The real selector resolves placeholders against mORTEX's own paths.
 vi.mock("../../selectors", () => ({
   installPathForGame: () => staging.current,
 }));

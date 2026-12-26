@@ -13,7 +13,7 @@ plus an index of the on-demand chunks. Verified against real Vortex logs.
 
 **Directories:**
 
-- Dev (`@vortex/main`, the working build): `$APPDATA/@vortex/main/`
+- Dev (`@mortex/main`, the working build): `$APPDATA/@mortex/main/`
 - Prod: `$APPDATA/Vortex/`
 - Each dir also has a separate `network.log` (exclude it from log-set assembly).
 
@@ -31,7 +31,7 @@ Determine the target, in priority order:
    rolled siblings if the user asks for history). If **multiple** files or files outside
    a live log dir are given, also load `shared/multi-file.md`.
 2. **`prod` keyword** → the prod dir `$APPDATA/Vortex/`.
-3. **Default → DEV** dir `$APPDATA/@vortex/main/` (the working build; scan dev unless
+3. **Default → DEV** dir `$APPDATA/@mortex/main/` (the working build; scan dev unless
    told otherwise).
 4. **No live log dir at all** (no local Vortex install — e.g. the skill running in a
    claude.ai chat sandbox): the logs arrive as **uploaded files**. Look in the
@@ -48,7 +48,7 @@ When you need rotation history (a session that spans a roll, or "all sessions"),
 the oldest→newest ordered list for a dir in the Bash tool:
 
 ```bash
-D="$APPDATA/@vortex/main"   # or "$APPDATA/Vortex", or the dir of an explicit path
+D="$APPDATA/@mortex/main"   # or "$APPDATA/Vortex", or the dir of an explicit path
 { ls "$D"/vortex[0-9]*.log 2>/dev/null \
     | sed -E 's/.*vortex([0-9]+)\.log/\1 &/' | sort -rn | cut -d' ' -f2- ; \
   echo "$D/vortex.log" ; }

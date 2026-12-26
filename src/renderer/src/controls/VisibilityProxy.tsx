@@ -1,4 +1,4 @@
-import { getErrorMessageOrDefault } from "@vortex/shared";
+import { getErrorMessageOrDefault } from "@mortex/shared";
 import * as _ from "lodash";
 import * as React from "react";
 import * as ReactDOM from "react-dom";
@@ -96,7 +96,7 @@ function warnNoElement(componentClass: React.ElementType) {
   }
   log(
     "warn",
-    "VisibilityProxy: componentClass doesn't pass its ref on to an element, so Vortex finds " +
+    "VisibilityProxy: componentClass doesn't pass its ref on to an element, so mORTEX finds " +
       "the element with findDOMNode, which React 19 removes. Wrap the componentClass in " +
       "React.forwardRef and pass the ref to the element it renders",
     { componentClass: componentClassName(componentClass) },
@@ -129,7 +129,7 @@ function passesRefOn(componentClass: React.ElementType): boolean {
 
 /**
  * Finds the element of a componentClass that doesn't pass its ref on, an extension's, the way
- * Vortex did before refs, so its layout stays as it was. React 19 removes findDOMNode, and this
+ * mORTEX did before refs, so its layout stays as it was. React 19 removes findDOMNode, and this
  * goes with it. The test setup lets this one caller through by its name.
  */
 function findDOMNodeUntilReact19(instance: React.Component): Element | null {

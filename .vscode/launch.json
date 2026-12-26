@@ -115,8 +115,8 @@
       "sourceMaps": true,
       "outFiles": ["${workspaceFolder}/src/main/build/**/*.{js,cjs}"],
       "sourceMapPathOverrides": {
-        "webpack://@vortex/renderer/./*": "${workspaceFolder}/src/renderer/*",
-        "webpack://@vortex/renderer/*": "${workspaceFolder}/src/renderer/*"
+        "webpack://@mortex/renderer/./*": "${workspaceFolder}/src/renderer/*",
+        "webpack://@mortex/renderer/*": "${workspaceFolder}/src/renderer/*"
       },
       "skipFiles": [
         "<node_internals>/**",
@@ -133,7 +133,7 @@
         "runtimeExecutable": "${workspaceRoot}/src/main/node_modules/.bin/electron.cmd"
       },
       "runtimeArgs": ["."],
-      "args": ["--report", "${env:APPDATA}/@vortex/main/crashinfo.json"],
+      "args": ["--report", "${env:APPDATA}/@mortex/main/crashinfo.json"],
       "cwd": "${workspaceRoot}/src/main",
       "env": { "NODE_ENV": "development" },
       "console": "integratedTerminal",

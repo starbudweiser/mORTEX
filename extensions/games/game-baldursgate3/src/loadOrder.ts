@@ -54,7 +54,7 @@ export async function serialize(
   await fs.writeFileAsync(loFilePath, JSON.stringify(loadOrder), { encoding: "utf8" });
 
   // check the state for if we are keeping the game one in sync
-  // if we are writing vortex's load order, then we will also write the games one
+  // if we are writing mORTEX's load order, then we will also write the games one
 
   const autoExportToGame: boolean = state.settings["baldursgate3"].autoExportLoadOrder ?? false;
 
@@ -67,7 +67,7 @@ export async function serialize(
 
 export async function deserialize(context: types.IExtensionContext): Promise<types.LoadOrder> {
   // genProps is a small utility function which returns often re-used objects
-  //  such as the current list of installed Mods, Vortex's application state,
+  //  such as the current list of installed Mods, mORTEX's application state,
   //  the currently active profile, etc.
   const props: IProps = genProps(context);
   if (props?.profile?.gameId !== GAME_ID) {
@@ -362,12 +362,12 @@ export async function processLsxFile(api: types.IExtensionApi, lsxPath: string) 
 
     // are there any pak files not in the lsx file?
     const missing = paks.reduce((acc, curr) => {
-      // if current pak has no associated pak, then we skip. we defintely aren't adding this pak if vortex hasn't managed it.
+      // if current pak has no associated pak, then we skip. we defintely aren't adding this pak if mORTEX hasn't managed it.
       if (curr.mod === undefined) {
         return acc;
       }
 
-      // if current pak, which vortex has definately managed, isn't already in the lsx file, then this is missing and we need to load order
+      // if current pak, which mORTEX has definately managed, isn't already in the lsx file, then this is missing and we need to load order
       if (
         lsxModNodes.find((lsxEntry) =>
           lsxEntry.attribute.find(
@@ -395,7 +395,7 @@ export async function processLsxFile(api: types.IExtensionApi, lsxPath: string) 
         (pak) => pak.info.name === curr.attribute.find((attr) => attr.$.id === "Name").$.value,
       );
 
-      // if the pak is found, then we add a load order entry. if it isn't, then its prob been deleted in vortex and lsx has an extra entry
+      // if the pak is found, then we add a load order entry. if it isn't, then its prob been deleted in mORTEX and lsx has an extra entry
       if (pak !== undefined) {
         acc.push({
           id: pak.fileName,
@@ -601,7 +601,7 @@ async function exportTo(
 export async function exportToFile(api: types.IExtensionApi): Promise<boolean | void> {
   let selectedPath: string;
 
-  // an older version of Vortex might not have the updated api.saveFile function so will fallback
+  // an older version of mORTEX might not have the updated api.saveFile function so will fallback
   // to the previous hack job of selectFile but actually writes
 
   if (api.saveFile !== undefined) {
@@ -623,7 +623,7 @@ export async function exportToFile(api: types.IExtensionApi): Promise<boolean | 
 
   logDebug(`exportToFile ${selectedPath}`);
 
-  // if no path selected, then cancel probably pressed. Older Vortex versions
+  // if no path selected, then cancel probably pressed. Older mORTEX versions
   //  report a cancelled save dialog as an empty path rather than undefined.
   if (!selectedPath) return;
 
@@ -913,5 +913,5 @@ export async function ensureLOFile(
 }
 
 export function loadOrderFilePath(profileId: string): string {
-  return path.join(util.getVortexPath("userData"), GAME_ID, profileId + "_" + LO_FILE_NAME);
+  return path.join(util.getMortexPath("userData"), GAME_ID, profileId + "_" + LO_FILE_NAME);
 }

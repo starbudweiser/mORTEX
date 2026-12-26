@@ -11,7 +11,7 @@ function findGame() {
 
 function modPath() {
   return path.join(
-    util.getVortexPath("documents"),
+    util.getMortexPath("documents"),
     "Almost Human",
     "Legend of Grimrock",
     "Dungeons",

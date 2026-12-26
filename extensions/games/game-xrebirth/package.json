@@ -25,8 +25,8 @@
   "devDependencies": {
     "@nexusmods/vortex-api": "workspace:*",
     "@types/xml2js": "catalog:",
-    "@vortex/extension-test-mocks": "workspace:*",
-    "@vortex/game-extension-test": "workspace:*"
+    "@mortex/extension-test-mocks": "workspace:*",
+    "@mortex/game-extension-test": "workspace:*"
   },
   "nx": {
     "tags": [
@@ -43,7 +43,7 @@
       "test:game-extensions": {
         "executor": "nx:run-commands",
         "options": {
-          "command": "pnpm --filter @vortex/game-extension-test run start -- --game game-xrebirth"
+          "command": "pnpm --filter @mortex/game-extension-test run start -- --game game-xrebirth"
         },
         "inputs": [
           "{projectRoot}/src/**/*.ts"

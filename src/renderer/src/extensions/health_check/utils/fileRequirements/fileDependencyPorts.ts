@@ -1,21 +1,21 @@
+import type { components } from "@mortex/nexus-api-v3";
+import { getErrorMessage, unknownToError } from "@mortex/shared";
 import type {
   CandidateRow,
   FileVersionDetail,
   ModDetail,
   ResolverPorts,
 } from "@nexusmods/file-dependency-resolver";
-import type { components } from "@vortex/nexus-api-v3";
-import { getErrorMessage, unknownToError } from "@vortex/shared";
 
 import type { IModDetails } from "@/extensions/health_check/types";
 import { chunked, resolveCached } from "@/extensions/health_check/utils/shared/batchCache";
 import { getModDetails } from "@/extensions/health_check/utils/shared/modDetails";
-import { createVortexNexusV3Client } from "@/extensions/nexus_integration/nexusV3Client";
+import { createMortexNexusV3Client } from "@/extensions/nexus_integration/nexusV3Client";
 import { log } from "@/logging";
 import type { IExtensionApi } from "@/types/IExtensionContext";
 import { createKeyedCache, type KeyedCache } from "@/util/keyedCache";
 
-type V3Client = ReturnType<typeof createVortexNexusV3Client>;
+type V3Client = ReturnType<typeof createMortexNexusV3Client>;
 type V3Candidate = components["schemas"]["ModFileVersionDependencyCandidate"];
 type V3VersionDetail = components["schemas"]["ModFileVersionDetail"];
 type V3Category = components["schemas"]["ModFileCategory"];
@@ -125,7 +125,7 @@ const detailCache: KeyedCache<FileVersionDetail> = createKeyedCache(CACHE_TTL_MS
  * carries the signal into every request and so cancels one already in flight.
  */
 export function createResolverPorts(api: IExtensionApi, signal?: AbortSignal): ResolverPorts {
-  const client = createVortexNexusV3Client(api, { signal });
+  const client = createMortexNexusV3Client(api, { signal });
 
   return {
     async fetchCandidates(fileVersionUids) {

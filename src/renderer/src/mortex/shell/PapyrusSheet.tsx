@@ -298,28 +298,15 @@ const DiffView: FC<{
   );
 };
 
-export const PapyrusSheet: FC = () => {
+const PapyrusSheetBody: FC<{ onClose: () => void }> = ({ onClose }) => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
-  const [open, setOpen] = useState(false);
   const [mode, setMode] = useState<Mode>({ kind: "list" });
   const [busy, setBusy] = useState(false);
   const [installError, setInstallError] = useState<string>();
   const { view, refresh } = usePapyrus();
 
-  useEffect(() => {
-    const show = () => {
-      setOpen(true);
-      setMode({ kind: "list" });
-      setInstallError(undefined);
-      refresh();
-    };
-    window.addEventListener(OPEN_PAPYRUS_EVENT, show);
-    return () => window.removeEventListener(OPEN_PAPYRUS_EVENT, show);
-  }, [refresh]);
-
-  if (!open) return null;
-  const close = () => setOpen(false);
+  const close = onClose;
   const showMod = (modId: string) => {
     requestModSelection(modId);
     dispatch(setOpenMainPage("Mods", false));
@@ -524,4 +511,15 @@ export const PapyrusSheet: FC = () => {
       </div>
     </div>
   );
+};
+
+/** montée seulement ouverte : son analyse (dossier Data, DLL) ne tourne pas sinon */
+export const PapyrusSheet: FC = () => {
+  const [opened, setOpened] = useState(0);
+  useEffect(() => {
+    const show = () => setOpened((n) => n + 1);
+    window.addEventListener(OPEN_PAPYRUS_EVENT, show);
+    return () => window.removeEventListener(OPEN_PAPYRUS_EVENT, show);
+  }, []);
+  return opened > 0 ? <PapyrusSheetBody key={opened} onClose={() => setOpened(0)} /> : null;
 };

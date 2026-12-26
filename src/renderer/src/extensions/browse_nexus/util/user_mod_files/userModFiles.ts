@@ -60,7 +60,7 @@ export const userModFilesOf = (
 };
 
 /**
- * A file's name as Vortex stored it when the user got it, never empty: an installed one's name as
+ * A file's name as mORTEX stored it when the user got it, never empty: an installed one's name as
  * the Mods page shows it, a download's file name, falling back to its id.
  */
 export const storedNameOf = (file: UserModFile): string => {

@@ -1,16 +1,16 @@
 import { QualifiedPath } from "@nexusmods/paths";
 import { assert, describe, expect, it } from "vitest";
 
-import { VortexError } from "../errors/base";
+import { MortexError } from "../errors/base";
 import { InMemoryFS } from "./in-memory";
 import { Builder, TimeSeed } from "./in-memory-builder";
 
-function seedError(seed: () => void): VortexError {
+function seedError(seed: () => void): MortexError {
   try {
     seed();
     return expect.unreachable("expected the seed call to throw");
   } catch (err) {
-    assert(err instanceof VortexError, `expected VortexError, got: ${String(err)}`);
+    assert(err instanceof MortexError, `expected VortexError, got: ${String(err)}`);
     return err;
   }
 }

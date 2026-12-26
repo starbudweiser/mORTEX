@@ -139,7 +139,7 @@ local archive name) is dropped.
 From a native crash dump, only the crash site passes: the faulting module's name,
 version, offset and symbol-server id. The stack scan (`crash.native.stack`,
 `crash.native.stackModules`) is dropped. It names up to 32 modules, and those can
-be third-party DLLs injected into Vortex (antivirus, overlays, game hooks), which
+be third-party DLLs injected into mORTEX (antivirus, overlays, game hooks), which
 says what else is installed on the machine. The stack is sent with consent only.
 
 The allow-list was cross-checked against ~2 months of collected traces

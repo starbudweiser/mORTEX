@@ -5,7 +5,7 @@ import {
   SDV_MOD_REQUIREMENT_MOD_URL,
   SDV_OR_FILE_REQUIREMENT_MOD_URL,
 } from "../constants";
-import { test } from "../fixtures/vortex-app";
+import { test } from "../fixtures/mortex-app";
 import {
   HealthCheckDetail,
   HealthCheckPage,
@@ -19,22 +19,22 @@ import { Timeouts } from "./timeouts";
 
 async function installAndSurfaceFileWarning(
   nexusPage: Page,
-  vortexApp: ElectronApplication,
-  vortexWindow: Page,
+  mortexApp: ElectronApplication,
+  mortexWindow: Page,
   modUrl: string,
 ): Promise<{ hc: HealthCheckPage; warnings: HealthCheckWarnings }> {
-  const hc = new HealthCheckPage(vortexWindow);
-  const warnings = new HealthCheckWarnings(vortexWindow);
+  const hc = new HealthCheckPage(mortexWindow);
+  const warnings = new HealthCheckWarnings(mortexWindow);
 
   await test.step("Install the requiring mod with its required files absent", async () => {
-    await downloadModViaModManager(nexusPage, vortexApp, modUrl);
+    await downloadModViaModManager(nexusPage, mortexApp, modUrl);
   });
 
   await test.step("Open Health Check and refresh", async () => {
-    await navigateToHealthCheck(vortexWindow);
+    await navigateToHealthCheck(mortexWindow);
     await hc.refreshButton.click();
     await expect(warnings.row()).toBeVisible({ timeout: Timeouts.NETWORK });
-    await dismissAllNotifications(vortexWindow);
+    await dismissAllNotifications(mortexWindow);
   });
 
   return { hc, warnings };
@@ -42,35 +42,35 @@ async function installAndSurfaceFileWarning(
 
 export function openFileRequirementWarning(
   nexusPage: Page,
-  vortexApp: ElectronApplication,
-  vortexWindow: Page,
+  mortexApp: ElectronApplication,
+  mortexWindow: Page,
 ): Promise<{ hc: HealthCheckPage; warnings: HealthCheckWarnings }> {
   return installAndSurfaceFileWarning(
     nexusPage,
-    vortexApp,
-    vortexWindow,
+    mortexApp,
+    mortexWindow,
     SDV_FILE_REQUIREMENT_MOD_URL,
   );
 }
 
 export function openOrFileRequirementWarning(
   nexusPage: Page,
-  vortexApp: ElectronApplication,
-  vortexWindow: Page,
+  mortexApp: ElectronApplication,
+  mortexWindow: Page,
 ): Promise<{ hc: HealthCheckPage; warnings: HealthCheckWarnings }> {
   return installAndSurfaceFileWarning(
     nexusPage,
-    vortexApp,
-    vortexWindow,
+    mortexApp,
+    mortexWindow,
     SDV_OR_FILE_REQUIREMENT_MOD_URL,
   );
 }
 
 export async function openWarningDetail(
-  vortexWindow: Page,
+  mortexWindow: Page,
   warnings: HealthCheckWarnings,
 ): Promise<HealthCheckDetail> {
-  const detail = new HealthCheckDetail(vortexWindow);
+  const detail = new HealthCheckDetail(mortexWindow);
 
   await test.step("Open the warning detail view", async () => {
     await warnings.title().click();
@@ -82,21 +82,21 @@ export async function openWarningDetail(
 
 export async function openModRequirementSuggestion(
   nexusPage: Page,
-  vortexApp: ElectronApplication,
-  vortexWindow: Page,
+  mortexApp: ElectronApplication,
+  mortexWindow: Page,
 ): Promise<{ hc: HealthCheckPage; suggestions: HealthCheckSuggestions }> {
-  const hc = new HealthCheckPage(vortexWindow);
-  const suggestions = new HealthCheckSuggestions(vortexWindow);
+  const hc = new HealthCheckPage(mortexWindow);
+  const suggestions = new HealthCheckSuggestions(mortexWindow);
 
   await test.step("Install a mod that declares a page-level requirement", async () => {
-    await downloadModViaModManager(nexusPage, vortexApp, SDV_MOD_REQUIREMENT_MOD_URL);
+    await downloadModViaModManager(nexusPage, mortexApp, SDV_MOD_REQUIREMENT_MOD_URL);
   });
 
   await test.step("Open Health Check and refresh", async () => {
-    await navigateToHealthCheck(vortexWindow);
+    await navigateToHealthCheck(mortexWindow);
     await hc.refreshButton.click();
     await expect(suggestions.row()).toBeVisible({ timeout: Timeouts.NETWORK });
-    await dismissAllNotifications(vortexWindow);
+    await dismissAllNotifications(mortexWindow);
   });
 
   return { hc, suggestions };

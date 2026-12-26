@@ -290,7 +290,7 @@ describe("checkMissingMasters", () => {
     expect(result?.severity).toBe("error");
   });
 
-  test("answers an error when a master Vortex deployed is gone from the game folder", async ({
+  test("answers an error when a master mORTEX deployed is gone from the game folder", async ({
     makeGamebryo,
   }) => {
     const harness = makeGamebryo();

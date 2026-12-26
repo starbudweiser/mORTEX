@@ -1,4 +1,4 @@
-import { unknownToError } from "@vortex/shared";
+import { unknownToError } from "@mortex/shared";
 import * as React from "react";
 import { withTranslation } from "react-i18next";
 import { connect } from "react-redux";
@@ -210,7 +210,7 @@ class LoadOrderPanel extends ComponentEx<IProps, IPanelState> {
       })
       // Regardless of whether the lo is valid or not, we still want it
       //  displayed to the user to give them a chance to fix it from inside
-      //  Vortex (if possible)
+      //  mORTEX (if possible)
       .finally(() => onSetOrder(profile.id, newLO, gameEntry.loadOrderId));
   };
 }

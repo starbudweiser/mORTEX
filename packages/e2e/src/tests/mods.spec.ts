@@ -4,7 +4,7 @@
  * install completes cleanly. Premium users skip the slow-download interstitial.
  */
 import { SDV_MOD_URL } from "../constants";
-import { test, type NexusUser } from "../fixtures/vortex-app";
+import { test, type NexusUser } from "../fixtures/mortex-app";
 import { downloadModViaModManager } from "../helpers/modDownload";
 import { expectModListed, SMAPI_NAME } from "../helpers/mods";
 import { freeUser, premiumUser } from "../helpers/users";
@@ -20,17 +20,17 @@ test.describe("Mods - Downloads", () => {
       test.use({ nexusUser: user });
 
       test(`[QA-108] ${tier} user can download SMAPI via the Mod Manager link`, async ({
-        vortexApp,
-        vortexWindow,
+        mortexApp,
+        mortexWindow,
         managedGame: _g,
         nexusPage,
       }) => {
         await test.step("Download SMAPI via the Mod Manager link", async () => {
-          await downloadModViaModManager(nexusPage, vortexApp, SDV_MOD_URL);
+          await downloadModViaModManager(nexusPage, mortexApp, SDV_MOD_URL);
         });
 
-        await test.step("Verify SMAPI is installed in Vortex", async () => {
-          await expectModListed(vortexWindow, SMAPI_NAME);
+        await test.step("Verify SMAPI is installed in mORTEX", async () => {
+          await expectModListed(mortexWindow, SMAPI_NAME);
         });
       });
     });

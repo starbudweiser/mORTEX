@@ -89,20 +89,20 @@ describe("Alert", () => {
 
     it("renders an action after the message", () => {
       render(
-        <Alert action={<Button>Restart Vortex</Button>}>
-          You need to restart Vortex to apply changes
+        <Alert action={<Button>Restart mORTEX</Button>}>
+          You need to restart mORTEX to apply changes
         </Alert>,
       );
-      expect(screen.getByRole("button", { name: "Restart Vortex" })).toBeInTheDocument();
+      expect(screen.getByRole("button", { name: "Restart mORTEX" })).toBeInTheDocument();
     });
 
     it("calls the action's onClick", async () => {
       const onClick = vi.fn();
       render(
-        <Alert action={<Button onClick={onClick}>Restart Vortex</Button>}>Restart needed</Alert>,
+        <Alert action={<Button onClick={onClick}>Restart mORTEX</Button>}>Restart needed</Alert>,
       );
 
-      await userEvent.click(screen.getByRole("button", { name: "Restart Vortex" }));
+      await userEvent.click(screen.getByRole("button", { name: "Restart mORTEX" }));
       expect(onClick).toHaveBeenCalledOnce();
     });
   });
@@ -146,12 +146,12 @@ describe("Alert", () => {
       const onClick = vi.fn();
       const onDismiss = vi.fn();
       render(
-        <Alert action={<Button onClick={onClick}>Restart Vortex</Button>} onDismiss={onDismiss}>
+        <Alert action={<Button onClick={onClick}>Restart mORTEX</Button>} onDismiss={onDismiss}>
           Restart needed
         </Alert>,
       );
 
-      await userEvent.click(screen.getByRole("button", { name: "Restart Vortex" }));
+      await userEvent.click(screen.getByRole("button", { name: "Restart mORTEX" }));
       expect(onClick).toHaveBeenCalledOnce();
       expect(onDismiss).not.toHaveBeenCalled();
       expect(getBar()).toBeInTheDocument();

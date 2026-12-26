@@ -1,7 +1,7 @@
 import * as path from "path";
 
+import { getErrorCode, unknownToError } from "@mortex/shared";
 import type { ICollection, IRevision } from "@nexusmods/nexus-api";
-import { getErrorCode, unknownToError } from "@vortex/shared";
 
 import { log } from "../../../logging";
 import type { IExtensionApi, ThunkStore } from "../../../types/IExtensionContext";

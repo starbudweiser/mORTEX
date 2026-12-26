@@ -1,7 +1,7 @@
 import * as path from "node:path";
 
+import { ChaosFS, QualifiedPath } from "@mortex/shared/filesystem";
 import { DiskEntryKind } from "@nexusmods/mod-pipeline";
-import { ChaosFS, QualifiedPath } from "@vortex/shared/filesystem";
 import { afterEach, describe, expect, test } from "vitest";
 
 import { installInMemoryFS, type InstalledInMemoryFS } from "../../../test-utils/fsApi";

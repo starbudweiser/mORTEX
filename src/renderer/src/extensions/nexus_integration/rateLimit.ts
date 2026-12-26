@@ -1,11 +1,11 @@
+import { V3ApiError } from "@mortex/nexus-api-v3";
+import { getErrorStatusCode } from "@mortex/shared";
 /**
  * Recognising a rate limit and telling the user about it. Lives here rather than in util.ts
  * because the modules util.ts itself pulls in need it too, and importing back into util.ts
  * would close a cycle.
  */
 import { RateLimitError } from "@nexusmods/nexus-api";
-import { V3ApiError } from "@vortex/nexus-api-v3";
-import { getErrorStatusCode } from "@vortex/shared";
 
 import type { IExtensionApi } from "../../types/IExtensionContext";
 

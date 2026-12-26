@@ -1,7 +1,7 @@
 import * as path from "path";
 
-import { getErrorMessageOrDefault, unknownToError } from "@vortex/shared";
-import { ProcessCanceled } from "@vortex/shared/errors";
+import { getErrorMessageOrDefault, unknownToError } from "@mortex/shared";
+import { ProcessCanceled } from "@mortex/shared/errors";
 import Bluebird from "bluebird";
 import type { TFunction } from "i18next";
 import type I18next from "i18next";
@@ -37,7 +37,7 @@ import type { IState } from "../../../types/IState";
 import type { ICustomProps, ITableAttribute } from "../../../types/ITableAttribute";
 import Debouncer from "../../../util/Debouncer";
 import { recordErrorSpan } from "../../../util/errorHandling";
-import getVortexPath from "../../../util/getVortexPath";
+import getMortexPath from "../../../util/getMortexPath";
 import { getSafe } from "../../../util/storeHelper";
 import { sanitizeCSSId } from "../../../util/util";
 import MainPage from "../../../views/MainPage";
@@ -539,7 +539,7 @@ class PluginList extends ComponentEx<IProps, IComponentState> {
     }, 2000);
 
     // the safety net under the activity checks: a file can still vanish without any mod
-    // activity (deleted outside Vortex, or between a check and the read), and nothing else
+    // activity (deleted outside mORTEX, or between a check and the read), and nothing else
     // would rescan the list then
     this.rescanDebouncer = new Debouncer(() => {
       if (this.props.modActivity !== undefined && this.props.modActivity.length > 0) {
@@ -729,7 +729,7 @@ class PluginList extends ComponentEx<IProps, IComponentState> {
                 {t("Auto load order sorting is powered by ")}
                 <a onClick={this.props.openLOOTSite}>
                   LOOT{" "}
-                  <Image srcs={[path.join(getVortexPath("assets"), "images", "loot_icon.png")]} />
+                  <Image srcs={[path.join(getMortexPath("assets"), "images", "loot_icon.png")]} />
                 </a>
                 <More id="sorting-with-loot" name="Sorting with LOOT">
                   {t(

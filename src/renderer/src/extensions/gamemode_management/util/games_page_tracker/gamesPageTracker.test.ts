@@ -5,7 +5,7 @@
  */
 import { EventEmitter } from "events";
 
-import { NexusGameId } from "@vortex/shared";
+import { NexusGameId } from "@mortex/shared";
 import { describe, expect, it } from "vitest";
 
 import type { MixpanelEvent } from "@/extensions/analytics/mixpanel/MixpanelEvents";

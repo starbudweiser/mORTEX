@@ -10,7 +10,7 @@ vi.mock("../../nexus_integration/util/convertGameId", () => ({
     game.details?.nexusPageId ?? game.id,
 }));
 
-import { NexusGameId } from "@vortex/shared";
+import { NexusGameId } from "@mortex/shared";
 
 import type { IState } from "@/types/IState";
 
@@ -63,7 +63,7 @@ describe("supportTier", () => {
     ).toBe(Tiers.tier0);
   });
 
-  it("is Tier 2 for a game Vortex knows, even when the endpoint left its extension out", () => {
+  it("is Tier 2 for a game mORTEX knows, even when the endpoint left its extension out", () => {
     // Skyrim SE is bundled: its game is known, the endpoint returns no extension
     expect(
       supportTier(

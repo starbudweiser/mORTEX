@@ -5,7 +5,7 @@ vi.mock("../../../nexus_integration/util", () => ({
   nexusGames: () => [{ id: 4242, domain_name: "emberville", name: "Emberville" }],
 }));
 
-import { NexusGameDomain, NexusGameId } from "@vortex/shared";
+import { NexusGameDomain, NexusGameId } from "@mortex/shared";
 
 import type { IState } from "@/types/IState";
 
@@ -49,7 +49,7 @@ describe("tierZeroEntry", () => {
     });
   });
 
-  it("is undefined when Vortex knows the game", () => {
+  it("is undefined when mORTEX knows the game", () => {
     const entry = tierZeroEntry(
       state({ known: [{ id: "tier-0-4242" }], detected: [detected(4242, false)] }),
       tierZeroGameId(NexusGameId(4242)),

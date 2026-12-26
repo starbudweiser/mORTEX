@@ -1,4 +1,4 @@
-import { unknownToError } from "@vortex/shared";
+import { unknownToError } from "@mortex/shared";
 
 import type { IExtensionApi } from "../../../types/IExtensionContext";
 import type { INotification } from "../../../types/INotification";

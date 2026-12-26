@@ -1,4 +1,4 @@
-import { unknownToError } from "@vortex/shared";
+import { unknownToError } from "@mortex/shared";
 
 import { log } from "../../../logging";
 import type { IExtensionApi } from "../../../types/IExtensionContext";
@@ -11,7 +11,7 @@ import type { IHealthCheckApi } from "../types";
 
 /**
  * Setup automatic triggers for health checks
- * Listens to Vortex events and triggers appropriate health checks via IPC
+ * Listens to mORTEX events and triggers appropriate health checks via IPC
  */
 export function setupAutomaticTriggers(api: IExtensionApi, healthCheckApi: IHealthCheckApi): void {
   if (!api || !api.events) {

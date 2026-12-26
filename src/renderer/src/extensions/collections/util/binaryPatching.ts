@@ -1,6 +1,6 @@
 import * as path from "path";
 
-import { getErrorCode, unknownToError } from "@vortex/shared";
+import { getErrorCode, unknownToError } from "@mortex/shared";
 import Bluebird from "bluebird";
 import SevenZip from "node-7z";
 

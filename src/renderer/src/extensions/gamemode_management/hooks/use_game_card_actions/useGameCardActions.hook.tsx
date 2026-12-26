@@ -1,4 +1,4 @@
-import { getErrorMessageOrDefault, VortexGameId } from "@vortex/shared";
+import { getErrorMessageOrDefault, MortexGameId } from "@mortex/shared";
 import React, { useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { useDispatch, useSelector } from "react-redux";
@@ -228,7 +228,7 @@ export const useGameCardActions = (
                 // A tile of the detected list names the store the user is picking; the
                 // add manages that store's install, so discovery mustn't choose another.
                 if (source === "detected_list" && store !== undefined) {
-                  dispatch(setGameAddStore(VortexGameId(gameId), store));
+                  dispatch(setGameAddStore(MortexGameId(gameId), store));
                 }
                 sorted[0].action.onClick?.();
               },

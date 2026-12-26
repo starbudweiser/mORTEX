@@ -1,12 +1,12 @@
 import { stat } from "node:fs/promises";
 import * as path from "path";
 
+import { uploadHeadersFor } from "@mortex/nexus-api-v3";
 import type { ICollectionManifest, ICreateCollectionResult } from "@nexusmods/nexus-api";
-import { uploadHeadersFor } from "@vortex/nexus-api-v3";
 
 import { log } from "../../../logging";
 import type { IExtensionApi } from "../../../types/IExtensionContext";
-import { createVortexNexusV3Client } from "../nexusV3Client";
+import { createMortexNexusV3Client } from "../nexusV3Client";
 import { isLoggedIn } from "../selectors";
 import { toV3CollectionPayload } from "./manifestMapping";
 import type { UploadProgressHandler } from "./uploadV3";
@@ -29,7 +29,7 @@ export async function submitCollectionV3(
     throw new Error("Not logged in to Nexus Mods");
   }
 
-  const client = createVortexNexusV3Client(api);
+  const client = createMortexNexusV3Client(api);
   const { size: fileSize } = await stat(assetFilePath);
   const filename = path.basename(assetFilePath);
 

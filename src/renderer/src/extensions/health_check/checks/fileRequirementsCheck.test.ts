@@ -11,13 +11,13 @@ vi.mock("@/extensions/health_check/utils/fileRequirements/installedFiles", () =>
   makeDownloadedFileHydrator: vi.fn(),
 }));
 vi.mock("@/extensions/nexus_integration/nexusV3Client", () => ({
-  createVortexNexusV3Client: vi.fn(),
+  createMortexNexusV3Client: vi.fn(),
 }));
 vi.mock("@/extensions/nexus_integration/selectors", () => ({ isLoggedIn: vi.fn() }));
 vi.mock("@/extensions/profile_management/selectors", () => ({ activeProfile: vi.fn() }));
 // mapRequirementsReport compares against this to drop Vortex-targeting dependencies;
 // the real module pulls in a heavy selector chain this test has no use for.
-vi.mock("@/extensions/nexus_integration/util/UIDs", () => ({ VORTEX_MOD_UID: "vortex-mod-uid" }));
+vi.mock("@/extensions/nexus_integration/util/UIDs", () => ({ MORTEX_MOD_UID: "vortex-mod-uid" }));
 vi.mock("@/logging", () => ({ log: vi.fn() }));
 
 import {
@@ -29,7 +29,7 @@ import {
   type IInstalledFile,
   type IInstalledFileRef,
 } from "@/extensions/health_check/utils/fileRequirements/installedFiles";
-import { createVortexNexusV3Client } from "@/extensions/nexus_integration/nexusV3Client";
+import { createMortexNexusV3Client } from "@/extensions/nexus_integration/nexusV3Client";
 import { isLoggedIn } from "@/extensions/nexus_integration/selectors";
 import { activeProfile } from "@/extensions/profile_management/selectors";
 import type { IProfile } from "@/extensions/profile_management/types/IProfile";
@@ -44,7 +44,7 @@ const mockGather = vi.mocked(gatherInstalledFiles);
 const mockGatherDownloaded = vi.mocked(gatherDownloadedFileRefs);
 const mockHydrator = vi.mocked(makeInstalledFileHydrator);
 const mockDownloadedHydrator = vi.mocked(makeDownloadedFileHydrator);
-const mockCreateClient = vi.mocked(createVortexNexusV3Client);
+const mockCreateClient = vi.mocked(createMortexNexusV3Client);
 
 const api = { getState: () => ({}) } as unknown as IExtensionApi;
 
@@ -181,7 +181,7 @@ async function runWith(opts: {
   });
   mockCreateClient.mockReturnValue(
     fakeClient(opts.versions, opts.candidates, opts.modDetails) as unknown as ReturnType<
-      typeof createVortexNexusV3Client
+      typeof createMortexNexusV3Client
     >,
   );
 
@@ -625,7 +625,7 @@ describe("checkFileRequirements / resolution", () => {
           }),
         ],
         [{ id: "w_candMod", name: "Dep", adult_content: false }],
-      ) as unknown as ReturnType<typeof createVortexNexusV3Client>,
+      ) as unknown as ReturnType<typeof createMortexNexusV3Client>,
     );
 
     const result = await checkFileRequirements(api);
@@ -725,7 +725,7 @@ describe("checkFileRequirements / abort", () => {
       fakeClient(
         { ab_src: { chain: "ab_srcChain", modId: "ab_srcMod" } },
         [],
-      ) as unknown as ReturnType<typeof createVortexNexusV3Client>,
+      ) as unknown as ReturnType<typeof createMortexNexusV3Client>,
     );
 
     await expect(checkFileRequirements(api, AbortSignal.abort())).rejects.toThrow();
@@ -742,7 +742,7 @@ describe("checkFileRequirements / abort", () => {
       fakeClient(
         { ab2_src: { chain: "ab2_srcChain", modId: "ab2_srcMod" } },
         [],
-      ) as unknown as ReturnType<typeof createVortexNexusV3Client>,
+      ) as unknown as ReturnType<typeof createMortexNexusV3Client>,
     );
 
     await expect(checkFileRequirements(api, controller.signal)).rejects.toThrow();

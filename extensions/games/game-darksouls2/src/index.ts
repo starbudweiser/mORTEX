@@ -1,6 +1,6 @@
 import path from "path";
 
-import { log, util, VortexGameId } from "@nexusmods/vortex-api";
+import { log, util, MortexGameId } from "@nexusmods/vortex-api";
 import type { types } from "@nexusmods/vortex-api";
 
 import {
@@ -18,7 +18,7 @@ const EXEC_PATH = path.join("Game", "DarksoulsII.exe");
 
 /**
  * Tools that ship with mods rather than with the game, so they only appear once
- * the relevant mod is deployed. `relative: true` makes Vortex look for them
+ * the relevant mod is deployed. `relative: true` makes mORTEX look for them
  * under the discovered game directory; `requiredFiles` is what gates them from
  * showing up before the mod is installed.
  *
@@ -41,7 +41,7 @@ const TOOLS: types.ITool[] = [
 
 class DarkSouls2 implements types.IGame {
   public context: types.IExtensionContext;
-  public id: VortexGameId;
+  public id: MortexGameId;
   public name: string;
   public mergeMods: boolean;
   public logo: string;

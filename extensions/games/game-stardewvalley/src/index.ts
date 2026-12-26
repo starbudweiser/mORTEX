@@ -24,7 +24,7 @@ export default function init(context: types.IExtensionContext): void {
   // Tracks active mod manifests for dependency and compatibility checks.
   const modManifestCache = new ModManifestCache(context.api);
 
-  // Reads the game's install folder from Vortex state.
+  // Reads the game's install folder from mORTEX state.
   const getGameInstallPath = (): string => {
     const state = context.api.getState();
     const gameInstallPath = selectSdvDiscoveryPath(state);
@@ -36,7 +36,7 @@ export default function init(context: types.IExtensionContext): void {
     return gameInstallPath;
   };
 
-  // Reads where Vortex discovered the SMAPI tool for this game.
+  // Reads where mORTEX discovered the SMAPI tool for this game.
   const getSMAPIPath = (game: types.IGame): string => {
     const state = context.api.getState();
     return selectDiscoveredToolPath(state, game.id);

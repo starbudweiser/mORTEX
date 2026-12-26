@@ -1,6 +1,6 @@
 import * as path from "path";
 
-import { getErrorCode, getErrorMessageOrDefault } from "@vortex/shared";
+import { getErrorCode, getErrorMessageOrDefault } from "@mortex/shared";
 import PromiseBB from "bluebird";
 // we don't want errors from this function to be reported to the user, there is
 // sensible fallbacks for if fs calls fail

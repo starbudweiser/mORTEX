@@ -113,7 +113,7 @@ signal), with this severity framing:
     - **prod** (`$APPDATA/Vortex/`): flag every interruption as a finding. A hard-crash
       mid-install is a crash bug; a clean/killed exit mid-install is a resume-correctness
       and data-loss concern to track.
-    - **dev** (`$APPDATA/@vortex/main/`): an interruption is **somewhat expected**
+    - **dev** (`$APPDATA/@mortex/main/`): an interruption is **somewhat expected**
       (developer restarts the rig), so report it but label it expected, **unless the
       developer signals the restart was not intentional** (then treat it like prod, i.e. a
       real finding, especially a hard-crash).

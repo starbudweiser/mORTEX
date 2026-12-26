@@ -6,7 +6,7 @@ export default mergeConfig(
   baseConfig,
   defineConfig({
     test: {
-      name: "@vortex/preload",
+      name: "@mortex/preload",
       environment: "node",
       include: ["src/**/*.test.ts"],
     },

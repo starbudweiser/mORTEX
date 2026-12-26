@@ -3,7 +3,7 @@
  * capture d'écran, son personnage, sa date et son temps de jeu ; le détail à droite montre la
  * capture en grand, les plugins utilisés (ceux qui manquent sont signalés) et les actions
  * (restaurer les plugins, supprimer). L'import depuis un autre profil reprend les gestes de
- * Vortex : copier ou déplacer, un fichier ou tout le profil. La page reçoit de l'extension
+ * mORTEX : copier ou déplacer, un fichier ou tout le profil. La page reçoit de l'extension
  * d'origine les mêmes rappels que l'ancienne ; ils font tout le travail sur les fichiers.
  */
 import { shell } from "electron";

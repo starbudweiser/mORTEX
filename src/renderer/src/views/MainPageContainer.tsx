@@ -108,7 +108,7 @@ const ErrorFallback: FC<React.PropsWithChildren<IErrorFallbackProps>> = ({
       error.stack.split("\n")[0],
       `Component rendering error
 
-Vortex Version: ${getApplication().version},
+mORTEX Version: ${getApplication().version},
 
 ${error.stack}
 

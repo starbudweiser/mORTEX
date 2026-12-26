@@ -34,7 +34,7 @@ vi.mock("../../util/log", () => {
   return { default: log, log };
 });
 // the poll resolves the staging folder every tick, which reads the app's user-data path
-vi.mock("../../util/getVortexPath", () => ({ default: vi.fn(() => "/tmp") }));
+vi.mock("../../util/getMortexPath", () => ({ default: vi.fn(() => "/tmp") }));
 
 const GAME = "skyrimse";
 const PROFILE = "prof-1";

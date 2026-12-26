@@ -1,4 +1,4 @@
-import { GenericDebouncer } from "@vortex/shared";
+import { GenericDebouncer } from "@mortex/shared";
 
 export default class Debouncer<Args extends unknown[] = unknown[]> extends GenericDebouncer<
   number,

@@ -1,6 +1,6 @@
 {
   "$schema": "https://www.schemastore.org/package.json",
-  "name": "@vortex/linear-release-action",
+  "name": "@mortex/linear-release-action",
   "version": "0.0.0",
   "private": true,
   "type": "commonjs",

@@ -9,7 +9,7 @@
  */
 import path from "path";
 
-import type { CrashEvent, CrashSuspect } from "@vortex/shared/ipc";
+import type { CrashEvent, CrashSuspect } from "@mortex/shared/ipc";
 
 export interface IDeployedLike {
   relPath: string;

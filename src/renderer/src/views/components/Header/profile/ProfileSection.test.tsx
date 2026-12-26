@@ -118,7 +118,7 @@ describe("ProfileSection", () => {
       expect(openUrl).toHaveBeenCalledWith(expect.stringMatching(/\/users\/42$/));
     });
 
-    it("opens the Vortex settings page from the Settings row", async () => {
+    it("opens the mORTEX settings page from the Settings row", async () => {
       await openMenu(/ada/i);
       await userEvent.click(screen.getByRole("menuitem", { name: "Settings" }));
 

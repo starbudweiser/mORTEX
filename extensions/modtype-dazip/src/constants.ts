@@ -12,12 +12,12 @@ interface IDAGame {
 export const DA_GAMES: { [gameName: string]: IDAGame } = {
   DragonAge1: {
     id: "dragonage",
-    modPath: path.join(util.getVortexPath("documents"), "BioWare", "Dragon Age"),
+    modPath: path.join(util.getMortexPath("documents"), "BioWare", "Dragon Age"),
   },
   DragonAge2: {
     id: "dragonage2",
     modPath: path.join(
-      util.getVortexPath("documents"),
+      util.getMortexPath("documents"),
       "BioWare",
       "Dragon Age 2" /*, 'packages', 'core', 'override'*/,
     ),
@@ -27,7 +27,7 @@ export const DA_GAMES: { [gameName: string]: IDAGame } = {
       return discovery?.path
         ? path.join(discovery.path, "addins")
         : path.join(
-            util.getVortexPath("documents"),
+            util.getMortexPath("documents"),
             "BioWare",
             "Dragon Age 2" /*, 'packages', 'core', 'override'*/,
           );

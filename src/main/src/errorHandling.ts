@@ -1,5 +1,5 @@
-import { getErrorMessage, getErrorMessageOrDefault } from "@vortex/shared";
-import { UserCanceled } from "@vortex/shared/errors";
+import { getErrorMessage, getErrorMessageOrDefault } from "@mortex/shared";
+import { UserCanceled } from "@mortex/shared/errors";
 import { app, dialog } from "electron";
 
 import {

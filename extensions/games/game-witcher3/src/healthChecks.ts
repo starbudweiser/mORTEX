@@ -1,7 +1,7 @@
 import { log, selectors, types } from "@nexusmods/vortex-api";
 import IniParser, { WinapiFormat } from "vortex-parse-ini";
 
-import { GAME_ID, getDx12UserSettingsPath, VORTEX_BACKUP_TAG } from "./common";
+import { GAME_ID, getDx12UserSettingsPath, MORTEX_BACKUP_TAG } from "./common";
 import {
   CONTENT_MANAGER_MODS_SECTION,
   ContentManagerState,
@@ -50,7 +50,7 @@ function isRemastered(api: types.IExtensionApi): boolean {
 const newParser = () => new IniParser(new WinapiFormat());
 
 /**
- * Turns the mod switches back on, in the live settings file and in Vortex's
+ * Turns the mod switches back on, in the live settings file and in mORTEX's
  * backup of it. Both matter: the menu mod regenerates the live file from the
  * backup, so fixing only the live copy gets reverted on the next deployment.
  */
@@ -58,7 +58,7 @@ async function enableLocalMods(): Promise<void> {
   const parser = newParser();
   const livePath = getDx12UserSettingsPath();
 
-  for (const target of [livePath, livePath + VORTEX_BACKUP_TAG]) {
+  for (const target of [livePath, livePath + MORTEX_BACKUP_TAG]) {
     try {
       const doc = await parser.read(target);
       const section = doc.data[CONTENT_MANAGER_MODS_SECTION];

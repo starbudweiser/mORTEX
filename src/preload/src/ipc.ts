@@ -3,16 +3,16 @@
 // without importing `index.ts`'s top-level `expose()` side effects (which need
 // a full Electron context to evaluate).
 
-import { VortexError } from "@vortex/shared";
-import type { ErrorOriginTracker } from "@vortex/shared/errors";
-import { deserializeVortexError, toWireError } from "@vortex/shared/errors";
+import { MortexError } from "@mortex/shared";
+import type { ErrorOriginTracker } from "@mortex/shared/errors";
+import { deserializeMortexError, toWireError } from "@mortex/shared/errors";
 import type {
   RendererChannels,
   InvokeChannels,
   MainChannels,
   CallbackChannels,
   WireReply,
-} from "@vortex/shared/ipc";
+} from "@mortex/shared/ipc";
 import { ipcRenderer } from "electron";
 
 // Pass renderer-owned errors by reference across the IPC round-trip: a callback
@@ -25,7 +25,7 @@ import { ipcRenderer } from "electron";
 // same one the callback threw. The "renderer" namespace keeps these refs
 // distinct from any tracker main owns.
 const ORIGIN_STASH_MAX = 512;
-const originStash = new Map<string, VortexError>();
+const originStash = new Map<string, MortexError>();
 let originSeq = 0;
 export const errorOriginTracker: ErrorOriginTracker = {
   namespace: "renderer",
@@ -54,7 +54,7 @@ export async function rendererInvoke<C extends keyof InvokeChannels>(
     ...args,
   );
   if (reply.error) {
-    throw deserializeVortexError(reply.error, errorOriginTracker);
+    throw deserializeMortexError(reply.error, errorOriginTracker);
   } else {
     return reply.data;
   }

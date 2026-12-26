@@ -124,7 +124,7 @@ function migrate101(api, oldVersion) {
           { ns: I18N_NAMESPACE },
         )
       : api.translate(
-          "Please note: Vortex had attempted to automatically migrate your mods to the new " +
+          "Please note: mORTEX had attempted to automatically migrate your mods to the new " +
             "mod format and has failed - you MUST re-install all your mods.\n\n",
           { ns: I18N_NAMESPACE },
         );

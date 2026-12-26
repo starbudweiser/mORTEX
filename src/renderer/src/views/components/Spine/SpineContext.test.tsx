@@ -53,7 +53,7 @@ vi.mock("../../../contexts", () => ({
   usePagesContext: () => ({ mainPages: pages }),
 }));
 
-import { VortexGameId } from "@vortex/shared";
+import { MortexGameId } from "@mortex/shared";
 
 import { setOpenMainPage } from "../../../actions/session";
 import { setNextProfile } from "../../../extensions/profile_management/actions/settings";
@@ -176,7 +176,7 @@ describe("SpineProvider", () => {
     const { navigate, activate } = renderSpine();
     navigate("Dashboard");
 
-    act(() => spine.selectGame(VortexGameId("stardew")));
+    act(() => spine.selectGame(MortexGameId("stardew")));
     // Switches the profile, but stays Home until that lands.
     expect(store.dispatch).toHaveBeenCalledWith(setNextProfile("stardew-profile"));
     expect(store.dispatch).not.toHaveBeenCalledWith(setOpenMainPage("Mods", false));
@@ -195,7 +195,7 @@ describe("SpineProvider", () => {
     activate("skyrim");
     navigate("Mods");
 
-    act(() => spine.selectGame(VortexGameId("stardew")));
+    act(() => spine.selectGame(MortexGameId("stardew")));
     activate("stardew");
 
     expect(navigations().at(-1)).toEqual(setOpenMainPage("health", false));
@@ -208,14 +208,14 @@ describe("SpineProvider", () => {
     navigate("application_settings");
 
     expect(store.dispatch).toHaveBeenCalledWith(
-      setLastPage({ pageId: "health", gameId: VortexGameId("skyrim") }),
+      setLastPage({ pageId: "health", gameId: MortexGameId("skyrim") }),
     );
     expect(store.dispatch).toHaveBeenCalledWith(setLastPage({ pageId: "application_settings" }));
   });
 
   it("reopens the active game's remembered page after a restart", () => {
     store.state.mainPage = sessionDefaultState.mainPage;
-    store.state.settings.interface.lastPages = { games: { [VortexGameId("skyrim")]: "health" } };
+    store.state.settings.interface.lastPages = { games: { [MortexGameId("skyrim")]: "health" } };
     renderSpine();
 
     expect(navigations()).toEqual([setOpenMainPage("health", false)]);
@@ -223,17 +223,17 @@ describe("SpineProvider", () => {
 
   it("opens the game's first page when its remembered page can no longer be shown", () => {
     store.state.mainPage = sessionDefaultState.mainPage;
-    store.state.settings.interface.lastPages = { games: { [VortexGameId("skyrim")]: "removed" } };
+    store.state.settings.interface.lastPages = { games: { [MortexGameId("skyrim")]: "removed" } };
     renderSpine();
 
     expect(navigations()).toEqual([setOpenMainPage("Mods", false)]);
   });
 
   it("returns a picked game to its remembered page from an earlier session", () => {
-    store.state.settings.interface.lastPages = { games: { [VortexGameId("stardew")]: "health" } };
+    store.state.settings.interface.lastPages = { games: { [MortexGameId("stardew")]: "health" } };
     const { activate } = renderSpine();
 
-    act(() => spine.selectGame(VortexGameId("stardew")));
+    act(() => spine.selectGame(MortexGameId("stardew")));
     activate("stardew");
 
     expect(navigations().at(-1)).toEqual(setOpenMainPage("health", false));
@@ -245,28 +245,28 @@ describe("SpineProvider", () => {
     const { navigate, update } = renderSpine();
     navigate("collection-view");
 
-    store.state.settings.interface.lastPages = { games: { [VortexGameId("skyrim")]: "health" } };
+    store.state.settings.interface.lastPages = { games: { [MortexGameId("skyrim")]: "health" } };
     update();
 
     expect(navigations()).toEqual([]);
   });
 
   it("opens a picked game's first page when its remembered page can no longer be shown", () => {
-    store.state.settings.interface.lastPages = { games: { [VortexGameId("stardew")]: "removed" } };
+    store.state.settings.interface.lastPages = { games: { [MortexGameId("stardew")]: "removed" } };
     const { activate } = renderSpine();
 
-    act(() => spine.selectGame(VortexGameId("stardew")));
+    act(() => spine.selectGame(MortexGameId("stardew")));
     activate("stardew");
 
     expect(navigations().at(-1)).toEqual(setOpenMainPage("Mods", false));
   });
 
   it("opens the active game's first page from Home when its remembered page is gone", () => {
-    store.state.settings.interface.lastPages = { games: { [VortexGameId("skyrim")]: "removed" } };
+    store.state.settings.interface.lastPages = { games: { [MortexGameId("skyrim")]: "removed" } };
     const { navigate } = renderSpine();
     navigate("Dashboard");
 
-    act(() => spine.selectGame(VortexGameId("skyrim")));
+    act(() => spine.selectGame(MortexGameId("skyrim")));
 
     expect(navigations().at(-1)).toEqual(setOpenMainPage("Mods", false));
   });

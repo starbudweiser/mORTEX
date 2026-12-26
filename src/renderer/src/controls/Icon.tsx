@@ -5,7 +5,7 @@ import * as path from "path";
 
 import React, { type CSSProperties, type FC, type MouseEventHandler } from "react";
 
-import getVortexPath from "../util/getVortexPath";
+import getMortexPath from "../util/getMortexPath";
 import { log } from "../util/log";
 
 // Use window-scoped map so all code bundles (including extensions) share it.
@@ -93,7 +93,7 @@ const getOrLoadIconSet = (set: string): Promise<Set<string>> => {
     return resolved;
   }
 
-  const fontPath = path.resolve(getVortexPath("assets"), "fonts", set + ".svg");
+  const fontPath = path.resolve(getMortexPath("assets"), "fonts", set + ".svg");
   return installIconSet(set, fontPath);
 };
 

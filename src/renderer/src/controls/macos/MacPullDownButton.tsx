@@ -1,4 +1,4 @@
-import type { SerializableMenuItem } from "@vortex/shared/preload";
+import type { SerializableMenuItem } from "@mortex/shared/preload";
 /**
  * mORTEX (macOS) : bouton à menu comme ceux d'AppKit (NSButton + menu déroulant d'un seul tenant).
  * À gauche, l'action par défaut ; à droite, un chevron qui ouvre un vrai menu natif (NSMenu, par

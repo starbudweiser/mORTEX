@@ -1,4 +1,4 @@
-import { NexusGameDomain, NexusGameId, VortexGameId } from "@vortex/shared";
+import { NexusGameDomain, NexusGameId, MortexGameId } from "@mortex/shared";
 import { assert, describe, it, expect, afterEach } from "vitest";
 
 import type { IGame } from "@/types/IGame";
@@ -34,7 +34,7 @@ function makeEntry(overrides: Partial<ITierZeroGame> = {}): ITierZeroGame {
 
 function makeKnownGame(id: string, overrides: Partial<IGame> = {}): IGame {
   return {
-    id: VortexGameId(id),
+    id: MortexGameId(id),
     name: "Known Game",
     queryModPath: () => ".",
     executable: () => "game.exe",
@@ -82,7 +82,7 @@ describe("tierZeroGameFor", () => {
 
   it("does not match the entry's domain", () => {
     const entry = makeEntry();
-    expect(tierZeroGameFor(stateWith(entry), VortexGameId("somegame"))).toBeUndefined();
+    expect(tierZeroGameFor(stateWith(entry), MortexGameId("somegame"))).toBeUndefined();
   });
 });
 

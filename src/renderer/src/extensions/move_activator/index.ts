@@ -70,7 +70,7 @@ class DeploymentMethod extends LinkingDeployment {
         " - perfect OS/FS support\n" +
         "Disadvantages:\n" +
         " - if mods aren't on the same partition as the game this will be extremely slow\n" +
-        " - purging from a different vortex instance won't be possible\n" +
+        " - purging from a different mORTEX instance won't be possible\n" +
         " - easier to break since the game directory contains real files.",
     );
   }
@@ -305,7 +305,7 @@ class DeploymentMethod extends LinkingDeployment {
     return fs
       .statAsync(filePath)
       .catch((err) =>
-        err.code === "ENOENT" ? this.statVortexLink(filePath) : PromiseBB.reject(err),
+        err.code === "ENOENT" ? this.statMortexLink(filePath) : PromiseBB.reject(err),
       );
   }
 
@@ -330,7 +330,7 @@ class DeploymentMethod extends LinkingDeployment {
     });
   }
 
-  private statVortexLink(filePath: string): PromiseBB<fs.Stats> {
+  private statMortexLink(filePath: string): PromiseBB<fs.Stats> {
     return this.readLink(filePath).then((linkInfo) => fs.statAsync(linkInfo.target));
   }
 

@@ -1,4 +1,4 @@
-import type { NexusGameDomain } from "@vortex/shared";
+import type { NexusGameDomain } from "@mortex/shared";
 
 import { NEXUS_BASE_URL } from "../../constants";
 
@@ -10,7 +10,7 @@ export const nexusModPageUrl = (domain: NexusGameDomain, modId: number | string)
 export const nexusModReportUrl = (domain: NexusGameDomain, modId: number | string) =>
   `${nexusModPageUrl(domain, modId)}?report=1`;
 
-/** A mod in Nexus Mods' site section, which isn't for a game, such as a Vortex extension. */
+/** A mod in Nexus Mods' site section, which isn't for a game, such as a mORTEX extension. */
 export const nexusSiteModPageUrl = (modId: number | string) =>
   [NEXUS_BASE_URL, "site", "mods", modId].join("/");
 

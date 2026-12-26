@@ -40,7 +40,7 @@ Scripts wired into `package.json` can also be called with `pnpm run <name>`.
   (nodeIntegration). Run via `pnpm run assets`.
 
 - `extensions-rolldown.mjs` -- shared Rolldown bundler helpers for bundling
-  in-repo extensions. Keeps core Vortex packages (e.g., `@vortex/*`) external
+  in-repo extensions. Keeps core Vortex packages (e.g., `@mortex/*`) external
   (not inlined into the bundle; resolved at runtime) and remaps native module
   imports to their runtime paths. Extension build configs import this module;
   do not run it directly.

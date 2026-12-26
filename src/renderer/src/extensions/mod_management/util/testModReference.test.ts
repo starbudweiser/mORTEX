@@ -15,7 +15,7 @@
  * - Nullish values and unexpected types edge cases (error handling, type validation)
  * - Helper function testing (isFuzzyVersion, sanitizeExpression, coerceToSemver)
  * This test suite provides comprehensive coverage of the mod reference matching logic
- * used throughout Vortex for mod dependency resolution and mod identification, including
+ * used throughout mORTEX for mod dependency resolution and mod identification, including
  * robustness testing for invalid inputs and edge cases.
  */
 

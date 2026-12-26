@@ -1,4 +1,4 @@
-import type { VortexGameId } from "./ids";
+import type { MortexGameId } from "./ids";
 
 /** Limits for one game folder check; going over aborts the part that hit it. */
 export interface IGameFolderCheckLimits {
@@ -16,7 +16,7 @@ export interface IGameFolderCheckLimits {
 
 /** Everything main needs to check one Steam game folder, from the renderer's Steam scan. */
 export interface IGameFolderCheckInput {
-  gameId: VortexGameId;
+  gameId: MortexGameId;
   appId: number;
   buildId: number;
   targetBuildId: number;
@@ -66,10 +66,10 @@ export interface IGameFolderCheckCounts {
   /** files picked for hashing; capped when there were more same-size files than the samples take */
   hashSample: { files: number; capped: boolean };
   unknown: IGameFolderFileCount;
-  /** unknown files in a folder Vortex created (holding a folder marker), or below one */
-  unknownInVortexFolder: IGameFolderFileCount;
+  /** unknown files in a folder mORTEX created (holding a folder marker), or below one */
+  unknownInMortexFolder: IGameFolderFileCount;
   vortex: IGameFolderFileCount;
-  vortexChangedSinceDeploy: IGameFolderFileCount;
+  mortexChangedSinceDeploy: IGameFolderFileCount;
 }
 
 export interface IGameFolderCheckCost {
@@ -97,10 +97,10 @@ export interface IGameFolderReportedFile {
   path: string;
   status: "modified" | "missing" | "unknown";
   detectedBy?: GameFolderDetection;
-  /** the original was the `.vortex_backup` Vortex made when it deployed over the file */
+  /** the original was the `.vortex_backup` mORTEX made when it deployed over the file */
   fromBackup?: true;
-  /** unknown only: in a folder Vortex created, so likely written by a deployed mod at runtime */
-  inVortexFolder?: true;
+  /** unknown only: in a folder mORTEX created, so likely written by a deployed mod at runtime */
+  inMortexFolder?: true;
 }
 
 /** Unknown files totalled by their first two folders */
@@ -137,6 +137,6 @@ export interface IGameFolderFileReport {
   size: number;
   detectedBy?: GameFolderDetection;
   fromBackup?: boolean;
-  inVortexFolder?: boolean;
+  inMortexFolder?: boolean;
   changedSinceDeploy?: boolean;
 }

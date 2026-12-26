@@ -38,7 +38,7 @@ compiler.watch({}, (err, stats) => {
     if (!startedElectron) {
       startedElectron = true;
 
-      spawn("pnpm", ["-F", "@vortex/main", "run", "start"], {
+      spawn("pnpm", ["-F", "@mortex/main", "run", "start"], {
         cwd: ROOT_DIR,
         stdio: "inherit",
         shell: process.platform === "win32",

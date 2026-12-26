@@ -1,5 +1,5 @@
 /**
- * Suppression de téléchargements terminés en nombre. L'événement « remove-download » de Vortex
+ * Suppression de téléchargements terminés en nombre. L'événement « remove-download » de mORTEX
  * traite une archive à la fois et, pour chacune, parcourt toute la liste pour savoir si une autre
  * fiche partage le fichier : sur 20 000 archives, cela fait des centaines de millions de
  * comparaisons et 40 000 mises à jour de l'état, et l'appli se fige. Ici, le partage est calculé
@@ -83,7 +83,7 @@ export async function removeDownloads(
   };
   await Promise.all(Array.from({ length: Math.min(PARALLEL, toDelete.length) }, worker));
 
-  // une fiche dont le fichier n'a pas pu partir reste, comme avec l'événement de Vortex
+  // une fiche dont le fichier n'a pas pu partir reste, comme avec l'événement de mORTEX
   const removed = removing.filter((id) => {
     const archive = archiveById.get(id);
     return archive === undefined || !failed.has(archive);

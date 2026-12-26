@@ -60,8 +60,8 @@ jobs:
       - name: Install dependencies
         run: |
           pnpm install --frozen-lockfile \
-            --filter "@vortex/game-extension-test" \
-            --filter "@vortex/extension-test-mocks" \
+            --filter "@mortex/game-extension-test" \
+            --filter "@mortex/extension-test-mocks" \
             --filter "...{./extensions/games/${{ matrix.game }}}"
 
       - name: Run tests for ${{ matrix.game }}
@@ -71,7 +71,7 @@ jobs:
           FORCE_COLOR: "0"
         run: |
           set -o pipefail
-          pnpm --filter @vortex/game-extension-test run start -- --game ${{ matrix.game }} 2>&1 | tee /tmp/vitest.log
+          pnpm --filter @mortex/game-extension-test run start -- --game ${{ matrix.game }} 2>&1 | tee /tmp/vitest.log
 
       - name: Write step summary
         if: always()

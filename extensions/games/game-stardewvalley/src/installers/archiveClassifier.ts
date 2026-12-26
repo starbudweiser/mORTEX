@@ -13,7 +13,7 @@ import type { IArchiveClassifierResult, IInstallerTestResult } from "../types";
  * booleans for their specific matching rules.
  *
  * @param files Archive entries using platform-native path separators.
- * @param gameId Vortex game id that requested installer detection.
+ * @param gameId mORTEX game id that requested installer detection.
  * @returns Structured flags describing archive shape and target game match.
  */
 export function classifyArchive(files: string[], gameId: string): IArchiveClassifierResult {

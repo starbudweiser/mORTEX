@@ -6,7 +6,7 @@ import { fs, types, selectors, util } from "@nexusmods/vortex-api";
 import ini from "ini";
 import { Builder, parseStringPromise } from "xml2js";
 
-import { GAME_ID, CONFIG_MATRIX_REL_PATH, VORTEX_BACKUP_TAG } from "./common";
+import { GAME_ID, CONFIG_MATRIX_REL_PATH, MORTEX_BACKUP_TAG } from "./common";
 import { getEditionCapabilities } from "./edition";
 import { getPersistentLoadOrder } from "./migrations";
 import { fileExists, getDocumentsPath, isSettingsFile, isXML } from "./util";
@@ -145,7 +145,7 @@ async function readXMLInputFile(
     CONFIG_MATRIX_REL_PATH,
     path.basename(modFilePath),
   );
-  const backupFilePath = gameInputFilepath + VORTEX_BACKUP_TAG;
+  const backupFilePath = gameInputFilepath + MORTEX_BACKUP_TAG;
   return readMergeBase(
     [mergedFilePath, backupFilePath, gameInputFilepath],
     fileExists,
@@ -254,7 +254,7 @@ async function readSettingsFile(
   }
   const gameSettingsFilepath = path.join(getDocumentsPath(discovery), path.basename(modFilePath));
   const mergedFilePath = path.join(mergeDirPath, path.basename(modFilePath));
-  const backupFilePath = gameSettingsFilepath + VORTEX_BACKUP_TAG;
+  const backupFilePath = gameSettingsFilepath + MORTEX_BACKUP_TAG;
   try {
     if (await fileExists(mergedFilePath)) {
       return fs.readFileAsync(mergedFilePath);

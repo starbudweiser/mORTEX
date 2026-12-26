@@ -1,5 +1,5 @@
+import { MortexError } from "@mortex/shared/errors";
 import { OTLPTraceExporter } from "@opentelemetry/exporter-trace-otlp-http";
-import { VortexError } from "@vortex/shared/errors";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 vi.mock("electron", () => ({ app: { getPath: vi.fn(), getVersion: vi.fn() } }));
@@ -37,7 +37,7 @@ describe("dumpReportProcess", () => {
 
 describe("errorToReportableError", () => {
   it("renders a VortexError's payload fields legibly in details", () => {
-    const err = new VortexError("File not found: C:/games/mod.pak", {
+    const err = new MortexError("File not found: C:/games/mod.pak", {
       kind: "fs:not-found",
       path: "C:/games/mod.pak",
     });

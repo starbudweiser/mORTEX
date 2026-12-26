@@ -15,7 +15,7 @@
 import * as nodeFs from "node:fs";
 import * as path from "path";
 
-import { getErrorCode, unknownToError } from "@vortex/shared";
+import { getErrorCode, unknownToError } from "@mortex/shared";
 import PromiseBB from "bluebird";
 import type { TFunction } from "i18next";
 

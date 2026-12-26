@@ -1,6 +1,6 @@
 import * as path from "path";
 
-import { getErrorCode, unknownToError } from "@vortex/shared";
+import { getErrorCode, unknownToError } from "@mortex/shared";
 import type { TFunction } from "i18next";
 import * as _ from "lodash";
 import * as React from "react";

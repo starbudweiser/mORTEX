@@ -5,7 +5,7 @@ import type { AddressInfo } from "node:net";
 import * as querystring from "node:querystring";
 import * as url from "node:url";
 
-import { unknownToError } from "@vortex/shared";
+import { unknownToError } from "@mortex/shared";
 import { v1 as uuidv1 } from "uuid";
 
 import { ArgumentInvalid } from "../../../util/CustomErrors";

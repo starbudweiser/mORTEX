@@ -28,7 +28,7 @@ export default defineConfig([
     },
     plugins: {
       "@stylistic": stylistic,
-      vortex: {
+      mortex: {
         rules: {
           "no-bluebird-promise-alias": noBluebirdPromiseAliasRule,
           "no-bluebird-resolve-promiselike": noBluebirdResolveWithPromiseLike,
@@ -74,10 +74,10 @@ export default defineConfig([
       "@stylistic/jsx-newline": ["warn", { prevent: false }],
       "@stylistic/jsx-self-closing-comp": "warn",
 
-      // Vortex custom rules
-      "vortex/no-bluebird-promise-alias": "error",
-      "vortex/no-bluebird-resolve-promiselike": "warn", // TODO: change to error
-      "vortex/typography-wraps-text": "warn", // On trial
+      // mORTEX custom rules
+      "mortex/no-bluebird-promise-alias": "error",
+      "mortex/no-bluebird-resolve-promiselike": "warn", // TODO: change to error
+      "mortex/typography-wraps-text": "warn", // On trial
       "no-restricted-imports": [
         "error",
         {
@@ -114,7 +114,7 @@ export default defineConfig([
             "Render markdown with Markdown (ui/components/prose/markdown). Older call sites styled by their own SCSS use ReactMarkdown from util/react_markdown, which keeps links safe.",
         },
       ],
-      "vortex/no-restricted-imports-warnings": [
+      "mortex/no-restricted-imports-warnings": [
         "warn",
         {
           restrictions: [

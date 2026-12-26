@@ -2,7 +2,7 @@ import type { FileHandle } from "node:fs/promises";
 import { open } from "node:fs/promises";
 import * as path from "node:path";
 
-import { getErrorCode, getErrorMessageOrDefault } from "@vortex/shared";
+import { getErrorCode, getErrorMessageOrDefault } from "@mortex/shared";
 
 /**
  * Minimal minidump reader. Extracts the crash facts that fit in an OTel

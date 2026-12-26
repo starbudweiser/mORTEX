@@ -1,5 +1,5 @@
 /**
- * Defines Stardew Valley diagnostic tests shown in Vortex health checks.
+ * Defines Stardew Valley diagnostic tests shown in mORTEX health checks.
  */
 import type { types } from "@nexusmods/vortex-api";
 import { selectors } from "@nexusmods/vortex-api";

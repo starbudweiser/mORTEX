@@ -62,12 +62,12 @@ async function errorHandler(
   ];
 
   const qbmsLog: IAttachmentData = {
-    filePath: path.join(util.getVortexPath("userData"), "quickbms.log"),
+    filePath: path.join(util.getMortexPath("userData"), "quickbms.log"),
     description: "QuickBMS log file",
   };
 
-  const vortexLog: IAttachmentData = {
-    filePath: path.join(util.getVortexPath("userData"), "vortex.log"),
+  const mortexLog: IAttachmentData = {
+    filePath: path.join(util.getMortexPath("userData"), "vortex.log"),
     description: "mORTEX log file",
   };
 
@@ -82,7 +82,7 @@ async function errorHandler(
     err["message"] += "\n\n" + (err as QuickBMSError).errorLines;
   }
 
-  return Promise.all([qbmsLog, vortexLog, ...addedAttachments].map((file) => queryAttachment(file)))
+  return Promise.all([qbmsLog, mortexLog, ...addedAttachments].map((file) => queryAttachment(file)))
     .then((files) => {
       const validAttachments = files.filter((file) => !!file);
       validAttachments.forEach((att) => {

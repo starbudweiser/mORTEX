@@ -16,7 +16,7 @@ import {
 
 // repairing writes a backup of the stored state under the temp path
 const paths = vi.hoisted(() => ({ root: "" }));
-vi.mock("../util/getVortexPath", () => ({ default: () => paths.root }));
+vi.mock("../util/getMortexPath", () => ({ default: () => paths.root }));
 
 beforeEach(async () => {
   paths.root = await makeTempDir("vortex-hydration-");

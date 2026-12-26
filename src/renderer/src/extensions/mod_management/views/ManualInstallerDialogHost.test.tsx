@@ -1,6 +1,6 @@
+import { MortexGameId } from "@mortex/shared";
 import { act, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { VortexGameId } from "@vortex/shared";
 import React from "react";
 import { Provider } from "react-redux";
 import { combineReducers, createStore } from "redux";
@@ -18,7 +18,7 @@ vi.mock("../selectors", () => ({ modNameByStagingFolder: () => new Map() }));
 
 const request = (id: string): IManualInstallerRequest => ({
   id,
-  gameId: VortexGameId("game"),
+  gameId: MortexGameId("game"),
   modName: id,
   remaining: 0,
   gameFolder: "",

@@ -1,7 +1,7 @@
-import { VortexError } from "../errors/base";
+import { MortexError } from "../errors/base";
 
 /**
- * Catalog of every crash kind Vortex knows how to produce and classify.
+ * Catalog of every crash kind mORTEX knows how to produce and classify.
  * @public
  */
 export type CrashType =
@@ -40,7 +40,7 @@ function captureStackTrace<T extends Error>(
  * @public
  * @deprecated Use `VortexError` directly
  */
-export class UserCanceled extends VortexError {
+export class UserCanceled extends MortexError {
   public skipped: boolean;
 
   constructor(skipped?: boolean) {
@@ -53,7 +53,7 @@ export class UserCanceled extends VortexError {
  * @public
  * @deprecated Use `VortexError` directly
  */
-export class DataInvalid extends VortexError {
+export class DataInvalid extends MortexError {
   constructor(message: string) {
     super(message, { kind: "data-invalid" });
   }
@@ -63,7 +63,7 @@ export class DataInvalid extends VortexError {
  * @public
  * @deprecated Use `VortexError` directly
  */
-export class NotSupportedError extends VortexError {
+export class NotSupportedError extends MortexError {
   constructor() {
     super("Not supported", { kind: "not-supported" });
   }
@@ -107,7 +107,7 @@ export class InsufficientDiskSpace extends Error {
  * @public
  * @deprecated Use `VortexError` directly
  */
-export class ProcessCanceled extends VortexError {
+export class ProcessCanceled extends MortexError {
   #extraInfo?: unknown;
 
   constructor(message: string, extraInfo?: unknown) {
@@ -124,7 +124,7 @@ export class ProcessCanceled extends VortexError {
  * @public
  * @deprecated Use `VortexError` directly
  */
-export class ArgumentInvalid extends VortexError {
+export class ArgumentInvalid extends MortexError {
   constructor(argument: string) {
     super(`Invalid argument: "${argument}"`, { kind: "argument-invalid", argument });
   }
@@ -148,7 +148,7 @@ export class DocumentsPathMissing extends Error {
  * @public
  * @deprecated Use `VortexError` directly
  */
-export class SetupError extends VortexError {
+export class SetupError extends MortexError {
   #component?: string;
 
   constructor(message: string, component?: string) {
@@ -172,7 +172,7 @@ export class TemporaryError extends Error {
  * @public
  * @deprecated Use `VortexError` directly
  */
-export class HTTPError extends VortexError {
+export class HTTPError extends MortexError {
   #statusCode: number;
   #statusMessage: string;
   #url: string;
@@ -201,7 +201,7 @@ export class HTTPError extends VortexError {
  * @public
  * @deprecated Use `VortexError` directly
  */
-export class MissingInterpreter extends VortexError {
+export class MissingInterpreter extends MortexError {
   #url?: string;
 
   constructor(message: string, url?: string) {
@@ -218,7 +218,7 @@ export class MissingInterpreter extends VortexError {
  * @public
  * @deprecated Use `VortexError` directly
  */
-export class NotFound extends VortexError {
+export class NotFound extends MortexError {
   constructor(what: string) {
     super(`Not found: "${what}"`, { kind: "not-found", resourceType: what });
   }
@@ -302,7 +302,7 @@ export class AlreadyDownloaded extends Error {
  * @public
  * @deprecated Use `VortexError` directly
  */
-export class CycleError extends VortexError {
+export class CycleError extends MortexError {
   #cycles: string[][];
 
   constructor(cycles: string[][]) {
@@ -319,7 +319,7 @@ export class CycleError extends VortexError {
  * @public
  * @deprecated Use `VortexError` directly
  */
-export class GameNotFound extends VortexError {
+export class GameNotFound extends MortexError {
   #gameId: string;
 
   constructor(search: string) {

@@ -1,4 +1,4 @@
-import { getErrorMessage, unknownToError } from "@vortex/shared";
+import { getErrorMessage, unknownToError } from "@mortex/shared";
 
 import type { IModDetails, IModFileInfo } from "@/extensions/health_check/types";
 import { getModDetails } from "@/extensions/health_check/utils/shared/modDetails";

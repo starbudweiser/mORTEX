@@ -112,7 +112,7 @@ interface ISettingsPanel {
   priority: number;
 }
 
-// même forme et même nom que dans la page Réglages de Vortex : c'est le nom de la fonction
+// même forme et même nom que dans la page Réglages de mORTEX : c'est le nom de la fonction
 // qui désigne les réglages enregistrés par les extensions
 const registerSettings = (
   _instanceGroup: undefined,
@@ -150,12 +150,12 @@ interface ITab {
   icon: IconName;
   label: string;
   sub: string;
-  /** titre Vortex des panneaux d'extensions affichés à la fin de l'onglet */
+  /** titre mORTEX des panneaux d'extensions affichés à la fin de l'onglet */
   engineTitles: string[];
 }
 
-/** l'onglet Vortex demandé ailleurs (Bilan de santé ouvre « Vortex », par exemple) */
-const FROM_VORTEX: Record<string, TabKey> = {
+/** l'onglet mORTEX demandé ailleurs (Bilan de santé ouvre « mORTEX », par exemple) */
+const FROM_MORTEX: Record<string, TabKey> = {
   Vortex: "general",
   Interface: "general",
   Download: "download",
@@ -292,12 +292,12 @@ export const SettingsPage: FC<{ active?: boolean; pageId?: string }> = () => {
 
   const asked = useSelector((state: IState) => state.session.base.settingsPage);
   const [tab, setTab] = useState<TabKey>(() =>
-    asked !== undefined && FROM_VORTEX[asked] !== undefined ? FROM_VORTEX[asked] : "appearance",
+    asked !== undefined && FROM_MORTEX[asked] !== undefined ? FROM_MORTEX[asked] : "appearance",
   );
   const lastAsked = useRef(asked);
   if (asked !== lastAsked.current) {
     lastAsked.current = asked;
-    if (asked !== undefined && FROM_VORTEX[asked] !== undefined) setTab(FROM_VORTEX[asked]);
+    if (asked !== undefined && FROM_MORTEX[asked] !== undefined) setTab(FROM_MORTEX[asked]);
   }
   const current = tabs.find((item) => item.key === tab) ?? tabs[1];
 
@@ -477,6 +477,8 @@ const GeneralTab: FC = () => {
 
       <UpdateGroup />
 
+      <AboutGroup />
+
       <Group title={t("Window")}>
         <SwitchRow
           hint={t("Turns off the movements that serve no purpose.")}
@@ -512,6 +514,21 @@ const GeneralTab: FC = () => {
 };
 
 /** Mises à jour : canal, état réel du programme de mise à jour, vérification à la demande. */
+const AboutGroup: FC = () => {
+  const { t } = useTranslation();
+  const version = useSelector((state: IState) => state.app.appVersion);
+  return (
+    <Group title={t("About")}>
+      <Row
+        hint={t(
+          "mORTEX is built on the Vortex engine (© Black Tree Gaming Ltd., GPL-3.0), almost entirely rewritten for the Mac.",
+        )}
+        label={`mORTEX ${version}`}
+      />
+    </Group>
+  );
+};
+
 const UpdateGroup: FC = () => {
   const { t } = useTranslation();
   const dispatch = useDispatch();

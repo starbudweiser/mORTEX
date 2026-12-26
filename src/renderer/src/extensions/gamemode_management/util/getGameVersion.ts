@@ -1,8 +1,8 @@
 import { stat } from "node:fs/promises";
 import path from "node:path";
 
-import { getErrorMessageOrDefault } from "@vortex/shared";
-import { ProcessCanceled } from "@vortex/shared/errors";
+import { getErrorMessageOrDefault } from "@mortex/shared";
+import { ProcessCanceled } from "@mortex/shared/errors";
 import exeVersion from "exe-version";
 
 import { log } from "@/logging";

@@ -1,11 +1,11 @@
+import { NexusGameDomain } from "@mortex/shared";
 import { QueryClient } from "@tanstack/react-query";
-import { NexusGameDomain } from "@vortex/shared";
 import { describe, expect, it, vi } from "vitest";
 
 const mocks = vi.hoisted(() => ({ getModFileVersionDownloadLink: vi.fn() }));
 
 vi.mock("../../nexusV3Client", () => ({
-  createVortexNexusV3Client: () => ({
+  createMortexNexusV3Client: () => ({
     getModFileVersionDownloadLink: mocks.getModFileVersionDownloadLink,
   }),
 }));

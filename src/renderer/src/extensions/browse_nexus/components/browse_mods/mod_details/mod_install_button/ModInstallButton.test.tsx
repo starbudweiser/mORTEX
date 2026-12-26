@@ -1,8 +1,8 @@
+import { MortexError } from "@mortex/shared/errors";
 import type { IFileInfo } from "@nexusmods/nexus-api";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { act, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { VortexError } from "@vortex/shared/errors";
 import React from "react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -320,7 +320,7 @@ describe("ModInstallButton", () => {
 
   it("says nothing of an install the user cancelled", async () => {
     mocks.install.mockRejectedValue(
-      new VortexError("canceled by user", { kind: "user-canceled", skipped: false }),
+      new MortexError("canceled by user", { kind: "user-canceled", skipped: false }),
     );
     renderButton(mainFile);
 

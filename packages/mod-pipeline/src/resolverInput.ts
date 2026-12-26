@@ -7,8 +7,8 @@ import { z } from "./zodJitless";
 
 /** A mod that deploys, as the resolver reads it. */
 export interface ResolverMod {
-  /** never Vortex generated */
-  origin: Exclude<FileOrigin, { source: typeof FileSourceKind.VortexGenerated }>;
+  /** never mORTEX generated */
+  origin: Exclude<FileOrigin, { source: typeof FileSourceKind.MortexGenerated }>;
   stagedFiles: FileEntry[];
   /** destinations this mod leaves to earlier mods; absolute, "/" separated */
   overriddenPaths: string[];

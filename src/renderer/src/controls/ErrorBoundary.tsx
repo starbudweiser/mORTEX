@@ -1,4 +1,4 @@
-import { unknownToError } from "@vortex/shared";
+import { unknownToError } from "@mortex/shared";
 import * as _ from "lodash";
 import * as React from "react";
 import { Alert, Button } from "react-bootstrap";

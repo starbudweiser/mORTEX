@@ -145,7 +145,7 @@ const SymbolIcon = ({
 const isSymbol = (props: IIconProps): props is ISymbolIconProps => props.name !== undefined;
 
 /**
- * An icon, from either of the two things Vortex draws them from: `name` picks a Material
+ * An icon, from either of the two things mORTEX draws them from: `name` picks a Material
  * Symbol, drawn from the font, and `path` takes an SVG path, for what the font doesn't have.
  */
 export const Icon = (props: IIconProps) =>

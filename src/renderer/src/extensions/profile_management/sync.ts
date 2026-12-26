@@ -1,6 +1,6 @@
 import * as path from "path";
 
-import { getErrorCode } from "@vortex/shared";
+import { getErrorCode } from "@mortex/shared";
 import PromiseBB from "bluebird";
 
 import { UserCanceled } from "../../util/CustomErrors";

@@ -1,6 +1,6 @@
 import * as path from "node:path";
 
-import { getErrorCode, unknownToError } from "@vortex/shared";
+import { getErrorCode, unknownToError } from "@mortex/shared";
 import * as winapi from "winapi-bindings";
 
 import { log } from "@/logging";

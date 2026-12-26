@@ -10,8 +10,8 @@
  * 3. Main process applies operations to LevelDB via ReduxPersistorIPC
  */
 
-import type { DiffOperation } from "@vortex/shared/ipc";
-import type { PersistedHive, PersistedState } from "@vortex/shared/state";
+import type { DiffOperation } from "@mortex/shared/ipc";
+import type { PersistedHive, PersistedState } from "@mortex/shared/state";
 import { ipcMain, type WebContents } from "electron";
 
 import { betterIpcMain } from "../ipc";

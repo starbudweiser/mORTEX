@@ -38,7 +38,7 @@ const reducer: IReducerSpec = {
   defaults: { dashboardArranged: false, dashboardPurged: false },
 };
 
-/** cartes de Vortex, masquées par défaut */
+/** cartes de mORTEX, masquées par défaut */
 const INHERITED_DASHLETS = [
   "News",
   "Latest Mods",
@@ -92,7 +92,7 @@ function init(context: IExtensionContext): boolean {
       store.dispatch(markDashboardArranged(true));
     }
     // Une seule fois, même sur un profil déjà arrangé par une version précédente : toutes les
-    // cartes héritées de Vortex (actualités, vidéos d'initiation, extensions, bannières Nexus…)
+    // cartes héritées de mORTEX (actualités, vidéos d'initiation, extensions, bannières Nexus…)
     // sont masquées ; le tableau de bord par défaut ne garde que les modules de mORTEX
     // (« Personnaliser le tableau de bord » les remet).
     if (!mortex?.dashboardPurged) {

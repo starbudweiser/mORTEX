@@ -1,7 +1,7 @@
 import * as path from "path";
 
-import { UserCanceled } from "@vortex/shared/errors";
-import type { IPersistor } from "@vortex/shared/state";
+import { UserCanceled } from "@mortex/shared/errors";
+import type { IPersistor } from "@mortex/shared/state";
 import Bluebird from "bluebird";
 import { dialog as dialogIn } from "electron";
 import { dump, load } from "js-yaml";
@@ -11,7 +11,7 @@ import type { IErrorOptions } from "../../../types/IExtensionContext";
 import { getApplication } from "../../../util/application";
 import { terminate } from "../../../util/errorHandling";
 import * as fs from "../../../util/fs";
-import getVortexPath from "../../../util/getVortexPath";
+import getMortexPath from "../../../util/getMortexPath";
 import type { ILOOTList, ILOOTPlugin } from "../types/ILOOTList";
 import { gameSupported } from "./gameSupport";
 
@@ -77,8 +77,8 @@ class UserlistPersistor implements IPersistor {
     }
     this.mUserlistPath =
       this.mMode === "userlist"
-        ? path.join(getVortexPath("userData"), gameMode, "userlist.yaml")
-        : path.join(getVortexPath("userData"), gameMode, "masterlist", "masterlist.yaml");
+        ? path.join(getMortexPath("userData"), gameMode, "userlist.yaml")
+        : path.join(getMortexPath("userData"), gameMode, "masterlist", "masterlist.yaml");
 
     // read the files now and update the store
     return this.deserialize();

@@ -1,4 +1,4 @@
-import { NexusGameDomain } from "@vortex/shared";
+import { NexusGameDomain } from "@mortex/shared";
 import { useSelector } from "react-redux";
 
 import { getGame } from "@/extensions/gamemode_management/util/getGame";

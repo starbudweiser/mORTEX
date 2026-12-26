@@ -25,7 +25,7 @@ import getTextProfileManagement from "../../../../extensions/profile_management/
 import type { IProfile } from "../../../../extensions/profile_management/types/IProfile";
 import type { IState } from "../../../../types/IState";
 import { Alert } from "../../../../ui/components/alert/Alert";
-import getVortexPath from "../../../../util/getVortexPath";
+import getMortexPath from "../../../../util/getMortexPath";
 import type { TFunction } from "../../../../util/i18n";
 import { getSafe } from "../../../../util/storeHelper";
 import { batchDispatch, bytesToString } from "../../../../util/util";
@@ -255,7 +255,7 @@ class InstallDialog extends ComponentEx<IProps, IInstallDialogState> {
     const modCount = (driver.collection?.rules ?? []).filter(isDependencyRule).length;
     const covers = [
       attributes?.pictureUrl,
-      path.join(getVortexPath("assets"), "images", "collection_fallback_tile.png"),
+      path.join(getMortexPath("assets"), "images", "collection_fallback_tile.png"),
     ].filter((iter) => iter !== undefined);
     return (
       <Modal

@@ -1,7 +1,7 @@
 import * as fs from "fs";
 import * as path from "path";
 
-import { getErrorCode, unknownToError } from "@vortex/shared";
+import { getErrorCode, unknownToError } from "@mortex/shared";
 
 import { setToolRunning, setToolStopped } from "../actions";
 import { ApplicationData } from "../applicationData";
@@ -22,7 +22,7 @@ import {
   UserCanceled,
 } from "./CustomErrors";
 import { emitGameLaunched, recordLaunchExit } from "./gameLaunchAnalytics";
-import getVortexPath from "./getVortexPath";
+import getMortexPath from "./getMortexPath";
 import { isWindowsExecutable } from "./linux/proton";
 import { runInBottle } from "./macos/bottles";
 import type { Steam, ISteamEntry } from "./Steam";
@@ -123,7 +123,7 @@ class StarterInfo implements IStarterInfo {
   }
 
   public static toolIconRW(gameId: string, toolId: string) {
-    return path.join(getVortexPath("userData"), gameId, "icons", toolId + ".png");
+    return path.join(getMortexPath("userData"), gameId, "icons", toolId + ".png");
   }
 
   public static async run(info: IStarterInfo, api: IExtensionApi, onShowError: OnShowErrorFunc) {
@@ -441,7 +441,7 @@ class StarterInfo implements IStarterInfo {
   }
 
   private static gameIconRW(gameId: string) {
-    return path.join(getVortexPath("userData"), gameId, "icon.png");
+    return path.join(getMortexPath("userData"), gameId, "icon.png");
   }
 
   private static toolIcon(

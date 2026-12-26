@@ -17,7 +17,7 @@ Linux:
 
 ```bash
 git clone --recurse-submodules https://github.com/Nexus-Mods/Vortex.git
-cd Vortex
+cd mORTEX
 ```
 
 Windows:
@@ -53,7 +53,7 @@ If Windows Defender blocks the winget binary, use pnpm's own installer instead:
 Invoke-WebRequest https://get.pnpm.io/install.ps1 -UseBasicParsing | Invoke-Expression
 ```
 
-3. Install Vortex dependencies:
+3. Install mORTEX dependencies:
 
 ```bash
 pnpm install

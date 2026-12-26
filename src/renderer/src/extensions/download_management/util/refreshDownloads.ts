@@ -1,6 +1,6 @@
 import * as path from "path";
 
-import { VortexError } from "@vortex/shared";
+import { MortexError } from "@mortex/shared";
 
 import { log } from "../../../logging";
 import { knownArchiveExt } from "../../../util/archives";
@@ -40,7 +40,7 @@ export async function refreshDownloads(
   // Never create the folder we are about to treat as the source of truth: with
   // records on file, an absent folder means unavailable, not emptied.
   if (knownDLs.length > 0 && (await folderIsMissing(downloadPath))) {
-    throw new VortexError(`Download folder is not available: ${downloadPath}`, {
+    throw new MortexError(`Download folder is not available: ${downloadPath}`, {
       kind: "fs:not-found",
       path: downloadPath,
     });

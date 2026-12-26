@@ -1,4 +1,4 @@
-import { VortexError, parseError, redactUrlForLog } from "@vortex/shared";
+import { MortexError, parseError, redactUrlForLog } from "@mortex/shared";
 import { TimeoutError, HTTPError, RequestError } from "got";
 
 /** How much of an unrecognised error body to keep in the message. */
@@ -105,11 +105,11 @@ function parseAmzDate(value: string | null): Date | undefined {
   );
 }
 
-export function toUploadError(url: string, err: unknown): VortexError {
+export function toUploadError(url: string, err: unknown): MortexError {
   const redacted = redactUrlForLog(url);
 
   if (err instanceof TimeoutError) {
-    return new VortexError(
+    return new MortexError(
       "Upload request timed out",
       { kind: "http:timeout", url: redacted },
       { cause: err },
@@ -119,7 +119,7 @@ export function toUploadError(url: string, err: unknown): VortexError {
     const { statusCode } = err.response;
     const body = typeof err.response.body === "string" ? err.response.body : "";
     const detail = describeErrorBody(body);
-    return new VortexError(
+    return new MortexError(
       detail === undefined
         ? `Server returned ${statusCode}`
         : `Server returned ${statusCode} — ${detail}`,

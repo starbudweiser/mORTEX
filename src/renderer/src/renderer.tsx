@@ -52,7 +52,7 @@ process.on("exit", (code: number) => {
 // React 18 emits these deprecation warnings via console.error in development
 // builds (production react-dom strips them). They fire during the very first
 // render — before show-window — where a console.error arms the
-// "Vortex failed to start" terminate timer in MainWindow. Demote them to
+// "mORTEX failed to start" terminate timer in MainWindow. Demote them to
 // console.warn: still visible in devtools and the log, but not treated as
 // errors. Everything else must keep flowing through console.error unchanged.
 const REACT_DEPRECATION_WARNINGS = [
@@ -112,17 +112,17 @@ import { EventEmitter } from "events";
 import { readFile } from "node:fs/promises";
 import * as path from "path";
 
-import { QueryClientProvider } from "@tanstack/react-query";
-
-import "./util/application.electron";
 import {
   getErrorCode,
   getErrorMessageOrDefault,
   redactUrlForLog,
   unknownToError,
-} from "@vortex/shared";
-import type { IParameters } from "@vortex/shared/cli";
-import type { AppInitMetadata } from "@vortex/shared/ipc";
+} from "@mortex/shared";
+
+import "./util/application.electron";
+import type { IParameters } from "@mortex/shared/cli";
+import type { AppInitMetadata } from "@mortex/shared/ipc";
+import { QueryClientProvider } from "@tanstack/react-query";
 import Bluebird from "bluebird";
 import { ipcRenderer } from "electron";
 import React from "react";
@@ -369,7 +369,7 @@ function errorHandler(evt: any) {
   // browser-level ErrorEvent that carries no error object (a cross-origin "Script error.", a
   // ResizeObserver loop warning) arrives here as a plain string with no `stack` at all. Read it
   // once, as a string, so the sniffing below can't take the handler down with it — an exception
-  // thrown in here is itself uncaught, and reports as a bug in Vortex rather than the original.
+  // thrown in here is itself uncaught, and reports as a bug in mORTEX rather than the original.
   const stack: string = typeof error.stack === "string" ? error.stack : "";
 
   if (stack.includes("packery")) {

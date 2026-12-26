@@ -96,7 +96,7 @@ export async function serialize(
 
 export async function deserialize(context: types.IExtensionContext): Promise<LoadOrder> {
   // genProps is a small utility function which returns often re-used objects
-  //  such as the current list of installed Mods, Vortex's application state,
+  //  such as the current list of installed Mods, mORTEX's application state,
   //  the currently active profile, etc.
   const props: IProps = genProps(context);
   if (props?.profile?.gameId !== GAME_ID) {
@@ -105,8 +105,8 @@ export async function deserialize(context: types.IExtensionContext): Promise<Loa
     return [];
   }
 
-  // The deserialization function should be used to filter and insert wanted data into Vortex's
-  //  loadOrder application state, once that's done, Vortex will trigger a serialization event
+  // The deserialization function should be used to filter and insert wanted data into mORTEX's
+  //  loadOrder application state, once that's done, mORTEX will trigger a serialization event
   //  which will ensure that the data is written to the LO file.
   const currentModsState = util.getSafe(props.profile, ["modState"], {});
 

@@ -112,6 +112,7 @@ export async function buildFileIndex(input: IIndexInput): Promise<IFileIndex> {
     const list = await listBsaEntries(path.join(input.dataPath, archive)).catch(() => undefined);
     if (list === undefined) continue;
     loaded.unshift(archive);
+    await new Promise((resolve) => setTimeout(resolve, 0));
     const modId = input.archiveOwner.get(archive.toLowerCase());
     for (const { name, size } of list) {
       if (!isSafeRel(norm(name))) continue;
@@ -119,7 +120,7 @@ export async function buildFileIndex(input: IIndexInput): Promise<IFileIndex> {
     }
   }
 
-  const files = [...byKey.values()].sort((a, b) => a.key.localeCompare(b.key));
+  const files = [...byKey.values()].sort((a, b) => (a.key < b.key ? -1 : a.key > b.key ? 1 : 0));
   const dirs = new Map<string, IDirNode>();
   const dirOf = (key: string, name: string) => {
     let d = dirs.get(key);

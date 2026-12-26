@@ -1,15 +1,15 @@
-import type { Assert, MutuallyAssignable, NexusGameId, RecordedGameUid } from "@vortex/shared";
-import { VortexGameId } from "@vortex/shared";
+import type { Assert, MutuallyAssignable, NexusGameId, RecordedGameUid } from "@mortex/shared";
+import { MortexGameId } from "@mortex/shared";
 import { z } from "zod";
 
 interface ContributedGameFields {
-  /** The listing name, for places that can't run the extension. Vortex shows the name passed to `registerGame`. */
+  /** The listing name, for places that can't run the extension. mORTEX shows the name passed to `registerGame`. */
   name: string;
 }
 
 /**
  * A game an extension registers, as its manifest declares it. It has a `name`, and at least one of
- * `nexusGameId` and `gameUid` is set, because a game with neither is one Vortex can never identify.
+ * `nexusGameId` and `gameUid` is set, because a game with neither is one mORTEX can never identify.
  */
 export type ContributedGame = ContributedGameFields &
   (
@@ -46,27 +46,27 @@ export type GameEnhancement =
       gameUid?: undefined;
     };
 
-/** What an extension contributes to Vortex, declared in its info.json and readable without running it. */
+/** What an extension contributes to mORTEX, declared in its info.json and readable without running it. */
 export interface Contributes {
   /**
    * The games the extension registers, keyed by the id it registers them under. The static
    * counterpart of `registerGame`: registering an id that isn't listed here is an error.
    */
-  games?: Record<VortexGameId, ContributedGame>;
+  games?: Record<MortexGameId, ContributedGame>;
   /** The games the extension is relevant to without registering them. Advisory. */
   gameEnhancements?: GameEnhancement[];
 }
 
-/** Reserved for every game id Vortex makes itself, whatever the support is for. */
+/** Reserved for every game id mORTEX makes itself, whatever the support is for. */
 const RESERVED_PREFIX = "vortex-";
 
-const vortexGameIdSchema = z
+const mortexGameIdSchema = z
   .string()
   .min(1)
   .refine((id) => !id.startsWith(RESERVED_PREFIX), {
-    message: `the "${RESERVED_PREFIX}" prefix is reserved for game ids Vortex makes itself`,
+    message: `the "${RESERVED_PREFIX}" prefix is reserved for game ids mORTEX makes itself`,
   })
-  .transform((id) => VortexGameId(id));
+  .transform((id) => MortexGameId(id));
 
 // The brands are type-only, so these brand with a type-guard refine rather than `.transform`: zod
 // types a transformed object key as optional, which would make the enhancement union below drift
@@ -121,7 +121,7 @@ type _GameEnhancementMatches = Assert<
 >;
 
 export const ContributesSchema = z.object({
-  games: z.record(vortexGameIdSchema, contributedGameSchema).optional(),
+  games: z.record(mortexGameIdSchema, contributedGameSchema).optional(),
   gameEnhancements: z.array(gameEnhancementSchema).optional(),
 });
 

@@ -40,7 +40,7 @@ export interface ILinuxNxmProtocolRegistrationOptions {
 }
 
 /**
- * Register Vortex as the handler for nxm:// protocol on Linux.
+ * Register mORTEX as the handler for nxm:// protocol on Linux.
  * See file-level comment above for implementation details.
  */
 export function registerLinuxNxmProtocolHandler(
@@ -162,7 +162,7 @@ function generateWrapperScript(executablePath: string, appPath: string): string 
     // applications. It's standard practice to unset both to prevent library conflicts.
     // This was encountered in practice on NixOS, where these variables caused
     // Electron to load incompatible libraries, resulting in a segfault when launching
-    // Vortex from nxm:// links.
+    // mORTEX from nxm:// links.
     "unset LD_LIBRARY_PATH\n" +
     "unset LD_PRELOAD\n" +
     (electronEnvExports ? electronEnvExports + "\n" : "") +

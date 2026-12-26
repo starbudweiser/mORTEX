@@ -3,11 +3,11 @@ import * as path from "path";
 import type { IExtensionApi } from "../../../types/IExtensionContext";
 import type { IGame } from "../../../types/IGame";
 import type { IDiscoveryResult, IState } from "../../../types/IState";
-import getVortexPath from "../../../util/getVortexPath";
+import getMortexPath from "../../../util/getMortexPath";
 import { makeOverlayableDictionary } from "../../../util/util";
 
 function bethIni(gamePath: string, iniName: string) {
-  return path.join(getVortexPath("documents"), "My Games", gamePath, iniName + ".ini");
+  return path.join(getMortexPath("documents"), "My Games", gamePath, iniName + ".ini");
 }
 
 function toWordExp(input: string): string {

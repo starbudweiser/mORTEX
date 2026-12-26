@@ -1,7 +1,7 @@
 import * as path from "path";
 
-import type { VortexGameId } from "@vortex/shared";
-import { VortexModStagingFolder } from "@vortex/shared";
+import type { MortexGameId } from "@mortex/shared";
+import { MortexModStagingFolder } from "@mortex/shared";
 import { createCachedSelector } from "re-reselect";
 import { createSelector } from "reselect";
 
@@ -114,21 +114,21 @@ export const modsForGame = (state: IState, gameId: string): { [modId: string]: I
  * and its folder in staging work as the folder, and a mod without a name is named by its id.
  */
 export const modNameByStagingFolder = createCachedSelector(
-  (state: IState, gameId: VortexGameId) => modsForGame(state, gameId),
-  (mods: { [modId: string]: IMod }): Map<VortexModStagingFolder, string> => {
-    const names = new Map<VortexModStagingFolder, string>();
+  (state: IState, gameId: MortexGameId) => modsForGame(state, gameId),
+  (mods: { [modId: string]: IMod }): Map<MortexModStagingFolder, string> => {
+    const names = new Map<MortexModStagingFolder, string>();
 
     for (const [modId, mod] of Object.entries(mods)) {
       const name = modName(mod) || modId;
-      names.set(VortexModStagingFolder(modId), name);
+      names.set(MortexModStagingFolder(modId), name);
       if (mod.installationPath !== undefined && mod.installationPath !== modId) {
-        names.set(VortexModStagingFolder(mod.installationPath), name);
+        names.set(MortexModStagingFolder(mod.installationPath), name);
       }
     }
 
     return names;
   },
-)((_state, gameId: VortexGameId) => gameId);
+)((_state, gameId: MortexGameId) => gameId);
 
 export const modsForActiveGame = createSelector(
   activeGameId,

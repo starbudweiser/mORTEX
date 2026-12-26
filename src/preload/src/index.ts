@@ -1,21 +1,21 @@
-import { VortexError } from "@vortex/shared";
+import { MortexError } from "@mortex/shared";
 import type {
   QualifiedPath,
   QualifiedPathWire,
   StatResult,
   Status,
   StatusTime,
-} from "@vortex/shared/filesystem";
-import { fromWire, toWire } from "@vortex/shared/filesystem";
+} from "@mortex/shared/filesystem";
+import { fromWire, toWire } from "@mortex/shared/filesystem";
 import type {
   AppInitMetadata,
   EnumerateEntryWire,
   Serializable,
   TemporalWire,
-} from "@vortex/shared/ipc";
-import { exposerRetours } from "@vortex/shared/mloop-preload";
-import type { PreloadWindow } from "@vortex/shared/preload";
-import type { PersistedHive } from "@vortex/shared/state";
+} from "@mortex/shared/ipc";
+import { exposerRetours } from "@mortex/shared/mloop-preload";
+import type { PreloadWindow } from "@mortex/shared/preload";
+import type { PersistedHive } from "@mortex/shared/state";
 import { contextBridge, ipcRenderer } from "electron";
 // NOTE(erri120): Welcome to the preload script. This is the correct and safe place to expose data and methods to the renderer. Here are some rules and tips to make your life easier:
 // 1) Never expose anything electron related to the renderer. This is what the preload script is for.
@@ -123,7 +123,7 @@ try {
       getLoginItemSettings: () => betterIpcRenderer.invoke("app:getLoginItemSettings"),
       getAppPath: () => betterIpcRenderer.invoke("app:getAppPath"),
       getVersion: () => betterIpcRenderer.invoke("app:getVersion"),
-      getVortexPaths: () => betterIpcRenderer.invoke("app:getVortexPaths"),
+      getMortexPaths: () => betterIpcRenderer.invoke("app:getVortexPaths"),
     },
     browserView: {
       create: (src: string, partition: string, isNexus: boolean) =>
@@ -417,7 +417,7 @@ function createStream(
     return openWriteStream(path, { start: options?.start });
   }
 
-  throw new VortexError(`Cannot create stream for '${path.path}': unknown mode '${mode}'`, {
+  throw new MortexError(`Cannot create stream for '${path.path}': unknown mode '${mode}'`, {
     kind: "argument-invalid",
     argument: "mode",
   });

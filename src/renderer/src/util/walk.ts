@@ -1,6 +1,6 @@
 import * as path from "path";
 
-import { getErrorCode } from "@vortex/shared";
+import { getErrorCode } from "@mortex/shared";
 
 import { log } from "../logging";
 import * as fs from "./fs";

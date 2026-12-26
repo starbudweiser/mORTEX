@@ -20,7 +20,7 @@ import {
   UserCanceled,
 } from "./CustomErrors";
 import { didIgnoreError, isOutdated, recordErrorSpan } from "./errorHandling";
-import getVortexPath from "./getVortexPath";
+import getMortexPath from "./getMortexPath";
 import { log } from "./log";
 import { decodeSystemError } from "./nativeErrors";
 import { jsonRequest } from "./network";
@@ -262,7 +262,7 @@ export function showError(
                   "or stuff like information about mods you are using.",
                 parameters: {
                   url: extIssueTrackerURL,
-                  logPath: getVortexPath("userData"),
+                  logPath: getMortexPath("userData"),
                 },
               },
               [

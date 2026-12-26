@@ -456,6 +456,24 @@ body.mx-legible .mx-win {
     white-space: nowrap;
 }
 
+/* ligne « Un souci en jeu ? » : la question reste d'un tenant, les boutons passent dessous */
+.mx-chk.mx-wrap {
+    flex-wrap: wrap;
+}
+.mx-chk.mx-wrap > span {
+    min-width: max-content;
+}
+.mx-chk.mx-wrap > div {
+    display: flex;
+    gap: 8px;
+    margin-left: auto;
+}
+@media (max-width: 1280px) {
+    .mx-band .mx-prem {
+        display: none;
+    }
+}
+
 /* bandeau en fenêtre étroite : « Aller à… » et les espaces se resserrent, le nom du jeu se coupe
    proprement, rien ne sort de la fenêtre (JOUER reste entier) */
 .mx-band {
@@ -482,6 +500,7 @@ body.mx-legible .mx-win {
     text-overflow: ellipsis;
 }
 .mx-band .mx-play,
+.mx-band .mx-btn,
 .mx-band .mx-avatar,
 .mx-band .mx-bell,
 .mx-band .mx-brand {

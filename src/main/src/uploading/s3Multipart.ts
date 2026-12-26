@@ -8,7 +8,7 @@
  * listing those ETags in part order. That protocol — not just the URLs — is
  * what ties this file to S3-compatible storage.
  */
-import { VortexError, redactUrlForLog } from "@vortex/shared";
+import { MortexError, redactUrlForLog } from "@mortex/shared";
 
 import { log } from "../logging";
 import type { UploadOptions, UploadSession } from "./transport";
@@ -33,7 +33,7 @@ export async function uploadS3Multipart(
   const totalParts = partPresignedUrls.length;
   const expectedParts = Math.ceil(fileSize / partSizeBytes);
   if (expectedParts !== totalParts) {
-    throw new VortexError(
+    throw new MortexError(
       `Multipart layout mismatch: server returned ${totalParts} presigned URLs ` +
         `but ${fileSize} bytes at ${partSizeBytes} bytes/part needs ${expectedParts}`,
       { kind: "http:protocol-violation", url: redactUrlForLog(completePresignedUrl) },
@@ -63,7 +63,7 @@ export async function uploadS3Multipart(
 
     const { etag } = response.headers;
     if (!etag) {
-      throw new VortexError(
+      throw new MortexError(
         `Server did not return an ETag for part ${partNumber} of multipart upload`,
         { kind: "http:protocol-violation", url: redactUrlForLog(url) },
       );
@@ -91,7 +91,7 @@ async function completeMultipart(
   // S3 streams the completion response, so a failure that surfaces after the
   // headers were sent arrives as an <Error> document under a 200 status.
   if (response.body.includes("<Error>")) {
-    throw new VortexError(
+    throw new MortexError(
       `Multipart completion reported an error: ${extractS3ErrorCode(response.body) ?? "unknown"}`,
       { kind: "http:protocol-violation", url: redactUrlForLog(url) },
     );

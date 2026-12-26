@@ -1,5 +1,5 @@
-import type { FeatureFlag, KnownFlagName } from "@vortex/shared/flags";
-import type { FlagMetricsBucket } from "@vortex/shared/ipc";
+import type { FeatureFlag, KnownFlagName } from "@mortex/shared/flags";
+import type { FlagMetricsBucket } from "@mortex/shared/ipc";
 import { dequal } from "dequal";
 
 export const METRICS_INTERVAL_MS = 1000 * 60 * 15; // 15 minutes

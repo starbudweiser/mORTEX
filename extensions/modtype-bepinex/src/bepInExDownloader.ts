@@ -98,7 +98,7 @@ async function install(
 }
 
 /**
- * Starts a Nexus download via Vortex's standard `start-download` pipeline
+ * Starts a Nexus download via mORTEX's standard `start-download` pipeline
  * using an `nxm://` URL. This path works for both premium and free Nexus
  * users - free users get the usual browser-redirect dialog flow
  * automatically.
@@ -157,7 +157,7 @@ async function download(
   downloadInfo: INexusDownloadInfo,
   force?: boolean,
 ): Promise<string | void> {
-  // Reuse the archive if it's already staged in Vortex; otherwise fetch it
+  // Reuse the archive if it's already staged in mORTEX; otherwise fetch it
   // via the standard pipeline.
   const dlId =
     genDownloadProps(api, downloadInfo.archiveName).downloadId ??
@@ -211,7 +211,7 @@ async function runCustomPackDownloader(
 ): Promise<void> {
   let downloadRes: string | INexusDownloadInfo;
   try {
-    downloadRes = await gameConf.customPackDownloader!(util.getVortexPath("temp"));
+    downloadRes = await gameConf.customPackDownloader!(util.getMortexPath("temp"));
     if ((downloadRes as INexusDownloadInfo) !== undefined) {
       await download(api, downloadRes as INexusDownloadInfo, force);
     } else if (typeof downloadRes === "string") {

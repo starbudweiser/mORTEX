@@ -1,5 +1,5 @@
+import { MortexError } from "@mortex/shared";
 import type { ICollection } from "@nexusmods/nexus-api";
-import { VortexError } from "@vortex/shared";
 import { useSelector } from "react-redux";
 
 import { CollectionsDownloadClickedEvent } from "@/extensions/analytics/mixpanel/MixpanelEvents";
@@ -86,7 +86,7 @@ export const useAddCollection = (api: IExtensionApi) => {
         },
         undefined,
         (err: Error) => {
-          if (err && !(err instanceof VortexError && err.data.kind === "user-canceled")) {
+          if (err && !(err instanceof MortexError && err.data.kind === "user-canceled")) {
             api.showErrorNotification("Failed to add collection", err);
           }
         },

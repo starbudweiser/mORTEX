@@ -1,5 +1,5 @@
 /**
- * Shared OTel resource attributes that apply to all Vortex processes.
+ * Shared OTel resource attributes that apply to all mORTEX processes.
  * Both main and renderer spread this into their Resource at startup.
  * Add cross-process attributes here as needed.
  */

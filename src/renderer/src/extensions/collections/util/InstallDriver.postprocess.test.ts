@@ -3,7 +3,7 @@
  * the collection's mod rules only to mods installed at that moment, so it must not run on a
  * dependency round that a pause or cancel cut short.
  */
-import { VortexGameId } from "@vortex/shared";
+import { MortexGameId } from "@mortex/shared";
 import { describe, expect, vi } from "vitest";
 
 import * as logging from "../../../logging";
@@ -42,7 +42,7 @@ vi.mock("../postprocessCollection", () => ({
   postprocessCollection: mocks.postprocessCollection,
 }));
 
-const GAME_ID = VortexGameId("skyrimse");
+const GAME_ID = MortexGameId("skyrimse");
 
 const profile = {
   id: "prof-1",

@@ -1,4 +1,4 @@
-import { VortexGameId } from "@vortex/shared";
+import { MortexGameId } from "@mortex/shared";
 import { describe, expect, it, vi } from "vitest";
 
 import type { IState } from "../../../types/IState";
@@ -40,7 +40,7 @@ function stateWith(
   } as unknown as IState;
 }
 
-const BANNERLORD = VortexGameId("mountandblade2bannerlord");
+const BANNERLORD = MortexGameId("mountandblade2bannerlord");
 
 describe("steamEntryFor", () => {
   it("finds an undiscovered game through the detected-games response", () => {
@@ -50,7 +50,7 @@ describe("steamEntryFor", () => {
 
   it("finds a Tier 0 game by its tier-0 id", () => {
     const state = stateWith({}, [{ gameId: 3174, steam: ["261550"] }]);
-    expect(steamEntryFor(state, VortexGameId("tier-0-3174"))?.gamePath).toBe(BANNERLORD_PATH);
+    expect(steamEntryFor(state, MortexGameId("tier-0-3174"))?.gamePath).toBe(BANNERLORD_PATH);
   });
 
   it("finds nothing for an undiscovered game the response didn't match", () => {
@@ -66,12 +66,12 @@ describe("steamEntryFor", () => {
 });
 
 describe("canCheckSteamFolder", () => {
-  it("allows a game Vortex hasn't discovered yet", () => {
+  it("allows a game mORTEX hasn't discovered yet", () => {
     const state = stateWith({}, [{ gameId: 3174, steam: ["261550"] }]);
     expect(canCheckSteamFolder(state, BANNERLORD)).toBe(true);
   });
 
-  it("refuses a game Vortex manages from another store", () => {
+  it("refuses a game mORTEX manages from another store", () => {
     const state = stateWith(
       { mountandblade2bannerlord: { path: "D:\\GOG\\Bannerlord", store: "gog" } },
       [{ gameId: 3174, steam: ["261550"] }],
@@ -81,6 +81,6 @@ describe("canCheckSteamFolder", () => {
 
   it("refuses a Steam entry without install data", () => {
     const state = stateWith({}, [{ gameId: 1704, steam: ["489830"] }]);
-    expect(canCheckSteamFolder(state, VortexGameId("skyrimspecialedition"))).toBe(false);
+    expect(canCheckSteamFolder(state, MortexGameId("skyrimspecialedition"))).toBe(false);
   });
 });

@@ -2,9 +2,9 @@
  * One-time interactive capture of a Nexus website session, so local E2E runs can
  * skip the captcha-gated credential login.
  *
- *   pnpm -F @vortex/e2e auth:capture            # both free + premium
- *   pnpm -F @vortex/e2e auth:capture free       # just the free account
- *   pnpm -F @vortex/e2e auth:capture premium    # just the premium account
+ *   pnpm -F @mortex/e2e auth:capture            # both free + premium
+ *   pnpm -F @mortex/e2e auth:capture free       # just the free account
+ *   pnpm -F @mortex/e2e auth:capture premium    # just the premium account
  *
  * A headed browser opens with the account's credentials pre-filled; you solve the
  * captcha and finish signing in, then press Enter here to save the session cookies

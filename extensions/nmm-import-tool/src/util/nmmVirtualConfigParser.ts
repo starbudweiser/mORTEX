@@ -65,7 +65,7 @@ export function parseNMMConfigFile(nmmFilePath: string, mods: IModMap): Promise<
 
 // exported so it can be unit-tested (ugh)
 export function parseModEntries(xmlData: string, mods: IModMap): Promise<IModEntry[]> {
-  // lookup to determine if a mod is already installed in vortex
+  // lookup to determine if a mod is already installed in mORTEX
   const modListSet = new Set(Object.keys(mods || {}).map((key: string) => mods[key].id));
 
   return getModInfoList(xmlData).then((modInfoList) => {
@@ -78,7 +78,7 @@ export function parseModEntries(xmlData: string, mods: IModMap): Promise<IModEnt
     return Promise.map(Array.from(modInfoList), (modInfo: Element): Promise<IModEntry> => {
       const res: IModEntry = {
         nexusId: modInfo.getAttribute("modId"),
-        vortexId: undefined,
+        mortexId: undefined,
         downloadId: parseInt(modInfo.getAttribute("downloadId"), 10) || undefined,
         modName: modInfo.getAttribute("modName"),
         modFilename: modInfo.getAttribute("modFileName"),
@@ -90,8 +90,8 @@ export function parseModEntries(xmlData: string, mods: IModMap): Promise<IModEnt
       };
 
       const archiveName = path.basename(res.modFilename, path.extname(res.modFilename));
-      res.vortexId = util.deriveInstallName(archiveName, {});
-      res.isAlreadyManaged = modListSet.has(res.vortexId);
+      res.mortexId = util.deriveInstallName(archiveName, {});
+      res.isAlreadyManaged = modListSet.has(res.mortexId);
 
       const modArchiveFilePath = path.join(res.archivePath, res.modFilename);
       return fs

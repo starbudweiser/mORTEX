@@ -1,8 +1,8 @@
 import { type FileHandle as NodeFileHandle, access, open } from "node:fs/promises";
 import type { IncomingHttpHeaders } from "node:http";
 
-import { getErrorCode } from "@vortex/shared";
-import { VortexError, parseError } from "@vortex/shared";
+import { getErrorCode } from "@mortex/shared";
+import { MortexError, parseError } from "@mortex/shared";
 import type {
   ByteRange,
   Chunk,
@@ -12,7 +12,7 @@ import type {
   ResolvedEndpoint,
   Resolver,
   RetryStrategy,
-} from "@vortex/shared/download";
+} from "@mortex/shared/download";
 import type { Got, Headers, ExtendOptions } from "got";
 import got from "got";
 import type { RateLimiter } from "limiter";
@@ -80,7 +80,7 @@ export async function download<T>(
   },
 ): Promise<void> {
   if (options?.abortSignal?.aborted) {
-    throw new VortexError("Download cancelled", { kind: "user-canceled", skipped: false });
+    throw new MortexError("Download cancelled", { kind: "user-canceled", skipped: false });
   }
 
   // Resuming opens the partial file with r+, which requires it to exist; drop the checkpoint when
@@ -104,7 +104,7 @@ export async function download<T>(
   try {
     resolved = normalize(await strategy.resolver(resource));
   } catch (err) {
-    throw new VortexError("Resolver failed", { kind: "download:resolver-error" }, { cause: err });
+    throw new MortexError("Resolver failed", { kind: "download:resolver-error" }, { cause: err });
   }
 
   let probe: ProbeResult;
@@ -116,7 +116,7 @@ export async function download<T>(
     );
   } catch (err) {
     if (isCancellation(err)) {
-      throw new VortexError(
+      throw new MortexError(
         "Download cancelled",
         { kind: "user-canceled", skipped: false },
         { cause: err },
@@ -284,7 +284,7 @@ export async function download<T>(
     }
   } catch (err) {
     if (isCancellation(err)) {
-      throw new VortexError(
+      throw new MortexError(
         "Download cancelled",
         { kind: "user-canceled", skipped: false },
         { cause: err },
@@ -308,7 +308,7 @@ async function probeUrl(
 
   const contentType = response.headers["content-type"] ?? "";
   if (contentType.startsWith("text/html")) {
-    throw new VortexError("Server returned an HTML page instead of a file", {
+    throw new MortexError("Server returned an HTML page instead of a file", {
       kind: "download:is-html",
       url: endpoint.url.toString(),
     });
@@ -326,7 +326,7 @@ async function probeUrl(
 
   // NOTE(erri120): Server has to do the precondition check of the ETag.
   if (etag && previousETag && etag !== previousETag) {
-    throw new VortexError("ETag has changed, server didn't validate precondition", {
+    throw new MortexError("ETag has changed, server didn't validate precondition", {
       kind: "http:protocol-violation",
       url: endpoint.url.toString(),
     });
@@ -434,7 +434,7 @@ async function downloadStream(
 
       if (remaining !== undefined) {
         if (buffer.length > remaining) {
-          throw new VortexError(
+          throw new MortexError(
             `Server sent ${buffer.length} bytes but only ${remaining} were expected; response exceeds requested range`,
             { kind: "http:protocol-violation", url: endpoint.url.toString() },
           );
@@ -454,7 +454,7 @@ async function downloadStream(
     }
     await flush();
   } catch (err) {
-    if (err instanceof VortexError || isCancellation(err)) throw err;
+    if (err instanceof MortexError || isCancellation(err)) throw err;
     throw toNetworkError(stream.requestUrl!, err);
   }
 }

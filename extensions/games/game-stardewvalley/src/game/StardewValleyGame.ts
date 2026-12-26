@@ -1,9 +1,9 @@
 /**
- * Implements Vortex game integration for Stardew Valley.
+ * Implements mORTEX game integration for Stardew Valley.
  */
 import path from "path";
 
-import { fs, util, VortexGameId } from "@nexusmods/vortex-api";
+import { fs, util, MortexGameId } from "@nexusmods/vortex-api";
 import type { types } from "@nexusmods/vortex-api";
 
 import { GAME_ID, MODS_REL_PATH } from "../common";
@@ -16,9 +16,9 @@ type QueryPath = NonNullable<types.IGame["queryPath"]>;
 type Setup = NonNullable<types.IGame["setup"]>;
 
 /**
- * Vortex `IGame` implementation for Stardew Valley.
+ * mORTEX `IGame` implementation for Stardew Valley.
  *
- * This class defines how Vortex discovers and launches the game, where mods
+ * This class defines how mORTEX discovers and launches the game, where mods
  * should be deployed, and what setup should happen when the game mode is
  * activated.
  *
@@ -29,7 +29,7 @@ type Setup = NonNullable<types.IGame["setup"]>;
  */
 export default class StardewValleyGame implements types.IGame {
   public context: types.IExtensionContext;
-  public id: VortexGameId = GAME_ID;
+  public id: MortexGameId = GAME_ID;
   public name: string = "Stardew Valley";
   public logo: string = "assets/gameart.jpg";
   public requiredFiles: string[];
@@ -62,7 +62,7 @@ export default class StardewValleyGame implements types.IGame {
 
   /**
    * Construct an instance.
-   * @param context The Vortex extension context.
+   * @param context The mORTEX extension context.
    */
   constructor(context: types.IExtensionContext) {
     this.context = context;

@@ -4,7 +4,7 @@
 //  https://github.com/Nexus-Mods/Vortex/issues/7629
 import path from "path";
 
-import { VortexModStagingFolder } from "@vortex/shared";
+import { MortexModStagingFolder } from "@mortex/shared";
 import type { TFunction } from "i18next";
 import update from "immutability-helper";
 import * as React from "react";
@@ -18,7 +18,7 @@ import Toggle from "../../../controls/Toggle";
 import { Button } from "../../../controls/TooltipControls";
 import { getReduxLog } from "../../../store/reduxLogger";
 import type { ITableAttribute } from "../../../types/ITableAttribute";
-import getVortexPath from "../../../util/getVortexPath";
+import getMortexPath from "../../../util/getMortexPath";
 import { setdefault } from "../../../util/util";
 import { confirmExternalChanges, setExternalChangeAction } from "../actions/session";
 import type { FileAction, IFileEntry } from "../types/IFileEntry";
@@ -35,7 +35,7 @@ interface IActionProps {
   onChangeAction: (
     fileNames: string[],
     action: FileAction,
-    source?: VortexModStagingFolder,
+    source?: MortexModStagingFolder,
   ) => void;
   onClose: (changes: IFileEntry[], cancel: boolean) => void;
 }
@@ -373,7 +373,7 @@ class ExternalChangeDialog extends ComponentEx<IProps, IComponentState> {
             {
               id: "logfile",
               type: "file",
-              data: path.join(getVortexPath("userData"), "vortex.log"),
+              data: path.join(getMortexPath("userData"), "mortex.log"),
               description: "mORTEX Log",
             },
             {
@@ -457,7 +457,7 @@ class ExternalChangeDialog extends ComponentEx<IProps, IComponentState> {
                   this.props.onChangeAction(
                     source.filePaths,
                     newAction,
-                    VortexModStagingFolder(source.id),
+                    MortexModStagingFolder(source.id),
                   );
                 }
               },
@@ -533,7 +533,7 @@ class ExternalChangeDialog extends ComponentEx<IProps, IComponentState> {
                 if (idx < 0) {
                   return;
                 }
-                const source = VortexModStagingFolder(file.source);
+                const source = MortexModStagingFolder(file.source);
                 if (value === undefined) {
                   this.props.onChangeAction(
                     [file.filePath],
@@ -604,7 +604,7 @@ function mapStateToProps(state: any): IConnectedProps {
 
 function mapDispatchToProps(dispatch: ThunkDispatch<any, null, Redux.Action>): IActionProps {
   return {
-    onChangeAction: (fileName: string[], action: FileAction, source?: VortexModStagingFolder) =>
+    onChangeAction: (fileName: string[], action: FileAction, source?: MortexModStagingFolder) =>
       dispatch(setExternalChangeAction(fileName, action, source)),
     onClose: (changes: IFileEntry[], cancel: boolean) =>
       dispatch(confirmExternalChanges(changes, cancel)),

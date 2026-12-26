@@ -3,8 +3,8 @@
  * Validates that the file-level dependencies of installed mods are satisfied
  */
 
-import { getErrorMessageOrDefault, unknownToError } from "@vortex/shared";
-import type { KnownFlagName } from "@vortex/shared/flags";
+import { getErrorMessageOrDefault, unknownToError } from "@mortex/shared";
+import type { KnownFlagName } from "@mortex/shared/flags";
 
 import { runFileLevelRequirements } from "@/extensions/health_check/utils/fileRequirements/runFileLevelRequirements";
 import { FlagService } from "@/FlagService";

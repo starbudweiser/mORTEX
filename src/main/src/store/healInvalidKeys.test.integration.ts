@@ -6,7 +6,7 @@
  * The hive-safety case is critical: a heal must never be able to wipe a whole
  * hive, which would destroy the user's modding environment.
  *
- * Requires the extension binary: `pnpm --filter @vortex/main run
+ * Requires the extension binary: `pnpm --filter @mortex/main run
  * download-duckdb-extensions`.
  */
 import { mkdtempSync, rmSync } from "node:fs";

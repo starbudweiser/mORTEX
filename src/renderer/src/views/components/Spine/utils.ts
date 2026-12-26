@@ -2,7 +2,7 @@ import { readFileSync } from "fs";
 import * as path from "path";
 import * as url from "url";
 
-import { getErrorCode } from "@vortex/shared";
+import { getErrorCode } from "@mortex/shared";
 import { useCallback, useEffect, useRef, useState } from "react";
 
 import type { IDiscoveryResult } from "../../../extensions/gamemode_management/types/IDiscoveryResult";
@@ -11,7 +11,7 @@ import { nexusGames } from "../../../extensions/nexus_integration/util";
 import { nexusGameId } from "../../../extensions/nexus_integration/util/convertGameId";
 import { log } from "../../../logging";
 import { ensureDirWritableAsync, writeFileAsync } from "../../../util/fs";
-import getVortexPath from "../../../util/getVortexPath";
+import getMortexPath from "../../../util/getMortexPath";
 
 // ---------------------------------------------------------------------------
 // Display formatting
@@ -41,7 +41,7 @@ let diskCacheLoaded = false;
 
 const ICON_CACHE_DIR = "icon_cache";
 
-const iconCacheDir = (): string => path.join(getVortexPath("userData"), ICON_CACHE_DIR);
+const iconCacheDir = (): string => path.join(getMortexPath("userData"), ICON_CACHE_DIR);
 
 const imageCachePath = (): string => path.join(iconCacheDir(), "game_image_cache.json");
 

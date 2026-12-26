@@ -8,7 +8,7 @@ import Icon from "../../../../controls/Icon";
 import IconBar from "../../../../controls/IconBar";
 import Image from "../../../../controls/Image";
 import type { IMod } from "../../../../extensions/mod_management/types/IMod";
-import getVortexPath from "../../../../util/getVortexPath";
+import getMortexPath from "../../../../util/getMortexPath";
 import type { TFunction } from "../../../../util/i18n";
 
 export interface IRemoteTileProps {
@@ -101,7 +101,7 @@ function RemoteTile(props: IRemoteTileProps) {
   if (revision.collection.tileImage?.url) {
     images.push(revision.collection.tileImage.url);
   }
-  images.push(path.join(getVortexPath("assets"), "images", "collection_fallback_tile.png"));
+  images.push(path.join(getMortexPath("assets"), "images", "collection_fallback_tile.png"));
 
   return (
     <Panel className={classes.join(" ")}>

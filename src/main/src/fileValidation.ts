@@ -1,7 +1,7 @@
 import * as crypto from "node:crypto";
 import * as path from "node:path";
 
-import { getErrorMessageOrDefault } from "@vortex/shared";
+import { getErrorMessageOrDefault } from "@mortex/shared";
 import fs from "fs-extra";
 
 import { log } from "./logging";
@@ -35,7 +35,7 @@ export async function validateFiles(
     fileList = await readHashList(basePath);
   } catch (err) {
     // nop
-    log("info", "not validating vortex files", err);
+    log("info", "not validating mORTEX files", err);
     return { missing: [], changed: [] };
   }
 

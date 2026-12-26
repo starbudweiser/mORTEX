@@ -45,6 +45,7 @@ import {
 import { SheetChrome } from "../ui/SheetChrome";
 import { FilesDamaged, useCheckState, useDamagedRequest } from "./FilesDamaged";
 import { FilesWeight } from "./FilesWeight";
+import { usePageActive } from "./withMortexPage";
 
 const DEFAULT_DIR = "textures";
 
@@ -79,10 +80,12 @@ export const FilesPage: FC = () => {
   const [detail, setDetail] = useState<IFileDetail | undefined>(undefined);
   const [extracting, setExtracting] = useState<IFileEntry | undefined>(undefined);
   const [tick, setTick] = useState(0);
+  const active = usePageActive();
 
   useEffect(() => {
+    // page cachée : l'index sera relu quand on y reviendra
+    if (!active) return undefined;
     let live = true;
-    setIndex(undefined);
     setError(undefined);
     void fileIndex(api)
       ?.then((idx) => {
@@ -97,7 +100,7 @@ export const FilesPage: FC = () => {
     return () => {
       live = false;
     };
-  }, [api, gameId, tick]);
+  }, [api, gameId, tick, active]);
 
   // après un déploiement, l'extension a vidé l'index : on le relit
   useEffect(() => {

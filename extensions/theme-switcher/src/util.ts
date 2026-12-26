@@ -4,7 +4,7 @@ import * as path from "path";
 import { util } from "@nexusmods/vortex-api";
 
 export function themesPath(): string {
-  return path.join(util.getVortexPath("userData"), "themes");
+  return path.join(util.getMortexPath("userData"), "themes");
 }
 
 /** List all theme directories: bundled themes plus the user's themes folder. */

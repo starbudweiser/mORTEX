@@ -7,7 +7,7 @@ import { AppExtensionInstalledEvent } from "./MixpanelEvents";
 export type ExtensionInstallSource = "nexusmods" | "manual";
 
 /**
- * Emits app_extension_installed for a Vortex extension that finished installing. The identity comes
+ * Emits app_extension_installed for a mORTEX extension that finished installing. The identity comes
  * from the installed IExtension; `extra` carries the analytics-only bits that aren't on that
  * contract (install source, the supported game, and whether it replaced a prior version).
  * `extension_type` is "game" for game-support extensions, "other" for everything else.

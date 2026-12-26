@@ -1,6 +1,6 @@
 import { pathToFileURL } from "url";
 
-import { unknownToError } from "@vortex/shared";
+import { unknownToError } from "@mortex/shared";
 import React from "react";
 import { DropdownButton, MenuItem } from "react-bootstrap";
 import { useTranslation } from "react-i18next";

@@ -1,6 +1,6 @@
 /**
  * Les collections installées pour la page Collections : progression (mods requis installés
- * et activés, comme Vortex les compte), mise à jour disponible, installation en cours ou
+ * et activés, comme mORTEX les compte), mise à jour disponible, installation en cours ou
  * interrompue. Les actions passent par les événements de l'extension Collections de Vortex.
  */
 import { useEffect, useMemo, useReducer } from "react";

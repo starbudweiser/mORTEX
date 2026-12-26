@@ -1,4 +1,4 @@
-import type { Level } from "@vortex/shared";
+import type { Level } from "@mortex/shared";
 
 function replacer(_key: string, value: unknown): unknown {
   if (value instanceof Error) {

@@ -1,5 +1,5 @@
+import type { FeatureFlag, KnownFlagName } from "@mortex/shared/flags";
 import { act, render, screen } from "@testing-library/react";
-import type { FeatureFlag, KnownFlagName } from "@vortex/shared/flags";
 import React from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 

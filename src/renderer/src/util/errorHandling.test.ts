@@ -1,4 +1,4 @@
-import { recordErrorOnSpan } from "@vortex/shared/telemetry";
+import { recordErrorOnSpan } from "@mortex/shared/telemetry";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import type { IError } from "../types/IError";
@@ -6,17 +6,17 @@ import { COMPANY_ID, NEXUSMODS_EXT_ID } from "./constants";
 import { genHash } from "./genHash";
 import { log } from "./log";
 
-// reportRenderError logs to vortex.log and emits an OTel error span. We assert
+// reportRenderError logs to mortex.log and emits an OTel error span. We assert
 // on those two side effects, so stub their leaf dependencies:
 //  - ./log captures the log() call
-//  - @vortex/shared/telemetry.recordErrorOnSpan is the leaf recordErrorSpan
+//  - @mortex/shared/telemetry.recordErrorOnSpan is the leaf recordErrorSpan
 //    funnels into (a no-op tracer still drives applyErrorToSpan -> here)
 //  - ./genHash is mocked so we control which errors are considered duplicates
 //  - ./application avoids reading real app state for the version string
 vi.mock("./log", () => ({ log: vi.fn() }));
 vi.mock("./genHash", () => ({ genHash: vi.fn() }));
 vi.mock("./application", () => ({ getApplication: () => ({ version: "1.2.3" }) }));
-vi.mock("@vortex/shared/telemetry", () => ({ recordErrorOnSpan: vi.fn() }));
+vi.mock("@mortex/shared/telemetry", () => ({ recordErrorOnSpan: vi.fn() }));
 
 import { reportRenderError, resolveAllowReport } from "./errorHandling";
 
@@ -33,7 +33,7 @@ describe("reportRenderError", () => {
   let hashCounter = 0;
   const makeHash = () => `hash-${++hashCounter}`;
 
-  it("logs the error and component stack to vortex.log", () => {
+  it("logs the error and component stack to mortex.log", () => {
     vi.mocked(genHash).mockReturnValue(makeHash());
     const error = new Error("boom");
 

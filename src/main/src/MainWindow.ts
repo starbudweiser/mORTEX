@@ -2,13 +2,13 @@ import { appendFileSync } from "node:fs";
 import * as path from "path";
 import { pathToFileURL } from "url";
 
-import { getErrorMessageOrDefault, redactUrlForLog } from "@vortex/shared";
-import type { IWindow } from "@vortex/shared/state";
+import { getErrorMessageOrDefault, redactUrlForLog } from "@mortex/shared";
+import type { IWindow } from "@mortex/shared/state";
 import { app, ipcMain, screen, webContents, BrowserWindow } from "electron";
 
 import { isQuitting, terminate, terminateAsync } from "./errorHandling";
 import { reportCrash } from "./errorReporting";
-import { getVortexPath } from "./getVortexPath";
+import { getMortexPath } from "./getMortexPath";
 import { log } from "./logging";
 import { getPresence, hidesOnClose } from "./macos/presence";
 import Debouncer from "./NodeDebouncer";
@@ -132,7 +132,7 @@ class MainWindow {
     this.mWindow = new BrowserWindow(this.getWindowSettings(this.mInitialWindowSettings));
 
     this.mWindow
-      .loadURL(pathToFileURL(path.join(getVortexPath("base"), "index.html")).href)
+      .loadURL(pathToFileURL(path.join(getMortexPath("base"), "index.html")).href)
       .catch((err: unknown) => log("error", "error loading window URL", err));
 
     let cancelTimer: NodeJS.Timeout;
@@ -158,7 +158,7 @@ class MainWindow {
           // this isn't ideal as we don't have a stack trace of the error message here
           cancelTimer = setTimeout(() => {
             if (!this.mShown) {
-              terminate(new Error("Vortex failed to start"));
+              terminate(new Error("mORTEX failed to start"));
             }
           }, 15000);
         }
@@ -177,7 +177,7 @@ class MainWindow {
             " [ERRO] [MAIN] [diag] render-process-gone " +
             JSON.stringify({ exitCode: details.exitCode, reason: details.reason }) +
             "\n";
-          appendFileSync(path.join(app.getPath("userData"), "vortex.log"), line);
+          appendFileSync(path.join(app.getPath("userData"), "mortex.log"), line);
         } catch {
           // diagnostics must never throw
         }
@@ -228,7 +228,7 @@ class MainWindow {
           setImmediate(() => {
             if (this.mWindow !== null) {
               this.mWindow
-                .loadURL(`file://${getVortexPath("base")}/index.html`)
+                .loadURL(`file://${getMortexPath("base")}/index.html`)
                 .catch((err: unknown) => {
                   log("error", "failed to load index.html", err);
                 });
@@ -461,7 +461,7 @@ class MainWindow {
           : "default",
       trafficLightPosition: process.platform === "darwin" ? { x: 22, y: 18 } : undefined,
       webPreferences: {
-        preload: path.join(getVortexPath("base"), "preload.cjs"),
+        preload: path.join(getMortexPath("base"), "preload.cjs"),
         nodeIntegration: true, // Required for @electron/remote compatibility
         nodeIntegrationInWorker: true,
         webviewTag: true,

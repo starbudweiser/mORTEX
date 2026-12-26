@@ -1,4 +1,4 @@
-import { VortexGameId } from "@vortex/shared";
+import { MortexGameId } from "@mortex/shared";
 import React, { type FC, useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { useSelector } from "react-redux";
@@ -41,7 +41,7 @@ export const GameSwitcher: FC<{ title: string }> = ({ title }) => {
         (game): IMenuAction => ({
           label: formatGameDisplayName(game.name),
           icon: selection.type === "game" && selection.gameId === game.id ? "check" : undefined,
-          onClick: () => selectGame(VortexGameId(game.id)),
+          onClick: () => selectGame(MortexGameId(game.id)),
         }),
       );
 

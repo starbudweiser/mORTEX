@@ -31,7 +31,7 @@ vi.mock("../../../contexts/MainContext", () => ({
   }),
 }));
 
-import { VortexGameId } from "@vortex/shared";
+import { MortexGameId } from "@mortex/shared";
 
 import { setOpenMainPage } from "../../../actions/session";
 import { PagesProvider } from "../../../contexts/PagesContext";
@@ -40,7 +40,7 @@ import { sessionReducer } from "../../../reducers/session";
 import type { ISettingsInterface } from "../../../types/IState";
 import { SpineProvider } from "./SpineContext";
 
-const GAME = VortexGameId("skyrim");
+const GAME = MortexGameId("skyrim");
 
 const defaultInterface: ISettingsInterface = {
   language: "en",

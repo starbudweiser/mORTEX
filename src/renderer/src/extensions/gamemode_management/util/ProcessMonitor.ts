@@ -26,7 +26,7 @@ import { defaultProcessProvider } from "./processProvider";
  * - `end()` - Stop polling and cleanup timers
  *
  * ## Polling Behavior
- * - 2 second cadence when Vortex window is focused
+ * - 2 second cadence when mORTEX window is focused
  * - 5 second cadence when unfocused
  * - Non-overlapping: waits for current check to complete before scheduling next
  *
@@ -35,7 +35,7 @@ import { defaultProcessProvider } from "./processProvider";
  * 2. For each tracked executable (game + discovered tools):
  *    - Prefers exact full path match
  *    - Falls back to name-only match when paths unavailable (Windows)
- * 3. Tools only match Vortex child processes; games match any process
+ * 3. Tools only match mORTEX child processes; games match any process
  *
  * ## Listening to Process Changes
  * ProcessMonitor writes to Redux state at `session.base.toolsRunning`. Other
@@ -291,14 +291,14 @@ class ProcessMonitor {
       {} as { [exeId: string]: IProcessInfo[] },
     );
 
-    // ─── Step 4: Capture current state and Vortex PID ─────────────────────────
+    // ─── Step 4: Capture current state and mORTEX PID ─────────────────────────
     const state = this.mStore.getState();
-    const vortexPid = process.pid;
+    const mortexPid = process.pid;
 
     // ─── Step 5: Define child-process ancestry check ──────────────────────────
     // Recursively walks the parent chain to determine if a process descends from Vortex.
     // Used to distinguish tools we launched vs. unrelated processes with the same name.
-    const isChildProcessOfVortex = (proc: IProcessInfo, visited: Set<number>): boolean => {
+    const isChildProcessOfMortex = (proc: IProcessInfo, visited: Set<number>): boolean => {
       // Base case: no process or reached init (PID 0)
       if (proc === undefined || proc.ppid === 0) {
         return false;
@@ -308,8 +308,8 @@ class ProcessMonitor {
         return false;
       }
       visited.add(proc.ppid);
-      // Success if direct child of Vortex, otherwise recurse up the tree
-      return proc.ppid === vortexPid || isChildProcessOfVortex(byPid[proc.ppid], visited);
+      // Success if direct child of mORTEX, otherwise recurse up the tree
+      return proc.ppid === mortexPid || isChildProcessOfMortex(byPid[proc.ppid], visited);
     };
 
     // ─── Step 6: Define the update() matching closure ─────────────────────────
@@ -320,7 +320,7 @@ class ProcessMonitor {
     // Parameters:
     // - exePath: full path to the executable we're looking for
     // - exclusive: whether this tool should block other tools from running
-    // - considerDetached: if true, match any process; if false, only match Vortex children
+    // - considerDetached: if true, match any process; if false, only match mORTEX children
     const update = (exePath: string, exclusive: boolean, considerDetached: boolean) => {
       // Step 6a: Lookup current state
       // - knownRunning: what we previously recorded as running (may be stale)
@@ -343,8 +343,8 @@ class ProcessMonitor {
         if (knownProc !== undefined) {
           // Step 6c-i: Process with cached PID still exists - but is it still "ours"?
           // For games (considerDetached=true): any process is valid, we're done
-          // For tools (considerDetached=false): must still be a Vortex child process
-          if (considerDetached || isChildProcessOfVortex(knownProc, new Set())) {
+          // For tools (considerDetached=false): must still be a mORTEX child process
+          if (considerDetached || isChildProcessOfMortex(knownProc, new Set())) {
             return; // Still valid, no state change needed
           }
           // Step 6c-ii: Process exists but is no longer a child - fall through to re-match
@@ -356,7 +356,7 @@ class ProcessMonitor {
       // Step 6d: Build candidate list - filter by child status if required
       const candidates = considerDetached
         ? exeRunning
-        : exeRunning.filter((proc) => isChildProcessOfVortex(proc, new Set()));
+        : exeRunning.filter((proc) => isChildProcessOfMortex(proc, new Set()));
 
       // Step 6e: Enrich candidates with resolved paths (from proc.path or parsed from proc.cmd)
       const exePathLower = exePath.toLowerCase();
@@ -396,8 +396,8 @@ class ProcessMonitor {
     };
 
     // ─── Step 7: Match the active game executable ─────────────────────────────
-    // Games use considerDetached=true since they typically outlive Vortex's process tree
-    // (user may close Vortex while game is running, then reopen Vortex).
+    // Games use considerDetached=true since they typically outlive mORTEX's process tree
+    // (user may close mORTEX while game is running, then reopen mORTEX).
     // Games are always marked exclusive=true to enable features like deploy-on-exit.
     const game = currentGame(state);
     const gameDiscovery = currentGameDiscovery(state);
@@ -412,7 +412,7 @@ class ProcessMonitor {
     update(gameExePath, true, true);
 
     // ─── Step 8: Match each discovered tool ───────────────────────────────────
-    // Tools use considerDetached=false - we only want to track tools that Vortex launched.
+    // Tools use considerDetached=false - we only want to track tools that mORTEX launched.
     // This prevents false matches when the user runs the same tool outside of Vortex.
     const discoveredTools: { [toolId: string]: IDiscoveredTool } = getSafe(
       state,

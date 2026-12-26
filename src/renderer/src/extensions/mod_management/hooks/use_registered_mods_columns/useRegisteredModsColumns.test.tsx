@@ -18,7 +18,7 @@ vi.mock("@/controls/ExtensionGate", () => ({
   ),
 }));
 
-import { VortexGameId } from "@vortex/shared";
+import { MortexGameId } from "@mortex/shared";
 
 import { setAttributeVisible } from "@/actions/tables";
 import { makeModsTableStore } from "@/test-utils/modsTableStore";
@@ -147,7 +147,7 @@ describe("useRegisteredModsColumns", () => {
     let game = "stardewvalley";
     registered.attributes = [attribute({ id: "sdv", condition: () => game === "stardewvalley" })];
 
-    let store = makeModsTableStore({ gameId: VortexGameId("skyrimse") });
+    let store = makeModsTableStore({ gameId: MortexGameId("skyrimse") });
     const wrapper = ({ children }: { children: ReactNode }) => (
       <Provider store={store}>{children}</Provider>
     );
@@ -158,7 +158,7 @@ describe("useRegisteredModsColumns", () => {
     expect(result.current.columns.map(({ id }) => id)).toEqual(["sdv"]);
 
     game = "skyrimse";
-    store = makeModsTableStore({ gameId: VortexGameId("skyrimse2") });
+    store = makeModsTableStore({ gameId: MortexGameId("skyrimse2") });
     rerender();
 
     expect(result.current.columns).toEqual([]);

@@ -2,7 +2,7 @@ import * as path from "path";
 
 import format from "string-template";
 
-import getVortexPath from "../../../util/getVortexPath";
+import getMortexPath from "../../../util/getMortexPath";
 import makeCI from "../../../util/makeCaseInsensitive";
 import { getSafe } from "../../../util/storeHelper";
 
@@ -20,7 +20,7 @@ function resolvePath(key: PathKey, paths: { [gameId: string]: any }, gameMode: s
   }
 
   const formatKeys = makeCI({
-    userdata: getVortexPath("userData"),
+    userdata: getMortexPath("userData"),
     game: gameMode,
     base: undefined,
   });

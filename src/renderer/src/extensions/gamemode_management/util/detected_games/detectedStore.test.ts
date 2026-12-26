@@ -1,4 +1,4 @@
-import { NexusGameId } from "@vortex/shared";
+import { NexusGameId } from "@mortex/shared";
 import { describe, expect, it } from "vitest";
 
 import type { IDetectedGame } from "../../types/IDetectedGame";

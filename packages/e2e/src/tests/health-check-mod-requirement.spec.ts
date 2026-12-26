@@ -15,7 +15,7 @@
  * Heavy (real Mod-Manager download) + authenticated; needs CI (captured auth). The
  * shared setup lives in helpers/healthCheck.ts (openModRequirementSuggestion).
  */
-import { test, expect } from "../fixtures/vortex-app";
+import { test, expect } from "../fixtures/mortex-app";
 import { openModRequirementSuggestion } from "../helpers/healthCheck";
 import { dismissAllNotifications } from "../helpers/notifications";
 import { freeUser } from "../helpers/users";
@@ -26,17 +26,17 @@ test.describe("Health Check - mod requirement suggestions", () => {
     test.use({ nexusUser: freeUser });
 
     test("Check a page-level requirement renders as a suggestion with its detail and disclaimer", async ({
-      vortexApp,
-      vortexWindow,
+      mortexApp,
+      mortexWindow,
       managedGame: _game,
       nexusPage,
     }) => {
       const { suggestions } = await openModRequirementSuggestion(
         nexusPage,
-        vortexApp,
-        vortexWindow,
+        mortexApp,
+        mortexWindow,
       );
-      const detail = new HealthCheckSuggestionDetail(vortexWindow);
+      const detail = new HealthCheckSuggestionDetail(mortexWindow);
 
       await test.step("The suggestion lists the missing mod", async () => {
         await expect(suggestions.missingMod()).toBeVisible();
@@ -61,20 +61,20 @@ test.describe("Health Check - mod requirement suggestions", () => {
     });
 
     test("Check a free user's 1-click on a suggestion opens the Premium upsell", async ({
-      vortexApp,
-      vortexWindow,
+      mortexApp,
+      mortexWindow,
       managedGame: _game,
       nexusPage,
     }) => {
       const { suggestions } = await openModRequirementSuggestion(
         nexusPage,
-        vortexApp,
-        vortexWindow,
+        mortexApp,
+        mortexWindow,
       );
-      const premiumModal = new HealthCheckPremiumModal(vortexWindow);
+      const premiumModal = new HealthCheckPremiumModal(mortexWindow);
 
       await test.step("1-click opens the single-file Premium upsell", async () => {
-        await dismissAllNotifications(vortexWindow);
+        await dismissAllNotifications(mortexWindow);
         await suggestions.installOneClick().click();
         await expect(premiumModal.singleTitle).toBeVisible();
       });

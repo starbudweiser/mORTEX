@@ -1,4 +1,4 @@
-import { NexusGameDomain, VortexGameId } from "@vortex/shared";
+import { NexusGameDomain, MortexGameId } from "@mortex/shared";
 import { describe, expect, it, vi } from "vitest";
 
 import type { IExtensionApi } from "@/types/IExtensionContext";
@@ -7,7 +7,7 @@ import { downloadAndInstallNexusFile, downloadNexusFile } from "./downloadAndIns
 
 const file = {
   gameDomain: NexusGameDomain("skyrimspecialedition"),
-  gameId: VortexGameId("skyrimse"),
+  gameId: MortexGameId("skyrimse"),
   modId: "3863",
   fileId: "1000172397",
   name: "SkyUI",

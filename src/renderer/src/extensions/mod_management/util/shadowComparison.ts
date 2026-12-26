@@ -1,5 +1,5 @@
+import type { ManifestDiff, ManifestDiffReason } from "@mortex/nexus-api-v3";
 import { FileSourceKind, pathKeyOf, sameOrigin, type Lockfile } from "@nexusmods/mod-pipeline";
-import type { ManifestDiff, ManifestDiffReason } from "@vortex/nexus-api-v3";
 
 import type { DeployedOrigin } from "./resolverInput";
 
@@ -30,7 +30,7 @@ export function compareWithDeployment(
     [ReasonCode.DifferentWinner]: 0,
   };
   const lockfileFiles = byKey(
-    lockfile.files.filter((file) => file.source !== FileSourceKind.VortexGenerated),
+    lockfile.files.filter((file) => file.source !== FileSourceKind.MortexGenerated),
   );
   const deployedFiles = byKey(deployed);
   for (const [key, file] of lockfileFiles) {

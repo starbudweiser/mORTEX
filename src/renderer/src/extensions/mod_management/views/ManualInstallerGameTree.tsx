@@ -1,6 +1,6 @@
+import type { MortexModStagingFolder } from "@mortex/shared";
+import type { QualifiedPath } from "@mortex/shared/filesystem";
 import { relativePath, type RelativePath } from "@nexusmods/paths";
-import type { VortexModStagingFolder } from "@vortex/shared";
-import type { QualifiedPath } from "@vortex/shared/filesystem";
 import React, { type MouseEvent, useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 
@@ -39,7 +39,7 @@ export interface IManualInstallerGameTreeProps {
   /** Directories to show that don't exist yet, which the install will create. */
   created: readonly RelativePath[];
   /** The files other mods have deployed, by path; they are shown apart from the game's own. */
-  deployed: ReadonlyMap<string, VortexModStagingFolder> | undefined;
+  deployed: ReadonlyMap<string, MortexModStagingFolder> | undefined;
   /** The folder the files go in, relative to the game root; empty for the game root itself. */
   folder: string;
   /** The game's folder, if it's known. */

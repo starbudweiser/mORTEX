@@ -2,8 +2,8 @@ import { access, constants } from "fs";
 import { mkdir, stat as fsStat } from "fs/promises";
 import * as path from "path";
 
-import { getErrorMessageOrDefault } from "@vortex/shared";
-import { VortexError } from "@vortex/shared/errors";
+import { getErrorMessageOrDefault } from "@mortex/shared";
+import { MortexError } from "@mortex/shared/errors";
 import Bluebird from "bluebird";
 import type I18next from "i18next";
 import type * as Redux from "redux";
@@ -22,7 +22,7 @@ import type {
 import type { IState } from "../../types/IState";
 import type { ITestResult, ProblemSeverity } from "../../types/ITestResult";
 import * as fs from "../../util/fs";
-import getVortexPath from "../../util/getVortexPath";
+import getMortexPath from "../../util/getMortexPath";
 import makeReactive from "../../util/makeReactive";
 import { getSafe } from "../../util/storeHelper";
 import { batchDispatch, delay, setdefault } from "../../util/util";
@@ -389,7 +389,7 @@ function register(
   // Blueprint-plugin status without depending on the ESP parser directly.
   //
   // Takes an absolute plugin file path so the lookup is self-contained — the
-  // API never depends on Vortex's pluginList Redux state being populated, and
+  // API never depends on mORTEX's pluginList Redux state being populated, and
   // can be called at any point after gamemode activation.
   //
   // Returns false for non-Starfield game modes (supportsBlueprintPlugins gate),
@@ -597,7 +597,7 @@ function testUserlistInvalid(
     return false;
   });
   if (duplicate !== undefined) {
-    const userlistPath = path.join(getVortexPath("userData"), gameMode, "userlist.yaml");
+    const userlistPath = path.join(getMortexPath("userData"), gameMode, "userlist.yaml");
     return Bluebird.resolve({
       description: {
         short: "Duplicate entries",
@@ -605,7 +605,7 @@ function testUserlistInvalid(
           'Your userlist contains multiple entries for "{{name}}". ' +
             "This is not allowed and mORTEX shouldn't create entries like that, " +
             "although earlier versions may have.\n" +
-            'Please close vortex and remove duplicate entries from "{{userlistPath}}".',
+            'Please close mORTEX and remove duplicate entries from "{{userlistPath}}".',
           {
             replace: {
               name: duplicate.name,
@@ -625,14 +625,14 @@ function testUserlistInvalid(
     return duplicateAfter !== undefined;
   });
   if (plugin !== undefined) {
-    const userlistPath = path.join(getVortexPath("userData"), gameMode, "userlist.yaml");
+    const userlistPath = path.join(getMortexPath("userData"), gameMode, "userlist.yaml");
     return Bluebird.resolve({
       description: {
         short: "Duplicate dependencies",
         long: t(
           'Your userlist contains multiple identical "{{plugin}} after {{reference}}"' +
             "rules. LOOT will not be able to sort plugins with this userlist.\n" +
-            "To fix this, please close vortex and remove duplicate entries from " +
+            "To fix this, please close mORTEX and remove duplicate entries from " +
             '"{{userlistPath}}".',
           {
             replace: {
@@ -1111,7 +1111,7 @@ function onDidDeploy(api: IExtensionApi, profileId: string): Bluebird<void> {
                 // no switch took the cue, so LOOT simply never answered for this game
                 lootErrorReporter.report(
                   api,
-                  new VortexError("LOOT did not answer with plugin details", {
+                  new MortexError("LOOT did not answer with plugin details", {
                     kind: "loot:failed",
                   }),
                   LootPhase.Metadata,

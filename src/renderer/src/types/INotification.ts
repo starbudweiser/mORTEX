@@ -122,7 +122,7 @@ export interface INotification {
    *
    * Therefore: Absolutely never display an important message with a timer!
    *
-   * As of Vortex 1.16.x, any notification with a timer will be raised
+   * As of mORTEX 1.16.x, any notification with a timer will be raised
    *  as a toast notification (unless noToast is set)
    *
    * @type {number}

@@ -2,7 +2,7 @@ import * as path from "path";
 
 import type { IExtensionApi } from "../../../types/IExtensionContext";
 import * as fs from "../../../util/fs";
-import getVortexPath from "../../../util/getVortexPath";
+import getMortexPath from "../../../util/getMortexPath";
 import { rawRequest } from "../../../util/network";
 import { listPaths } from "./metadataLists";
 
@@ -72,5 +72,5 @@ export async function masterlistExists(gameId: string) {
 }
 
 export function masterlistFilePath(gameMode: string) {
-  return listPaths(getVortexPath("userData"), gameMode).masterlist;
+  return listPaths(getMortexPath("userData"), gameMode).masterlist;
 }

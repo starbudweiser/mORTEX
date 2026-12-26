@@ -1,13 +1,13 @@
-import type { components } from "@vortex/nexus-api-v3";
+import type { components } from "@mortex/nexus-api-v3";
 
 import type { IModDetails } from "@/extensions/health_check/types";
-import { createVortexNexusV3Client } from "@/extensions/nexus_integration/nexusV3Client";
+import { createMortexNexusV3Client } from "@/extensions/nexus_integration/nexusV3Client";
 import type { IExtensionApi } from "@/types/IExtensionContext";
 import { createKeyedCache, type KeyedCache } from "@/util/keyedCache";
 
 import { chunked, resolveCached } from "./batchCache";
 
-type V3Client = ReturnType<typeof createVortexNexusV3Client>;
+type V3Client = ReturnType<typeof createMortexNexusV3Client>;
 type V3ModDetail = components["schemas"]["ModDetail"];
 
 // /mods/batch resolves up to 2000 ids per call.
@@ -50,7 +50,7 @@ export async function getModDetails(
     return [];
   }
 
-  const client = createVortexNexusV3Client(api, { signal });
+  const client = createMortexNexusV3Client(api, { signal });
   const byUid = await resolveCached(modUIDs, modDetailCache, async (missing) => {
     const details = (await fetchModDetailRows(client, missing)).map(toModDetails);
     return new Map(details.map((detail) => [detail.modUID, detail]));

@@ -20,7 +20,7 @@ export const OtherGamesNotice = () => {
         <div className="flex flex-col gap-y-2">
           <Typography typographyType="body-md">
             {t(
-              "The other games supported by Vortex are potentially compatible, but this version of mORTEX was developed for Skyrim first. They are hidden for now.",
+              "The other games supported by mORTEX are potentially compatible, but this version of mORTEX was developed for Skyrim first. They are hidden for now.",
             )}
           </Typography>
           <Typography appearance="moderate" typographyType="body-md">

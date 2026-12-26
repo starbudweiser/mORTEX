@@ -3,7 +3,7 @@ import { readFile, mkdtemp, mkdir, rm, access } from "node:fs/promises";
 import * as os from "node:os";
 import * as path from "node:path";
 
-import { staticChunker, type DownloadCheckpoint } from "@vortex/shared/download";
+import { staticChunker, type DownloadCheckpoint } from "@mortex/shared/download";
 import { describe, it, expect, beforeAll, afterAll, vi } from "vitest";
 
 import { DownloadManager } from "./manager";

@@ -18,7 +18,7 @@ export class SettingsPage {
 
   // Tab locators
   readonly interfaceTab: Locator;
-  readonly vortexTab: Locator;
+  readonly mortexTab: Locator;
   readonly modsTab: Locator;
   readonly downloadTab: Locator;
   readonly workaroundsTab: Locator;
@@ -38,7 +38,7 @@ export class SettingsPage {
     this.darkThemeLabel = page.getByText("Dark theme").first();
 
     this.interfaceTab = page.getByText("Interface", { exact: true }).first();
-    this.vortexTab = page.getByText("Vortex", { exact: true }).first();
+    this.mortexTab = page.getByText("Vortex", { exact: true }).first();
     this.modsTab = page.getByText("Mods", { exact: true }).first();
     this.downloadTab = page.getByText("Download", { exact: true }).first();
     this.workaroundsTab = page.getByText("Workarounds", { exact: true }).first();

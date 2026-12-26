@@ -126,7 +126,7 @@ function extensionRequire(
         return handlerMapAPI[ext.name];
       } else {
         // this happens in harmony-patcher which is treated as a separate module
-        // but which is 100% dependent of vortex
+        // but which is 100% dependent of mORTEX
         return api;
       }
     } else if (id === "react-select") {

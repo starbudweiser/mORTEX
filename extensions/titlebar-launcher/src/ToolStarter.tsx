@@ -39,7 +39,7 @@ interface IToolStarterIconProps {
 }
 
 function toolIconRW(gameId: string, toolId: string) {
-  return path.join((util as any).getVortexPath("userData"), gameId, "icons", toolId + ".png");
+  return path.join((util as any).getMortexPath("userData"), gameId, "icons", toolId + ".png");
 }
 
 async function toolIcon(

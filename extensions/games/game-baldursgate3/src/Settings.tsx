@@ -30,7 +30,7 @@ function Settings() {
               {t("Auto export load order")}
             </Toggle>
             <HelpBlock>
-              {t(`If enabled, when Vortex saves it's load order, it will also update the games load order. 
+              {t(`If enabled, when mORTEX saves it's load order, it will also update the games load order. 
               If disabled, and you wish the game to use your load order, then this will need to be completed 
               manually using the Export to Game button on the load order screen`)}
             </HelpBlock>

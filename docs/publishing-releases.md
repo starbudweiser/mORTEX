@@ -1,7 +1,7 @@
 # Publishing Releases to Nexus Mods
 
 For release managers: this describes what happens automatically when a stable
-Vortex release goes out, and what still has to be done by hand.
+mORTEX release goes out, and what still has to be done by hand.
 
 ## The Release Flow
 
@@ -27,11 +27,11 @@ depends on the other:
   pointed at the new version.
 
 **Stable releases only.** Betas and alphas are distributed via GitHub Releases
-and the Vortex auto-update channel; they are never uploaded to Nexus Mods.
+and the mORTEX auto-update channel; they are never uploaded to Nexus Mods.
 Undrafting a pre-release fires `prereleased`, not `released`, so beta releases
 never reach the Upload API.
 
-**Publish order matters on multi-release days.** Vortex installs currently in
+**Publish order matters on multi-release days.** mORTEX installs currently in
 the field pick the newest release **by publish date** on the beta channel, not
 by version. If a beta and a stable hotfix go out the same day, undraft the
 release users should end up on last, or beta users get offered the older one.
@@ -40,7 +40,7 @@ This applies until the updater rework reaches most installs.
 ## What Gets Uploaded
 
 Only the installer `.exe` (e.g. `vortex-setup-2.4.0.exe`). The `latest.yml`
-metadata file serves the Vortex auto-updater and stays on GitHub Releases.
+metadata file serves the mORTEX auto-updater and stays on GitHub Releases.
 (It is the only metadata file the build produces - there are no per-channel
 `alpha.yml`/`beta.yml` files; every release, beta or stable, carries a
 `latest.yml`.)

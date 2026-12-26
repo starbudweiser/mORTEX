@@ -30,7 +30,7 @@ interface ISupportedGamesProps {
   onSortChange: (order: string) => void;
 }
 
-/** Every game Vortex supports, whether or not it's installed. */
+/** Every game mORTEX supports, whether or not it's installed. */
 export const SupportedGames = forwardRef<HTMLDivElement, ISupportedGamesProps>(
   (
     {

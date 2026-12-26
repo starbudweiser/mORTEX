@@ -129,15 +129,15 @@
       "updateTo": "Update to {{version}}",
       "sourceUnknown": {
         "title": "Mod source unknown",
-        "body": "Vortex doesn't know where this mod came from, so it can't check for updates."
+        "body": "mORTEX doesn't know where this mod came from, so it can't check for updates."
       },
       "notIdentified": {
         "title": "Mod not identified",
-        "body": "Vortex can't identify this mod, so some features, including checking for updates and adding it to Collections, won't work."
+        "body": "mORTEX can't identify this mod, so some features, including checking for updates and adding it to Collections, won't work."
       },
       "chooseFile": {
         "title": "Choose update file",
-        "body": "Vortex can't determine the correct update automatically."
+        "body": "mORTEX can't determine the correct update automatically."
       }
     },
     "collectionRevision": {
@@ -231,8 +231,8 @@
       "notesHint": "Add personal notes to this mod to help keep track of important information. These notes are only visible to you.",
       "notesHint_plural": "Add personal notes to these mods to help keep track of important information. These notes are only visible to you.",
       "source": "Source",
-      "sourceHint": "Where you got this mod. Vortex checks there for updates.",
-      "sourceHint_plural": "Where you got these mods. Vortex checks there for updates.",
+      "sourceHint": "Where you got this mod. mORTEX checks there for updates.",
+      "sourceHint_plural": "Where you got these mods. mORTEX checks there for updates.",
       "website": "Website",
       "websiteInvalid": "Enter a full address, such as https://example.com",
       "invalid": "Enter a valid value",
@@ -245,7 +245,7 @@
       "deploysTo": "Deploys to",
       "modTypeId": "Mod type ID",
       "gameSection": "Game section",
-      "gameSectionHint": "The game on Nexus Mods this mod came from. Only change it if you downloaded it from another game's section, so Vortex can find its updates.",
+      "gameSectionHint": "The game on Nexus Mods this mod came from. Only change it if you downloaded it from another game's section, so mORTEX can find its updates.",
       "version": "Version",
       "installTime": "Installed",
       "downloadTime": "Downloaded",

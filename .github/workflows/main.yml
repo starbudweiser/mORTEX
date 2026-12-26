@@ -111,7 +111,7 @@ jobs:
       - name: Rebuild Electron native modules
         run: |
           echo "Electron native cache hit: ${{ steps.electron-native-cache.outputs.cache-hit }}"
-          pnpm --filter @vortex/main exec electron-rebuild
+          pnpm --filter @mortex/main exec electron-rebuild
 
       - name: Build
         run: pnpm run build

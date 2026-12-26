@@ -1,10 +1,10 @@
 import * as path from "node:path";
 
-import type { QualifiedPath, VortexPathBase } from "@vortex/shared/filesystem";
-import type { VortexPaths } from "@vortex/shared/ipc";
+import type { QualifiedPath, MortexPathBase } from "@mortex/shared/filesystem";
+import type { MortexPaths } from "@mortex/shared/ipc";
 import { app, type App } from "electron";
 
-import { VortexPathProvider } from "./filesystem/paths.vortex";
+import { MortexPathProvider } from "./filesystem/paths.mortex";
 import { bottleUserPath } from "./macos/bottlePaths";
 
 // If running as a forked child process, read Electron app info from environment variables
@@ -102,9 +102,9 @@ function getPackagePath(unpacked: boolean): string {
   return res;
 }
 
-const cache: Partial<VortexPaths> = {};
+const cache: Partial<MortexPaths> = {};
 
-type ElectronPathId = Parameters<App["getPath"]>["0"] & keyof VortexPaths;
+type ElectronPathId = Parameters<App["getPath"]>["0"] & keyof MortexPaths;
 
 function cachedAppPath(id: ElectronPathId) {
   let value = cache[id];
@@ -113,7 +113,7 @@ function cachedAppPath(id: ElectronPathId) {
   }
 
   // Normalize to fix mixed separators from scoped package names
-  // (e.g. "@vortex/main" produces a forward slash in userData path)
+  // (e.g. "@mortex/main" produces a forward slash in userData path)
   value = path.normalize(app.getPath(id));
 
   cache[id] = value;
@@ -124,13 +124,13 @@ function localAppData(): string {
   return process.env.LOCALAPPDATA || path.resolve(cachedAppPath("appData"), "..", "Local");
 }
 
-export function setVortexPath(id: ElectronPathId, value: string) {
+export function setMortexPath(id: ElectronPathId, value: string) {
   cache[id] = value;
   app.setPath(id, value);
 }
 
-export function getVortexQualifiedPath(base: VortexPathBase): Promise<QualifiedPath> {
-  return VortexPathProvider.instance.fromBase(base);
+export function getMortexQualifiedPath(base: MortexPathBase): Promise<QualifiedPath> {
+  return MortexPathProvider.instance.fromBase(base);
 }
 
 /**
@@ -140,7 +140,7 @@ export function getVortexQualifiedPath(base: VortexPathBase): Promise<QualifiedP
  *
  * This version is designed to run ONLY in the main process where electron.app is available.
  */
-export function getVortexPath(id: keyof VortexPaths): string {
+export function getMortexPath(id: keyof MortexPaths): string {
   if (electronAppInfoEnv && Object.keys(electronAppInfoEnv).length > 0) {
     if (id in electronAppInfoEnv && electronAppInfoEnv[id]) {
       return electronAppInfoEnv[id];

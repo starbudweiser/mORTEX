@@ -17,7 +17,7 @@ import { adaptChoicesToInstaller } from "../installer_fomod_shared/utils/reconci
 import type { IInstallationDetails } from "../mod_management/types/InstallFunc";
 import { CSharpDelegates } from "./delegates/CSharpDelegates";
 import { createConnectionStrategies } from "./utils/connectionStrategy";
-import { VortexIPCConnection } from "./utils/VortexIPCConnection";
+import { MortexIPCConnection } from "./utils/MortexIPCConnection";
 
 /**
  * Install a FOMOD mod
@@ -32,7 +32,7 @@ export const install = async (
   archivePath?: string,
   details?: IInstallationDetails,
 ): Promise<IInstallResult> => {
-  let connection: VortexIPCConnection | null = null;
+  let connection: MortexIPCConnection | null = null;
 
   try {
     const canBeUnattended = choices !== undefined && choices.type === "fomod";
@@ -60,7 +60,7 @@ export const install = async (
     });
     const modName =
       details?.modReference?.id || path.basename(archivePath, path.extname(archivePath));
-    connection = new VortexIPCConnection(api, strategies, 30000, modName);
+    connection = new MortexIPCConnection(api, strategies, 30000, modName);
     await connection.initialize();
 
     // Register core delegates
@@ -153,7 +153,7 @@ export const install = async (
     return result;
   } catch (err: any) {
     // UserCanceled is thrown directly from BaseIPCConnection when user clicks Cancel
-    // Re-throw it without modification so Vortex handles it gracefully
+    // Re-throw it without modification so mORTEX handles it gracefully
     if (err instanceof UserCanceled) {
       log("info", "FOMOD installation cancelled by user", { gameId });
       throw err;

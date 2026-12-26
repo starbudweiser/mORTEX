@@ -3,7 +3,7 @@ import * as path from "path";
 import type { IExtensionApi } from "../types/IExtensionContext";
 import type { INotification } from "../types/INotification";
 import type { IState } from "../types/IState";
-import getVortexPath from "./getVortexPath";
+import getMortexPath from "./getMortexPath";
 import { log } from "./log";
 
 class GlobalNotifications {
@@ -79,7 +79,7 @@ class GlobalNotifications {
     try {
       this.mCurrentNotification = new Notification(notification.title!, {
         tag: notification.id,
-        icon: notification.icon || path.resolve(getVortexPath("assets"), "images", "vortex.ico"),
+        icon: notification.icon || path.resolve(getMortexPath("assets"), "images", "vortex.ico"),
         body: notification.message,
         requireInteraction: true,
         silent: true,

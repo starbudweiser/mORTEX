@@ -1,8 +1,8 @@
-/** What is in the game folder: every file from one walk, plus what Vortex's deployment manifests list. */
+/** What is in the game folder: every file from one walk, plus what mORTEX's deployment manifests list. */
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 
-import { getErrorMessageOrDefault } from "@vortex/shared";
+import { getErrorMessageOrDefault } from "@mortex/shared";
 import turbowalk from "turbowalk";
 
 import { log } from "../logging";
@@ -17,14 +17,14 @@ export interface IDiskFile {
 export interface IListing {
   /** Keyed by `pathKey` */
   files: Map<string, IDiskFile>;
-  /** Deployed files, keyed by `pathKey`, with the mtime Vortex recorded at deployment */
+  /** Deployed files, keyed by `pathKey`, with the mtime mORTEX recorded at deployment */
   deployed: Map<string, number>;
-  /** Whether any Vortex deployment manifest was found */
+  /** Whether any mORTEX deployment manifest was found */
   hasDeployment: boolean;
   filesWalked: number;
 }
 
-export const DEPLOYMENT_MANIFEST = /^vortex\.deployment.*\.json$/i;
+export const DEPLOYMENT_MANIFEST = /^(?:mortex|vortex)\.deployment.*\.json$/i;
 
 // the native walk reports seconds; the fallback outside Windows hands back a Date
 function mtimeMsOf(mtime: unknown): number {

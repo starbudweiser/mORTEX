@@ -16,17 +16,17 @@ import {
 import { join, dirname } from "node:path";
 import { Readable, Writable } from "node:stream";
 
-import { parseError, VortexError } from "@vortex/shared";
+import { parseError, MortexError } from "@mortex/shared";
 import type {
   DirectoryStatus,
   FileStatus,
   StatResult,
   Status,
   StatusTime,
-} from "@vortex/shared/filesystem";
-import type { Pattern, ResolvedPath } from "@vortex/shared/filesystem";
-import type { FileSystemBackend as NodeFileSystemBackend } from "@vortex/shared/filesystem";
-import { matches } from "@vortex/shared/filesystem";
+} from "@mortex/shared/filesystem";
+import type { Pattern, ResolvedPath } from "@mortex/shared/filesystem";
+import type { FileSystemBackend as NodeFileSystemBackend } from "@mortex/shared/filesystem";
+import { matches } from "@mortex/shared/filesystem";
 
 /**
  * Node-backed implementation of {@link NodeFileSystemBackend}. Operates on
@@ -97,7 +97,7 @@ export class NodeFileSystemBackendImpl implements NodeFileSystemBackend {
       }
 
       if (targetExists) {
-        throw new VortexError(`Cannot move '${source}' to '${target}': target already exists`, {
+        throw new MortexError(`Cannot move '${source}' to '${target}': target already exists`, {
           kind: "fs:already-exists",
           path: target,
         });
@@ -186,7 +186,7 @@ export class NodeFileSystemBackendImpl implements NodeFileSystemBackend {
         typeof err.code === "string" &&
         err.code === "ERR_FS_FILE_TOO_LARGE"
       ) {
-        throw new VortexError(
+        throw new MortexError(
           `Failed to read file '${path}': file is too large for a single read, use stream API instead`,
           { kind: "argument-invalid", argument: path },
           { cause: err },
@@ -468,7 +468,7 @@ function parseNodeStats(path: ResolvedPath, stats: BigIntStats): FileStatus | Di
   if (stats.isFile()) {
     const bigSize = stats.size;
     if (bigSize > BigInt(Number.MAX_SAFE_INTEGER)) {
-      throw new VortexError(`Cannot stat '${path}': file size exceeds maximum supported size`, {
+      throw new MortexError(`Cannot stat '${path}': file size exceeds maximum supported size`, {
         kind: "data-invalid",
       });
     }

@@ -8,7 +8,7 @@ Install [.NET 9 SDK] for building .NET projects.
 
 ## Python And C/C++ Toolchain
 
-Vortex depends on native Node modules which require [node-gyp]. You need a
+mORTEX depends on native Node modules which require [node-gyp]. You need a
 [supported Python version] and a C/C++ toolchain.
 
 ### Windows

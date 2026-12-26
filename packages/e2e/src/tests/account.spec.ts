@@ -3,7 +3,7 @@
  * premium user MUST see it. Pure login + header assertion — no website
  * navigation, no game management.
  */
-import { test, expect, type NexusUser } from "../fixtures/vortex-app";
+import { test, expect, type NexusUser } from "../fixtures/mortex-app";
 import { Timeouts } from "../helpers/timeouts";
 import { freeUser, premiumUser } from "../helpers/users";
 import { Header } from "../selectors/header";
@@ -35,9 +35,9 @@ test.describe("Account - Header Premium badge", () => {
 
       const verb = expectBadge ? "sees" : "does NOT see";
       test(`[${id}] ${tier} user ${verb} the Premium badge in the header`, async ({
-        vortexWindow,
+        mortexWindow,
       }) => {
-        const header = new Header(vortexWindow);
+        const header = new Header(mortexWindow);
         if (expectBadge) {
           await expect(header.premiumIndicator).toBeVisible({ timeout: Timeouts.NETWORK });
           await expect(header.premiumIndicator).toHaveText(/premium/i);

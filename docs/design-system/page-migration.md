@@ -120,7 +120,7 @@ coupled — they must match.**
 The source pictogram library is the **flamework** repo at
 `apps/next/public/assets/images/pictograms/`. To add one:
 
-1. Copy the SVG into Vortex's `assets/pictograms/` (e.g. via
+1. Copy the SVG into mORTEX's `assets/pictograms/` (e.g. via
    `gh api repos/Nexus-Mods/flamework/contents/apps/next/public/assets/images/pictograms/<file>.svg --jq '.content' | base64 -d > assets/pictograms/<name>.svg`).
    The build copies the whole `assets/pictograms/` dir (`src/main/copy-assets.mjs`), so
    no build-config change is needed.
@@ -144,11 +144,11 @@ stable, language-independent value as the `panelId` — do **not** derive it fro
 translated label.
 
 Concrete case: Settings persists its active tab as the **untranslated** section title
-(e.g. `"Vortex"`), and Health Check deep-links via `dispatch(setSettingsPage("Vortex"))`.
+(e.g. `"mORTEX"`), and Health Check deep-links via `dispatch(setSettingsPage("mORTEX"))`.
 Settings uses that untranslated title as the `panelId` (and the `TabPanel` `id`), and the
 translated title as the `name` label. `onSetSelectedTab` hands back the `panelId`
 verbatim, so it dispatches `setSettingsPage(panelId)` directly. Net effect: the
-stored/deep-linked value stays `"Vortex"` and the label is translated — with no
+stored/deep-linked value stays `"mORTEX"` and the label is translated — with no
 slug round-trip to get wrong.
 
 ## Reference implementations

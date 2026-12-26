@@ -1,11 +1,11 @@
+import type { MortexProfileId } from "@mortex/shared";
+import type { WireDownloadCheckpoint } from "@mortex/shared/ipc";
 /**
  * Shared types for the test harnesses and revision fixtures. Kept separate from builders.ts (the
  * factory functions) and the *Test.ts fixture modules so both can import the shapes without pulling
  * in each other's runtime code.
  */
 import type NexusT from "@nexusmods/nexus-api";
-import type { VortexProfileId } from "@vortex/shared";
-import type { WireDownloadCheckpoint } from "@vortex/shared/ipc";
 import type { LootAsync } from "loot";
 import type { Mock } from "vitest";
 
@@ -67,7 +67,7 @@ export interface IDriverHarnessState {
   profiles: Record<string, IProfile>;
   // the install-tracking slice (state.session.collections)
   session: ICollectionInstallState;
-  // games Vortex knows about (state.session.gameMode.known); nxm domains are mapped through these
+  // games mORTEX knows about (state.session.gameMode.known); nxm domains are mapped through these
   knownGames: IGameStored[];
   // extensions offered on the site domain (state.session.extensions.available)
   availableExtensions: Array<{ modId: number }>;
@@ -139,7 +139,7 @@ export interface IGameHarnessOpts {
   // the game's discovered install folder (state.settings.gameMode.discovered[gameId].path);
   // undiscovered unless set
   gamePath?: string;
-  // this Vortex instance's id (state.app.instanceId), which deployment manifests record
+  // this mORTEX instance's id (state.app.instanceId), which deployment manifests record
   instanceId?: string;
   // the game's configured deployment method (state.settings.mods.activator); none unless set
   activatorId?: string;
@@ -278,7 +278,7 @@ export interface INxmHarness extends IApiHarness {
   nexus: NexusT;
   // the queued free-user download urls, as the FreeUserDLDialog would see them
   freeUserQueue: () => string[];
-  // swap the cached membership mid-test, to model a website-side change Vortex hasn't seen
+  // swap the cached membership mid-test, to model a website-side change mORTEX hasn't seen
   setUserInfo: (userInfo: Partial<IValidateKeyDataV2> | undefined) => void;
   getDownloadURLs: Mock;
   getCollectionRevisionGraph: Mock;
@@ -399,7 +399,7 @@ export interface IProfileSwitchOpts {
   // the settings file saved in each profile, keyed by profileId
   savedSettings?: Record<string, string>;
   // the error a profile's deployment fails with, keyed by profileId
-  failingDeploys?: Record<VortexProfileId, Error>;
+  failingDeploys?: Record<MortexProfileId, Error>;
 }
 
 export interface IProfileSwitchHarness extends IApiHarness {

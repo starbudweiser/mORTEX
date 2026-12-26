@@ -55,7 +55,7 @@ export interface IBepInExGameConfig {
   // We're able to auto download the BepInEx package
   autoDownloadBepInEx: boolean;
 
-  // Whether Vortex should bypass Nexus Mods by default and try
+  // Whether mORTEX should bypass Nexus Mods by default and try
   //  to download from Github directly - this property works in unison
   //  with the below "bepinexVersion" property when attempting to resolve
   //  which BIX version to use. If "bepinexVersion" isn't defined - the
@@ -74,7 +74,7 @@ export interface IBepInExGameConfig {
   // The required BepInEx version to use with this game
   //  (USE SEMANTIC VERSIONING i.e. '5.4.10'). This should only be
   //  used if/when the latest available version does not function correctly
-  //  with the game. Note that if specified, Vortex will ALWAYS ensure that this
+  //  with the game. Note that if specified, mORTEX will ALWAYS ensure that this
   //  version is downloaded and installed).
   //  IMPORTANT - The Nexus Mods website does _not_ host all BepInEx
   //  versions and only a select few are available to automatically download,
@@ -82,7 +82,7 @@ export interface IBepInExGameConfig {
   //  https://github.com/Nexus-Mods/extension-modtype-bepinex/blob/main/src/common.ts
   //
   // If the required version is not available, please use the customPackDownloader
-  //  functor (optional property - see below) to download and have Vortex install it
+  //  functor (optional property - see below) to download and have mORTEX install it
   //  as a mod.
   bepinexVersion?: string;
 
@@ -117,7 +117,7 @@ export interface IBepInExGameConfig {
   //  from the website. The vortexTempDirPath property will provide the user
   //  with a suggested location where the archive should/could be created without
   //  fearing permissions related issues (hopefully)
-  customPackDownloader?: (vortexTempDirPath: string) => Promise<string | INexusDownloadInfo>;
+  customPackDownloader?: (mortexTempDirPath: string) => Promise<string | INexusDownloadInfo>;
 
   // Allows the game extension to validate the bepinex configuration/installation
   //  and inform the user if something is off. This test will be kicked off on

@@ -6,7 +6,7 @@ vi.mock("../../../nexus_integration/util", () => ({
     ({ 1704: "skyrimspecialedition", 102: "shadowrunreturns" })[id],
 }));
 
-import { NexusGameId, VortexGameId } from "@vortex/shared";
+import { NexusGameId, MortexGameId } from "@mortex/shared";
 
 import type { IGameStored } from "@/types/IState";
 
@@ -39,17 +39,17 @@ const known = [
 
 describe("isListableDetectedGame", () => {
   it("lists a game the endpoint returned an extension for", () => {
-    expect(isListableDetectedGame(detected(5, true), VortexGameId("unknowngame"), [])).toBe(true);
+    expect(isListableDetectedGame(detected(5, true), MortexGameId("unknowngame"), [])).toBe(true);
   });
 
-  it("lists a game with no extension when Vortex already knows it", () => {
+  it("lists a game with no extension when mORTEX already knows it", () => {
     expect(
-      isListableDetectedGame(detected(102, false), VortexGameId("shadowrunreturns"), known),
+      isListableDetectedGame(detected(102, false), MortexGameId("shadowrunreturns"), known),
     ).toBe(true);
   });
 
-  it("hides a game with no extension that Vortex doesn't know", () => {
-    expect(isListableDetectedGame(detected(5, false), VortexGameId("unknowngame"), known)).toBe(
+  it("hides a game with no extension that mORTEX doesn't know", () => {
+    expect(isListableDetectedGame(detected(5, false), MortexGameId("unknowngame"), known)).toBe(
       false,
     );
   });
@@ -60,7 +60,7 @@ describe("isListableDetectedGame with the Tier 0 flag on", () => {
 
   it("lists an extension-less game no catalog extension provides support for", () => {
     expect(
-      isListableDetectedGame(detected(5, false), VortexGameId("unknowngame"), known, allowTierZero),
+      isListableDetectedGame(detected(5, false), MortexGameId("unknowngame"), known, allowTierZero),
     ).toBe(true);
   });
 
@@ -70,7 +70,7 @@ describe("isListableDetectedGame with the Tier 0 flag on", () => {
     expect(
       isListableDetectedGame(
         detected(5, false),
-        VortexGameId("unknowngame"),
+        MortexGameId("unknowngame"),
         known,
         coveredByCatalog,
       ),
@@ -79,7 +79,7 @@ describe("isListableDetectedGame with the Tier 0 flag on", () => {
 
   it("changes nothing for games with an extension the endpoint knew of", () => {
     expect(
-      isListableDetectedGame(detected(102, true), VortexGameId("unknowngame"), [], allowTierZero),
+      isListableDetectedGame(detected(102, true), MortexGameId("unknowngame"), [], allowTierZero),
     ).toBe(true);
   });
 });
@@ -91,11 +91,11 @@ describe("listableDetectedIds", () => {
     expect(ids).toEqual(["uid-1704", "uid-102"]);
   });
 
-  it("includes games with an extension even when Vortex doesn't know them yet", () => {
+  it("includes games with an extension even when mORTEX doesn't know them yet", () => {
     expect(listableDetectedIds([detected(5, true)], known)).toEqual(["uid-5"]);
   });
 
-  it("leaves out games with no extension that nothing in Vortex handles", () => {
+  it("leaves out games with no extension that nothing in mORTEX handles", () => {
     expect(listableDetectedIds([detected(5, false)], known)).toEqual([]);
   });
 

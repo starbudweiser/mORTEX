@@ -5,15 +5,15 @@
 import * as os from "os";
 import * as path from "path";
 
-import { HTTPError } from "@nexusmods/nexus-api";
 import {
   getErrorCode,
   getErrorMessage,
   getErrorMessageOrDefault,
   unknownToError,
-} from "@vortex/shared";
-import { parseError, VortexModStagingFolder } from "@vortex/shared";
-import { AlreadyDownloaded, InsufficientDiskSpace } from "@vortex/shared/errors";
+} from "@mortex/shared";
+import { parseError, MortexModStagingFolder } from "@mortex/shared";
+import { AlreadyDownloaded, InsufficientDiskSpace } from "@mortex/shared/errors";
+import { HTTPError } from "@nexusmods/nexus-api";
 import * as _ from "lodash";
 import type { IHashResult, ILookupResult, IRule } from "modmeta-db";
 import Zip from "node-7z";
@@ -186,7 +186,7 @@ import {
 import {
   MAX_VARIANT_NAME,
   MIN_VARIANT_NAME,
-  VORTEX_OVERRIDE_INSTRUCTIONS_FILENAME,
+  MORTEX_OVERRIDE_INSTRUCTIONS_FILENAME,
 } from "./constants";
 import InstallContext from "./InstallContext";
 import makeListInstaller from "./listInstaller";
@@ -624,7 +624,7 @@ class InstallManager {
   // Installation paths (mod.installationPath) of mods that completed
   // installation or removal since the last deployment. Consumed (and cleared)
   // by the deployment flow to auto-resolve expected external changes caused by
-  // Vortex's own operations. We track installation paths rather than mod IDs
+  // mORTEX's own operations. We track installation paths rather than mod IDs
   // because that's what the deployment manifest stores in IDeployedFile.source,
   // and in the update-via-replace flow a new mod can end up with id !=
   // installationPath (e.g. new mod id reusing the previous version's staging
@@ -1225,7 +1225,7 @@ class InstallManager {
         const { installer, requiredFiles } = supportedInstaller;
         const collectionInstallState = getCollectionActiveSession(api.getState());
         const overrideInstructionsFilePresentInArchive = fileList.some(
-          (file) => path.basename(file) === VORTEX_OVERRIDE_INSTRUCTIONS_FILENAME,
+          (file) => path.basename(file) === MORTEX_OVERRIDE_INSTRUCTIONS_FILENAME,
         );
         const details: IInstallationDetails = collectionInstallState
           ? null
@@ -1849,7 +1849,7 @@ class InstallManager {
                   installContext.setInstallPathCB(modId, destinationPath);
                   tempPath = destinationPath + ".installing";
                   details.previousAttributes = fullInfo.previous;
-                  details.stagingFolder = VortexModStagingFolder(modId);
+                  details.stagingFolder = MortexModStagingFolder(modId);
                   // the previous version stops deploying when the version choice above ran: it's
                   // removed (replace) or disabled (install), though it may still be in the
                   // manifest until the next deployment. Without that choice it stays, and is
@@ -1858,7 +1858,7 @@ class InstallManager {
                     existingMod !== undefined &&
                     installProfile !== undefined &&
                     existingMod.installationPath
-                      ? VortexModStagingFolder(existingMod.installationPath)
+                      ? MortexModStagingFolder(existingMod.installationPath)
                       : undefined;
                   details.archiveId = archiveId ?? undefined;
                   details.installId = dummyArchiveId;
@@ -1918,7 +1918,7 @@ class InstallManager {
                     const overrideFile = result.instructions.find(
                       (iter) =>
                         iter.type === "copy" &&
-                        path.basename(iter.source) === VORTEX_OVERRIDE_INSTRUCTIONS_FILENAME,
+                        path.basename(iter.source) === MORTEX_OVERRIDE_INSTRUCTIONS_FILENAME,
                     );
                     if (!overrideFile) {
                       return result;
@@ -3002,7 +3002,7 @@ class InstallManager {
           const hasRetriesLeft = currentRetryCount < InstallManager.MAX_DEPENDENCY_RETRIES;
           // A disk-full failure will not succeed on retry; settle it now so the member becomes
           // terminally failed instead of cycling the retry budget while stuck on "installing".
-          // Likewise a ProcessCanceled from the install itself - Vortex rejects an install that
+          // Likewise a ProcessCanceled from the install itself - mORTEX rejects an install that
           // produced no instructions (empty archive / invalid installer output, e.g. an unreadable
           // manifest) with ProcessCanceled - is deterministic: retrying reruns the same failing
           // install, and a requeue never re-drives it, so the member sits stuck on "installing" and
@@ -4520,7 +4520,7 @@ class InstallManager {
 
         const { installer, requiredFiles } = supportedInstaller;
         const overrideInstructionsFilePresentInArchive = fileList.some(
-          (file) => path.basename(file) === VORTEX_OVERRIDE_INSTRUCTIONS_FILENAME,
+          (file) => path.basename(file) === MORTEX_OVERRIDE_INSTRUCTIONS_FILENAME,
         );
         const innerDetails: IInstallationDetails = {
           hasInstructionsOverrideFile: overrideInstructionsFilePresentInArchive,
@@ -4603,14 +4603,14 @@ class InstallManager {
 
         const overrideCopyInstructionExists = installerResult.instructions.some(
           (instr) =>
-            instr.type === "copy" && instr.source === VORTEX_OVERRIDE_INSTRUCTIONS_FILENAME,
+            instr.type === "copy" && instr.source === MORTEX_OVERRIDE_INSTRUCTIONS_FILENAME,
         );
 
         if (overrideInstructionsFilePresentInArchive && !overrideCopyInstructionExists) {
           installerResult.instructions.push({
             type: "copy",
-            source: VORTEX_OVERRIDE_INSTRUCTIONS_FILENAME,
-            destination: VORTEX_OVERRIDE_INSTRUCTIONS_FILENAME,
+            source: MORTEX_OVERRIDE_INSTRUCTIONS_FILENAME,
+            destination: MORTEX_OVERRIDE_INSTRUCTIONS_FILENAME,
           });
         }
         return installerResult;
@@ -6578,7 +6578,7 @@ class InstallManager {
     } catch (outerErr: unknown) {
       if (outerErr instanceof ProcessCanceled) {
         // This indicates an error in the dependency rules so it's
-        // adequate to show an error but not as a bug in Vortex
+        // adequate to show an error but not as a bug in mORTEX
 
         // Clean up phase state and dependency tracking when process is canceled
         delete this.mDependencyInstalls[sourceModId];

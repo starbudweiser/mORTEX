@@ -1,4 +1,4 @@
-import { isClobberedKeySegment } from "@vortex/shared/state";
+import { isClobberedKeySegment } from "@mortex/shared/state";
 import * as _ from "lodash";
 import type { IRule } from "modmeta-db";
 

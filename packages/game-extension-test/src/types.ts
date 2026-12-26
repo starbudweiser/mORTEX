@@ -2,7 +2,7 @@
  * Per-game opt-in descriptor exported as `testDescriptor` from each extension.
  */
 export interface IGameExtensionTestDescriptor {
-  /** Internal Vortex game id, matches the value passed to registerGame. */
+  /** Internal mORTEX game id, matches the value passed to registerGame. */
   gameId: string;
 
   /** Nexus game-domain slug used when calling the Nexus API. */

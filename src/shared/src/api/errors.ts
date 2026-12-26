@@ -1,5 +1,5 @@
 export * from "../errors/base";
 export * from "../types/errors";
 
-export { deserializeVortexError, serializeVortexError, toWireError } from "../errors/serialization";
-export type { SerializedVortexError, ErrorOriginTracker } from "../errors/serialization";
+export { deserializeMortexError, serializeMortexError, toWireError } from "../errors/serialization";
+export type { SerializedMortexError, ErrorOriginTracker } from "../errors/serialization";

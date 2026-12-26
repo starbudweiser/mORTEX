@@ -4,7 +4,7 @@
  * de la bouteille (bouteilles Wine détectées, DLL overrides du registre) et des fichiers déployés.
  * Logique pure : les lectures disque sont injectées.
  */
-import type { CrashEvent } from "@vortex/shared/ipc";
+import type { CrashEvent } from "@mortex/shared/ipc";
 
 import type { IBottle } from "../../util/macos/bottles";
 import type { FileIndex, ILinkedSuspect } from "./linking";

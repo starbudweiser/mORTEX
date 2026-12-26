@@ -1,8 +1,8 @@
 import { access, mkdir, readdir, readFile, writeFile } from "node:fs/promises";
 import * as path from "node:path";
 
-import { AlreadyDownloaded } from "@vortex/shared/errors";
-import type { WireDownloadCheckpoint } from "@vortex/shared/ipc";
+import { AlreadyDownloaded } from "@mortex/shared/errors";
+import type { WireDownloadCheckpoint } from "@mortex/shared/ipc";
 import { describe, expect, it, vi } from "vitest";
 
 import { clearDownloadCheckpoint } from "./actions/downloads";
@@ -19,7 +19,7 @@ import { makeTempDir } from "./test-utils/tempDir";
 
 // getDownloadPath reads electron's userData dir via ApplicationData, which isn't initialized in the
 // test env; the harness computes the same dest through this stub so start()'s dest still matches.
-vi.mock("./util/getVortexPath", () => ({ default: () => "/vortex-userdata" }));
+vi.mock("./util/getMortexPath", () => ({ default: () => "/vortex-userdata" }));
 
 function game(id: string, compatibleDownloads?: string[]): IGameStored {
   return {

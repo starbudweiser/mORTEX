@@ -22,7 +22,7 @@ const getLogLevel = (level: number): LogLevel => {
   return "debug";
 };
 
-export class VortexModInstallerLogger {
+export class MortexModInstallerLogger {
   private fomod: typeof fomodT;
   private mLogger: fomodT.NativeLogger;
 
@@ -31,7 +31,7 @@ export class VortexModInstallerLogger {
     this.mLogger = new this.fomod.NativeLogger(this.log);
   }
 
-  public useVortexFunctions = () => {
+  public useMortexFunctions = () => {
     this.mLogger.setCallbacks();
   };
 

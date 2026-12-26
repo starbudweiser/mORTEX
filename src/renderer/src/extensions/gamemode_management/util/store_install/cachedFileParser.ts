@@ -1,5 +1,5 @@
-import { getErrorMessageOrDefault } from "@vortex/shared";
-import type { QualifiedPath } from "@vortex/shared/filesystem";
+import { getErrorMessageOrDefault } from "@mortex/shared";
+import type { QualifiedPath } from "@mortex/shared/filesystem";
 
 import { log } from "@/logging";
 

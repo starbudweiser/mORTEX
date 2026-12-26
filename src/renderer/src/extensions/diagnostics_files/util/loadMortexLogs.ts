@@ -3,7 +3,7 @@ import * as path from "path";
 import PromiseBB from "bluebird";
 
 import * as fs from "../../../util/fs";
-import getVortexPath from "../../../util/getVortexPath";
+import getMortexPath from "../../../util/getMortexPath";
 import type { LogLevel } from "../../../util/log";
 import type { ILog, ISession } from "../types/ISession";
 
@@ -44,11 +44,11 @@ function parseLine(line: string, idx: number): ILog {
   return undefined;
 }
 
-export function loadVortexLogs(): PromiseBB<ISession[]> {
-  const logPath = getVortexPath("userData");
+export function loadMortexLogs(): PromiseBB<ISession[]> {
+  const logPath = getMortexPath("userData");
 
   return PromiseBB.resolve(fs.readdirAsync(logPath))
-    .filter((fileName: string) => fileName.match(/vortex[0-9]?\.log/) !== null)
+    .filter((fileName: string) => fileName.match(/(?:mortex|vortex)[0-9]?\.log/) !== null)
     .then((logFileNames: string[]) => {
       logFileNames = logFileNames.sort((lhs: string, rhs: string) => rhs.localeCompare(lhs));
       return PromiseBB.mapSeries(logFileNames, (logFileName: string) =>

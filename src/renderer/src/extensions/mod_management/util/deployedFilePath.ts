@@ -1,6 +1,6 @@
 import * as path from "node:path";
 
-import type { VortexModStagingFolder } from "@vortex/shared";
+import type { MortexModStagingFolder } from "@mortex/shared";
 
 /** Where a deployed file is; target is the mod's subfolder when mods aren't merged. */
 export function deployedFilePath(
@@ -12,6 +12,6 @@ export function deployedFilePath(
 }
 
 /** Identifies a deployed file by mod and path; unmerged mods can share a relPath. */
-export function deployedFileKey(source: VortexModStagingFolder, relPath: string): string {
+export function deployedFileKey(source: MortexModStagingFolder, relPath: string): string {
   return `${source}\u0000${relPath}`;
 }

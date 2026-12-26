@@ -4,7 +4,7 @@ import { describe, expect, it, vi } from "vitest";
 const mocks = vi.hoisted(() => ({ getModById: vi.fn() }));
 
 vi.mock("../../nexusV3Client", () => ({
-  createVortexNexusV3Client: () => ({ getModById: mocks.getModById }),
+  createMortexNexusV3Client: () => ({ getModById: mocks.getModById }),
 }));
 
 import type { IExtensionApi } from "@/types/IExtensionContext";

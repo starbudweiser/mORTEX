@@ -126,7 +126,7 @@ export function sameOrigin(lhs: FileOrigin, rhs: FileOrigin): boolean {
   switch (lhs.source) {
     case FileSourceKind.Nexus:
       return rhs.source === FileSourceKind.Nexus && lhs.nexusFileId === rhs.nexusFileId;
-    case FileSourceKind.VortexGenerated:
+    case FileSourceKind.MortexGenerated:
     case FileSourceKind.UserGenerated:
       return rhs.source === lhs.source;
   }

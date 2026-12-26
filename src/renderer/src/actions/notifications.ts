@@ -1,4 +1,4 @@
-import { getErrorMessageOrDefault } from "@vortex/shared";
+import { getErrorMessageOrDefault } from "@mortex/shared";
 import PromiseBB from "bluebird";
 import type { AnyAction } from "redux";
 import { createAction } from "redux-act";
@@ -85,7 +85,7 @@ export function fireNotificationAction(
     return;
   }
   if (notificationActions[notiId] === undefined) {
-    // this can happen if vortex was restarted and so the notification is still in the store but
+    // this can happen if mORTEX was restarted and so the notification is still in the store but
     // the callbacks are no longer available.
     return;
   }

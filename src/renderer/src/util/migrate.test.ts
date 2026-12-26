@@ -13,7 +13,7 @@ import type { IState } from "../types/IState";
 // first time it's called. We never consult the cached value when state has
 // an absolute downloads pattern, but the cache still needs *something* to
 // initialize against; without this stub the test crashes on first use.
-vi.mock("./getVortexPath", () => ({
+vi.mock("./getMortexPath", () => ({
   default: () => "/test-userdata",
 }));
 

@@ -506,7 +506,7 @@ class ImportDialog extends ComponentEx<IProps, IComponentState> {
       .catch((err) => {
         // Some file operation has failed when we attempted to create the log
         //  directory; no point in continuing past this point given that this is a clear
-        //  sign that something is blocking Vortex file operations.
+        //  sign that something is blocking mORTEX file operations.
         const errorMessage =
           err.code === "EPERM"
             ? "mORTEX does not have sufficient permissions to run file operations. " +

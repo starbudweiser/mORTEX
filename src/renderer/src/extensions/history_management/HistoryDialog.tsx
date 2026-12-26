@@ -1,4 +1,4 @@
-import { unknownToError } from "@vortex/shared";
+import { unknownToError } from "@mortex/shared";
 import React from "react";
 import type { WithTranslation } from "react-i18next";
 import { withTranslation } from "react-i18next";

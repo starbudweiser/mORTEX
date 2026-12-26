@@ -115,13 +115,22 @@ type TFn = (key: string, options?: Record<string, unknown>) => string;
 
 const s = (v: unknown): string =>
   typeof v === "string" ? v : v === undefined ? "" : JSON.stringify(v);
-const on = (v: unknown) => v !== false && v !== "false";
+// mêmes mots que l'exécution (`bool` des commandes), sinon la feuille dirait le contraire
+const on = (v: unknown) => v !== false && v !== "false" && v !== "off" && v !== "no";
 
 /** Une ligne lisible pour un changement : icône, phrase, domaine touché. */
 export function describeChange(
   t: TFn,
   change: IChange,
 ): { icon: IconName; label: string; area: string } {
+  const row = describeOne(t, change);
+  const deploy = change.args.deploy;
+  return deploy === true || deploy === "true" || deploy === "on" || deploy === "yes"
+    ? { ...row, label: t("{{change}}, then deploy", { change: row.label }) }
+    : row;
+}
+
+function describeOne(t: TFn, change: IChange): { icon: IconName; label: string; area: string } {
   const a = change.args;
   const mods = t("Mods");
   const plugins = t("Plugins");
@@ -131,25 +140,39 @@ export function describeChange(
       return {
         icon: "cube",
         label: on(a.enabled)
-          ? t("Enable the mod {{mod}}", { mod: s(a.mod) })
-          : t("Disable the mod {{mod}}", { mod: s(a.mod) }),
+          ? t("Enable the mod {{mod}}", { mod: s(a.modLabel ?? a.mod) })
+          : t("Disable the mod {{mod}}", { mod: s(a.modLabel ?? a.mod) }),
         area: mods,
       };
     case "mod.remove":
-      return { icon: "cube", label: t("Uninstall the mod {{mod}}", { mod: s(a.mod) }), area: mods };
+      return {
+        icon: "cube",
+        label: t("Uninstall the mod {{mod}}", { mod: s(a.modLabel ?? a.mod) }),
+        area: mods,
+      };
     case "mod.update":
-      return { icon: "up", label: t("Update the mod {{mod}}", { mod: s(a.mod) }), area: mods };
+      return {
+        icon: "up",
+        label: t("Update the mod {{mod}}", { mod: s(a.modLabel ?? a.mod) }),
+        area: mods,
+      };
     case "mod.order":
       return {
         icon: "list",
         label:
           a.rule === "before"
-            ? t("Load {{mod}} before {{other}}", { mod: s(a.mod), other: s(a.other) })
+            ? t("Load {{mod}} before {{other}}", {
+                mod: s(a.modLabel ?? a.mod),
+                other: s(a.otherLabel ?? a.other),
+              })
             : a.rule === "after"
-              ? t("Load {{mod}} after {{other}}", { mod: s(a.mod), other: s(a.other) })
+              ? t("Load {{mod}} after {{other}}", {
+                  mod: s(a.modLabel ?? a.mod),
+                  other: s(a.otherLabel ?? a.other),
+                })
               : t("Remove the order rule between {{mod}} and {{other}}", {
-                  mod: s(a.mod),
-                  other: s(a.other),
+                  mod: s(a.modLabel ?? a.mod),
+                  other: s(a.otherLabel ?? a.other),
                 }),
         area: mods,
       };
@@ -161,7 +184,7 @@ export function describeChange(
       return {
         icon: "down",
         label:
-          typeof a.url === "string"
+          a.path === undefined && typeof a.url === "string"
             ? t("Download and install {{link}}", { link: a.url })
             : t("Install {{file}}", { file: s(a.path).split("/").pop() }),
         area: mods,
@@ -303,7 +326,11 @@ export function describeChange(
     case "dialog.answer":
       return {
         icon: "info",
-        label: t("Answer “{{action}}” to the question on screen", { action: s(a.action) }),
+        label:
+          t("Answer “{{action}}” to the question “{{question}}”", {
+            action: s(a.action),
+            question: s(a.question),
+          }) + (a.values !== undefined ? ` (${s(a.values)})` : ""),
         area: t("Window"),
       };
     case "notification.action":

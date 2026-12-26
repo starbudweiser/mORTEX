@@ -2,8 +2,8 @@ import type { Locator, Page } from "@playwright/test";
 
 export class LoginPage {
   readonly page: Page;
-  readonly vortexLoginButton: Locator;
-  readonly vortexLoginDialog: Locator;
+  readonly mortexLoginButton: Locator;
+  readonly mortexLoginDialog: Locator;
   readonly oauthUrlField: Locator;
   readonly authLoginHeading: Locator;
   readonly authLoginForm: Locator;
@@ -18,8 +18,8 @@ export class LoginPage {
 
   constructor(page: Page) {
     this.page = page;
-    this.vortexLoginButton = page.getByRole("button", { name: "Log in" });
-    this.vortexLoginDialog = page.locator("#login-dialog");
+    this.mortexLoginButton = page.getByRole("button", { name: "Log in" });
+    this.mortexLoginDialog = page.locator("#login-dialog");
     this.oauthUrlField = page.locator("#login-dialog input[readonly]").first();
     this.authLoginHeading = page.getByRole("heading", {
       name: /Log in to\s+Nexus Mods/i,

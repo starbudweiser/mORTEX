@@ -1,5 +1,5 @@
 /**
- * Handles Vortex enable/disable transitions for config-file ownership.
+ * Handles mORTEX enable/disable transitions for config-file ownership.
  *
  * When mods are disabled or removed, this module restores tracked config files
  * from the synthetic config mod back to the original mod folders, then updates

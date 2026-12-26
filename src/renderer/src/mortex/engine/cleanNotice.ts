@@ -1,5 +1,5 @@
 /**
- * La confirmation affichée après « Nettoyer ». Vortex ne montre en toast que les notifications
+ * La confirmation affichée après « Nettoyer ». mORTEX ne montre en toast que les notifications
  * de 5 s ou moins : au-delà, elle ne passait que par le magasin, sans toast ni cloche, et
  * disparaissait en 6 s sans que personne ne la voie.
  */

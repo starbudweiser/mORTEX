@@ -1,10 +1,10 @@
 import path from "path";
 
-import { fs, util, VortexGameId } from "@nexusmods/vortex-api";
+import { fs, util, MortexGameId } from "@nexusmods/vortex-api";
 import type { types } from "@nexusmods/vortex-api";
 import { parseStringPromise } from "xml2js";
 
-export const XREBIRTH_GAME_ID = VortexGameId("xrebirth");
+export const XREBIRTH_GAME_ID = MortexGameId("xrebirth");
 
 /**
  * Single source of truth for modType IDs registered by this extension. Mirrored
@@ -21,7 +21,7 @@ export const XREBIRTH_MOD_TYPES = {
 } as const;
 
 /**
- * Installer priority slots. Vortex dispatches lower numbers first, so the
+ * Installer priority slots. mORTEX dispatches lower numbers first, so the
  * most specific match must have the lowest number. The ordering rationale:
  *
  *   contentXml (50)    — canonical X Rebirth mod shape; XML-driven and

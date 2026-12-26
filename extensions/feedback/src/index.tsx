@@ -18,7 +18,7 @@ import FeedbackView from "./views/FeedbackView";
 
 const FEEDBACK_GOOGLE_FORM = "https://forms.gle/YF9ED2Xe4ef9jKf99";
 
-const VORTEX_ISSUE_TRACKER = "https://github.com/Nexus-Mods/Vortex/issues";
+const MORTEX_ISSUE_TRACKER = "https://github.com/Nexus-Mods/Vortex/issues";
 
 const WHITESCREEN_THREAD =
   "https://forums.nexusmods.com/index.php?/topic/7151166-whitescreen-reasons/";
@@ -27,14 +27,14 @@ function originalUserData() {
   if (process.platform === "win32" && process.env.APPDATA !== undefined) {
     return path.join(process.env.APPDATA, util["getApplication"]().name);
   } else {
-    return util.getVortexPath("userData");
+    return util.getMortexPath("userData");
   }
 }
 
 function findCrashDumps(): Promise<string[]> {
-  const nativeCrashesPath = path.join(util.getVortexPath("userData"), "temp", "dumps");
+  const nativeCrashesPath = path.join(util.getMortexPath("userData"), "temp", "dumps");
   // this directory isn't even actually used?
-  const electronCrashesPath = path.join(originalUserData(), "temp", "Vortex Crashes", "reports");
+  const electronCrashesPath = path.join(originalUserData(), "temp", "mORTEX Crashes", "reports");
 
   return fs
     .ensureDirAsync(nativeCrashesPath)
@@ -277,7 +277,7 @@ function identifyAttachment(filePath: string, type?: string): Promise<IFeedbackF
 }
 
 function logPath(fileName: string): string {
-  return path.join(util.getVortexPath("userData"), fileName);
+  return path.join(util.getMortexPath("userData"), fileName);
 }
 
 function dumpStateToFileImpl(
@@ -382,7 +382,7 @@ function init(context: types.IExtensionContext) {
     "bug",
     { classicOnly: true } as any,
     "Report Bug",
-    () => util.opn(VORTEX_ISSUE_TRACKER).catch(() => null) as any,
+    () => util.opn(MORTEX_ISSUE_TRACKER).catch(() => null) as any,
   );
 
   context.once(() => {
@@ -399,7 +399,7 @@ function init(context: types.IExtensionContext) {
             {
               title: "View Logs/Open issue tracker",
               action: () => {
-                util.opn(VORTEX_ISSUE_TRACKER).catch(() => null);
+                util.opn(MORTEX_ISSUE_TRACKER).catch(() => null);
                 (files || []).forEach((file) => {
                   util.opn(file.filePath).catch(() => null);
                 });
@@ -419,7 +419,7 @@ function init(context: types.IExtensionContext) {
           {
             title: "View Log/Open issue tracker",
             action: () => {
-              util.opn(VORTEX_ISSUE_TRACKER).catch(() => null);
+              util.opn(MORTEX_ISSUE_TRACKER).catch(() => null);
               util.opn(logSessionPath).catch(() => null);
             },
           },

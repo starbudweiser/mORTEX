@@ -3,7 +3,7 @@
  * Tolérant sur les champs facultatifs, strict sur le `schema` : un schéma inconnu est ignoré,
  * jamais interprété de travers.
  */
-import type { CrashEvent } from "@vortex/shared/ipc";
+import type { CrashEvent } from "@mortex/shared/ipc";
 import { z } from "zod";
 
 const optionalText = z

@@ -1,5 +1,5 @@
-import { NexusGameDomain, type VortexGameId } from "@vortex/shared";
-import { VortexError, type VortexErrorKind } from "@vortex/shared/errors";
+import { NexusGameDomain, type MortexGameId } from "@mortex/shared";
+import { MortexError, type MortexErrorKind } from "@mortex/shared/errors";
 import type { TFunction } from "i18next";
 
 import type { ModSummary } from "@/extensions/nexus_integration/queries/mod_search/modSearch.query";
@@ -11,7 +11,7 @@ import type { IExtensionApi } from "@/types/IExtensionContext";
 import type { IState } from "@/types/IState";
 
 /** Error kinds that mean the download was cancelled, which isn't reported. */
-const CANCELED_KINDS: VortexErrorKind[] = ["user-canceled", "process-canceled"];
+const CANCELED_KINDS: MortexErrorKind[] = ["user-canceled", "process-canceled"];
 
 /** Whether the user has mods installed once they're downloaded, as their settings say. */
 export const installsWhenDownloaded = (state: IState) => state.settings.automation.install;
@@ -23,7 +23,7 @@ interface IInstallNexusFileArgs {
   /** The file's game-scoped id. */
   fileId: string;
   /** The game it's downloaded for. */
-  gameId: VortexGameId;
+  gameId: MortexGameId;
   /** Whether to install it once downloaded, as the user's settings say. */
   shouldInstall: boolean;
 }
@@ -63,7 +63,7 @@ export const reportInstallFailure = (
   api: IExtensionApi,
   { t, mod, shouldInstall, error }: IReportInstallFailureArgs,
 ) => {
-  if (error instanceof VortexError && CANCELED_KINDS.includes(error.data.kind)) {
+  if (error instanceof MortexError && CANCELED_KINDS.includes(error.data.kind)) {
     return;
   }
 

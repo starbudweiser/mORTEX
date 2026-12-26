@@ -12,7 +12,7 @@ class TraceImport {
   constructor() {
     const now = new Date();
     const name = `nmm_import-${now.getTime()}`;
-    this.mPath = path.join(util.getVortexPath("userData"), name);
+    this.mPath = path.join(util.getMortexPath("userData"), name);
   }
 
   public get logFilePath(): string {

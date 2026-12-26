@@ -70,7 +70,7 @@ export const NoResultsDemo = () => (
     >
       <NoResults
         footnote="Mods without mod manager support or using legacy requirements aren’t included."
-        message="That's every mod Vortex can show for this view."
+        message="That's every mod mORTEX can show for this view."
         title="You've reached the end"
       />
     </Section>

@@ -2,7 +2,7 @@ import { mkdirSync, mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import * as path from "node:path";
 
-import { VortexGameId } from "@vortex/shared";
+import { MortexGameId } from "@mortex/shared";
 import { afterAll, beforeEach, describe, expect, it, vi } from "vitest";
 
 import type { IGame } from "@/types/IGame";
@@ -60,7 +60,7 @@ const discover = (game: IGame, preference?: { gameId: string; store: string }) =
     onDiscoveredGame,
     vi.fn(),
     undefined,
-    preference && { gameId: VortexGameId(preference.gameId), store: preference.store },
+    preference && { gameId: MortexGameId(preference.gameId), store: preference.store },
   );
 
   return { onDiscoveredGame, result };

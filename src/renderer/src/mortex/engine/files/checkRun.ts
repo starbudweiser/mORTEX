@@ -153,6 +153,7 @@ export async function runCheck(api: IExtensionApi): Promise<ICheckState> {
   emit({ total: jobs.length });
 
   const next: Record<string, ICacheEntry> = {};
+  let changed = false;
   const issues: IIssueRow[] = [];
   for (let i = 0; i < jobs.length; i++) {
     if (stopRequested || mine !== generation) break;
@@ -164,6 +165,7 @@ export async function runCheck(api: IExtensionApi): Promise<ICheckState> {
       if (entry === undefined || entry.size !== s.size || entry.mtime !== s.mtimeMs) {
         const found = checkFile(rel, await readHead(abs), s.size);
         entry = { size: s.size, mtime: s.mtimeMs, issue: found };
+        changed = true;
       }
       next[abs] = entry;
       if (entry.issue !== undefined) issues.push({ modId, relPath: rel, issue: entry.issue });
@@ -178,7 +180,11 @@ export async function runCheck(api: IExtensionApi): Promise<ICheckState> {
 
   if (mine !== generation) return state;
   const stopped = stopRequested;
-  if (cacheFile !== undefined && !stopped) {
+  if (
+    cacheFile !== undefined &&
+    !stopped &&
+    (changed || Object.keys(next).length !== Object.keys(cache).length)
+  ) {
     await mkdir(path.dirname(cacheFile), { recursive: true }).catch(() => undefined);
     await writeFile(cacheFile, JSON.stringify({ version: CACHE_VERSION, entries: next })).catch(
       (err: unknown) =>

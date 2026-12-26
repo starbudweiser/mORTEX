@@ -8,7 +8,7 @@ import { type Page } from "@playwright/test";
  * AUTO-OPENS whenever a new notification arrives, and its panel opens to the right
  * of the bell — so it hangs over the left of the content and intercepts pointer
  * events on anything beneath it. Startup notifications ("SMAPI is not installed",
- * "Vortex X is available", the privacy prompt, …) don't auto-expire, so the tray
+ * "mORTEX X is available", the privacy prompt, …) don't auto-expire, so the tray
  * lingers. Clear it before interacting with any such control.
  *
  * Open the tray if it's collapsed (so the per-item "Dismiss" buttons are in the

@@ -70,10 +70,10 @@ const sourceOf = (t: TFunction, images: IExternalImage[]) => {
   const from = more > 0 ? t("{{hosts}}, +{{more}} more", { hosts: named, more }) : named;
 
   if (images.length === 1 && images[0].alt) {
-    return t("External image from {{from}} · not shown in Vortex", { from });
+    return t("External image from {{from}} · not shown in mORTEX", { from });
   }
 
-  return t("From {{from}} · not shown in Vortex", { from });
+  return t("From {{from}} · not shown in mORTEX", { from });
 };
 
 type IExternalImagePlaceholderProps = IExternalImagePlaceholderOptions & {
@@ -225,7 +225,7 @@ export const ExternalImagePlaceholder = ({
           <div className="flex flex-col gap-y-4">
             <Typography appearance="subdued" typographyType="body-sm">
               {t(
-                "Vortex only loads images stored on Nexus Mods. Images from other sites could be swapped for something harmful or used to track you, and an app doesn't have the same protections as your web browser.",
+                "mORTEX only loads images stored on Nexus Mods. Images from other sites could be swapped for something harmful or used to track you, and an app doesn't have the same protections as your web browser.",
               )}
             </Typography>
 

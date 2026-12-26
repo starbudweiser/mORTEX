@@ -1,7 +1,7 @@
 import * as path from "path";
 
-import { getErrorMessageOrDefault } from "@vortex/shared";
-import { CycleError } from "@vortex/shared/errors";
+import { getErrorMessageOrDefault } from "@mortex/shared";
+import { CycleError } from "@mortex/shared/errors";
 import { generate as shortid } from "shortid";
 
 import type { IDeploymentMethod, IExtensionApi } from "../../../types/IExtensionContext";

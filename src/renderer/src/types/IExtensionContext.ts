@@ -71,7 +71,7 @@ export type {
   ProgressDelegate,
 };
 
-import type { PersistorKey, IPersistor } from "@vortex/shared/state";
+import type { PersistorKey, IPersistor } from "@mortex/shared/state";
 export type { PersistorKey, IPersistor };
 
 /**
@@ -126,7 +126,7 @@ export type PropsCallbackTyped<T> = () => T;
 
 /**
  * determines where persisted state is stored and when it gets loaded.
- * global: global Vortex state, loaded on startup
+ * global: global mORTEX state, loaded on startup
  * game: state regarding the managed game. Will be swapped out when the game mode changes
  * profile: state regarding the managed profile. Will be swapped out when the profile changes
  */
@@ -689,7 +689,7 @@ export interface IExtensionApi {
    * folder location returned from this function, especially
    * 'userData' should be used for all settings/state/temporary data
    * if you don't want to/can't use the store.
-   * If Vortex introduces a way for users to customise storage locations
+   * If mORTEX introduces a way for users to customise storage locations
    * then getPath will return the customised path so you don't have to
    * adjust your extension.
    *
@@ -884,7 +884,7 @@ export interface IExtensionApi {
     ) => (...args: TArgs) => Promise<TResult>);
 
   /**
-   * returns true if the running version of Vortex is considered outdated. This is mostly used
+   * returns true if the running version of mORTEX is considered outdated. This is mostly used
    * to determine if feedback should be sent to Nexus Mods.
    */
   isOutdated: () => boolean;
@@ -921,7 +921,7 @@ export interface IExtensionApi {
   getState: <T extends IState = IState>() => T;
 
   /**
-   * get a list of extensions currently loaded into Vortex
+   * get a list of extensions currently loaded into mORTEX
    */
   getLoadedExtensions: () => IRegisteredExtension[];
 
@@ -1085,7 +1085,7 @@ export interface IModTypeOptions {
   // if set, may be used as a user-readable name for the mod type
   name?: string;
   // if set, the default mechanism to install dependencies for mods of this mod type is disabled.
-  // Vortex will show that dependencies are unfulfilled but not act upon it.
+  // mORTEX will show that dependencies are unfulfilled but not act upon it.
   // I have to admit this is fairly specific to collections, not sure if this flag is useful in
   // any other context
   customDependencyManagement?: boolean;
@@ -1114,7 +1114,7 @@ export interface IModTypeOptions {
  *    An extension can add new register functions by simply assigning to the context object.
  *    There is one limitation though: Due to the way those functions are called you can't have
  *    optional parameters in register functions, the caller always have to provide the exact number
- *    of arguments to get the function to be called correctly. Vortex will pass additional
+ *    of arguments to get the function to be called correctly. mORTEX will pass additional
  *    parameters to the function that help identify the extension that called the function.
  *    These functions are then available to all other extensions, the order in which extensions
  *    are loaded is irrelevant (and can't be controlled).
@@ -1211,7 +1211,7 @@ export interface IExtensionContext {
 
   /**
    * registers a component to be rendered very high in the DOM, overlaying the main window.
-   * Similar to registerDialogs, except that Vortex won't control whether the overlay gets rendered.
+   * Similar to registerDialogs, except that mORTEX won't control whether the overlay gets rendered.
    */
   registerOverlay: RegisterOverlay;
 
@@ -1303,7 +1303,7 @@ export interface IExtensionContext {
    * like "settings", "state", ...
    * You must not register a hive that is already being persisted or you get data inconsistency.
    * Do not use this on a hive that is registered with "registerPersistor". With this function,
-   * Vortex takes care of storing/restoring the data, with registerPersistor you can customize the
+   * mORTEX takes care of storing/restoring the data, with registerPersistor you can customize the
    * file format.
    *
    * @param {PersistingType} type controls where the state is stored and when it is loaded
@@ -1392,7 +1392,7 @@ export interface IExtensionContext {
 
   /**
    * register a game stub. This is to ease the transition for games that used to be bundled with
-   * Vortex and might already be in use but are now maintained by a third party.
+   * mORTEX and might already be in use but are now maintained by a third party.
    */
   registerGameStub: (game: IGame, ext: IExtensionDownloadInfo) => void;
 
@@ -1507,12 +1507,12 @@ export interface IExtensionContext {
    *                       the user (with the script as the executable) and should return adjusted
    *                       parameters that will actually invoke the right interpreter.
    *                       If the interpreter is not installed/found, please throw a
-   *                       "MissingInterpreter" exception so Vortex can show a nicer error message
+   *                       "MissingInterpreter" exception so mORTEX can show a nicer error message
    */
   registerInterpreter: (extension: string, apply: (call: IRunParameters) => IRunParameters) => void;
 
   /**
-   * register a hook to be called before Vortex starts any tool and is allowed to replace parameter
+   * register a hook to be called before mORTEX starts any tool and is allowed to replace parameter
    * or cancel the start by rejecting with ProcessCanceled or UserCanceled.
    * This could be used as a more powerful replacement for registerInterpreter.
    * Interpreters registered with registerInterpreter will be processed before any hooks are applied
@@ -1537,10 +1537,10 @@ export interface IExtensionContext {
    * function so the extension can determine if the upgrade is actually necessary and if so, which
    * (if there are multiple).
    * IMPORTANT: Use the old version only to save time, your migration must not cause break anything
-   *   if this version is inaccurate. E.g. if state was manipulated/damaged, Vortex may send 0.0.0
+   *   if this version is inaccurate. E.g. if state was manipulated/damaged, mORTEX may send 0.0.0
    *   for the old version even when the current version was run before.
    * If the extension was never loaded before, the version "0.0.0" is passed in.
-   * Please note: Vortex will continue running, with the extension loaded, after migrate is called,
+   * Please note: mORTEX will continue running, with the extension loaded, after migrate is called,
    *   it is not currently possible to delay loading an extension until the migration is complete.
    *   This means one of these must be true:
    *     - the extension is functional without the migration, at least so much so that it doesn't
@@ -1612,7 +1612,7 @@ export interface IExtensionContext {
   /**
    * register a callback that will introduce additional variables that can be used as part of
    * tool command lines. The callback you provide here gets called every time a tool gets started
-   * from vortex, the returned object gets merged with all other parameter object and then used
+   * from mORTEX, the returned object gets merged with all other parameter object and then used
    * when resolving the final command line.
    * Please use keys that are all upper case and consist only of latin characters and underscores.
    * While this is not necessary from a technical standpoint it's more consistent and predictable
@@ -1684,7 +1684,7 @@ export interface IExtensionContext {
    * similar to once but this callback will be run (only) on the electron "main" process.
    * Use this only if you absolutely must (if you don't know what electron main process means, it's
    * almost certain you don't want this).
-   * While almost all program logic of Vortex runs in the renderer process, some libraries will not
+   * While almost all program logic of mORTEX runs in the renderer process, some libraries will not
    * work correctly on that process so you have to run on the main process.
    *
    * @deprecated This is a very niche use case and modern Electron practices are explicitly
@@ -1694,7 +1694,7 @@ export interface IExtensionContext {
    * and communicate with it via IPC.
    *
    * If you need to run code before the renderer process is ready,
-   * inform the Vortex team about your use case and we will investigate your requirements or
+   * inform the mORTEX team about your use case and we will investigate your requirements or
    * suggest alternatives.
    */
   onceMain: (callback: () => void) => void;

@@ -1,5 +1,5 @@
-import type { IGameFolderCheckFlagConfig } from "@vortex/shared/flags";
-import type { IGameFolderCheckLimits } from "@vortex/shared/ipc";
+import type { IGameFolderCheckFlagConfig } from "@mortex/shared/flags";
+import type { IGameFolderCheckLimits } from "@mortex/shared/ipc";
 
 import { FlagService } from "@/FlagService";
 

@@ -6,7 +6,7 @@ import {
   type TestInfo,
 } from "@playwright/test";
 
-import { test } from "../fixtures/vortex-app";
+import { test } from "../fixtures/mortex-app";
 import { LoginPage } from "../selectors/loginPage";
 import { type DiagnosticsTeardown, instrumentNexusPage } from "./diagnostics";
 import { launchNexusBrowser } from "./nexusBrowser";
@@ -32,7 +32,7 @@ export interface LoginToNexusOptions {
    * already valid, the OAuth URL lands directly on the consent screen,
    * skipping credential entry.
    *
-   * Generate with `pnpm -F @vortex/e2e auth:capture`.
+   * Generate with `pnpm -F @mortex/e2e auth:capture`.
    * The file location is gitignored (`packages/e2e/.auth/`); never commit it.
    */
   storageStatePath?: string;
@@ -49,8 +49,8 @@ export interface LoginToNexusResult {
 }
 
 export async function loginToNexus(
-  vortexApp: ElectronApplication,
-  vortexWindow: Page,
+  mortexApp: ElectronApplication,
+  mortexWindow: Page,
   user: NexusUser = freeUser,
   options: LoginToNexusOptions,
 ): Promise<LoginToNexusResult | null> {
@@ -66,30 +66,30 @@ export async function loginToNexus(
       ? (_label: string, fn: () => Promise<void>) => fn()
       : (label: string, fn: () => Promise<void>) => test.step(label, fn);
 
-  const vortexLoginPage = new LoginPage(vortexWindow);
+  const mortexLoginPage = new LoginPage(mortexWindow);
 
   await step("Verify dashboard has loaded", async () => {
-    const bodyText = await vortexWindow.locator("body").innerText();
+    const bodyText = await mortexWindow.locator("body").innerText();
     expect(bodyText.length).toBeGreaterThan(0);
   });
 
   await step("Click the login button", async () => {
-    await expect(vortexLoginPage.vortexLoginButton).toBeVisible({ timeout: Timeouts.NETWORK });
+    await expect(mortexLoginPage.mortexLoginButton).toBeVisible({ timeout: Timeouts.NETWORK });
 
     await expect(async () => {
-      await vortexApp.evaluate(({ shell }) => {
+      await mortexApp.evaluate(({ shell }) => {
         shell.openExternal = () => Promise.resolve();
       });
     }).toPass({ timeout: Timeouts.NETWORK });
 
-    await vortexLoginPage.vortexLoginButton.click();
+    await mortexLoginPage.mortexLoginButton.click();
   });
 
   try {
     await step("Verify the browser has opened to the login page", async () => {
-      await expect(vortexLoginPage.oauthUrlField).toBeVisible();
+      await expect(mortexLoginPage.oauthUrlField).toBeVisible();
 
-      const oauthUrl = await vortexLoginPage.oauthUrlField.inputValue();
+      const oauthUrl = await mortexLoginPage.oauthUrlField.inputValue();
       expect(oauthUrl).toMatch(/^https?:\/\//i);
 
       const nexusBrowser = await launchNexusBrowser({
@@ -175,24 +175,24 @@ export async function loginToNexus(
     }
   }
 
-  await step("Verify logged in state in Vortex", async () => {
-    const vortexLoginPage = new LoginPage(vortexWindow);
+  await step("Verify logged in state in mORTEX", async () => {
+    const mortexLoginPage = new LoginPage(mortexWindow);
 
-    const bodyText = await vortexWindow.locator("body").innerText();
+    const bodyText = await mortexWindow.locator("body").innerText();
     expect(bodyText.length).toBeGreaterThan(0);
 
-    await vortexWindow.bringToFront();
+    await mortexWindow.bringToFront();
 
-    if (await vortexLoginPage.vortexLoginDialog.isVisible().catch(() => false)) {
-      await vortexWindow.keyboard.press("Escape").catch(() => undefined);
+    if (await mortexLoginPage.mortexLoginDialog.isVisible().catch(() => false)) {
+      await mortexWindow.keyboard.press("Escape").catch(() => undefined);
     }
 
-    await expect(vortexLoginPage.vortexLoginDialog).toBeHidden();
-    // The profile button replaces "Log in" only once Vortex has exchanged the
+    await expect(mortexLoginPage.mortexLoginDialog).toBeHidden();
+    // The profile button replaces "Log in" only once mORTEX has exchanged the
     // OAuth code with the server, which can lag under parallel load.
-    await expect(vortexLoginPage.profileButton).toBeVisible({ timeout: Timeouts.NETWORK });
-    await vortexLoginPage.profileButton.click();
-    await expect(vortexLoginPage.loggedInMenuItem).toBeVisible({ timeout: Timeouts.NETWORK });
+    await expect(mortexLoginPage.profileButton).toBeVisible({ timeout: Timeouts.NETWORK });
+    await mortexLoginPage.profileButton.click();
+    await expect(mortexLoginPage.loggedInMenuItem).toBeVisible({ timeout: Timeouts.NETWORK });
   });
 
   if (leakBrowser && authBrowser !== null && authPage !== null) {

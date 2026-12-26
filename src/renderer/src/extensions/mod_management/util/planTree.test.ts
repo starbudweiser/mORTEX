@@ -1,3 +1,4 @@
+import { QualifiedPath } from "@mortex/shared/filesystem";
 import {
   DestinationState,
   HashType,
@@ -5,7 +6,6 @@ import {
   OperationKind,
   planDestinations,
 } from "@nexusmods/mod-pipeline";
-import { QualifiedPath } from "@vortex/shared/filesystem";
 import { describe, expect, test } from "vitest";
 
 import {

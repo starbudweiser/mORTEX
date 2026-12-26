@@ -10,7 +10,7 @@ import { GAME_ID } from "../common";
  * Deploys mods, re-runs quick discovery, and sets SMAPI as primary tool when
  * discovered.
  *
- * @param api Vortex extension API (`types.IExtensionApi`) used for deployment
+ * @param api mORTEX extension API (`types.IExtensionApi`) used for deployment
  * events and state dispatch.
  * @returns Resolves after deployment/discovery completes and primary tool is
  * updated when available.

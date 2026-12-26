@@ -1,4 +1,4 @@
-import { getErrorMessageOrDefault } from "@vortex/shared";
+import { getErrorMessageOrDefault } from "@mortex/shared";
 import React, { memo, useMemo, type FC } from "react";
 import { Nav } from "react-bootstrap";
 import { useTranslation } from "react-i18next";

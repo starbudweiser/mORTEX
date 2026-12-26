@@ -1,4 +1,4 @@
-import { getErrorCode, getErrorMessage } from "@vortex/shared";
+import { getErrorCode, getErrorMessage } from "@mortex/shared";
 import jwt from "jsonwebtoken";
 
 import { log } from "@/logging";

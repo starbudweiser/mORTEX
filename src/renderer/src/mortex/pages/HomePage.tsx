@@ -1,7 +1,7 @@
 /**
  * L'Accueil, au balisage de la maquette validée (gabarit « homePage ») : À faire, Avant de jouer,
  * Activité récente, Bouteille CrossOver, Time Machine, Téléchargements. Les données viennent du
- * moteur par useHomeData ; aucune vue de Vortex n'est affichée ici.
+ * moteur par useHomeData ; aucune vue de mORTEX n'est affichée ici.
  */
 import React, { type FC, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
@@ -357,15 +357,17 @@ export const HomePage: FC = () => {
                 )}
               </div>
             ))}
-            <div className="mx-chk">
+            <div className="mx-chk mx-wrap">
               <I name="info" />
               <span>{t("A problem in game?")}</span>
-              <button className="mx-btn" type="button" onClick={openFreezeSheet}>
-                {t("It froze?")}
-              </button>
-              <button className="mx-btn" type="button" onClick={openReportSheet}>
-                {t("Prepare a report…")}
-              </button>
+              <div>
+                <button className="mx-btn" type="button" onClick={openFreezeSheet}>
+                  {t("It froze?")}
+                </button>
+                <button className="mx-btn" type="button" onClick={openReportSheet}>
+                  {t("Prepare a report…")}
+                </button>
+              </div>
             </div>
             {!deployOk && (
               <button

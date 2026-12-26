@@ -7,7 +7,7 @@
  * this read (mainPersistence.getPersistedValue), which makes anything above the
  * sentinel invisible to the app while still present on disk.
  *
- * Requires the extension binary: `pnpm --filter @vortex/main run
+ * Requires the extension binary: `pnpm --filter @mortex/main run
  * download-duckdb-extensions`.
  */
 import { mkdtempSync, rmSync } from "node:fs";

@@ -1,11 +1,11 @@
+import { SanitizingSpanExporter } from "@mortex/shared/telemetry";
 import { context, trace } from "@opentelemetry/api";
 import { AsyncLocalStorageContextManager } from "@opentelemetry/context-async-hooks";
 import { OTLPTraceExporter } from "@opentelemetry/exporter-trace-otlp-http";
 import { BasicTracerProvider } from "@opentelemetry/sdk-trace-base";
-import { SanitizingSpanExporter } from "@vortex/shared/telemetry";
 
 import { log } from "../logging";
-import { createVortexResource } from "./resources";
+import { createMortexResource } from "./resources";
 import { RingBufferSpanProcessor, type RingBufferOptions } from "./RingBufferSpanProcessor";
 import {
   isTelemetryEnabled,
@@ -24,7 +24,7 @@ export const OTLP_HEADERS: Record<string, string> = {};
  * Call once early in main process startup.
  */
 export const createMainTelemetryProvider = (options?: RingBufferOptions): void => {
-  const resource = createVortexResource("main");
+  const resource = createMortexResource("main");
 
   const exporter = new SanitizingSpanExporter(
     new OTLPTraceExporter({

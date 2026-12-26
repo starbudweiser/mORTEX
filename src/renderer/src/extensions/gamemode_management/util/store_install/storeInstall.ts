@@ -1,4 +1,4 @@
-import type { StoreGameVersionPayload } from "@vortex/nexus-api-v3";
+import type { StoreGameVersionPayload } from "@mortex/nexus-api-v3";
 
 import type { IGameStoreEntry } from "@/types/IGameStoreEntry";
 import { normPath } from "@/util/normPath";

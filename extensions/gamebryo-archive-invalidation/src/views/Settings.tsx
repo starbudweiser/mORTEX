@@ -40,7 +40,7 @@ class Settings extends ComponentEx<IProps, {}> {
           </Toggle>
           <HelpBlock>
             {t(
-              "This adds a mod to vortex that provides Archive Invalidation " +
+              "This adds a mod to mORTEX that provides Archive Invalidation " +
                 'similar to mods like "Archive Invalidation Invalidated".',
             )}
           </HelpBlock>

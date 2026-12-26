@@ -13,16 +13,16 @@ import {
   SevenZipMock,
   extractFullMock,
   readFileAsyncMock,
-  resetVortexApiMocks,
+  resetMortexApiMocks,
   walkMock,
-} from "./fixtures/vortexApi.mock";
+} from "./fixtures/mortexApi.mock";
 import { installSMAPI, windowsSMAPIPlatform } from "./index";
 
 const normalizePathSeparators = (input: string) => input.replace(/\\/g, "/");
 
 describe("installers/smapi installSMAPI (windows)", () => {
   beforeEach(() => {
-    resetVortexApiMocks();
+    resetMortexApiMocks();
   });
 
   test("uses real windows install.dat listing and extracts the Windows executable", async () => {

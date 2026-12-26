@@ -1,10 +1,10 @@
+import type { NexusGameDomain } from "@mortex/shared";
 import { mutationOptions } from "@tanstack/react-query";
-import type { NexusGameDomain } from "@vortex/shared";
 
 import type { IExtensionApi } from "@/types/IExtensionContext";
 
 import { APPLICATION_NAME } from "../../constants";
-import { createVortexNexusV3Client } from "../../nexusV3Client";
+import { createMortexNexusV3Client } from "../../nexusV3Client";
 
 /** The file version to download, and where the download started. */
 export interface IModFileDownloadLink {
@@ -26,7 +26,7 @@ export const modFileDownloadLinkMutation = (api: IExtensionApi) =>
   mutationOptions({
     mutationKey: ["nexus", "mod-file-versions", "download-link"] as const,
     mutationFn: ({ gameDomain, fileVersionId, collectionId }: IModFileDownloadLink) =>
-      createVortexNexusV3Client(api).getModFileVersionDownloadLink(gameDomain, fileVersionId, {
+      createMortexNexusV3Client(api).getModFileVersionDownloadLink(gameDomain, fileVersionId, {
         collectionId,
         // mORTEX : chaque requête se déclare mORTEX (demande du support de Nexus Mods)
         applicationName: APPLICATION_NAME,

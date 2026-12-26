@@ -1,4 +1,4 @@
-import type { VortexGameId } from "@vortex/shared";
+import type { MortexGameId } from "@mortex/shared";
 
 import {
   gameDomains,
@@ -30,7 +30,7 @@ export type OwnedModFile =
       modId: string;
       /** The download it was installed from, which deleting archives deletes. */
       archiveId?: string;
-      /** Whether Vortex still has that download, so it could be reinstalled without one. */
+      /** Whether mORTEX still has that download, so it could be reinstalled without one. */
       hasDownload: boolean;
       /**
        * The other mods installed from that download, which keep it unless they go too: ids in this
@@ -58,7 +58,7 @@ export type IOwnedModFileSources = IUserModFileSources & {
 /** Each download's mods across these games, by id in `gameId` and `game/id` in the others. */
 export const archiveUsersOf = (
   modsByGame: { [gameId: string]: { [modId: string]: IMod } | undefined },
-  gameId: VortexGameId,
+  gameId: MortexGameId,
 ) => {
   const users = new Map<string, string[]>();
 
@@ -210,7 +210,7 @@ const removeDownload = (api: IExtensionApi, downloadId: string) =>
  */
 export const deleteModFiles = async (
   api: IExtensionApi,
-  gameId: VortexGameId,
+  gameId: MortexGameId,
   files: OwnedModFile[],
   { deleteArchives }: IDeleteOptions,
 ): Promise<void> => {

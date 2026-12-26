@@ -1,7 +1,7 @@
 /**
  * Mods are laid out as `<modFolder>/content/...`, and that folder name is what
  * ends up as the section name in mods.settings and as the directory the game
- * scans. Kept free of Vortex API imports so it can be unit tested.
+ * scans. Kept free of mORTEX API imports so it can be unit tested.
  */
 
 /** Folder name a deployed file belongs to, or undefined if it isn't in one. */

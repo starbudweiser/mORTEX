@@ -1,5 +1,5 @@
-import type { DiffOperation } from "@vortex/shared/ipc";
-import type { IPersistor, PersistorKey } from "@vortex/shared/state";
+import type { DiffOperation } from "@mortex/shared/ipc";
+import type { IPersistor, PersistorKey } from "@mortex/shared/state";
 import { describe, it, expect, vi, beforeEach } from "vitest";
 
 // Stub terminate so a faulted processOperations doesn't try to show a dialog.

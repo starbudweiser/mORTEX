@@ -1,6 +1,6 @@
 import { isAbsolute, relative, sep as pathSep } from "node:path";
 
-import { VortexError } from "@vortex/shared";
+import { MortexError } from "@mortex/shared";
 import type {
   FileSystem as NodeFileSystem,
   FileSystemBackend as NodeFileSystemBackend,
@@ -10,7 +10,7 @@ import type {
   ResolvedPath,
   StatResult,
   Status,
-} from "@vortex/shared/filesystem";
+} from "@mortex/shared/filesystem";
 
 /**
  * Node-backed implementation of {@link NodeFileSystem}. Composes a
@@ -174,7 +174,7 @@ function wrapIterator(
       const value = step.value;
       if (typeof value === "string") {
         if (includeStatus)
-          throw new VortexError(
+          throw new MortexError(
             "Expected inner iterator to include status but received only paths",
             { kind: "argument-invalid", argument: "includeStatus" },
           );
@@ -185,7 +185,7 @@ function wrapIterator(
         };
       } else {
         if (!includeStatus)
-          throw new VortexError(
+          throw new MortexError(
             "Expected inner iterator to only provide paths but received status as well",
             { kind: "argument-invalid", argument: "includeStatus" },
           );
@@ -239,7 +239,7 @@ function toQualifiedEntry(
   const rel = relative(rootResolved, entry);
   if (rel === "") return rootQP;
   if (rel.startsWith("..") || isAbsolute(rel)) {
-    throw new VortexError(`Directory entry '${entry}' is not under root '${rootResolved}'`, {
+    throw new MortexError(`Directory entry '${entry}' is not under root '${rootResolved}'`, {
       kind: "argument-invalid",
       argument: entry,
     });

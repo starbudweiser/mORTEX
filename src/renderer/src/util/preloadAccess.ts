@@ -1,4 +1,4 @@
-import type { Api, PreloadWindow } from "@vortex/shared/preload";
+import type { Api, PreloadWindow } from "@mortex/shared/preload";
 
 import { ApplicationData } from "../applicationData";
 

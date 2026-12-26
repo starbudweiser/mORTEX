@@ -1,5 +1,5 @@
-import { getErrorMessageOrDefault, unknownToError } from "@vortex/shared";
-import { VortexError } from "@vortex/shared/errors";
+import { getErrorMessageOrDefault, unknownToError } from "@mortex/shared";
+import { MortexError } from "@mortex/shared/errors";
 
 import { log } from "../../logging";
 import type { IExtensionApi } from "../../types/IExtensionContext";
@@ -50,7 +50,7 @@ export function makeLootSortAsync(
     }
     if (!Array.isArray(pluginFilePaths)) {
       onSortCallback(
-        new VortexError("incorrect lootSortAsync call parameters", {
+        new MortexError("incorrect lootSortAsync call parameters", {
           kind: "argument-invalid",
           argument: "pluginFilePaths",
         }),
@@ -63,7 +63,7 @@ export function makeLootSortAsync(
     let deadline: ReturnType<typeof setTimeout> | undefined;
     const timedOut = new Promise<never>((_, reject) => {
       deadline = setTimeout(() => {
-        reject(new VortexError("LOOT did not answer in time", { kind: "loot:failed" }));
+        reject(new MortexError("LOOT did not answer in time", { kind: "loot:failed" }));
       }, LOOT_SORT_API_DEADLINE_MS);
     });
     try {
@@ -72,7 +72,7 @@ export function makeLootSortAsync(
         // the caller asked for plugins and got none back, which it reports as its own error
         lootErrorReporter.report(
           api,
-          new VortexError("LOOT sorted none of the plugins it was given", { kind: "loot:failed" }),
+          new MortexError("LOOT sorted none of the plugins it was given", { kind: "loot:failed" }),
           LootPhase.Sort,
           { silent: true, context: { [SpanAttribute.LootSortRequested]: pluginFilePaths.length } },
         );
@@ -83,7 +83,7 @@ export function makeLootSortAsync(
         gameId: profile.gameId,
         error: getErrorMessageOrDefault(err),
       });
-      if (err instanceof VortexError) {
+      if (err instanceof MortexError) {
         // the caller is told through its own callback, so only telemetry is owed here
         lootErrorReporter.report(api, err, LootPhase.Sort, { silent: true });
       }

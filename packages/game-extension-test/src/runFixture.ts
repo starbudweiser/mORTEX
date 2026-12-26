@@ -18,7 +18,7 @@ export async function runFixture(
   };
   const { api } = buildMockApi(descriptor, manifest, ctx);
 
-  // Walk installers in ascending priority order (mirrors Vortex's
+  // Walk installers in ascending priority order (mirrors mORTEX's
   // InstallManager.getInstaller dispatch). First one returning supported=true wins.
   let chosen: (typeof ext.installers)[number] | undefined;
   for (const inst of ext.installers) {

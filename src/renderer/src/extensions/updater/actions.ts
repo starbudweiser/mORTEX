@@ -1,4 +1,4 @@
-import type { UpdaterSnapshot } from "@vortex/shared/ipc";
+import type { UpdaterSnapshot } from "@mortex/shared/ipc";
 import * as reduxAct from "redux-act";
 
 import safeCreateAction from "../../actions/safeCreateAction";
@@ -6,7 +6,7 @@ import type { UpdateChannel } from "../../types/IState";
 import type { IWhatsNew } from "./reducers";
 
 /**
- * changes the 'channel' from which to receive Vortex updates
+ * changes the 'channel' from which to receive mORTEX updates
  * currently either 'beta', 'stable' or 'none'
  */
 export const setUpdateChannel = safeCreateAction(

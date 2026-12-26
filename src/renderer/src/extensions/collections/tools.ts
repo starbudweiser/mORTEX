@@ -1,6 +1,6 @@
 import * as path from "path";
 
-import { getErrorMessageOrDefault } from "@vortex/shared";
+import { getErrorMessageOrDefault } from "@mortex/shared";
 import * as React from "react";
 import { generate as shortid } from "shortid";
 

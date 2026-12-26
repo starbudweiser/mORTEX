@@ -1,6 +1,6 @@
 import * as path from "path";
 
-import { VortexGameId } from "@vortex/shared";
+import { MortexGameId } from "@mortex/shared";
 import { shell } from "electron";
 import update from "immutability-helper";
 import * as React from "react";
@@ -13,7 +13,7 @@ import { showDialog } from "../../../actions/notifications";
 import { ComponentEx, connect, translate } from "../../../controls/ComponentEx";
 import type { IMod, IState } from "../../../types/IState";
 import * as fs from "../../../util/fs";
-import getVortexPath from "../../../util/getVortexPath";
+import getMortexPath from "../../../util/getMortexPath";
 import { log } from "../../../util/log";
 import { activeGameId } from "../../../util/selectors";
 import { getSafe } from "../../../util/storeHelper";
@@ -176,7 +176,7 @@ class ProfileView extends ComponentEx<IProps, IViewState> {
 
     const discovered = discoveredGames[profiles[profileId].gameId];
     const available = discovered !== undefined && discovered.path !== undefined;
-    const gameAvailable = isGameRegistered(VortexGameId(profiles[profileId].gameId));
+    const gameAvailable = isGameRegistered(MortexGameId(profiles[profileId].gameId));
     if (profileId === this.state.edit) {
       return null;
     }
@@ -223,10 +223,10 @@ class ProfileView extends ComponentEx<IProps, IViewState> {
     const { t, profiles } = this.props;
     const profile = profiles[profileId];
 
-    const exePath = getVortexPath("exe");
+    const exePath = getMortexPath("exe");
     const isDevelopment = exePath.toLowerCase().endsWith("electron.exe");
 
-    const desktopLocation = getVortexPath("desktop");
+    const desktopLocation = getMortexPath("desktop");
     const shortcutPath = path.join(
       desktopLocation,
       `Start mORTEX Profile_${profileId}(${profile.gameId}).lnk`,
@@ -236,7 +236,7 @@ class ProfileView extends ComponentEx<IProps, IViewState> {
     const target = isDevelopment ? exePath : path.join(path.dirname(exePath), "Vortex.exe");
 
     const args = isDevelopment
-      ? `"${getVortexPath("package")}" --profile ${profileId}`
+      ? `"${getMortexPath("package")}" --profile ${profileId}`
       : `--profile ${profileId}`;
 
     const created = shell.writeShortcutLink(shortcutPath, "create", {

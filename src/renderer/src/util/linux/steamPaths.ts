@@ -1,14 +1,14 @@
 import * as fs from "fs";
 import * as path from "path";
 
-import getVortexPath from "../getVortexPath";
+import getMortexPath from "../getMortexPath";
 
 /**
  * Default Steam installation paths for Linux systems
  * Ordered by likelihood (most common first)
  */
 export function getLinuxSteamPaths(): string[] {
-  const home = getVortexPath("home");
+  const home = getMortexPath("home");
   return [
     path.join(home, ".local", "share", "Steam"), // XDG standard (native)
     path.join(home, ".steam", "debian-installation"), // Debian/Ubuntu symlink

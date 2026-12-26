@@ -1,4 +1,4 @@
-import { getErrorMessageOrDefault } from "@vortex/shared";
+import { getErrorMessageOrDefault } from "@mortex/shared";
 import PromiseBB from "bluebird";
 import update from "immutability-helper";
 import * as _ from "lodash";

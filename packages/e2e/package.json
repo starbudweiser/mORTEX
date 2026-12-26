@@ -1,6 +1,6 @@
 {
   "$schema": "https://www.schemastore.org/package.json",
-  "name": "@vortex/e2e",
+  "name": "@mortex/e2e",
   "version": "1.0.0",
   "private": true,
   "type": "module",
@@ -24,7 +24,7 @@
         "dependsOn": [
           {
             "target": "build",
-            "projects": "@vortex/main"
+            "projects": "@mortex/main"
           }
         ]
       },
@@ -34,7 +34,7 @@
         "dependsOn": [
           {
             "target": "build",
-            "projects": "@vortex/main"
+            "projects": "@mortex/main"
           }
         ]
       },
@@ -43,7 +43,7 @@
         "dependsOn": [
           {
             "target": "build",
-            "projects": "@vortex/main"
+            "projects": "@mortex/main"
           }
         ]
       },
@@ -52,7 +52,7 @@
         "dependsOn": [
           {
             "target": "build",
-            "projects": "@vortex/main"
+            "projects": "@mortex/main"
           }
         ]
       },
@@ -62,7 +62,7 @@
         "dependsOn": [
           {
             "target": "build",
-            "projects": "@vortex/main"
+            "projects": "@mortex/main"
           }
         ]
       }

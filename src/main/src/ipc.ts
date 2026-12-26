@@ -1,4 +1,4 @@
-import { deserializeVortexError, toWireError } from "@vortex/shared/errors";
+import { deserializeMortexError, toWireError } from "@mortex/shared/errors";
 import type {
   RendererChannels,
   MainChannels,
@@ -6,7 +6,7 @@ import type {
   CallbackChannels,
   MainCallbackChannels,
   WireReply,
-} from "@vortex/shared/ipc";
+} from "@mortex/shared/ipc";
 import { ipcMain, type WebContents } from "electron";
 
 import { log } from "./logging";
@@ -124,7 +124,7 @@ function mainCallback<C extends keyof CallbackChannels>(
     const result = args[1] as unknown as WireReply<Awaited<ReturnType<CallbackChannels[C]>>>;
 
     if (result.error) {
-      rej(deserializeVortexError(result.error));
+      rej(deserializeMortexError(result.error));
     } else {
       res(result.data);
     }

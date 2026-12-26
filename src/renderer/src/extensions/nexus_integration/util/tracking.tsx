@@ -19,7 +19,7 @@ import { nexusGameId } from "./convertGameId";
 
 /**
  * Rate-limit, timeout, protocol and Nexus API errors are expected/transient
- * conditions, not Vortex bugs, so they must not be surfaced with a "report"
+ * conditions, not mORTEX bugs, so they must not be surfaced with a "report"
  * button (nor recorded as actionable errors in telemetry).
  */
 function allowReportTrackingError(err: unknown): boolean {
@@ -242,7 +242,7 @@ class Tracking {
       .catch((err: Error) => {
         if (err["statusCode"] === 404) {
           // user isn't actually tracking the mod
-          log("warn", "mod tracking state out of sync between server and Vortex", {
+          log("warn", "mod tracking state out of sync between server and mORTEX", {
             game: nexusId,
             modId: nexusModId,
           });

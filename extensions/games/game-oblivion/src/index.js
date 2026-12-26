@@ -2,7 +2,7 @@ const path = require("path");
 const { log, util } = require("@nexusmods/vortex-api");
 const winapi = require("winapi-bindings");
 
-// List of folders in the various languages on Xbox, for now we default to English but this could be enhanced to select a folder based on the Vortex locale.
+// List of folders in the various languages on Xbox, for now we default to English but this could be enhanced to select a folder based on the mORTEX locale.
 // It's possible that some mods don't work with the non-English variant.
 // Structure is {GAME FOLDER}\Content\{LANGUAGE FOLDER}
 const localeFoldersXbox = {
@@ -148,7 +148,7 @@ function prepareForModding(api, discovery) {
               {
                 bbcode:
                   "{{gameName}} has multiple language options when downloaded from {{storeName}}. [br][/br][br][/br]" +
-                  "Vortex has selected the English variant by default. [br][/br][br][/br]" +
+                  "mORTEX has selected the English variant by default. [br][/br][br][/br]" +
                   'If you would prefer to manage a different language you can change the path to the game using the "Manually Set Location" option in the games tab.',
                 parameters: { gameName, storeName },
               },

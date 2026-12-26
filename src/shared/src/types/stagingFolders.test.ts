@@ -1,27 +1,27 @@
 import { describe, expect, expectTypeOf, it } from "vitest";
 
-import { VortexError } from "../errors/base";
-import type { VortexModId } from "./ids";
-import { VortexModStagingFolder, VortexStagingFolder } from "./stagingFolders";
+import { MortexError } from "../errors/base";
+import type { MortexModId } from "./ids";
+import { MortexModStagingFolder, MortexStagingFolder } from "./stagingFolders";
 
 describe("staging folder brands", () => {
   it("keep the folder they are given", () => {
-    expect(VortexStagingFolder("D:\\Vortex Mods\\skyrimse")).toBe("D:\\Vortex Mods\\skyrimse");
-    expect(VortexModStagingFolder("mod-1-folder")).toBe("mod-1-folder");
+    expect(MortexStagingFolder("D:\\Vortex Mods\\skyrimse")).toBe("D:\\Vortex Mods\\skyrimse");
+    expect(MortexModStagingFolder("mod-1-folder")).toBe("mod-1-folder");
   });
 
   it("reject an empty string", () => {
-    expect(() => VortexStagingFolder("")).toThrow(VortexError);
-    expect(() => VortexModStagingFolder("")).toThrow(VortexError);
+    expect(() => MortexStagingFolder("")).toThrow(MortexError);
+    expect(() => MortexModStagingFolder("")).toThrow(MortexError);
   });
 
   it("are not made from a plain string, from each other or from a mod id", () => {
-    expectTypeOf<string>().not.toExtend<VortexStagingFolder>();
-    expectTypeOf<string>().not.toExtend<VortexModStagingFolder>();
-    expectTypeOf<VortexModStagingFolder>().not.toExtend<VortexStagingFolder>();
-    expectTypeOf<VortexStagingFolder>().not.toExtend<VortexModStagingFolder>();
-    expectTypeOf<VortexModId>().not.toExtend<VortexModStagingFolder>();
-    expectTypeOf<VortexModStagingFolder>().not.toExtend<VortexModId>();
-    expectTypeOf<VortexModStagingFolder>().toExtend<string>();
+    expectTypeOf<string>().not.toExtend<MortexStagingFolder>();
+    expectTypeOf<string>().not.toExtend<MortexModStagingFolder>();
+    expectTypeOf<MortexModStagingFolder>().not.toExtend<MortexStagingFolder>();
+    expectTypeOf<MortexStagingFolder>().not.toExtend<MortexModStagingFolder>();
+    expectTypeOf<MortexModId>().not.toExtend<MortexModStagingFolder>();
+    expectTypeOf<MortexModStagingFolder>().not.toExtend<MortexModId>();
+    expectTypeOf<MortexModStagingFolder>().toExtend<string>();
   });
 });

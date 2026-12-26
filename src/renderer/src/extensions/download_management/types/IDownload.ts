@@ -86,7 +86,7 @@ export interface IModInfo {
   };
   referenceTag?: string;
   // every collection-rule tag this archive satisfies; append-only superset of referenceTag, which
-  // holds the first tag stamped and is what older Vortex versions read
+  // holds the first tag stamped and is what older mORTEX versions read
   referenceTags?: string[];
   revisionNumber?: number;
   source?: string;

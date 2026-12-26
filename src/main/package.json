@@ -1,9 +1,9 @@
 {
   "$schema": "https://www.schemastore.org/package.json",
-  "name": "@vortex/main",
+  "name": "@mortex/main",
   "author": "Black Tree Gaming Ltd.",
   "license": "GPL-3.0-only",
-  "version": "3.1.9",
+  "version": "3.2.0",
   "private": true,
   "type": "commonjs",
   "main": "build/main.cjs",
@@ -18,7 +18,7 @@
     "lint:strict": "pnpm exec node ../../scripts/strict-lint.mjs",
     "test": "pnpm vitest run --config ./vitest.config.ts",
     "test:integration": "pnpm exec vitest run --config ./vitest.integration.config.ts",
-    "publish": "pnpm exec rimraf ./dist && pnpm cross-env pnpm_config_inject_workspace_packages=true pnpm_config_node_linker=hoisted pnpm -F @vortex/main deploy ./dist && node ./dist/prepare-dist-package.mjs",
+    "publish": "pnpm exec rimraf ./dist && pnpm cross-env pnpm_config_inject_workspace_packages=true pnpm_config_node_linker=hoisted pnpm -F @mortex/main deploy ./dist && node ./dist/prepare-dist-package.mjs",
     "package": "cd ./dist && pnpm electron-builder --config ./electron-builder.config.json --config.win.forceCodeSigning=true --config.win.sign=./sign.cjs --publish never",
     "package:nosign": "cd ./dist && pnpm electron-builder --config ./electron-builder.config.json --publish never",
     "sbom": "pnpm node ./sbom.mjs",
@@ -33,11 +33,11 @@
         "executor": "nx:noop",
         "dependsOn": [
           {
-            "projects": "@vortex/stylesheets",
+            "projects": "@mortex/stylesheets",
             "target": "tailwind:watch"
           },
           {
-            "projects": "@vortex/renderer",
+            "projects": "@mortex/renderer",
             "target": "watch"
           }
         ]
@@ -65,11 +65,11 @@
           "^build",
           {
             "target": "build",
-            "projects": "@vortex/renderer"
+            "projects": "@mortex/renderer"
           },
           {
             "target": "build",
-            "projects": "@vortex/preload"
+            "projects": "@mortex/preload"
           }
         ],
         "cache": true,
@@ -118,11 +118,11 @@
         "dependsOn": [
           {
             "target": "sass",
-            "projects": "@vortex/stylesheets"
+            "projects": "@mortex/stylesheets"
           },
           {
             "target": "tailwind",
-            "projects": "@vortex/stylesheets"
+            "projects": "@mortex/stylesheets"
           },
           {
             "target": "build",
@@ -256,8 +256,8 @@
     "@tanstack/react-virtual": "catalog:",
     "@types/bluebird": "catalog:",
     "@types/uuid": "catalog:",
-    "@vortex/nexus-api-v3": "workspace:*",
-    "@vortex/shared": "workspace:*",
+    "@mortex/nexus-api-v3": "workspace:*",
+    "@mortex/shared": "workspace:*",
     "bbcode-to-react": "catalog:",
     "big.js": "catalog:",
     "bluebird": "catalog:",

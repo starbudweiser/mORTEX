@@ -7,7 +7,7 @@ import type { IState } from "../../../types/IState";
 import { getApplication } from "../../../util/application";
 import { UserCanceled } from "../../../util/CustomErrors";
 import * as fs from "../../../util/fs";
-import getVortexPath from "../../../util/getVortexPath";
+import getMortexPath from "../../../util/getMortexPath";
 import { log } from "../../../util/log";
 import { userInfo } from "../../../util/selectors";
 import { sanitizeFilename } from "../../../util/util";
@@ -46,7 +46,7 @@ export interface ISupportBundleManifest {
    * path that still matters for diagnosis.
    */
   userPathHasNonAscii: boolean;
-  /** Paths relative to the archive root, e.g. "logs/vortex.log". */
+  /** Paths relative to the archive root, e.g. "logs/mortex.log". */
   files: string[];
 }
 
@@ -94,7 +94,7 @@ function scrubState(state: IState): IState {
   return scrubbed;
 }
 
-const LOG_FILE_RE = /^vortex\d?\.log$/;
+const LOG_FILE_RE = /^(?:mortex|vortex)\d?\.log$/;
 
 function pad(value: number, width: number = 2): string {
   return value.toString().padStart(width, "0");
@@ -123,7 +123,7 @@ export function buildBundleFilename(
 ): string {
   const who = username !== undefined && username !== "" ? username : "anonymous";
   return (
-    `vortex-support-bundle_${filenamePart(version)}_${filenamePart(who)}` +
+    `mortex-support-bundle_${filenamePart(version)}_${filenamePart(who)}` +
     `_${formatBundleTimestamp(date)}.zip`
   );
 }
@@ -345,7 +345,7 @@ async function runArchiver(
 }
 
 /**
- * Builds a `.zip` support bundle holding every Vortex log file, a state export (the backup hives
+ * Builds a `.zip` support bundle holding every mORTEX log file, a state export (the backup hives
  * plus `session`) and a small manifest, under `<userData>/temp/support_bundles`.
  *
  * Rejects with `UserCanceled` when `options.signal` is aborted.
@@ -365,7 +365,7 @@ export async function prepareSupportBundle(
 
   checkAborted();
 
-  const userData = getVortexPath("userData");
+  const userData = getMortexPath("userData");
   const outDir = path.join(userData, "temp", "support_bundles");
   await fs.ensureDirWritableAsync(outDir, () => Promise.resolve());
 

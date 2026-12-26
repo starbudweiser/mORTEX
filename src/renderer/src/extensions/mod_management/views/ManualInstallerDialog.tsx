@@ -1,6 +1,6 @@
+import type { MortexGameId, MortexModStagingFolder } from "@mortex/shared";
+import { QualifiedPath } from "@mortex/shared/filesystem";
 import { relativePath, type RelativePath } from "@nexusmods/paths";
-import type { VortexGameId, VortexModStagingFolder } from "@vortex/shared";
-import { QualifiedPath } from "@vortex/shared/filesystem";
 import React, { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 
@@ -27,9 +27,9 @@ export interface IManualInstallerDialogProps {
   /** the request to answer, the first of the queue */
   request: IManualInstallerRequest | undefined;
   /** the mod behind each staging folder, to name the mod a file conflicts with */
-  modNames: ReadonlyMap<VortexModStagingFolder, string>;
+  modNames: ReadonlyMap<MortexModStagingFolder, string>;
   /** Loads what is deployed to the game. */
-  loadManifest: (gameId: VortexGameId) => Promise<IDeploymentManifest>;
+  loadManifest: (gameId: MortexGameId) => Promise<IDeploymentManifest>;
   /** Answers the request, undefined when the user cancelled. */
   onAnswer: (requestId: string, answer: IManualInstallerAnswer | undefined) => void;
 }

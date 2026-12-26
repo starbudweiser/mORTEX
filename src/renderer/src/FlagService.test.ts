@@ -1,5 +1,5 @@
-import type { FeatureFlag } from "@vortex/shared/flags";
-import type { FeatureFlagsApi } from "@vortex/shared/preload";
+import type { FeatureFlag } from "@mortex/shared/flags";
+import type { FeatureFlagsApi } from "@mortex/shared/preload";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { FlagService, METRICS_INTERVAL_MS } from "./FlagService";

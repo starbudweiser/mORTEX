@@ -1,9 +1,9 @@
 /**
  * Decides when a game's folder check runs: once per game, after the game is managed and the
- * settle time has passed, while Vortex isn't touching the game folder. Activity that starts
+ * settle time has passed, while mORTEX isn't touching the game folder. Activity that starts
  * mid-check cancels it, and it runs again at the next idle moment.
  */
-import { getErrorMessageOrDefault, VortexGameId } from "@vortex/shared";
+import { getErrorMessageOrDefault, MortexGameId } from "@mortex/shared";
 
 import { setGameFolderCheckMarker } from "@/extensions/analytics/actions/telemetry.action";
 import type { IGameFolderCheckMarker } from "@/extensions/analytics/types/telemetry";
@@ -17,7 +17,7 @@ import { numericNexusGameId } from "../mixpanel/numericGameId";
 import { flaggedGameFolderCheckConfig, type IGameFolderCheckConfig } from "./config";
 import { isSteamGame, steamCheckInput } from "./steamInput";
 
-// activity ids under which Vortex writes to a game folder
+// activity ids under which mORTEX writes to a game folder
 const FOLDER_ACTIVITIES = ["mods", "dependencies", "plugins"];
 
 export function isVortexIdle(state: IState): boolean {
@@ -31,7 +31,7 @@ export function gameFolderCheckMarkers(state: IState): Record<string, IGameFolde
 }
 
 /** The same gates as store_game_version, plus Steam on Windows. */
-export function canCheckGame(state: IState, gameId: VortexGameId): boolean {
+export function canCheckGame(state: IState, gameId: MortexGameId): boolean {
   return (
     process.platform === "win32" &&
     isTelemetryEnabled(state) &&
@@ -44,14 +44,14 @@ export function canCheckGame(state: IState, gameId: VortexGameId): boolean {
 /** A pending check whose settle time has passed, or how long until the next one's has. */
 export function nextDueCheck(
   markers: Record<string, IGameFolderCheckMarker>,
-  skip: ReadonlySet<VortexGameId>,
+  skip: ReadonlySet<MortexGameId>,
   settleMs: number,
   now: number,
-): { gameId: VortexGameId } | { waitMs: number } | undefined {
+): { gameId: MortexGameId } | { waitMs: number } | undefined {
   let waitMs: number | undefined;
   for (const [key, marker] of Object.entries(markers)) {
-    // markers are keyed by the Vortex game id
-    const gameId = VortexGameId(key);
+    // markers are keyed by the mORTEX game id
+    const gameId = MortexGameId(key);
     if (marker.state !== "pending" || skip.has(gameId)) continue;
     const dueIn = marker.managedAt + settleMs - now;
     if (dueIn <= 0) return { gameId };
@@ -61,7 +61,7 @@ export function nextDueCheck(
 }
 
 /** Marks a newly managed game for a check, if checks are on and the game qualifies. */
-export function queueGameFolderCheck(api: IExtensionApi, gameId: VortexGameId): void {
+export function queueGameFolderCheck(api: IExtensionApi, gameId: MortexGameId): void {
   const state = api.getState();
   if (gameFolderCheckMarkers(state)[gameId] !== undefined) return;
   if (flaggedGameFolderCheckConfig() === undefined || !canCheckGame(state, gameId)) return;
@@ -72,10 +72,10 @@ export function queueGameFolderCheck(api: IExtensionApi, gameId: VortexGameId): 
 
 export class GameFolderCheckScheduler {
   readonly #api: IExtensionApi;
-  #running: VortexGameId | undefined;
+  #running: MortexGameId | undefined;
   #cancelledRunning = false;
   /** failed this session; retried in the next one */
-  readonly #failed = new Set<VortexGameId>();
+  readonly #failed = new Set<MortexGameId>();
   #timer: ReturnType<typeof setTimeout> | undefined;
 
   constructor(api: IExtensionApi) {
@@ -113,7 +113,7 @@ export class GameFolderCheckScheduler {
     }
   };
 
-  async #run(gameId: VortexGameId, config: IGameFolderCheckConfig): Promise<void> {
+  async #run(gameId: MortexGameId, config: IGameFolderCheckConfig): Promise<void> {
     this.#running = gameId;
     this.#cancelledRunning = false;
     try {

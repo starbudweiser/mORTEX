@@ -4,8 +4,8 @@
 // eslint-disable-next-line no-restricted-imports -- this is the renderer's electron shim
 import * as electron from "electron";
 
-import type { AppPath } from "./getVortexPath";
-import getVortexPath from "./getVortexPath";
+import type { AppPath } from "./getMortexPath";
+import getMortexPath from "./getMortexPath";
 
 // In the renderer process, electron.app is undefined.
 // We provide a shim that supports the most commonly used methods.
@@ -21,9 +21,9 @@ const appShim = {
       exe: "exe",
       desktop: "desktop",
     };
-    const vortexPathName = pathMap[name];
-    if (vortexPathName) {
-      return getVortexPath(vortexPathName);
+    const mortexPathName = pathMap[name];
+    if (mortexPathName) {
+      return getMortexPath(mortexPathName);
     }
     throw new Error(`Unknown path name: ${name}`);
   },

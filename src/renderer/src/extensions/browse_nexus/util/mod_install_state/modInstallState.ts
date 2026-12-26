@@ -1,4 +1,4 @@
-import { NexusGameDomain, VortexGameId } from "@vortex/shared";
+import { NexusGameDomain, MortexGameId } from "@mortex/shared";
 
 import { MOD_TYPE as COLLECTION_TYPE } from "@/extensions/collections/constants";
 import type { IDownload } from "@/extensions/download_management/types/IDownload";
@@ -59,9 +59,9 @@ export interface IModInstallSources {
   /** Every download: this game's finished ones, and the ones installs are running from. */
   downloads: { [downloadId: string]: IDownload };
   /** The active game, which downloads must be for. */
-  gameId: VortexGameId;
-  /** The Nexus Mods domain of a Vortex game, as the update check resolves a mod's. */
-  domainOf: (gameId: VortexGameId) => NexusGameDomain | undefined;
+  gameId: MortexGameId;
+  /** The Nexus Mods domain of a mORTEX game, as the update check resolves a mod's. */
+  domainOf: (gameId: MortexGameId) => NexusGameDomain | undefined;
 }
 
 /** Whether the Mods page offers an update in this state, as `offersUpdate` says. */
@@ -89,7 +89,7 @@ export const downloadKey = (
   }
 
   const [game] = download.game ?? [];
-  const domain = ids.gameId ? NexusGameDomain(ids.gameId) : game && domainOf(VortexGameId(game));
+  const domain = ids.gameId ? NexusGameDomain(ids.gameId) : game && domainOf(MortexGameId(game));
 
   return domain ? modKey(domain, Number(ids.modId)) : undefined;
 };
@@ -100,10 +100,10 @@ export const downloadKey = (
  */
 export const nexusModKey = (
   mod: IMod,
-  gameId: VortexGameId,
+  gameId: MortexGameId,
   domainOf: IModInstallSources["domainOf"],
 ) => {
-  const domain = domainOf(VortexGameId(mod.attributes?.downloadGame ?? gameId));
+  const domain = domainOf(MortexGameId(mod.attributes?.downloadGame ?? gameId));
 
   if (mod.attributes?.source !== "nexus" || !domain) {
     return undefined;

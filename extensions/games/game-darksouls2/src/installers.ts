@@ -1,9 +1,9 @@
 import path from "path";
 
-import { log, VortexGameId } from "@nexusmods/vortex-api";
+import { log, MortexGameId } from "@nexusmods/vortex-api";
 import type { types } from "@nexusmods/vortex-api";
 
-export const DARKSOULS2_GAME_ID = VortexGameId("darksouls2");
+export const DARKSOULS2_GAME_ID = MortexGameId("darksouls2");
 
 /**
  * Dark Souls II keeps everything one level below the install root, in
@@ -17,7 +17,7 @@ export const GAME_DIR = "Game";
 export const TEX_OVERRIDE_DIR = "tex_override";
 
 /**
- * Installer priority slots. Vortex dispatches lower numbers first, so the most
+ * Installer priority slots. mORTEX dispatches lower numbers first, so the most
  * specific match needs the lowest number.
  *
  *   gameDir (15)  — archives anchored on the game executable's directory.
@@ -290,7 +290,7 @@ export function claimableAsTextures(files: string[]): boolean {
  * installed we decline and `modtype-gedosato` keeps today's behaviour exactly.
  *
  * `gedosatoInstalled` is injected rather than looked up here so this module
- * stays free of Vortex runtime state and can be unit tested directly.
+ * stays free of mORTEX runtime state and can be unit tested directly.
  */
 export function testTextures(
   files: string[],

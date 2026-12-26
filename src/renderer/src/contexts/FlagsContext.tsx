@@ -1,4 +1,4 @@
-import type { FeatureFlag, KnownFlagName } from "@vortex/shared/flags";
+import type { FeatureFlag, KnownFlagName } from "@mortex/shared/flags";
 import React, {
   createContext,
   type FC,

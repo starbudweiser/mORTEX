@@ -1,7 +1,7 @@
 import * as crypto from "crypto";
 import * as path from "path";
 
-import { getErrorCode, unknownToError } from "@vortex/shared";
+import { getErrorCode, unknownToError } from "@mortex/shared";
 
 import { log } from "../../logging";
 import type { IDeployedFile, IExtensionApi } from "../../types/IExtensionContext";

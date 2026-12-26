@@ -156,7 +156,7 @@ export const getCollectionActiveSessionMod = (
  *
  * Matches each session rule's reference with the shared testModReference matcher (the same
  * identity logic the dependency resolver uses), so there is one notion of reference identity
- * and no separate "find by modId" path: the session stores the installed Vortex mod id,
+ * and no separate "find by modId" path: the session stores the installed mORTEX mod id,
  * which is a different namespace than the Nexus ids a download carries.
  */
 export const getCollectionModByReference = (

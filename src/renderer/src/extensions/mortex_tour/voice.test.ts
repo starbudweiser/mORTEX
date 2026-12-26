@@ -3,7 +3,7 @@ import * as path from "path";
 
 import { describe, expect, it, vi } from "vitest";
 
-vi.mock("../../util/getVortexPath", () => ({ default: () => "" }));
+vi.mock("../../util/getMortexPath", () => ({ default: () => "" }));
 
 import { STEPS } from "./steps";
 import { audioName } from "./voice";

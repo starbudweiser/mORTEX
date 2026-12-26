@@ -4,11 +4,11 @@ import * as path from "path";
 import {
   getErrorCode,
   unknownToError,
-  VortexModId,
-  VortexModStagingFolder,
-  type VortexProfileId,
-  type VortexStagingFolder,
-} from "@vortex/shared";
+  MortexModId,
+  MortexModStagingFolder,
+  type MortexProfileId,
+  type MortexStagingFolder,
+} from "@mortex/shared";
 
 import { log } from "../../../logging";
 import type {
@@ -47,8 +47,8 @@ import { deployedFileKey, deployedFilePath } from "./deployedFilePath";
 async function applyFileActions(
   api: IExtensionApi,
   gameId: string,
-  modIdByFolder: ReadonlyMap<VortexModStagingFolder, VortexModId>,
-  sourcePath: VortexStagingFolder,
+  modIdByFolder: ReadonlyMap<MortexModStagingFolder, MortexModId>,
+  sourcePath: MortexStagingFolder,
   outputPath: string,
   lastDeployment: IDeployedFile[],
   fileActions: IFileEntry[],
@@ -129,18 +129,18 @@ async function applyFileActions(
       // also remove the files that got imported because they too only exist in staging
       // at this point
       ...(actionGroups["import"] || []),
-    ].map((entry) => deployedFileKey(VortexModStagingFolder(entry.source), entry.filePath)),
+    ].map((entry) => deployedFileKey(MortexModStagingFolder(entry.source), entry.filePath)),
   );
   const newDeployment = lastDeployment.filter(
-    (entry) => !dropSet.has(deployedFileKey(VortexModStagingFolder(entry.source), entry.relPath)),
+    (entry) => !dropSet.has(deployedFileKey(MortexModStagingFolder(entry.source), entry.relPath)),
   );
   lastDeployment = newDeployment;
 
-  const affectedMods = new Set<VortexModId>();
-  const testFileOverrides: Record<VortexModId, string[]> = {};
+  const affectedMods = new Set<MortexModId>();
+  const testFileOverrides: Record<MortexModId, string[]> = {};
   fileActions.forEach((action) => {
     const modId =
-      action.source !== "" ? modIdByFolder.get(VortexModStagingFolder(action.source)) : undefined;
+      action.source !== "" ? modIdByFolder.get(MortexModStagingFolder(action.source)) : undefined;
     if (modId === undefined) {
       return;
     }
@@ -169,7 +169,7 @@ async function applyFileActions(
 
 function defaultAction(
   change: IFileChange,
-  existingFolders: ReadonlySet<VortexModStagingFolder>,
+  existingFolders: ReadonlySet<MortexModStagingFolder>,
 ): FileAction {
   switch (change.changeType) {
     case "refchange":
@@ -180,7 +180,7 @@ function defaultAction(
       return "restore";
     case "srcdeleted":
       // the deployed file is the last copy; keep it while its mod's folder exists
-      return change.source !== "" && existingFolders.has(VortexModStagingFolder(change.source))
+      return change.source !== "" && existingFolders.has(MortexModStagingFolder(change.source))
         ? "import"
         : "drop";
     default: {
@@ -198,7 +198,7 @@ export type ExternalChangeBucket = "merged" | "autoResolved" | "rest";
  *
  *   - merged:       file originates from the __merged folder; always resolved
  *                   silently via defaultInternalAction.
- *   - autoResolved: change is expected because Vortex just touched the source
+ *   - autoResolved: change is expected because mORTEX just touched the source
  *                   mod (collection install, or installationPath in
  *                   recentChanges); resolved silently.
  *   - rest:         surfaced to the user via the external-changes dialog.
@@ -233,10 +233,10 @@ function fileEntry(modTypeId: string, change: IFileChange, action: FileAction): 
 export function changesBySource(
   changes: IFileEntry[],
   changeType: IFileEntry["type"],
-): Array<{ source: VortexModStagingFolder; filePaths: string[] }> {
-  const bySource = new Map<VortexModStagingFolder, string[]>();
+): Array<{ source: MortexModStagingFolder; filePaths: string[] }> {
+  const bySource = new Map<MortexModStagingFolder, string[]>();
   for (const entry of changes.filter((change) => change.type === changeType)) {
-    const source = VortexModStagingFolder(entry.source);
+    const source = MortexModStagingFolder(entry.source);
     bySource.set(source, [...(bySource.get(source) ?? []), entry.filePath]);
   }
   return [...bySource].map(([source, filePaths]) => ({ source, filePaths }));
@@ -246,7 +246,7 @@ export function changesBySource(
 export function changeToEntry(
   modTypeId: string,
   change: IFileChange,
-  existingFolders: ReadonlySet<VortexModStagingFolder>,
+  existingFolders: ReadonlySet<MortexModStagingFolder>,
 ): IFileEntry {
   return fileEntry(modTypeId, change, defaultAction(change, existingFolders));
 }
@@ -267,12 +267,12 @@ function defaultInternalAction(typeId: string, input: IFileChange): IFileEntry {
 async function checkForExternalChanges(
   api: IExtensionApi,
   activator: IDeploymentMethod,
-  profileId: VortexProfileId,
-  stagingPath: VortexStagingFolder,
+  profileId: MortexProfileId,
+  stagingPath: MortexStagingFolder,
   modPaths: { [typeId: string]: string },
   lastDeployment: { [typeId: string]: IDeployedFile[] },
 ): Promise<{ [typeId: string]: IFileChange[] }> {
-  // for each mod type, check if the local files were changed outside vortex
+  // for each mod type, check if the local files were changed outside mORTEX
   const changes: { [typeId: string]: IFileChange[] } = {};
   log("debug", "determine external changes");
   // update mod state again because if the user did have to confirm,
@@ -304,14 +304,14 @@ async function checkForExternalChanges(
 
 /** The mod folders of deleted staging files that still exist. */
 async function existingSourceFolders(
-  stagingPath: VortexStagingFolder,
+  stagingPath: MortexStagingFolder,
   changes: { [typeId: string]: IFileChange[] },
-): Promise<Set<VortexModStagingFolder>> {
+): Promise<Set<MortexModStagingFolder>> {
   const folders = new Set(
     Object.values(changes)
       .flat()
       .filter((change) => change.changeType === "srcdeleted" && change.source !== "")
-      .map((change) => VortexModStagingFolder(change.source)),
+      .map((change) => MortexModStagingFolder(change.source)),
   );
   const existing = await Promise.all(
     [...folders].map((folder) =>
@@ -327,11 +327,11 @@ async function existingSourceFolders(
 export function dealWithExternalChanges(
   api: IExtensionApi,
   activator: IDeploymentMethod,
-  profileId: VortexProfileId,
-  stagingPath: VortexStagingFolder,
+  profileId: MortexProfileId,
+  stagingPath: MortexStagingFolder,
   modPaths: { [typeId: string]: string },
   lastDeployment: { [typeId: string]: IDeployedFile[] },
-  // Installation paths whose mods Vortex itself just installed or removed.
+  // Installation paths whose mods mORTEX itself just installed or removed.
   // change.source is set from mod.installationPath (see LinkingDeployment),
   // so we match against installation paths, not mod IDs; these can differ in
   // the update-via-replace flow.
@@ -400,7 +400,7 @@ export function dealWithExternalChanges(
           .filter(([, mod]) => mod.installationPath !== undefined && mod.installationPath !== "")
           .map(
             ([modId, mod]) =>
-              [VortexModStagingFolder(mod.installationPath), VortexModId(modId)] as const,
+              [MortexModStagingFolder(mod.installationPath), MortexModId(modId)] as const,
           ),
       );
       const results: IDeployedFile[][] = [];

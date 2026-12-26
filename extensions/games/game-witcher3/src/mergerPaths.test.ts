@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 
 import { isMergerToolValidForRoot, isPathWithinRoot, mergerDirForRoot } from "./mergerPaths";
 
-// Built with the host's separators, as the paths Vortex passes in are.
+// Built with the host's separators, as the paths mORTEX passes in are.
 const FS_ROOT = path.parse(process.cwd()).root;
 const GOG = path.join(FS_ROOT, "Games", "GOG Galaxy", "Games", "The Witcher 3 Wild Hunt GOTY");
 const STEAM = path.join(

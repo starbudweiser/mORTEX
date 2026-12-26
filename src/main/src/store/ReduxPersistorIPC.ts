@@ -11,9 +11,9 @@
  * - Provides hydration data to renderer on startup
  */
 
-import { unknownToError } from "@vortex/shared";
-import type { DiffOperation, Serializable } from "@vortex/shared/ipc";
-import type { IPersistor, PersistorKey } from "@vortex/shared/state";
+import { unknownToError } from "@mortex/shared";
+import type { DiffOperation, Serializable } from "@mortex/shared/ipc";
+import type { IPersistor, PersistorKey } from "@mortex/shared/state";
 
 import { terminate } from "../errorHandling";
 import { log } from "../logging";

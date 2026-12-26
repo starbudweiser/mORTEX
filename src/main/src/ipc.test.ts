@@ -1,6 +1,6 @@
-import { VortexError } from "@vortex/shared";
-import { deserializeVortexError, UserCanceled } from "@vortex/shared/errors";
-import type { WireReply } from "@vortex/shared/ipc";
+import { MortexError } from "@mortex/shared";
+import { deserializeMortexError, UserCanceled } from "@mortex/shared/errors";
+import type { WireReply } from "@mortex/shared/ipc";
 import { assert, describe, it, expect, vi, beforeEach } from "vitest";
 
 type InvokeHandler = (
@@ -62,8 +62,8 @@ describe("betterIpcMain.handle envelope", () => {
     expect(result.error.message).toBe("canceled by user");
     expect(result.error.data.kind).toBe("user-canceled");
 
-    const rehydrated = deserializeVortexError(result.error);
-    expect(rehydrated).toBeInstanceOf(VortexError);
+    const rehydrated = deserializeMortexError(result.error);
+    expect(rehydrated).toBeInstanceOf(MortexError);
     expect(rehydrated.data.kind).toBe("user-canceled");
   });
 
@@ -71,7 +71,7 @@ describe("betterIpcMain.handle envelope", () => {
     // Regression: a VortexError thrown across the invoke boundary must round-trip
     // with its discriminator intact so the renderer can branch on data.kind.
     betterIpcMain.handle("app:getName", () => {
-      throw new VortexError("Download cancelled", { kind: "user-canceled", skipped: false });
+      throw new MortexError("Download cancelled", { kind: "user-canceled", skipped: false });
     });
 
     const result = await callHandler("app:getName");
@@ -80,8 +80,8 @@ describe("betterIpcMain.handle envelope", () => {
     expect(result.error.message).toBe("Download cancelled");
     expect(result.error.data).toMatchObject({ kind: "user-canceled" });
 
-    const rehydrated = deserializeVortexError(result.error);
-    expect(rehydrated).toBeInstanceOf(VortexError);
+    const rehydrated = deserializeMortexError(result.error);
+    expect(rehydrated).toBeInstanceOf(MortexError);
     expect(rehydrated.data.kind).toBe("user-canceled");
   });
 });

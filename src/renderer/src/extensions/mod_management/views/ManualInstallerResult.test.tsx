@@ -1,7 +1,7 @@
+import { MortexModStagingFolder } from "@mortex/shared";
+import { type InMemoryFS, QualifiedPath } from "@mortex/shared/filesystem";
 import { relativePath } from "@nexusmods/paths";
 import { act, render, screen, waitFor, within } from "@testing-library/react";
-import { VortexModStagingFolder } from "@vortex/shared";
-import { type InMemoryFS, QualifiedPath } from "@vortex/shared/filesystem";
 import React from "react";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 
@@ -26,9 +26,9 @@ const directory = (path: string): FileTreeEntry => ({
 
 const files = [directory("Top"), file("Top/new.dll"), file("Top/Game.esm"), file("Top/shared.esp")];
 
-const noMods = new Map<VortexModStagingFolder, string>();
+const noMods = new Map<MortexModStagingFolder, string>();
 
-const otherMod = VortexModStagingFolder("other-mod");
+const otherMod = MortexModStagingFolder("other-mod");
 
 const deployedByOther: IDeployedFiles = {
   byOtherMods: new Map([["shared.esp", otherMod]]),

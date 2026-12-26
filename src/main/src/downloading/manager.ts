@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
 
-import { type VortexError, parseError } from "@vortex/shared";
+import { type MortexError, parseError } from "@mortex/shared";
 import type {
   ByteRange,
   Chunker,
@@ -9,8 +9,8 @@ import type {
   PauseResult,
   Resolver,
   RetryStrategy,
-} from "@vortex/shared/download";
-import { staticChunker } from "@vortex/shared/download";
+} from "@mortex/shared/download";
+import { staticChunker } from "@mortex/shared/download";
 import { RateLimiter } from "limiter";
 import PQueue from "p-queue";
 import type { CookieJar } from "tough-cookie";
@@ -255,7 +255,7 @@ export class DownloadManager {
       throw err;
     });
 
-    let terminalError: VortexError | null = null;
+    let terminalError: MortexError | null = null;
 
     const cancel = (): DownloadState => {
       if (progressReporter.status === "running") {

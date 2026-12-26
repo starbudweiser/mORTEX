@@ -18,7 +18,7 @@
   },
   "devDependencies": {
     "@nexusmods/vortex-api": "workspace:*",
-    "@vortex/extension-test-mocks": "workspace:*"
+    "@mortex/extension-test-mocks": "workspace:*"
   },
   "nx": {
     "tags": [

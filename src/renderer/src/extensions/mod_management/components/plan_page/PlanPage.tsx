@@ -1,5 +1,5 @@
+import { MortexGameId } from "@mortex/shared";
 import { FileSourceKind, type NexusFileId } from "@nexusmods/mod-pipeline";
-import { VortexGameId } from "@vortex/shared";
 import React, { useMemo, useSyncExternalStore } from "react";
 import { useSelector } from "react-redux";
 
@@ -26,7 +26,7 @@ export const PlanPage = ({ active, pageId }: IPlanPageProps) => {
   const gameId = useSelector(activeGameId);
   const mods = useSelector(modsForActiveGame);
   const lastPlan = useSyncExternalStore(subscribeToLastPlans, () =>
-    gameId === undefined || gameId === "" ? undefined : lastPlanOf(VortexGameId(gameId)),
+    gameId === undefined || gameId === "" ? undefined : lastPlanOf(MortexGameId(gameId)),
   );
 
   // a lockfile names a Nexus file, not its mod

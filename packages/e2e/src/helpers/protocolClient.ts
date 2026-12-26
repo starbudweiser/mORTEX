@@ -1,10 +1,10 @@
 import { type ElectronApplication } from "@playwright/test";
 
 /**
- * Keep the E2E-launched Vortex from taking over the OS `nxm://` protocol
- * association. On a dev machine with Vortex installed, registering it would
+ * Keep the E2E-launched mORTEX from taking over the OS `nxm://` protocol
+ * association. On a dev machine with mORTEX installed, registering it would
  * hijack the nxm:// hand-off the download specs must capture inside the test
- * browser — and clobber the developer's real Vortex registration. In-app nxm
+ * browser — and clobber the developer's real mORTEX registration. In-app nxm
  * handling (the "external-url" IPC) is unaffected, so forwarded downloads still
  * install.
  *
@@ -16,9 +16,9 @@ import { type ElectronApplication } from "@playwright/test";
  * registration runs; the vortexApp fixture does so right after launch.
  */
 export async function neutralizeOsProtocolRegistration(
-  vortexApp: ElectronApplication,
+  mortexApp: ElectronApplication,
 ): Promise<void> {
-  await vortexApp.evaluate(({ app }) => {
+  await mortexApp.evaluate(({ app }) => {
     const proto = app as unknown as {
       setAsDefaultProtocolClient: (protocol: string, path?: string, args?: string[]) => boolean;
       removeAsDefaultProtocolClient: (protocol: string, path?: string, args?: string[]) => boolean;

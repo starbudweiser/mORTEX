@@ -1,5 +1,5 @@
+import { MortexGameId } from "@mortex/shared";
 import { renderHook } from "@testing-library/react";
-import { VortexGameId } from "@vortex/shared";
 import type * as React from "react";
 import type * as ReactReduxTypes from "react-redux";
 import { describe, expect, it, vi } from "vitest";
@@ -227,7 +227,7 @@ describe("useGameCardActions", () => {
 
       primary?.onClick();
 
-      expect(dispatch).toHaveBeenCalledWith(setGameAddStore(VortexGameId("skyrimse"), "steam"));
+      expect(dispatch).toHaveBeenCalledWith(setGameAddStore(MortexGameId("skyrimse"), "steam"));
       expect(dispatch.mock.invocationCallOrder.at(-1)).toBeLessThan(
         manage.mock.invocationCallOrder[0],
       );

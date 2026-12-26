@@ -16,8 +16,8 @@ import { seededAuthStatePath } from "../helpers/authState";
 import {
   type DiagnosticsTeardown,
   instrumentNexusPage,
-  instrumentVortexInstance,
-  instrumentVortexWindow,
+  instrumentMortexInstance,
+  instrumentMortexWindow,
 } from "../helpers/diagnostics";
 import { manageGame, type ManagedGame } from "../helpers/games";
 import { stubRemoteImages } from "../helpers/imageStub";
@@ -27,11 +27,11 @@ import { neutralizeOsProtocolRegistration } from "../helpers/protocolClient";
 import { Timeouts } from "../helpers/timeouts";
 import type { NexusUser } from "../helpers/users";
 import {
-  cleanupVortexInstance,
-  prepareVortexInstance,
+  cleanupMortexInstance,
+  prepareMortexInstance,
   resolveElectronBinary,
   resolveMainDir,
-} from "../vortex-instance";
+} from "../mortex-instance";
 
 /** Close Electron app; kill process if normal teardown hangs too long. */
 async function closeElectronApp(app: ElectronApplication, timeoutMs = 15_000): Promise<void> {
@@ -61,9 +61,9 @@ function isMainWindow(win: Page): boolean {
 }
 
 /** Wait for the main window to appear. */
-async function waitForMainWindow(vortexApp: ElectronApplication): Promise<Page> {
+async function waitForMainWindow(mortexApp: ElectronApplication): Promise<Page> {
   // Check existing windows first in case the main window is already open.
-  for (const win of vortexApp.windows()) {
+  for (const win of mortexApp.windows()) {
     if (isMainWindow(win)) {
       return win;
     }
@@ -72,8 +72,8 @@ async function waitForMainWindow(vortexApp: ElectronApplication): Promise<Page> 
   return new Promise<Page>((resolve, reject) => {
     const cleanup = () => {
       clearTimeout(timeout);
-      vortexApp.off("window", onWindow);
-      vortexApp.process().off("exit", onExit);
+      mortexApp.off("window", onWindow);
+      mortexApp.process().off("exit", onExit);
     };
 
     const found = (page: Page) => {
@@ -100,7 +100,7 @@ async function waitForMainWindow(vortexApp: ElectronApplication): Promise<Page> 
       cleanup();
       reject(
         new Error(
-          `Vortex process exited unexpectedly with code ${code} before the main window appeared. ` +
+          `mORTEX process exited unexpectedly with code ${code} before the main window appeared. ` +
             `Check the app logs for 'App threw an error during load' or similar startup errors.`,
         ),
       );
@@ -108,14 +108,14 @@ async function waitForMainWindow(vortexApp: ElectronApplication): Promise<Page> 
 
     const timeout = setTimeout(() => {
       cleanup();
-      reject(new Error("Timed out waiting for the Vortex main window to appear."));
+      reject(new Error("Timed out waiting for the mORTEX main window to appear."));
     }, Timeouts.LIFECYCLE);
 
-    vortexApp.on("window", onWindow);
-    vortexApp.process().on("exit", onExit);
+    mortexApp.on("window", onWindow);
+    mortexApp.process().on("exit", onExit);
 
     // Windows that were already open but not yet navigated when we checked above.
-    for (const win of vortexApp.windows()) onWindow(win);
+    for (const win of mortexApp.windows()) onWindow(win);
   });
 }
 
@@ -139,7 +139,7 @@ async function setupMainWindow(app: ElectronApplication, timeoutMs: number): Pro
       app.process().once("exit", (code, signal) => {
         reject(
           new Error(
-            `Vortex process exited (code=${code ?? "null"} signal=${signal ?? "null"}) ` +
+            `mORTEX process exited (code=${code ?? "null"} signal=${signal ?? "null"}) ` +
               `before the LoadingScreen mounted.`,
           ),
         );
@@ -155,7 +155,7 @@ async function setupMainWindow(app: ElectronApplication, timeoutMs: number): Pro
 // ---------------------------------------------------------------------------
 
 interface AuthSnapshot {
-  /** Path to the read-only Vortex user-data snapshot. Callers must copy before use. */
+  /** Path to the read-only mORTEX user-data snapshot. Callers must copy before use. */
   snapshotDir: string;
   /**
    * Path to a Playwright storage-state JSON file (Nexus website cookies).
@@ -178,13 +178,13 @@ interface WorkerAuthSnapshots {
 // Fixture types
 // ---------------------------------------------------------------------------
 
-export type VortexTestFixtures = {
+export type MortexTestFixtures = {
   /** Path to the isolated temp user-data directory for this test. */
-  vortexUserDataDir: string;
+  mortexUserDataDir: string;
   /** Electron app instance — one per test. */
-  vortexApp: ElectronApplication;
-  /** Main Vortex window, past the splash screen — one per test. */
-  vortexWindow: Page;
+  mortexApp: ElectronApplication;
+  /** Main mORTEX window, past the splash screen — one per test. */
+  mortexWindow: Page;
   /** Managed fake game installation — set up before the test, cleaned up after. */
   managedGame: ManagedGame;
   /**
@@ -200,12 +200,12 @@ export type VortexTestFixtures = {
   nexusPage: Page;
 };
 
-export type VortexWorkerFixtures = {
+export type MortexWorkerFixtures = {
   /** Lazily builds and caches per-role auth snapshots for the lifetime of a worker. */
   workerAuthSnapshots: WorkerAuthSnapshots;
 };
 
-export type VortexOptions = {
+export type MortexOptions = {
   /**
    * The Nexus user to authenticate as. When set, vortexUserDataDir is
    * pre-seeded from a worker-scoped snapshot so the app starts logged in.
@@ -216,12 +216,12 @@ export type VortexOptions = {
   nexusUser: NexusUser | null;
 };
 
-/** Launch a Vortex Electron app against the given user-data dir. */
-async function launchVortexApp(
+/** Launch a mORTEX Electron app against the given user-data dir. */
+async function launchMortexApp(
   userDataDir: string,
   opts: { timeout: number; inspect?: boolean },
 ): Promise<ElectronApplication> {
-  const { env } = prepareVortexInstance(userDataDir);
+  const { env } = prepareMortexInstance(userDataDir);
   const mainDir = resolveMainDir();
   const app = await electron.launch({
     executablePath: resolveElectronBinary(),
@@ -261,7 +261,7 @@ async function launchVortexApp(
  * on-disk data leaks between tests, regardless of worker count.
  *
  * Role-based login:
- *   import { test, expect } from '../fixtures/vortex-app';
+ *   import { test, expect } from '../fixtures/mortex-app';
  *   import { freeUser } from '../helpers/users';
  *   test.use({ nexusUser: freeUser });
  *   test('my test', async ({ vortexWindow }) => { ... });
@@ -273,7 +273,7 @@ async function launchVortexApp(
  * No login (default):
  *   test('my test', async ({ vortexWindow }) => { ... });
  */
-export const test = base.extend<VortexTestFixtures & VortexOptions, VortexWorkerFixtures>({
+export const test = base.extend<MortexTestFixtures & MortexOptions, MortexWorkerFixtures>({
   // ---------------------------------------------------------------------------
   // Worker-scoped: auth snapshot cache
   // ---------------------------------------------------------------------------
@@ -299,15 +299,15 @@ export const test = base.extend<VortexTestFixtures & VortexOptions, VortexWorker
             const snapshotBase = fs.mkdtempSync(path.join(os.tmpdir(), "vortex-e2e-snap-"));
             snapshotDirs.push(snapshotBase);
 
-            const app = await launchVortexApp(snapshotBase, { timeout: Timeouts.SNAPSHOT });
-            const instanceTeardown = instrumentVortexInstance(snapshotBase, "snapshot");
+            const app = await launchMortexApp(snapshotBase, { timeout: Timeouts.SNAPSHOT });
+            const instanceTeardown = instrumentMortexInstance(snapshotBase, "snapshot");
             let windowTeardown: DiagnosticsTeardown | undefined;
             let storageStatePath: string | undefined;
             let failed = false;
 
             try {
               const window = await setupMainWindow(app, Timeouts.SNAPSHOT);
-              windowTeardown = await instrumentVortexWindow(app, window, "snapshot");
+              windowTeardown = await instrumentMortexWindow(app, window, "snapshot");
               // Reuse a Nexus session saved locally by `pnpm auth:capture`, so
               // logging in skips the captcha. CI has none, so it logs in with
               // the username and password as before.
@@ -355,7 +355,7 @@ export const test = base.extend<VortexTestFixtures & VortexOptions, VortexWorker
       await use(instance);
 
       for (const dir of snapshotDirs) {
-        cleanupVortexInstance(dir);
+        cleanupMortexInstance(dir);
       }
     },
     { scope: "worker", timeout: Timeouts.SNAPSHOT },
@@ -371,7 +371,7 @@ export const test = base.extend<VortexTestFixtures & VortexOptions, VortexWorker
   // Test-scoped fixtures
   // ---------------------------------------------------------------------------
 
-  vortexUserDataDir: async ({ workerAuthSnapshots, nexusUser }, use, testInfo) => {
+  mortexUserDataDir: async ({ workerAuthSnapshots, nexusUser }, use, testInfo) => {
     const dir = fs.mkdtempSync(path.join(os.tmpdir(), "vortex-e2e-"));
 
     if (nexusUser !== null) {
@@ -383,11 +383,11 @@ export const test = base.extend<VortexTestFixtures & VortexOptions, VortexWorker
     }
 
     await use(dir);
-    cleanupVortexInstance(dir);
+    cleanupMortexInstance(dir);
   },
 
-  vortexApp: async ({ vortexUserDataDir }, use) => {
-    const app = await launchVortexApp(vortexUserDataDir, {
+  mortexApp: async ({ mortexUserDataDir }, use) => {
+    const app = await launchMortexApp(mortexUserDataDir, {
       timeout: Timeouts.LIFECYCLE,
       inspect: !!process.env.VORTEX_E2E_INSPECT,
     });
@@ -399,12 +399,12 @@ export const test = base.extend<VortexTestFixtures & VortexOptions, VortexWorker
     await closeElectronApp(app);
   },
 
-  vortexWindow: async ({ vortexApp, vortexUserDataDir }, use, testInfo) => {
-    const instanceTeardown = instrumentVortexInstance(vortexUserDataDir, "main");
+  mortexWindow: async ({ mortexApp, mortexUserDataDir }, use, testInfo) => {
+    const instanceTeardown = instrumentMortexInstance(mortexUserDataDir, "main");
     let windowTeardown: DiagnosticsTeardown | undefined;
     try {
-      const mainWindow = await setupMainWindow(vortexApp, Timeouts.LIFECYCLE);
-      windowTeardown = await instrumentVortexWindow(vortexApp, mainWindow, "main");
+      const mainWindow = await setupMainWindow(mortexApp, Timeouts.LIFECYCLE);
+      windowTeardown = await instrumentMortexWindow(mortexApp, mainWindow, "main");
       await use(mainWindow);
     } finally {
       await instanceTeardown(testInfo);
@@ -434,10 +434,10 @@ export const test = base.extend<VortexTestFixtures & VortexOptions, VortexWorker
   },
 
   managedGame: async (
-    { vortexWindow, vortexApp }: { vortexWindow: Page; vortexApp: ElectronApplication },
+    { mortexWindow, mortexApp }: { mortexWindow: Page; mortexApp: ElectronApplication },
     use: (game: ManagedGame) => Promise<void>,
   ) => {
-    const game = await manageGame(vortexWindow, vortexApp, "stardewvalley");
+    const game = await manageGame(mortexWindow, mortexApp, "stardewvalley");
     await use(game);
     cleanupFakeGame(game.basePath);
   },

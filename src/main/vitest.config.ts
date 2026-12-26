@@ -6,7 +6,7 @@ export default mergeConfig(
   baseConfig,
   defineConfig({
     test: {
-      name: "@vortex/main",
+      name: "@mortex/main",
       environment: "node",
       include: ["src/**/*.test.ts", "*.test.ts"],
       setupFiles: "./src/test-setup.ts",

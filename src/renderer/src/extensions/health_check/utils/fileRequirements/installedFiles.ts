@@ -12,10 +12,10 @@ import renderModName from "../../../mod_management/util/modName";
 import { collectionManagedTags, isCollectionManaged } from "../shared/collectionManaged";
 
 /**
- * A file the user already has installed (a Vortex mod)
+ * A file the user already has installed (a mORTEX mod)
  */
 export interface IInstalledFile {
-  /** Vortex mod id (key into persistent.mods and profile.modState) */
+  /** mORTEX mod id (key into persistent.mods and profile.modState) */
   modId: string;
   /** Composite id for the file version (game-scoped fileId combined with the game id) */
   fileUID: string;
@@ -86,7 +86,7 @@ interface IInstalledModAttributes {
 export interface IInstalledFileRef {
   /** Composite file version id (the resolver's fileVersionUid). */
   fileUID: string;
-  /** Vortex mod id, for on-demand display hydration in the output. */
+  /** mORTEX mod id, for on-demand display hydration in the output. */
   modId: string;
   /** Whether the file is enabled in the active profile. */
   enabled: boolean;
@@ -272,7 +272,7 @@ function resolveModUID(attributes: IInstalledModAttributes, gameId: string): str
 }
 
 /**
- * Build the display shape for one installed file from its Vortex mod. The mod's own
+ * Build the display shape for one installed file from its mORTEX mod. The mod's own
  * attributes carry the display data, backfilled from the fetched details when they don't
  * (`modInfo` is the originating download's block, whose archive may since have gone).
  */

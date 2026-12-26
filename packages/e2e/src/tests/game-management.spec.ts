@@ -5,7 +5,7 @@
  */
 import { SDV_MOD_URL } from "../constants";
 import { setupFakeGame, cleanupFakeGame, GAME_CONFIGS } from "../fixtures/game-setup/fake-game";
-import { test, expect } from "../fixtures/vortex-app";
+import { test, expect } from "../fixtures/mortex-app";
 import { manageGame } from "../helpers/games";
 import { downloadModViaModManager } from "../helpers/modDownload";
 import { expectModListed, SMAPI_NAME } from "../helpers/mods";
@@ -17,13 +17,13 @@ import { LoginPage } from "../selectors/loginPage";
 import { NavBar } from "../selectors/navbar";
 
 test.describe("Game Management", () => {
-  test("can list available games", async ({ vortexWindow }) => {
+  test("can list available games", async ({ mortexWindow }) => {
     await test.step("Navigate to Games page", async () => {
-      await navigateToGames(vortexWindow);
+      await navigateToGames(mortexWindow);
     });
 
     await test.step("Verify games page has content", async () => {
-      const bodyContent = await vortexWindow.locator("body").innerText();
+      const bodyContent = await mortexWindow.locator("body").innerText();
       expect(bodyContent.length).toBeGreaterThan(0);
     });
   });
@@ -48,16 +48,16 @@ test.describe("Game Management", () => {
   });
 
   test("[QA-106] can manage a game while not logged in", async ({
-    vortexWindow,
+    mortexWindow,
     managedGame: _g,
   }) => {
     await test.step("App is signed out", async () => {
-      const loginPage = new LoginPage(vortexWindow);
-      await expect(loginPage.vortexLoginButton).toBeVisible();
+      const loginPage = new LoginPage(mortexWindow);
+      await expect(loginPage.mortexLoginButton).toBeVisible();
     });
 
     await test.step("Mods page is reachable for the managed game", async () => {
-      const navbar = new NavBar(vortexWindow);
+      const navbar = new NavBar(mortexWindow);
       await expect(navbar.modsLink).toBeVisible();
     });
   });
@@ -76,15 +76,15 @@ test.describe("Game Management - Manually set game location", () => {
   });
 
   test("[QA-103] user can manually set a game location to manage it", async ({
-    vortexApp,
-    vortexWindow,
+    mortexApp,
+    mortexWindow,
     nexusPage,
   }) => {
-    const gamesPage = new GamesPage(vortexWindow);
-    const navbar = new NavBar(vortexWindow);
+    const gamesPage = new GamesPage(mortexWindow);
+    const navbar = new NavBar(mortexWindow);
 
     await test.step("Navigate to the Games page", async () => {
-      await navigateToGames(vortexWindow);
+      await navigateToGames(mortexWindow);
       await expect(gamesPage.supportedSection).toBeVisible({ timeout: Timeouts.NETWORK });
     });
 
@@ -95,15 +95,15 @@ test.describe("Game Management - Manually set game location", () => {
       ).toBeVisible({ timeout: Timeouts.NETWORK });
     });
 
-    fakeGame = await manageGame(vortexWindow, vortexApp, "stardewvalley");
+    fakeGame = await manageGame(mortexWindow, mortexApp, "stardewvalley");
 
     await test.step("No error is shown", async () => {
-      await expect(vortexWindow.getByText("Failed to manage game")).toBeHidden();
+      await expect(mortexWindow.getByText("Failed to manage game")).toBeHidden();
     });
 
     await test.step("Stardew Valley is the active game", async () => {
       await expect(
-        vortexWindow.getByRole("button", { name: "Stardew Valley", exact: true }).first(),
+        mortexWindow.getByRole("button", { name: "Stardew Valley", exact: true }).first(),
       ).toBeVisible();
     });
 
@@ -120,14 +120,14 @@ test.describe("Game Management - Manually set game location", () => {
       ).toBeVisible({ timeout: Timeouts.NETWORK });
     });
 
-    await downloadModViaModManager(nexusPage, vortexApp, SDV_MOD_URL);
+    await downloadModViaModManager(nexusPage, mortexApp, SDV_MOD_URL);
 
     await test.step("Open the Stardew Valley workspace", async () => {
-      await openGameWorkspace(vortexWindow, "Stardew Valley");
+      await openGameWorkspace(mortexWindow, "Stardew Valley");
     });
 
     await test.step("SMAPI is installed for the game", async () => {
-      await expectModListed(vortexWindow, SMAPI_NAME);
+      await expectModListed(mortexWindow, SMAPI_NAME);
     });
   });
 });

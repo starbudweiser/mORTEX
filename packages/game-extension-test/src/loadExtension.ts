@@ -3,7 +3,7 @@ import * as path from "node:path";
 import type { IGameExtensionTestDescriptor, IModCheckContext } from "./types";
 
 /**
- * Subset of Vortex's `TestSupported` signature relevant to the harness — we
+ * Subset of mORTEX's `TestSupported` signature relevant to the harness — we
  * only ever call it with `(files, gameId)`. The renderer's full type accepts
  * an optional `details` arg that no test driver passes.
  */
@@ -13,7 +13,7 @@ export type HarnessTestSupported = (
 ) => Promise<{ supported: boolean; requiredFiles: string[] }>;
 
 /**
- * Subset of Vortex's `InstallFunc` signature relevant to the harness. The
+ * Subset of mORTEX's `InstallFunc` signature relevant to the harness. The
  * production type takes 8 positional args (destination, gameId, progress, etc.)
  * — we forward them all but only consume `{ instructions }` from the result.
  */
@@ -63,7 +63,7 @@ export interface IHarnessGame {
 
 /**
  * Result of loading an extension. `installers` is sorted by ascending priority
- * to mirror Vortex's `InstallManager.getInstaller` dispatch order (lower
+ * to mirror mORTEX's `InstallManager.getInstaller` dispatch order (lower
  * priority number wins).
  */
 export interface ILoadedExtension {

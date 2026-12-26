@@ -28,7 +28,7 @@ function findGame() {
 
 function queryModPath() {
   return path.join(
-    util.getVortexPath("documents"),
+    util.getMortexPath("documents"),
     "BioWare",
     "Dragon Age 2",
     "packages",

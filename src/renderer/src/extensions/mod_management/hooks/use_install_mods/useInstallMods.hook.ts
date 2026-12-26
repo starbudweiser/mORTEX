@@ -1,4 +1,4 @@
-import { parseError } from "@vortex/shared";
+import { parseError } from "@mortex/shared";
 import { useCallback } from "react";
 
 import { startActivity, stopActivity } from "@/actions/session";
@@ -61,7 +61,7 @@ const installArchive = async (api: IExtensionApi, archiveId: string) => {
 export const INSTALLING_ACTIVITY = "mods-installing";
 
 /**
- * Installs the given archives, then enables what they installed if the user has Vortex
+ * Installs the given archives, then enables what they installed if the user has mORTEX
  * enable mods when installed: the legacy table's Install, for the archives it's asked about.
  *
  * @param onEnable Enables mods by id, as the table's switches do.

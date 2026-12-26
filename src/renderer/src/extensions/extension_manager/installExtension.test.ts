@@ -88,19 +88,19 @@ describe("clearStaleRemovalFlags", () => {
   it("leaves the remove flag set when previous folders are distinct from destPath", () => {
     // ChemBoy1's shape: prior installs sit in version-stamped folders that
     // don't share a path with the new install's destination.
-    const destPath = path.join(extensionsPath, "Crimson Desert Vortex Extension v0.4.2");
+    const destPath = path.join(extensionsPath, "Crimson Desert mORTEX Extension v0.4.2");
     const { api, dispatch } = makeApi({
-      "Crimson Desert Vortex Extension v0.4.0": {
-        path: path.join(extensionsPath, "Crimson Desert Vortex Extension v0.4.0"),
+      "Crimson Desert mORTEX Extension v0.4.0": {
+        path: path.join(extensionsPath, "Crimson Desert mORTEX Extension v0.4.0"),
       },
-      "Crimson Desert Vortex Extension v0.4.1": {
-        path: path.join(extensionsPath, "Crimson Desert Vortex Extension v0.4.1"),
+      "Crimson Desert mORTEX Extension v0.4.1": {
+        path: path.join(extensionsPath, "Crimson Desert mORTEX Extension v0.4.1"),
       },
     });
 
     clearStaleRemovalFlags(
       api,
-      ["Crimson Desert Vortex Extension v0.4.0", "Crimson Desert Vortex Extension v0.4.1"],
+      ["Crimson Desert mORTEX Extension v0.4.0", "Crimson Desert mORTEX Extension v0.4.1"],
       destPath,
     );
 

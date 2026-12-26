@@ -47,7 +47,7 @@ export function saveTheme(
         err,
         // Theme directory should have been present at this point but was removed
         //  by an external factor. This could be due to:
-        // (Anti Virus, manually removed by mistake, etc); this is not Vortex's fault.
+        // (Anti Virus, manually removed by mistake, etc); this is not mORTEX's fault.
         { allowReport: (err as any).code !== "ENOENT" },
       );
     });
@@ -94,7 +94,7 @@ export function cloneTheme(
           t("Failed to read theme directory"),
           err,
           // Theme directory has been removed by an external method -
-          // (Anti Virus, manually removed by mistake, etc); this is not Vortex's fault.
+          // (Anti Virus, manually removed by mistake, etc); this is not mORTEX's fault.
           { allowReport: (err as any).code !== "ENOENT" },
         ),
       );
@@ -107,7 +107,7 @@ export function cloneTheme(
 export function readThemeVariables(themeName: string): Bluebird<{ [key: string]: string }> {
   const currentThemePath = themePath(themeName);
   if (currentThemePath === undefined) {
-    // likely was deleted outside Vortex
+    // likely was deleted outside mORTEX
     log("warn", "theme not found", themeName);
     return Bluebird.resolve({});
   }

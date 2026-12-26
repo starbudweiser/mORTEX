@@ -1,4 +1,4 @@
-import type { DiffOperation } from "@vortex/shared/ipc";
+import type { DiffOperation } from "@mortex/shared/ipc";
 import { applyMiddleware, createStore, type Reducer } from "redux";
 import { afterEach, describe, expect, it, vi } from "vitest";
 

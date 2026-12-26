@@ -617,8 +617,8 @@
   "Fit": "Fit",
   "Compact": "Compact",
   "Other games": "Other games",
-  "The other games supported by Vortex are potentially compatible, but this version of mORTEX was developed for Skyrim first. They are hidden for now.": "The other games supported by Vortex are potentially compatible, but this version of mORTEX was developed for Skyrim first. They are hidden for now.",
-  "Development will continue and may open up to the other games supported by Vortex.": "Development will continue and may open up to the other games supported by Vortex.",
+  "The other games supported by mORTEX are potentially compatible, but this version of mORTEX was developed for Skyrim first. They are hidden for now.": "The other games supported by mORTEX are potentially compatible, but this version of mORTEX was developed for Skyrim first. They are hidden for now.",
+  "Development will continue and may open up to the other games supported by Vortex.": "Development will continue and may open up to the other games supported by mORTEX.",
   "Move the cards up to close the empty spaces": "Move the cards up to close the empty spaces",
   "mORTEX bottle health": "mORTEX: bottle health",
   "mORTEX crashes": "mORTEX: crashes",
@@ -1091,7 +1091,6 @@
   "Unreadable savegame": "Unreadable savegame",
   "Send feedback": "Send feedback",
   "Address Library present": "Address Library present",
-  "Answer “{{action}}” to the question on screen": "Answer “{{action}}” to the question on screen",
   "Apply the suggested fix to every plugin problem": "Apply the suggested fix to every plugin problem",
   "Apply “{{choice}}” to the problem {{problem}}": "Apply “{{choice}}” to the problem {{problem}}",
   "Ask for my approval before every change": "Ask for my approval before every change",
@@ -1711,5 +1710,11 @@
   "Never suggest these": "Never suggest these",
   "Add {{count}} patches": "Add {{count}} patch",
   "Add {{count}} patches_plural": "Add {{n}} patches",
-  "{{mod}} was reinstalled, but the patches were not added.": "{{mod}} was reinstalled, but the patches were not added."
+  "{{mod}} was reinstalled, but the patches were not added.": "{{mod}} was reinstalled, but the patches were not added.",
+  "{{change}}, then deploy": "{{change}}, then deploy",
+  "Answer “{{action}}” to the question “{{question}}”": "Answer “{{action}}” to the question “{{question}}”",
+  "No patch to suggest": "No patch to suggest",
+  "Every patch your installers recommend is already there, or you set it aside.": "Every patch your installers recommend is already there, or you set it aside.",
+  "mORTEX is built on the Vortex engine (© Black Tree Gaming Ltd., GPL-3.0), almost entirely rewritten for the Mac.": "mORTEX is built on the Vortex engine (© Black Tree Gaming Ltd., GPL-3.0), almost entirely rewritten for the Mac.",
+  "About": "About"
 }

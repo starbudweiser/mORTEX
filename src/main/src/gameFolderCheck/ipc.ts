@@ -6,9 +6,9 @@
 import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 
-import type { IGameFolderCheckInput } from "@vortex/shared/ipc";
+import type { IGameFolderCheckInput } from "@mortex/shared/ipc";
 
-import { getVortexPath } from "../getVortexPath";
+import { getMortexPath } from "../getMortexPath";
 import { betterIpcMain } from "../ipc";
 import { showItemInFolder } from "../open";
 import type { IRunOutput } from "./run";
@@ -17,7 +17,7 @@ import { GameFolderCheckService } from "./service";
 const SUBMIT_TIMEOUT_MS = 60_000;
 
 async function writeReport(input: IGameFolderCheckInput, output: IRunOutput): Promise<string> {
-  const folder = path.join(getVortexPath("temp"), "game-folder-check");
+  const folder = path.join(getMortexPath("temp"), "game-folder-check");
   await mkdir(folder, { recursive: true });
   const stamp = new Date().toISOString().replace(/[:.]/g, "-");
   const reportPath = path.join(folder, `${input.gameId}-${stamp}.json`);

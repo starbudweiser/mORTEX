@@ -74,13 +74,13 @@ function readModEntries(
     .map((modPath: string) =>
       parseMetaIni(path.join(basePath, modPath))
         .then((metaInfo: IMetaInfo): IModEntry => {
-          const vortexId =
+          const mortexId =
             path.basename(metaInfo.installationFile, path.extname(metaInfo.installationFile)) ||
             modPath ||
             shortid();
 
           return {
-            vortexId,
+            mortexId,
             nexusId: !!metaInfo.modid ? metaInfo.modid.toString() : undefined,
             downloadId: metaInfo.fileid || undefined,
             modName: modPath,

@@ -1,4 +1,4 @@
-import type { VortexModStagingFolder } from "@vortex/shared";
+import type { MortexModStagingFolder } from "@mortex/shared";
 import React from "react";
 import { useSelector } from "react-redux";
 
@@ -7,7 +7,7 @@ import type { IState } from "@/types/IState";
 import { modNameByStagingFolder } from "../selectors";
 import { ManualInstallerDialog, type IManualInstallerDialogProps } from "./ManualInstallerDialog";
 
-const NO_MOD_NAMES: ReadonlyMap<VortexModStagingFolder, string> = new Map();
+const NO_MOD_NAMES: ReadonlyMap<MortexModStagingFolder, string> = new Map();
 
 /**
  * Shows the first pending request. The dialog container only calls a dialog's props callback when

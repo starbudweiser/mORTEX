@@ -33,7 +33,7 @@ describe("HealthCheckPage", () => {
     mocks.dispatch = vi.fn();
   });
 
-  it("opens the Vortex tab of global settings", () => {
+  it("opens the mORTEX tab of global settings", () => {
     render(<HealthCheckPage active api={api} />);
 
     fireEvent.click(screen.getByTestId("health-check-settings"));

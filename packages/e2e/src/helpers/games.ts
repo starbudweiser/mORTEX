@@ -1,7 +1,7 @@
 import { expect, type ElectronApplication, type Page } from "@playwright/test";
 
 import { setupFakeGame, GAME_CONFIGS } from "../fixtures/game-setup/fake-game";
-import { test } from "../fixtures/vortex-app";
+import { test } from "../fixtures/mortex-app";
 import { GamesPage } from "../selectors/games";
 import { NavBar } from "../selectors/navbar";
 import { describeScreen } from "./diagnostics";
@@ -11,7 +11,7 @@ import { Timeouts } from "./timeouts";
 // VORTEX_E2E=1 disables automatic discovery, so all games go through the
 // "Game not discovered" dialog and have their path set via a dialog.showOpenDialog stub.
 // A logged-in app may still list the game under "Games detected": that section comes
-// from the user's store libraries via the Nexus API, and doesn't give Vortex a path.
+// from the user's store libraries via the Nexus API, and doesn't give mORTEX a path.
 export type ManagedGameId = "stardewvalley";
 
 export interface ManagedGame {
@@ -20,7 +20,7 @@ export interface ManagedGame {
 }
 
 export async function manageGame(
-  vortexWindow: Page,
+  mortexWindow: Page,
   electronApp: ElectronApplication,
   gameId: ManagedGameId,
 ): Promise<ManagedGame> {
@@ -28,7 +28,7 @@ export async function manageGame(
   const gameName = GAME_CONFIGS[gameId].gameName;
 
   await test.step(`Manage game: ${gameId}`, async () => {
-    const navbar = new NavBar(vortexWindow);
+    const navbar = new NavBar(mortexWindow);
 
     // First interaction after a cold app launch — allow the nav to finish
     // mounting rather than racing the default 5s UI budget.
@@ -37,14 +37,14 @@ export async function manageGame(
 
     await stubOpenDialog(electronApp, fakeGame.gamePath);
 
-    const gamesPage = new GamesPage(vortexWindow);
+    const gamesPage = new GamesPage(mortexWindow);
     await addGameManually(gamesPage, gameName);
 
     try {
       await openAddedGame(gamesPage, navbar, gameName);
     } catch (e) {
       throw new Error(
-        `${gameName} did not become the active game. On screen: ${await describeScreen(vortexWindow)}`,
+        `${gameName} did not become the active game. On screen: ${await describeScreen(mortexWindow)}`,
         { cause: e },
       );
     }

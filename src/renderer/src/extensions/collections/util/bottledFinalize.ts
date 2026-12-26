@@ -1,4 +1,4 @@
-import { getErrorMessageOrDefault } from "@vortex/shared";
+import { getErrorMessageOrDefault } from "@mortex/shared";
 
 /**
  * mORTEX (macOS) : ce qui suit l'installation d'une collection où Bottled Shaders a pris la place de

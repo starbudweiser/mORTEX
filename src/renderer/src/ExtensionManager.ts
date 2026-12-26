@@ -4,10 +4,10 @@ import { EventEmitter } from "events";
 import * as net from "net";
 import * as path from "path";
 
-import { isPromiseLike, VCREDIST_URL } from "@vortex/shared";
-import { getErrorCode, getErrorMessageOrDefault, unknownToError } from "@vortex/shared";
-import type { DiffOperation } from "@vortex/shared/ipc";
-import type { PreloadWindow } from "@vortex/shared/preload";
+import { isPromiseLike, VCREDIST_URL } from "@mortex/shared";
+import { getErrorCode, getErrorMessageOrDefault, unknownToError } from "@mortex/shared";
+import type { DiffOperation } from "@mortex/shared/ipc";
+import type { PreloadWindow } from "@mortex/shared/preload";
 import PromiseBB from "bluebird";
 import type { OpenDialogOptions, SaveDialogOptions } from "electron";
 import * as fs from "fs-extra";
@@ -104,8 +104,8 @@ import {
 } from "./util/CustomErrors";
 import { runElevated } from "./util/elevated";
 import { disableErrorReport, isOutdated, recordErrorSpan } from "./util/errorHandling";
-import * as fsVortex from "./util/fs";
-import getVortexPath from "./util/getVortexPath";
+import * as fsMortex from "./util/fs";
+import getMortexPath from "./util/getMortexPath";
 import type { i18n } from "./util/i18n";
 import { TString } from "./util/i18n";
 import lazyRequire from "./util/lazyRequire";
@@ -703,8 +703,8 @@ class ExtensionManager {
     // only the first extension with a specific name is loaded, so
     // load the bundled ones last so a user can replace them
     return [
-      { path: path.join(getVortexPath("userData"), "plugins"), bundled: false },
-      { path: getVortexPath("bundledPlugins"), bundled: true },
+      { path: path.join(getMortexPath("userData"), "plugins"), bundled: false },
+      { path: getMortexPath("bundledPlugins"), bundled: true },
     ];
   }
 
@@ -852,7 +852,7 @@ class ExtensionManager {
     this.mPendingDisables = [];
     try {
       const disableExtensions = fs
-        .readdirSync(getVortexPath("temp"))
+        .readdirSync(getMortexPath("temp"))
         .filter((name) => name.startsWith("__disable_"));
 
       disableExtensions.forEach((ext) => {
@@ -877,7 +877,7 @@ class ExtensionManager {
           this.mPendingDisables.push(key);
         }
 
-        fs.unlinkSync(path.join(getVortexPath("temp"), ext));
+        fs.unlinkSync(path.join(getMortexPath("temp"), ext));
       });
     } catch (err) {
       const code = getErrorCode(err);
@@ -925,7 +925,7 @@ class ExtensionManager {
     this.mExtensions = this.prepareExtensions();
 
     log("info", "outdated extensions", { numOutdated: this.mOutdated.length });
-    const extensionsPath = path.join(getVortexPath("userData"), "plugins");
+    const extensionsPath = path.join(getMortexPath("userData"), "plugins");
     if (this.mOutdated.length > 0) {
       const removeOps: DiffOperation[] = [];
       this.mOutdated.forEach((ext) => {
@@ -1711,7 +1711,7 @@ class ExtensionManager {
   }
 
   private connectMetaDB(gameId: string, apiKey: string): PromiseBB<modmetaT.ModDB> {
-    const dbPath = path.join(getVortexPath("userData"), "metadb");
+    const dbPath = path.join(getMortexPath("userData"), "metadb");
     return modmeta.ModDB.create(dbPath, gameId, this.getMetaServerList(), log).catch((err) => {
       return this.mApi
         .showDialog(
@@ -1924,7 +1924,7 @@ class ExtensionManager {
   }
 
   private getPath(name: string) {
-    return getVortexPath(name as any);
+    return getMortexPath(name as any);
   }
 
   private selectFile(options: IOpenOptions): PromiseBB<string> {
@@ -2263,7 +2263,7 @@ class ExtensionManager {
       }
       const sizePromise = Buffer.isBuffer(data)
         ? PromiseBB.resolve(data.length)
-        : fsVortex
+        : fsMortex
             .statAsync(data)
             .then((stats) => stats.size)
             .catch(() => 0);
@@ -3104,7 +3104,7 @@ class ExtensionManager {
       settings_application: () => require("./extensions/settings_application/index.ts"),
       settings_interface: () => require("./extensions/settings_interface/index.ts"),
       settings_metaserver: () => require("./extensions/settings_metaserver/index.ts"),
-      vortex_benchmarks: () => require("./extensions/vortex_benchmarks/index.ts"),
+      mortex_benchmarks: () => require("./extensions/mortex_benchmarks/index.ts"),
       starter_dashlet: () => require("./extensions/starter_dashlet/index.ts"),
       sticky_mods: () => require("./extensions/sticky_mods/index.ts"),
       support_bundle: () => require("./extensions/support_bundle/index.ts"),
@@ -3140,7 +3140,7 @@ class ExtensionManager {
 
     // --- Bundled extensions: fresh disk scan every boot (never persisted) ---
     const bundledExts = this.loadDynamicExtensions(
-      { path: getVortexPath("bundledPlugins"), bundled: true },
+      { path: getMortexPath("bundledPlugins"), bundled: true },
       loadedExtensions,
       dynamicallyLoaded,
       new Set(Object.keys(staticExtensions)),
@@ -3171,7 +3171,7 @@ class ExtensionManager {
     loadedExtensions: Set<string>,
     alreadyLoaded: IRegisteredExtension[],
   ): IRegisteredExtension[] {
-    const userPath = path.join(getVortexPath("userData"), "plugins");
+    const userPath = path.join(getMortexPath("userData"), "plugins");
 
     // 1. Load from persisted state by path (primary source)
     const result: IRegisteredExtension[] = [];
@@ -3196,7 +3196,7 @@ class ExtensionManager {
       const ext = this.loadDynamicExtension(state.path, alreadyLoaded, false);
       if (ext !== undefined) {
         // since 2.7, entries rebuilt from a scan dropped the mod id an older
-        // Vortex wrote to info.json
+        // mORTEX wrote to info.json
         if (state.modId === undefined && ext.info?.modId !== undefined) {
           this.mPendingModIds.push({ extId, modId: ext.info.modId });
         }

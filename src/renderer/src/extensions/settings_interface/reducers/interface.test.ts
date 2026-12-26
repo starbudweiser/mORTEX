@@ -1,4 +1,4 @@
-import { VortexGameId } from "@vortex/shared";
+import { MortexGameId } from "@mortex/shared";
 import { describe, it, expect } from "vitest";
 
 import type { ISettingsInterface } from "@/types/IState";
@@ -153,16 +153,16 @@ describe("setLastPage", () => {
     );
     state = settingsReducer.reducers.SET_LAST_PAGE(
       state,
-      actions.setLastPage({ pageId: "Mods", gameId: VortexGameId("skyrim") }).payload,
+      actions.setLastPage({ pageId: "Mods", gameId: MortexGameId("skyrim") }).payload,
     );
     state = settingsReducer.reducers.SET_LAST_PAGE(
       state,
-      actions.setLastPage({ pageId: "health", gameId: VortexGameId("stardew") }).payload,
+      actions.setLastPage({ pageId: "health", gameId: MortexGameId("stardew") }).payload,
     );
 
     expect(state.lastPages).toEqual({
       home: "Dashboard",
-      games: { [VortexGameId("skyrim")]: "Mods", [VortexGameId("stardew")]: "health" },
+      games: { [MortexGameId("skyrim")]: "Mods", [MortexGameId("stardew")]: "health" },
     });
   });
 });
@@ -171,13 +171,13 @@ describe("setLastPage when the page is already remembered", () => {
   it("returns the same state, so nothing re-renders or is written", () => {
     const state = settingsReducer.reducers.SET_LAST_PAGE(
       defaults,
-      actions.setLastPage({ pageId: "Mods", gameId: VortexGameId("skyrim") }).payload,
+      actions.setLastPage({ pageId: "Mods", gameId: MortexGameId("skyrim") }).payload,
     );
 
     expect(
       settingsReducer.reducers.SET_LAST_PAGE(
         state,
-        actions.setLastPage({ pageId: "Mods", gameId: VortexGameId("skyrim") }).payload,
+        actions.setLastPage({ pageId: "Mods", gameId: MortexGameId("skyrim") }).payload,
       ),
     ).toBe(state);
   });

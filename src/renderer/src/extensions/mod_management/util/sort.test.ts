@@ -1,4 +1,4 @@
-import { CycleError } from "@vortex/shared/errors";
+import { CycleError } from "@mortex/shared/errors";
 import { describe, expect, vi } from "vitest";
 
 import { makeMod, makeReference, makeRule } from "../../../test-utils/builders";

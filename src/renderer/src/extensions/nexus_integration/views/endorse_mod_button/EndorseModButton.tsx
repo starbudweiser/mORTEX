@@ -1,4 +1,4 @@
-import type { VortexGameId } from "@vortex/shared";
+import type { MortexGameId } from "@mortex/shared";
 import type { TFunction } from "i18next";
 import React, { useState } from "react";
 import { useSelector } from "react-redux";
@@ -8,13 +8,13 @@ import { EndorseButton } from "@/ui/components/endorse_button/EndorseButton";
 import { isLoggedIn } from "../../selectors";
 
 export interface IEndorseModButtonProps {
-  gameId: VortexGameId;
+  gameId: MortexGameId;
   modId: string;
   /** Nexus's answer, such as "Undecided", "Endorsed" or "Disabled"; "pending" while it's asked. */
   endorsedStatus: string;
   t: TFunction;
   /** Asks Nexus to endorse or withdraw. Without one, as for a collection, it only shows the answer. */
-  onEndorseMod?: (gameId: VortexGameId, modId: string, endorsedStatus: string) => void;
+  onEndorseMod?: (gameId: MortexGameId, modId: string, endorsedStatus: string) => void;
 }
 
 /**

@@ -1,5 +1,5 @@
+import { NexusGameDomain } from "@mortex/shared";
 import type { IGameListEntry } from "@nexusmods/nexus-api";
-import { NexusGameDomain } from "@vortex/shared";
 import { ratio } from "fuzzball";
 import memoizeOne from "memoize-one";
 import React, { type ComponentClass, useMemo, useRef, useState } from "react";
@@ -297,9 +297,9 @@ const GamePicker = ({
 
   // The detected section is fed by the detected-games response, which names the user's
   // store-installed games, and then by discovery. A response game is listable when the
-  // endpoint returned an extension for it, or when Vortex already knows it because an
+  // endpoint returned an extension for it, or when mORTEX already knows it because an
   // extension is installed (the endpoint returns no extension for the ones bundled with
-  // Vortex). The nexus games list supplies the name plus the internal id the store's
+  // mORTEX). The nexus games list supplies the name plus the internal id the store's
   // actions know.
   const nexusGameByNexusIdMap = nexusGameByNexusId(nexusGames);
   const favourites = new Set(favouriteGames);

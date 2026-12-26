@@ -1,4 +1,4 @@
-import type { SerializableMenuItem } from "@vortex/shared/preload";
+import type { SerializableMenuItem } from "@mortex/shared/preload";
 /**
  * mORTEX (macOS) : menu natif (NSMenu) ouvert à la demande du moteur de rendu, par exemple sous
  * un bouton à menu. Renvoie l'identifiant de l'élément choisi, ou undefined si le menu est fermé

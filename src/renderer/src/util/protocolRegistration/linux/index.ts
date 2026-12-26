@@ -12,7 +12,7 @@
  * future as we explore allowing generic tools/plugins to register themselves like
  * on Windows. [If that functionality is even used anywhere.]
  */
-import getVortexPath from "../../getVortexPath";
+import getMortexPath from "../../getMortexPath";
 import { log } from "../../log";
 import type { IProtocolRegistrationOptions } from "../types";
 import { deregisterLinuxNxmProtocolHandler, registerLinuxNxmProtocolHandler } from "./nxm";
@@ -41,7 +41,7 @@ export function registerLinuxProtocolHandler(options: IProtocolRegistrationOptio
   return registerLinuxNxmProtocolHandler({
     setAsDefault: options.setAsDefault,
     executablePath: process.execPath,
-    appPath: getVortexPath("package"),
+    appPath: getMortexPath("package"),
   });
 }
 

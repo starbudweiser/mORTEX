@@ -18,7 +18,7 @@ function gameExecutable() {
 }
 
 function modPath() {
-  return path.join(util.getVortexPath("documents"), "My Games", "BattleTech", "mods");
+  return path.join(util.getMortexPath("documents"), "My Games", "BattleTech", "mods");
 }
 
 function resolveGameVersion(discoveryPath) {
@@ -88,7 +88,7 @@ function main(context) {
           }
           const relPath = path.relative(modPaths[mod.type ?? ""], entry.filePath);
           const targetPath = path.join(installPath, mod.id, relPath);
-          // copy the new file back into the corresponding mod, then delete it. That way, vortex will
+          // copy the new file back into the corresponding mod, then delete it. That way, mORTEX will
           // create a link to it with the correct deployment method and not ask the user any questions
           try {
             await fs.ensureDirAsync(path.dirname(targetPath));

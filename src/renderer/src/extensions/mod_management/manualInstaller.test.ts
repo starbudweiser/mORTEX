@@ -1,6 +1,6 @@
 import * as path from "node:path";
 
-import { NexusGameId, VortexModStagingFolder } from "@vortex/shared";
+import { NexusGameId, MortexModStagingFolder } from "@mortex/shared";
 import { beforeEach, describe, expect, test, vi } from "vitest";
 
 import type { IExtensionApi } from "@/types/IExtensionContext";
@@ -105,8 +105,8 @@ interface IInstallOptions {
   // like InstallManager, falls back to the archive id when the install isn't from a download
   installId?: string;
   files?: string[];
-  stagingFolder?: VortexModStagingFolder;
-  previousStagingFolder?: VortexModStagingFolder;
+  stagingFolder?: MortexModStagingFolder;
+  previousStagingFolder?: MortexModStagingFolder;
 }
 
 const install = (installer: ReturnType<typeof createManualInstaller>, opts: IInstallOptions = {}) =>
@@ -381,8 +381,8 @@ describe("per-game preferences", () => {
   });
 
   test("the dialog gets the staging folders of the mod and of the one it replaces", async () => {
-    const stagingFolder = VortexModStagingFolder("new-mod");
-    const previousStagingFolder = VortexModStagingFolder("old-mod");
+    const stagingFolder = MortexModStagingFolder("new-mod");
+    const previousStagingFolder = MortexModStagingFolder("old-mod");
     const { api } = makeApi(answer());
     await install(createManualInstaller(api), { stagingFolder, previousStagingFolder });
 
@@ -393,7 +393,7 @@ describe("per-game preferences", () => {
   });
 
   test("the dialog gets a staging folder once when the mod reuses its previous one", async () => {
-    const stagingFolder = VortexModStagingFolder("same-mod");
+    const stagingFolder = MortexModStagingFolder("same-mod");
     const { api } = makeApi(answer());
     await install(createManualInstaller(api), {
       stagingFolder,

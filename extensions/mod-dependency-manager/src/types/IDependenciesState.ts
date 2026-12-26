@@ -1,4 +1,4 @@
-import type { VortexGameId } from "@nexusmods/vortex-api";
+import type { MortexGameId } from "@nexusmods/vortex-api";
 import type { IReference, RuleType } from "modmeta-db";
 
 import type { IBiDirRule } from "./IBiDirRule";
@@ -16,25 +16,25 @@ export interface IConnection {
 }
 
 export interface IRuleDialog {
-  gameId: VortexGameId;
+  gameId: MortexGameId;
   modId: string;
   reference: IReference;
   type: RuleType;
 }
 
 export interface IConflictDialog {
-  gameId: VortexGameId;
+  gameId: MortexGameId;
   modIds: string[];
   modRules: IBiDirRule[];
 }
 
 export interface IOverrideDialog {
-  gameId: VortexGameId;
+  gameId: MortexGameId;
   modId: string;
 }
 
 export interface IEditCycle {
-  gameId: VortexGameId;
+  gameId: MortexGameId;
   modIds: string[];
 }
 

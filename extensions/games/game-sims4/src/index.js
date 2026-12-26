@@ -17,8 +17,9 @@ const LOCALE_MODS_FOLDER = {
   nl_NL: "De Sims 4",
 };
 
+// ancien nom gardé : les mods déjà déployés s'y trouvent
 const MODS_SUB_PATH = "Vortex Mods";
-// attention: if this is changed, vortex will be unable to correctly filter
+// attention: if this is changed, mORTEX will be unable to correctly filter
 // the resource.cfg of previous versions
 const PRIORITY = 1337;
 
@@ -86,7 +87,7 @@ function getLocale(eaPath) {
 }
 
 function findModPath() {
-  const eaPath = path.join(util.getVortexPath("documents"), "Electronic Arts");
+  const eaPath = path.join(util.getMortexPath("documents"), "Electronic Arts");
 
   const locale = getLocale(eaPath);
   return path.join(eaPath, LOCALE_MODS_FOLDER[locale], "Mods");
@@ -160,7 +161,7 @@ function filterResourceCfg(filePath) {
 }
 
 /**
- * This updates the resource cfg file to allow vortex to install mods into its own
+ * This updates the resource cfg file to allow mORTEX to install mods into its own
  * directory, with directories up to 6 levels deep.
  * This should keep everything else intact unless the user really went out of their
  * way to make this difficult
@@ -174,7 +175,7 @@ function writeResourceCfg(resourceBasePath) {
 
 function enableModding() {
   const parser = new IniParser.default(new IniParser.WinapiFormat());
-  const eaPath = path.join(util.getVortexPath("documents"), "Electronic Arts");
+  const eaPath = path.join(util.getMortexPath("documents"), "Electronic Arts");
   const locale = getLocale(eaPath);
   const filePath = path.join(eaPath, LOCALE_MODS_FOLDER[locale], "Options.ini");
 

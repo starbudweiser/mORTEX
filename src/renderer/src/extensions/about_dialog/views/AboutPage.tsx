@@ -6,7 +6,7 @@ type BOMLicense = NonNullable<BOMComponent["licenses"]>[number];
 import * as fs from "fs";
 import * as path from "path";
 
-import { getErrorMessageOrDefault } from "@vortex/shared";
+import { getErrorMessageOrDefault } from "@mortex/shared";
 import I18next from "i18next";
 import * as React from "react";
 import { Image, Media, Panel } from "react-bootstrap";
@@ -16,7 +16,7 @@ import { ReactMarkdown } from "@/util/react_markdown/ReactMarkdown";
 import { ComponentEx, translate } from "../../../controls/ComponentEx";
 import More from "../../../controls/More";
 import { getApplication } from "../../../util/application";
-import getVortexPath from "../../../util/getVortexPath";
+import getMortexPath from "../../../util/getMortexPath";
 import github from "../../../util/github";
 import { log } from "../../../util/log";
 import MainPage from "../../../views/MainPage";
@@ -52,7 +52,7 @@ let moduleList: IBomModule[] = [];
 let ownLicenseText: string = "";
 
 try {
-  const bomPath = path.join(getVortexPath("assets"), "bom.json");
+  const bomPath = path.join(getMortexPath("assets"), "bom.json");
   const bom: BOM = JSON.parse(fs.readFileSync(bomPath, "utf8"));
   moduleList = (bom.components ?? []).map((c, idx) => {
     const lic = c.licenses?.[0];
@@ -66,7 +66,7 @@ try {
     };
   });
   ownLicenseText = fs
-    .readFileSync(path.join(getVortexPath("package_unpacked"), "LICENSE.md"))
+    .readFileSync(path.join(getMortexPath("package_unpacked"), "LICENSE.md"))
     .toString();
 } catch (err) {
   // should we display this in the ui? It shouldn't ever happen in the release and 99% of users
@@ -132,7 +132,7 @@ class AboutPage extends ComponentEx<IProps, IComponentState> {
         }
       })
       .catch((err) => {
-        log("warn", "Failed to look up current Vortex releases", getErrorMessageOrDefault(err));
+        log("warn", "Failed to look up current mORTEX releases", getErrorMessageOrDefault(err));
       });
   }
 
@@ -144,7 +144,7 @@ class AboutPage extends ComponentEx<IProps, IComponentState> {
     const { t } = this.props;
     const { changelog, ownLicense, tag, releaseDate } = this.state;
 
-    const imgPath = path.resolve(getVortexPath("assets"), "images", "vortex.png");
+    const imgPath = path.resolve(getMortexPath("assets"), "images", "vortex.png");
 
     const licenseBox = ownLicense ? (
       <ReactMarkdown className="license-text-own" disallowedElements={["a"]} unwrapDisallowed>
@@ -170,12 +170,16 @@ class AboutPage extends ComponentEx<IProps, IComponentState> {
               </Media.Left>
               <Media.Body>
                 <h2 className="media-heading">
-                  Vortex {this.mVersion}{" "}
+                  mORTEX {this.mVersion}{" "}
                   {releaseDate !== undefined
                     ? `(${releaseDate.toLocaleDateString(I18next.language)})`
                     : ""}
                 </h2>
-                <p>&#169;2026 Black Tree Gaming Ltd.</p>
+                <p>
+                  {t(
+                    "mORTEX is built on the Vortex engine (© Black Tree Gaming Ltd., GPL-3.0), almost entirely rewritten for the Mac.",
+                  )}
+                </p>
                 <p>
                   {t("Released under")} <a onClick={this.showOwnLicense}>GPL-3</a> {t("License")}
                 </p>

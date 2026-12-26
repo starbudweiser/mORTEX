@@ -24,7 +24,7 @@ import { setdefault } from "./util";
  *
  * !!! The combination of operation+item id has to be unique though, as in: the same item can't
  * appear in a multiple batches for the same operation.
- * For example: if a user reinstalls 10 files in a batch they have control inside Vortex while
+ * For example: if a user reinstalls 10 files in a batch they have control inside mORTEX while
  * the mods are being reinstalled one by one.
  * They could now trigger _another_ batch-reinstall including one of the mods already processed
  * in the first batch.

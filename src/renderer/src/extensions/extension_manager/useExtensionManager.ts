@@ -66,7 +66,7 @@ export function useExtensionManager({
   const downloadPath = useSelector(selectors.downloadPath);
 
   const showBundled = useSelector((state: IState) => state.session.extensions.showBundled);
-  // The config as the page found it; a change from here means Vortex needs a restart.
+  // The config as the page found it; a change from here means mORTEX needs a restart.
   const [oldExtensions] = useState(extensions);
 
   // refs, so the columns and row actions built from them stay stable across renders.

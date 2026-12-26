@@ -1,5 +1,6 @@
 import * as path from "node:path";
 
+import { parseError, type MortexGameId } from "@mortex/shared";
 import {
   FileSourceKind,
   GameStore,
@@ -20,7 +21,6 @@ import {
   type FileEntry,
 } from "@nexusmods/mod-pipeline";
 import { QualifiedPath, relativePath } from "@nexusmods/paths";
-import { parseError, type VortexGameId } from "@vortex/shared";
 
 import type { IExtensionApi } from "../../../types/IExtensionContext";
 import type { IGame } from "../../../types/IGame";
@@ -32,7 +32,7 @@ import type { IDiscoveryResult } from "../../gamemode_management/types/IDiscover
 import { getGame } from "../../gamemode_management/util/getGame";
 import { getModType } from "../../gamemode_management/util/modTypeExtensions";
 import { scanInstall } from "../../gamemode_management/util/store_install/storeInstall";
-import { createVortexNexusV3Client } from "../../nexus_integration/nexusV3Client";
+import { createMortexNexusV3Client } from "../../nexus_integration/nexusV3Client";
 import { resolveFileUID } from "../../nexus_integration/util/UIDs";
 import {
   fetchArchiveFiles,
@@ -176,7 +176,7 @@ function archiveMd5(
 type ArchiveFilesLookup = (versionIds: string[]) => Promise<ReadonlyMap<string, ArchiveFiles>>;
 
 /** The game a lockfile can be resolved for: discovered, with a Nexus game id and a store. */
-function resolvableGame(state: IState, gameMode: VortexGameId) {
+function resolvableGame(state: IState, gameMode: MortexGameId) {
   const game = getGame(gameMode);
   const discovery = state.settings.gameMode.discovered[gameMode];
   if (game === undefined || discovery?.path === undefined) {
@@ -231,7 +231,7 @@ async function addHashedFiles(
 const fetchArchiveFilesFor =
   (api: IExtensionApi): ArchiveFilesLookup =>
   (versionIds) =>
-    fetchArchiveFiles(createVortexNexusV3Client(api), versionIds);
+    fetchArchiveFiles(createMortexNexusV3Client(api), versionIds);
 
 /**
  * The resolver input for a game's deploying mods. A staged Nexus file takes its hash from its
@@ -239,7 +239,7 @@ const fetchArchiveFilesFor =
  */
 export async function gatherResolverInput(
   api: IExtensionApi,
-  gameMode: VortexGameId,
+  gameMode: MortexGameId,
   hashFile: (filePath: string) => Promise<string> = fileMD5,
   lookupArchiveFiles: ArchiveFilesLookup = fetchArchiveFilesFor(api),
 ): Promise<ResolverInput> {
@@ -352,7 +352,7 @@ interface ListedEntry {
 /** A game's manifest entries of installed mods, in deploy order; the rest are noted. */
 async function listManifestEntries(
   api: IExtensionApi,
-  gameMode: VortexGameId,
+  gameMode: MortexGameId,
   notes: string[],
 ): Promise<ListedEntry[]> {
   const state: IState = api.getState();
@@ -375,7 +375,7 @@ async function listManifestEntries(
     }
     if (read.kind !== "read") {
       const reason =
-        read.kind === "damaged" ? "is damaged" : "was written by another Vortex instance";
+        read.kind === "damaged" ? "is damaged" : "was written by another mORTEX instance";
       notes.push(`the "${typeId}" mod type's manifest ${reason}`);
       continue;
     }
@@ -397,7 +397,7 @@ export type DeployedOrigin = FileOrigin & { destinationPath: string };
 /** The origin of each destination a game's deployment manifests list, one per destination. */
 export async function gatherDeployedOrigins(
   api: IExtensionApi,
-  gameMode: VortexGameId,
+  gameMode: MortexGameId,
 ): Promise<DeployedOrigin[]> {
   const notes: string[] = [];
   const entries = (await listManifestEntries(api, gameMode, notes)).map(
@@ -418,7 +418,7 @@ export async function gatherDeployedOrigins(
  */
 export async function gatherDeployedInput(
   api: IExtensionApi,
-  gameMode: VortexGameId,
+  gameMode: MortexGameId,
   hashFile: (filePath: string) => Promise<string> = fileMD5,
   lookupArchiveFiles: ArchiveFilesLookup = fetchArchiveFilesFor(api),
 ): Promise<{ input: ResolverInput; notes: string[] }> {

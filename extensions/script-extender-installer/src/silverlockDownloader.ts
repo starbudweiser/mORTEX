@@ -179,7 +179,7 @@ function dialogActions(
     {
       label: "Ignore",
       action: () => {
-        // Ignore this update until Vortex is restarted.
+        // Ignore this update until mORTEX is restarted.
         gameSupportData.ignore = true;
         dismiss();
       },

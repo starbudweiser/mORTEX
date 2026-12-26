@@ -1,5 +1,5 @@
+import type { components } from "@mortex/nexus-api-v3";
 import type { ICollectionManifest } from "@nexusmods/nexus-api";
-import type { components } from "@vortex/nexus-api-v3";
 
 type V3CollectionPayload = components["schemas"]["CollectionPayload"];
 type V3CollectionManifest = components["schemas"]["CollectionManifest"];

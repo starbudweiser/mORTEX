@@ -1,4 +1,4 @@
-import type { UpdaterSnapshot, UpdaterState, UpdaterStatusResponse } from "@vortex/shared/ipc";
+import type { UpdaterSnapshot, UpdaterState, UpdaterStatusResponse } from "@mortex/shared/ipc";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import type { ResolvedRelease } from "./releaseResolver";
@@ -36,10 +36,10 @@ const {
   };
 });
 
-// @vortex/shared's error module has a duplicate-load guard that trips under
+// @mortex/shared's error module has a duplicate-load guard that trips under
 // vi.resetModules; only these two helpers are used at runtime (the type
 // imports are compile-time only and erased).
-vi.mock("@vortex/shared", () => ({
+vi.mock("@mortex/shared", () => ({
   getErrorMessageOrDefault: (err: unknown) => (err instanceof Error ? err.message : String(err)),
   unknownToError: (err: unknown) => (err instanceof Error ? err : new Error(String(err))),
 }));

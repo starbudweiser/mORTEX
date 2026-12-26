@@ -8,23 +8,23 @@ multiple browser projects, and no remote staging environment.
 
 ```bash
 # All tests
-pnpm nx run @vortex/e2e:e2e
+pnpm nx run @mortex/e2e:e2e
 
 # By tag (eg: smoke tests)
-pnpm -F @vortex/e2e exec playwright test --grep "@smoke"
+pnpm -F @mortex/e2e exec playwright test --grep "@smoke"
 
 # By test name
-pnpm -F @vortex/e2e exec playwright test -g "Settings"
+pnpm -F @mortex/e2e exec playwright test -g "Settings"
 ```
 
 ### Debugging
 
 ```bash
 # Launches playwright UI to run individual tests in headed mode
-pnpm nx run @vortex/e2e:ui
+pnpm nx run @mortex/e2e:ui
 
 # Run individual tests in headed mode
-VORTEX_E2E_HEADED=1 pnpm -F @vortex/e2e exec playwright test -g "Settings"
+VORTEX_E2E_HEADED=1 pnpm -F @mortex/e2e exec playwright test -g "Settings"
 ```
 
 ### Reports and Traces
@@ -33,10 +33,10 @@ Local tests create reports in `./playwright-report`:
 
 ```bash
 # Launches playwright UI to show reports
-pnpm -F @vortex/e2e exec playwright show-report
+pnpm -F @mortex/e2e exec playwright show-report
 
 # Launches playwright UI to show a trace
-pnpm -F @vortex/e2e exec playwright show-trace <path to zip file>
+pnpm -F @mortex/e2e exec playwright show-trace <path to zip file>
 ```
 
 Every test creates traces that include page snapshots and screenshots if `VORTEX_E2E_HEADED=1`. These traces are attached to tests as `page-trace.zip` files. Use the previous command to open the trace in the browser.
@@ -49,7 +49,7 @@ Start the isolated dev environment to get started:
 
 ```bash
 # start the isolated dev environment
-pnpm nx run @vortex/e2e:dev:isolated
+pnpm nx run @mortex/e2e:dev:isolated
 ```
 
 ### Skills

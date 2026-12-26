@@ -6,14 +6,14 @@ import { log } from "../../../util/log";
 import { SharedDelegates } from "../../installer_fomod_shared/delegates/SharedDelegates";
 import { DialogManager } from "./DialogManager";
 
-export class VortexModInstaller {
+export class MortexModInstaller {
   public static async create(
     api: IExtensionApi,
     instanceId: string,
     gameId: string,
     unattended: boolean = false,
-  ): Promise<VortexModInstaller> {
-    const delegates = new VortexModInstaller(api, instanceId, gameId, unattended);
+  ): Promise<MortexModInstaller> {
+    const delegates = new MortexModInstaller(api, instanceId, gameId, unattended);
     await delegates.initialize();
     return delegates;
   }
@@ -69,7 +69,7 @@ export class VortexModInstaller {
   }
 
   /**
-   * Calls FOMOD's install and converts the result to Vortex data
+   * Calls FOMOD's install and converts the result to mORTEX data
    */
   public installAsync = async (
     files: string[],

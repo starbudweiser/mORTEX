@@ -1,7 +1,7 @@
 import type { Locator, Page } from "@playwright/test";
 
 // Nexus labels the manual button just "MANUAL" (its mod-manager pair is named
-// "Mod Manager Download" and "Vortex" — different convention).
+// "Mod Manager Download" and "mORTEX" — different convention).
 export class NexusModPage {
   readonly page: Page;
   readonly manualDownloadLink: Locator;
@@ -9,7 +9,7 @@ export class NexusModPage {
   /**
    * Mod-manager download trigger. Rendered as a "Mod manager download" control
    * (a button on the Files tab, a link elsewhere) or, for premium on some pages,
-   * a "Vortex" button — match the name across either role.
+   * a "mORTEX" button — match the name across either role.
    */
   readonly modManagerDownload: Locator;
   /**
@@ -28,7 +28,7 @@ export class NexusModPage {
 
   constructor(page: Page) {
     this.page = page;
-    // A link for free users, a button (next to the "Vortex" one) for premium.
+    // A link for free users, a button (next to the "mORTEX" one) for premium.
     this.manualDownloadLink = page
       .getByRole("link", { name: /^manual( download)?$/i })
       .or(page.getByRole("button", { name: /^manual( download)?$/i }))

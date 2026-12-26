@@ -1,6 +1,6 @@
+import { MortexGameId } from "@mortex/shared";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { VortexGameId } from "@vortex/shared";
 import type { TFunction } from "i18next";
 import React, { type ReactNode } from "react";
 import { Provider } from "react-redux";
@@ -10,7 +10,7 @@ import { EndorseModButton } from "./EndorseModButton";
 
 const t = ((key: string) => key) as unknown as TFunction;
 
-const GAME_ID = VortexGameId("skyrimse");
+const GAME_ID = MortexGameId("skyrimse");
 
 /** Only what the button reads from the store: whether the user is logged in to Nexus. */
 const withLogin =

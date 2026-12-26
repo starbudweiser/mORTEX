@@ -1,4 +1,4 @@
-import type { VortexModStagingFolder } from "@vortex/shared";
+import type { MortexModStagingFolder } from "@mortex/shared";
 
 import type { IInstallResult } from "./IInstallResult";
 import type { IChoiceType, IModAttributes, IModReference } from "./IMod";
@@ -14,10 +14,10 @@ export interface IInstallationDetails {
   // reliable way to read what the previous install decided.
   previousAttributes?: IModAttributes;
   // the staging folder the mod is installed to, which is the source of the files deployed from it
-  stagingFolder?: VortexModStagingFolder;
+  stagingFolder?: MortexModStagingFolder;
   // the staging folder of the mod this install replaces, updates or reinstalls, if any. It is the
   // source of the files that mod has deployed, and can differ from the folder above.
-  previousStagingFolder?: VortexModStagingFolder;
+  previousStagingFolder?: MortexModStagingFolder;
   // id of the download being installed, the key of its "install-mod" batch context. Not set when
   // the install doesn't come from a download.
   archiveId?: string;

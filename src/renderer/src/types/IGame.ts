@@ -1,4 +1,4 @@
-import type { VortexGameId } from "@vortex/shared";
+import type { MortexGameId } from "@mortex/shared";
 import type PromiseBB from "bluebird";
 
 import type { IModType } from "../extensions/gamemode_management/types/IModType";
@@ -17,10 +17,10 @@ export type DirectoryCleaningMode = "tag" | "all";
  */
 export interface IGame extends ITool {
   /**
-   * the id Vortex knows this game by, which profiles, mods and game settings are keyed on.
+   * the id mORTEX knows this game by, which profiles, mods and game settings are keyed on.
    * Create it with `VortexGameId("mygame")`
    */
-  id: VortexGameId;
+  id: MortexGameId;
 
   /**
    * determine the default directory where mods for this game
@@ -54,7 +54,7 @@ export interface IGame extends ITool {
    * may be stored as a dictionary of type to (absolute) path.
    *
    * Do not implement this in your game extension, the function
-   * is added by vortex itself
+   * is added by mORTEX itself
    *
    * @param gamePath path where the game is installed
    *
@@ -81,14 +81,14 @@ export interface IGame extends ITool {
   /**
    * use this to determine the version of this game installed on the system
    *
-   * Do not implement this in your game extension, the function is added by vortex itself
+   * Do not implement this in your game extension, the function is added by mORTEX itself
    */
   getInstalledVersion?: (discovery: IDiscoveryResult) => PromiseBB<string>;
 
   /**
    * Determine whether the game needs to be executed via a launcher, like Steam or EpicGamesLauncher
    *
-   * If this returns a value, Vortex will use appropriate code for that launcher
+   * If this returns a value, mORTEX will use appropriate code for that launcher
    * "launcher" in the returned object is the id of the store to use to launch the game, whether
    * addInfo is required and what it needs to contain depends on the store.
    * For steam you can leave addInfo undefined, for the epic game store it has to be a string with
@@ -103,7 +103,7 @@ export interface IGame extends ITool {
    * }
    * The starter id can be found by looking at the appxmanifest.xml file found in
    * the game directory. Look for the Id attribute in the <Application> tag.
-   * If there are multiple <Application> tags, pick the one you actually want Vortex to start.
+   * If there are multiple <Application> tags, pick the one you actually want mORTEX to start.
    *
    * @param gamePath path where the game is installed.
    * @param store id of the store the game was detected through
@@ -119,7 +119,7 @@ export interface IGame extends ITool {
    * mod types except the default
    *
    * Do not implement this in your game extension, this is added
-   * by vortex
+   * by mORTEX
    *
    * @type {IModTypeExtension[]}
    * @memberof IGame
@@ -152,7 +152,7 @@ export interface IGame extends ITool {
    *
    * Note: For many games the mods are already packaged in such a way that the mod has an
    *       additional subdirectory. In games where this is the standard, mergeMods should be true,
-   *       otherwise Vortex would be introducing one more directory level.
+   *       otherwise mORTEX would be introducing one more directory level.
    * Note: This should be considered together with "stop folder" handling: If the installer has
    *       stop folders set up for a game it will attempt to eliminate "unnecessary" sub
    *       directories from the mod package.
@@ -186,8 +186,8 @@ export interface IGame extends ITool {
   /**
    * declares this game compatible or incompatible with a certain feature. If not specified, a
    * sensible default will be assumed for each game.
-   * So for example if you know the game won't support symbolic links but Vortex offers it by
-   * default, you can set "{ compatible: { symlinks: false } }" so Vortex won't offer the feature.
+   * So for example if you know the game won't support symbolic links but mORTEX offers it by
+   * default, you can set "{ compatible: { symlinks: false } }" so mORTEX won't offer the feature.
    * You will have to investigate or ask for the possible ids though. Since we will be introducing
    * new "gates" over time and so may extensions, it's not practical (at least at this time) to
    * maintain a list.
@@ -221,10 +221,10 @@ export interface IGame extends ITool {
   requiresCleanup?: boolean;
 
   /**
-   * decides how Vortex decides which empty directories to clean.
-   * With 'tag' (default) we put a dummy file into each directory created by Vortex and only
+   * decides how mORTEX decides which empty directories to clean.
+   * With 'tag' (default) we put a dummy file into each directory created by mORTEX and only
    *   those get removed during purge (or after deployment if requiresCleanup is enabled)
-   * With 'all' Vortex will simply clean up all empty directories, whether Vortex created them
+   * With 'all' mORTEX will simply clean up all empty directories, whether mORTEX created them
    *   or not. In some (unusual) cases this may break mods
    */
   directoryCleaning?: DirectoryCleaningMode;

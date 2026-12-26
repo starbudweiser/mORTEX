@@ -89,7 +89,7 @@ export interface IUnavailableReason {
    */
   fixCallback?: (api: IExtensionApi) => PromiseLike<void>;
   /**
-   * When no method is supported, Vortex will offer possible solutions in this order.
+   * When no method is supported, mORTEX will offer possible solutions in this order.
    * It should indicate both how much effort the solution is and also a general preference for
    * this deployment methods so that the preferred method has a lower order number than others.
    */
@@ -272,12 +272,12 @@ export interface IDeploymentMethod {
 
   /**
    * deactivate all mods at the destination location
-   * @param {string} installPath Vortex path where mods are installed from (source)
+   * @param {string} installPath mORTEX path where mods are installed from (source)
    * @param {string} dataPath game paths where mods are installed to (destination)
    * @param {string} gameId id for the game to purge
    * @param {string} onProgress progress callback. Doesn't have to be used, won't always be
    *                            supplied
-   * Vortex itself does not keep track which files were installed by the
+   * mORTEX itself does not keep track which files were installed by the
    * activator so if the activator can not discover those automatically it
    * it has to do its own bookkeeping.
    * The LinkingActivator base-class does implement such bookkeeping however.
@@ -301,7 +301,7 @@ export interface IDeploymentMethod {
   /**
    * retrieve list of external changes, that is: files that were installed by this
    * activator but have been changed since then by an external application.
-   * @param {string} installPath Vortex path where mods are installed from (source)
+   * @param {string} installPath mORTEX path where mods are installed from (source)
    * @param {string} dataPath game path where mods are installed to (destination)
    *
    * @memberOf IDeploymentMethod
@@ -325,7 +325,7 @@ export interface IDeploymentMethod {
 
   /**
    * test if the specified file is deployed through this methed
-   * @param {string} installPath Vortex path where mods are installed from (source)
+   * @param {string} installPath mORTEX path where mods are installed from (source)
    * @param {string} dataPath game path where mods are installed to (destination)
    */
   isDeployed: (installPath: string, dataPath: string, file: IDeployedFile) => PromiseLike<boolean>;

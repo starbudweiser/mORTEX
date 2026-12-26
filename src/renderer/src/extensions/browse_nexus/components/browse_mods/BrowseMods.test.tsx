@@ -1,7 +1,7 @@
+import { NexusGameDomain } from "@mortex/shared";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { NexusGameDomain } from "@vortex/shared";
 import React from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
@@ -42,7 +42,7 @@ const mounts = vi.hoisted(() => [] as string[]);
 const mocks = vi.hoisted(() => ({ mods: {} as Record<string, unknown> }));
 
 vi.mock("@/extensions/nexus_integration/nexusV3Client", () => ({
-  createVortexNexusV3Client: () => ({
+  createMortexNexusV3Client: () => ({
     getModById: (id: string) =>
       id in mocks.mods ? Promise.resolve(mocks.mods[id]) : new Promise(() => undefined),
   }),

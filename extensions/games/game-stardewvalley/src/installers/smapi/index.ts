@@ -118,7 +118,7 @@ export async function installSMAPI(
     log("error", "failed to parse SDV dependencies", err);
   }
 
-  // File list provided by Vortex is outdated after extraction.
+  // File list provided by mORTEX is outdated after extraction.
   const updatedFiles: string[] = [];
 
   const szip = new (util.SevenZip as any)();

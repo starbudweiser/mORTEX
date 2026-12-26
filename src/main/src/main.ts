@@ -1,3 +1,5 @@
+// mORTEX : avant tout autre import
+import "./macos/dataDir";
 // TODO: remove polyfill with Node.js 26 upgrade
 import { install } from "temporal-polyfill/shim";
 install();
@@ -33,7 +35,7 @@ import {
   getErrorMessageOrDefault,
   HTTP_HEADER_SIZE,
   redactArgvForLog,
-} from "@vortex/shared";
+} from "@mortex/shared";
 import { app, crashReporter, dialog } from "electron";
 import i18next from "i18next";
 import * as sourceMapSupport from "source-map-support";
@@ -53,9 +55,10 @@ if (process.env.VORTEX_E2E === "1") {
 // mORTEX : `--silencieux` (essais, pilotage) reprend le mode sans fenêtre des tests : rien ne passe au premier plan.
 if (process.argv.includes("--silencieux")) {
   process.env.VORTEX_E2E_HEADLESS = "1";
+  silenceDialogs();
 }
 
-import { NativePathResolver } from "@vortex/shared/filesystem";
+import { NativePathResolver } from "@mortex/shared/filesystem";
 
 import Application from "./Application";
 import { parseCommandline } from "./cli";
@@ -74,10 +77,11 @@ import { NodeFileSystemImpl } from "./filesystem/filesystem-impl";
 import { initFileSystem } from "./filesystem/instance";
 import { PathResolverRegistryImpl } from "./filesystem/path-resolver-registry";
 import { initGameFolderCheckIpc } from "./gameFolderCheck/ipc";
-import { getVortexPath } from "./getVortexPath";
+import { getMortexPath } from "./getMortexPath";
 import { init as initIpcHandlers } from "./ipcHandlers";
 import { log } from "./logging";
 import { guardLaunch } from "./macos/launchGuard";
+import { silenceDialogs } from "./mortex/silentDialogs";
 import StylesheetCompiler from "./stylesheetCompiler";
 import { beginCrashContextSession } from "./telemetry/crashContext";
 import { initTelemetryIpcHandler } from "./telemetry/ipcHandler";
@@ -132,7 +136,7 @@ process.on("unhandledRejection", earlyErrHandler);
 // dlls will not be able to load vc-runtime files shipped with Vortex.
 // Sur Mac, pas besoin de ces dll : un dossier hors de l'appli survit à son remplacement sur le
 // disque, sinon tout `process.cwd()` échoue (lancement des workers de hachage compris).
-process.chdir(getVortexPath(process.platform === "darwin" ? "home" : "application"));
+process.chdir(getMortexPath(process.platform === "darwin" ? "home" : "application"));
 
 sourceMapSupport.install();
 
@@ -214,7 +218,7 @@ async function main(): Promise<void> {
         " " +
         JSON.stringify({ pid: process.pid, ...(data || {}) }) +
         "\n";
-      appendFileSync(path.join(app.getPath("userData"), "vortex.log"), line);
+      appendFileSync(path.join(app.getPath("userData"), "mortex.log"), line);
     } catch {
       // diagnostics must never throw
     }
@@ -361,7 +365,7 @@ async function main(): Promise<void> {
   // async code only allowed from here on out
 
   try {
-    await stat(getVortexPath("userData"));
+    await stat(getMortexPath("userData"));
   } catch {
     // no-op
   }

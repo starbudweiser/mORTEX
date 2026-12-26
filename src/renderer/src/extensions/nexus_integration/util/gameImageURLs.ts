@@ -1,5 +1,5 @@
+import { NexusGameId } from "@mortex/shared";
 import type { IGameListEntry } from "@nexusmods/nexus-api";
-import { NexusGameId } from "@vortex/shared";
 
 import type { IGameStored } from "../../gamemode_management/types/IGameStored";
 import { nexusGames } from "../util";

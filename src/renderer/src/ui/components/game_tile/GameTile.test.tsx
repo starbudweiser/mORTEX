@@ -104,7 +104,7 @@ describe("GameTile", () => {
     });
   });
 
-  it("says nothing about contributors for a game Vortex ships support for", () => {
+  it("says nothing about contributors for a game mORTEX ships support for", () => {
     render(<GameTile name="Skyrim Special Edition" />);
 
     expect(screen.queryByText("Community supported")).not.toBeInTheDocument();

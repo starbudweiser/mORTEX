@@ -1,7 +1,7 @@
 /**
  * Appending a collection-rule tag to a download's tag set. One archive can satisfy rules in
  * several collections, so the set only ever grows: the legacy single field keeps the first tag
- * (older Vortex versions read only that one) and every tag lands in the array.
+ * (older mORTEX versions read only that one) and every tag lands in the array.
  */
 import { describe, expect, it } from "vitest";
 

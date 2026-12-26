@@ -1,4 +1,4 @@
-import { getErrorMessageOrDefault } from "@vortex/shared";
+import { getErrorMessageOrDefault } from "@mortex/shared";
 import React from "react";
 // react-markdown is ESM-only from version 7, and the renderer compiles to CommonJS
 // (`module: node16` in tsconfig.json), which can't `import` an ES module. So it's loaded with

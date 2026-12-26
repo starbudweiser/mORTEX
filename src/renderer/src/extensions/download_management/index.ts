@@ -5,8 +5,8 @@ import {
   getErrorCode,
   getErrorMessageOrDefault,
   unknownToError,
-  VortexError,
-} from "@vortex/shared";
+  MortexError,
+} from "@mortex/shared";
 import PromiseBB from "bluebird";
 import * as _ from "lodash";
 import Zip from "node-7z";
@@ -145,7 +145,7 @@ function genDownloadChangeHandler(
       if (addLocalInProgress.has(fileName)) {
         return;
       }
-      // this delay is intended to prevent this from picking up files that Vortex added itself.
+      // this delay is intended to prevent this from picking up files that mORTEX added itself.
       // It is not enough however to prevent this from getting the wrong file size if the file
       // copy/write takes more than this one second.
       PromiseBB.delay(1000)
@@ -347,8 +347,8 @@ function updateDownloadPath(api: IExtensionApi, gameId?: string) {
             if (err instanceof UserCanceled) {
               return null;
             }
-            if (err instanceof VortexError && err.data.kind === "fs:not-found") {
-              // reconciling against a folder Vortex can't see would delete every
+            if (err instanceof MortexError && err.data.kind === "fs:not-found") {
+              // reconciling against a folder mORTEX can't see would delete every
               // download record for this game, so reconciliation is skipped
               folderAvailable = false;
               api.showErrorNotification(
@@ -1075,7 +1075,7 @@ function init(context: IExtensionContext): boolean {
 
     testDownloadPath(context.api);
 
-    // undo an earlier bug where vortex registered itself as the default http/https handler
+    // undo an earlier bug where mORTEX registered itself as the default http/https handler
     // (fortunately few applications actually rely on that setting, unfortunately this meant
     // the bug wasn't found for a long time)
     context.api.deregisterProtocol("http");

@@ -1,4 +1,4 @@
-import { getErrorMessageOrDefault } from "@vortex/shared";
+import { getErrorMessageOrDefault } from "@mortex/shared";
 import mixpanel from "mixpanel-browser";
 
 import { getApplication } from "../../../util/application";
@@ -126,7 +126,7 @@ export class MixpanelAnalytics {
     // planType unavailable
 
     // Platform
-    const platformType = "app"; // Always 'app' for Vortex
+    const platformType = "app"; // Always 'app' for mORTEX
     const appName = "Vortex";
     const appVersion = getApplication().version;
 

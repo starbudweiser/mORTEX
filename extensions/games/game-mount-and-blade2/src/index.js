@@ -9,7 +9,7 @@ function main(context) {
       requiredFiles: [],
     },
     {
-      name: "Mount and Blade II Bannerlord Vortex Support",
+      name: "Mount and Blade II Bannerlord mORTEX Support",
       modId: 875,
     },
   );

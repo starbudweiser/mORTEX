@@ -1,8 +1,8 @@
 import * as path from "node:path";
 import * as queryParser from "querystring";
 
-import { parseError } from "@vortex/shared";
-import { QualifiedPath } from "@vortex/shared/filesystem";
+import { parseError } from "@mortex/shared";
+import { QualifiedPath } from "@mortex/shared/filesystem";
 import * as winapi from "winapi-bindings";
 import { parseStringPromise } from "xml2js";
 

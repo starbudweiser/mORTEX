@@ -5,7 +5,7 @@
  * file contents.
  */
 
-import type { HashAlgorithm } from "@vortex/shared/ipc";
+import type { HashAlgorithm } from "@mortex/shared/ipc";
 
 export interface HashJob {
   id: number;

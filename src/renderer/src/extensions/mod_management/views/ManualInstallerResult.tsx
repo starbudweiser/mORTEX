@@ -1,6 +1,6 @@
+import type { MortexModStagingFolder } from "@mortex/shared";
+import type { QualifiedPath } from "@mortex/shared/filesystem";
 import { relativePath, type RelativePath } from "@nexusmods/paths";
-import type { VortexModStagingFolder } from "@vortex/shared";
-import type { QualifiedPath } from "@vortex/shared/filesystem";
 import React, { Fragment, useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 
@@ -32,7 +32,7 @@ export interface IManualInstallerResultProps {
   /** What other mods deployed couldn't be read, so a conflict with one may not show. */
   hasDeployedFailed: boolean;
   /** The mod behind each staging folder, to name the mod a file conflicts with. */
-  modNames: ReadonlyMap<VortexModStagingFolder, string>;
+  modNames: ReadonlyMap<MortexModStagingFolder, string>;
   skipTopFolder: boolean;
   /** The files mods have deployed, by path; undefined until they are known. */
   deployed: IDeployedFiles | undefined;

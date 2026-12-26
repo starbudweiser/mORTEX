@@ -1,5 +1,5 @@
+import { NexusGameId } from "@mortex/shared";
 import { render } from "@testing-library/react";
-import { NexusGameId } from "@vortex/shared";
 import React from "react";
 import { describe, expect, it, vi } from "vitest";
 

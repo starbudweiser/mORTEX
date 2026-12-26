@@ -1,4 +1,4 @@
-import type { NexusGameDomain, VortexGameId } from "@vortex/shared";
+import type { NexusGameDomain, MortexGameId } from "@mortex/shared";
 
 import type { IExtensionApi } from "@/types/IExtensionContext";
 
@@ -8,8 +8,8 @@ import { buildNXMModUrl } from "../../NXMUrl";
 export interface INexusFile {
   /** The game's Nexus Mods domain, which the `nxm` link names. */
   gameDomain: NexusGameDomain;
-  /** The game's id in Vortex, which the download is kept and installed under. */
-  gameId: VortexGameId;
+  /** The game's id in mORTEX, which the download is kept and installed under. */
+  gameId: MortexGameId;
   /** The mod's game-scoped id. */
   modId: string;
   /** The file's game-scoped id. */

@@ -14,7 +14,7 @@ interface IModCommentsComingSoonProps {
 }
 
 /**
- * The Comments tab until Vortex shows comments, which the website has for now. Counts
+ * The Comments tab until mORTEX shows comments, which the website has for now. Counts
  * opening them there.
  */
 export const ModCommentsComingSoon = ({ commentsUrl, modUid }: IModCommentsComingSoonProps) => {
@@ -26,7 +26,7 @@ export const ModCommentsComingSoon = ({ commentsUrl, modUid }: IModCommentsComin
       <NoResults
         icon="chat_bubble"
         message={t("You can still view comments on the Nexus Mods website.")}
-        title={t("Mod comments aren't available in Vortex yet")}
+        title={t("Mod comments aren't available in mORTEX yet")}
       >
         <Button
           appearance="moderate"

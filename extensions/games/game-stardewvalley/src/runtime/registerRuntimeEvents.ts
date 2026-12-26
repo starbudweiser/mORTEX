@@ -1,8 +1,8 @@
 import path from "path";
 
+import { getErrorMessageOrDefault } from "@mortex/shared";
 import { actions, log, selectors, util } from "@nexusmods/vortex-api";
 import type { types } from "@nexusmods/vortex-api";
-import { getErrorMessageOrDefault } from "@vortex/shared";
 /**
  * Registers runtime event handlers used by the Stardew Valley extension.
  */

@@ -19,7 +19,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 // download adapter suites) it's mocked. It points at a real temp dir here so the log copy,
 // the staging tree and the cleanup all run against a real filesystem.
 const paths = vi.hoisted(() => ({ root: "" }));
-vi.mock("../../../util/getVortexPath", () => ({ default: () => paths.root }));
+vi.mock("../../../util/getMortexPath", () => ({ default: () => paths.root }));
 
 // node-7z shells out to a real 7z binary, so the archiver is a spy. The source loads it with a
 // dynamic import precisely so this mock applies; a bare require() would bypass it.
@@ -44,8 +44,8 @@ import {
 interface IStagedBundle {
   staging: string;
   logs: string[];
-  /** Contents of the staged `vortex.log`, when there is one. */
-  vortexLog: string | undefined;
+  /** Contents of the staged `mortex.log`, when there is one. */
+  mortexLog: string | undefined;
   dumps: string[];
   state: Record<string, any>;
   manifest: Record<string, any>;
@@ -58,8 +58,8 @@ async function snapshotStaging(entries: string[]): Promise<IStagedBundle> {
   return {
     staging,
     logs,
-    vortexLog: logs.includes("vortex.log")
-      ? await readFile(path.join(staging, "logs", "vortex.log"), "utf8")
+    mortexLog: logs.includes("mortex.log")
+      ? await readFile(path.join(staging, "logs", "mortex.log"), "utf8")
       : undefined,
     dumps: (await readdir(path.join(staging, "dumps"))).sort(),
     state: JSON.parse(await readFile(path.join(staging, "state", "state.json"), "utf8")),
@@ -119,7 +119,7 @@ let staged: IStagedBundle | undefined;
 
 beforeEach(async () => {
   paths.root = await mkdtemp(path.join(tmpdir(), "vortex-bundle-"));
-  await writeFile(path.join(paths.root, "vortex.log"), CURRENT_LOG);
+  await writeFile(path.join(paths.root, "mortex.log"), CURRENT_LOG);
   await writeFile(path.join(paths.root, "vortex1.log"), "rotated log");
   await writeFile(path.join(paths.root, "network.log"), "network log");
   await writeFile(path.join(paths.root, "unrelated.log"), "not ours");
@@ -149,20 +149,20 @@ describe("buildBundleFilename", () => {
 
   it("uses the nexus account name", () => {
     expect(buildBundleFilename("2.2.0", "Ada", when)).toBe(
-      "vortex-support-bundle_2.2.0_Ada_20260105-090307.zip",
+      "mortex-support-bundle_2.2.0_Ada_20260105-090307.zip",
     );
   });
 
   it("falls back to anonymous when logged out", () => {
     expect(buildBundleFilename("2.2.0", undefined, when)).toBe(
-      "vortex-support-bundle_2.2.0_anonymous_20260105-090307.zip",
+      "mortex-support-bundle_2.2.0_anonymous_20260105-090307.zip",
     );
     expect(buildBundleFilename("2.2.0", "", when)).toContain("_anonymous_");
   });
 
   it("keeps a prerelease version intact", () => {
     expect(buildBundleFilename("2.2.0-beta.3", "Ada", when)).toBe(
-      "vortex-support-bundle_2.2.0-beta.3_Ada_20260105-090307.zip",
+      "mortex-support-bundle_2.2.0-beta.3_Ada_20260105-090307.zip",
     );
   });
 
@@ -195,8 +195,8 @@ describe("pickLatestCrashDumps", () => {
 });
 
 describe("isBundledLogFile", () => {
-  it("takes the vortex logs and the network log", () => {
-    expect(isBundledLogFile("vortex.log")).toBe(true);
+  it("takes the mORTEX logs and the network log", () => {
+    expect(isBundledLogFile("mortex.log")).toBe(true);
     expect(isBundledLogFile("vortex4.log")).toBe(true);
     expect(isBundledLogFile("network.log")).toBe(true);
   });
@@ -217,7 +217,7 @@ describe("prepareSupportBundle", () => {
 
     expect(archive).toBe(bundle.archivePath);
     expect(path.basename(archive)).toMatch(
-      /^vortex-support-bundle_.+_Ada-Lovelace_\d{8}-\d{6}\.zip$/,
+      /^mortex-support-bundle_.+_Ada-Lovelace_\d{8}-\d{6}\.zip$/,
     );
     // zip, because GitHub issues refuse .7z attachments
     expect(options).toEqual({ t: "zip", mx: "5", ssw: true, raw: ["-mm=Deflate"] });
@@ -230,7 +230,7 @@ describe("prepareSupportBundle", () => {
       path.join(staging, "bundle.json"),
     ]);
 
-    expect(staged!.logs).toEqual(["network.log", "vortex.log", "vortex1.log"]);
+    expect(staged!.logs).toEqual(["mortex.log", "network.log", "vortex1.log"]);
     // no dumps on disk, so no dumps folder in the archive either
     expect(staged!.dumps).toEqual([]);
 
@@ -255,7 +255,7 @@ describe("prepareSupportBundle", () => {
       platform: process.platform,
       arch: process.arch,
       userPathHasNonAscii: false,
-      files: ["logs/network.log", "logs/vortex.log", "logs/vortex1.log", "state/state.json"],
+      files: ["logs/mortex.log", "logs/network.log", "logs/vortex1.log", "state/state.json"],
     });
     expect(Date.parse(staged!.manifest.createdAt)).not.toBeNaN();
 
@@ -269,7 +269,7 @@ describe("prepareSupportBundle", () => {
   it("redacts usernames and signed download links in the logs and the state export", async () => {
     await prepareSupportBundle(makeStore(makeState()));
 
-    expect(staged!.vortexLog).toBe(
+    expect(staged!.mortexLog).toBe(
       '2026-09-15T07:19:31.257Z [DEBG] [RENDERER] starting download {"url":"https://cf-files.nexusmods.com/a.7z?expires=1&md5=REDACTED&user_id=2","dest":"C:\\\\Users\\\\<USER>\\\\Downloads"}\n',
     );
     expect(staged!.state.settings.mods.installPath.skyrimse).toBe(
@@ -295,8 +295,8 @@ describe("prepareSupportBundle", () => {
     const [, entries] = seven.add.mock.calls[0];
     expect(entries).toContain(path.join(staged!.staging, "dumps"));
     expect(staged!.manifest.files).toEqual([
+      "logs/mortex.log",
       "logs/network.log",
-      "logs/vortex.log",
       "logs/vortex1.log",
       "dumps/newest.dmp",
       "dumps/second.dmp",
@@ -379,8 +379,8 @@ describe("prepareSupportBundle", () => {
     expect(seven.add).not.toHaveBeenCalled();
   });
 
-  it("still builds a bundle when there is no vortex.log", async () => {
-    await unlink(path.join(paths.root, "vortex.log"));
+  it("still builds a bundle when there is no mortex.log", async () => {
+    await unlink(path.join(paths.root, "mortex.log"));
     await unlink(path.join(paths.root, "vortex1.log"));
 
     const bundle = await prepareSupportBundle(makeStore(makeState()));
@@ -394,7 +394,7 @@ describe("prepareSupportBundle", () => {
     const bundle = await prepareSupportBundle(makeStore(makeState(false)));
 
     expect(path.basename(bundle.archivePath)).toMatch(
-      /^vortex-support-bundle_.+_anonymous_\d{8}-\d{6}\.zip$/,
+      /^mortex-support-bundle_.+_anonymous_\d{8}-\d{6}\.zip$/,
     );
     expect(staged!.manifest.nexusUsername).toBeUndefined();
     expect(staged!.manifest.nexusUserId).toBeUndefined();

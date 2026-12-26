@@ -10,7 +10,7 @@ const clearMark = (): void => {
 // `vi.resetModules()` clears vitest's module registry, so a subsequent
 // `import("./base")` re-executes the module's top-level code as a genuinely
 // new instance, exactly like two independently-bundled copies of
-// @vortex/shared would in a real process. `globalThis` itself is not reset,
+// @mortex/shared would in a real process. `globalThis` itself is not reset,
 // so the tripwire's global slot persists across these "reloads" the same way
 // it would persist across two real bundles sharing one JS realm.
 describe("VortexError module tripwire", () => {
@@ -23,7 +23,7 @@ describe("VortexError module tripwire", () => {
     clearMark();
     vi.resetModules();
 
-    await expect(import("./base")).resolves.toHaveProperty("VortexError");
+    await expect(import("./base")).resolves.toHaveProperty("MortexError");
   });
 
   it("throws if a second, distinct copy of the module loads in the same realm", async () => {
@@ -36,7 +36,7 @@ describe("VortexError module tripwire", () => {
     // Second, independently-evaluated copy in the same realm/globalThis,
     // the scenario the tripwire exists to catch.
     vi.resetModules();
-    await expect(import("./base")).rejects.toThrow(/Duplicate @vortex\/shared error module/);
+    await expect(import("./base")).rejects.toThrow(/Duplicate @mortex\/shared error module/);
   });
 
   it("includes where each instance was loaded from in the error message", async () => {
@@ -61,6 +61,6 @@ describe("VortexError module tripwire", () => {
     // code at all, so there is nothing to trip.
     const second = await import("./base");
 
-    expect(second.VortexError).toBe(first.VortexError);
+    expect(second.MortexError).toBe(first.MortexError);
   });
 });

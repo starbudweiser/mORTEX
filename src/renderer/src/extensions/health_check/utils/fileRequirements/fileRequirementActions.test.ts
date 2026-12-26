@@ -1,4 +1,4 @@
-import { NexusGameDomain } from "@vortex/shared";
+import { NexusGameDomain } from "@mortex/shared";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 
 // The action layer is tested against mocked boundaries: the store selectors, the

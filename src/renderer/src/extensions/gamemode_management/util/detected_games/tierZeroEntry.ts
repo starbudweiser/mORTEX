@@ -1,4 +1,4 @@
-import { NexusGameDomain, type VortexGameId } from "@vortex/shared";
+import { NexusGameDomain, type MortexGameId } from "@mortex/shared";
 
 import { nexusGames, numericGameIdToDomainName } from "@/extensions/nexus_integration/util";
 import type { ITierZeroGame } from "@/types/IState";
@@ -12,10 +12,10 @@ import { isTierZeroCandidate } from "./listableDetectedIds";
  * The entry a Manage on an extension-less detected game would persist as a Tier 0 game:
  * managed under its nexus domain, discovered through the store listings the endpoint
  * matched it with. undefined when Manage means the extension-download flow instead,
- * because Vortex already knows the game, the endpoint returned an extension for it, or
+ * because mORTEX already knows the game, the endpoint returned an extension for it, or
  * an extension in the catalog provides one.
  */
-export function tierZeroEntry(state: IState, gameId: VortexGameId): ITierZeroGame | undefined {
+export function tierZeroEntry(state: IState, gameId: MortexGameId): ITierZeroGame | undefined {
   if ((state.session.gameMode?.known ?? []).some((game) => game.id === gameId)) {
     return undefined;
   }

@@ -1,6 +1,6 @@
 import semver from "semver";
 
-/** Oldest merger release Vortex installs. */
+/** Oldest merger release mORTEX installs. */
 const RELEASE_CUTOFF = "0.6.5";
 
 /** A release as the GitHub releases API lists it, trimmed to the fields used here. */
@@ -28,7 +28,7 @@ function archiveName(version: string): string {
 
 /**
  * The newest installable merger release. The version comes from the tag:
- * release names are deliberately not versions, because older Vortex builds
+ * release names are deliberately not versions, because older mORTEX builds
  * read the name and cannot install anything newer than 0.6.5.
  */
 export function latestMergerRelease(releases: IGithubRelease[]): IMergerRelease | undefined {

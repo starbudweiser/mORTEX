@@ -1,6 +1,6 @@
 import * as path from "path";
 
-import { getErrorCode, unknownToError } from "@vortex/shared";
+import { getErrorCode, unknownToError } from "@mortex/shared";
 
 import type { IExtensionApi } from "../../../types/IExtensionContext";
 import type { IHistoryEvent, IHistoryStack, Revertability } from "../../history_management/types";

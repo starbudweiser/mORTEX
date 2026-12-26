@@ -4,7 +4,7 @@ import * as path from "node:path";
 
 import { describe, expect, it, vi } from "vitest";
 
-vi.mock("../getVortexPath", () => ({ default: () => os.tmpdir() }));
+vi.mock("../getMortexPath", () => ({ default: () => os.tmpdir() }));
 
 import {
   hostToWinPath,

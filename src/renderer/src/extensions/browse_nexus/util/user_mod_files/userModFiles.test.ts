@@ -1,4 +1,4 @@
-import { NexusGameDomain, VortexGameId } from "@vortex/shared";
+import { NexusGameDomain, MortexGameId } from "@mortex/shared";
 import { describe, expect, it } from "vitest";
 
 import type { IDownload } from "@/extensions/download_management/types/IDownload";
@@ -6,7 +6,7 @@ import type { IMod } from "@/extensions/mod_management/types/IMod";
 
 import { storedNameOf, userModFilesOf } from "./userModFiles";
 
-const GAME = VortexGameId("skyrimse");
+const GAME = MortexGameId("skyrimse");
 const DOMAIN = NexusGameDomain("skyrimspecialedition");
 const KEY = "skyrimspecialedition/1";
 

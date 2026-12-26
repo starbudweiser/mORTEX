@@ -33,7 +33,7 @@ interface IBrowseSectionsProps {
   isModsEnabled: boolean;
   /** Whether the mods are on screen: the page open on their tab. */
   isModsShown: boolean;
-  /** Whether Vortex can handle collections for the game, and so gives them a tab. */
+  /** Whether mORTEX can handle collections for the game, and so gives them a tab. */
   supportsCollections: boolean;
 }
 

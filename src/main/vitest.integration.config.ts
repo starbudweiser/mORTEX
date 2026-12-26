@@ -6,7 +6,7 @@ export default mergeConfig(
   baseConfig,
   defineConfig({
     test: {
-      name: "@vortex/main (integration)",
+      name: "@mortex/main (integration)",
       environment: "node",
       include: ["src/**/*.test.integration.ts"],
       testTimeout: 30_000,

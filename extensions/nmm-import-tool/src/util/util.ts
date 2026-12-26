@@ -69,7 +69,7 @@ export function getCapacityInformation(dirPath: string): ICapacityInfo {
   //
   //  This is arguably a band-aid fix for https://github.com/Nexus-Mods/Vortex/issues/2624;
   //  but the only reason why these folders would be missing in the first place is if they
-  //  have been removed manually or by an external application WHILE Vortex is running!
+  //  have been removed manually or by an external application WHILE mORTEX is running!
   //
   //  The import process will create these directories when mod/archive files are copied over
   //  if they're missing.
@@ -83,7 +83,7 @@ export function getCapacityInformation(dirPath: string): ICapacityInfo {
 export async function testAccess(t: TFunction, source: string): Promise<void> {
   // Technically we only need read access, we're going to
   //  run the MD5 hash generation logic on a random archive
-  //  as that requires Vortex to open the file and that's as
+  //  as that requires mORTEX to open the file and that's as
   //  invasive as the import tool can get.
   //
   // If this fails, there's no point to continue the import
@@ -217,7 +217,7 @@ export function createModEntry(
 
         return Promise.resolve({
           nexusId: modId,
-          vortexId: "",
+          mortexId: "",
           downloadId: downloadId(),
           modName,
           modFilename: input,
@@ -232,7 +232,7 @@ export function createModEntry(
         log("error", "could not parse the mod's cache information", err);
         return Promise.resolve({
           nexusId: "",
-          vortexId: "",
+          mortexId: "",
           downloadId: 0,
           modName: path.basename(input, path.extname(input)),
           modFilename: input,

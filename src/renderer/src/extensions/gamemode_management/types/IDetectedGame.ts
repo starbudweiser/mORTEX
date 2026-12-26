@@ -1,9 +1,9 @@
-import type { NexusGameId } from "@vortex/shared";
+import type { NexusGameId } from "@mortex/shared";
 
 import type { IAvailableExtension } from "@/types/extensions";
 
 /**
- * a Nexus Mods game matched to one or more of the store listings Vortex found
+ * a Nexus Mods game matched to one or more of the store listings mORTEX found
  * installed on the user's machine, as resolved by the detected-games endpoint
  */
 export interface IDetectedGame {
@@ -22,7 +22,7 @@ export interface IDetectedGame {
     epic: string[];
   };
 
-  /** The Vortex game extension for the game, undefined when there is none. */
+  /** The mORTEX game extension for the game, undefined when there is none. */
   extension?: IAvailableExtension;
 }
 

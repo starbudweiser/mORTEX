@@ -1,6 +1,6 @@
+import { UserCanceled } from "@mortex/shared/errors";
 import { act, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { UserCanceled } from "@vortex/shared/errors";
 import React from "react";
 import { Provider } from "react-redux";
 import type { Store } from "redux";

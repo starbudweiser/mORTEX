@@ -9,7 +9,7 @@ import type { IProseWithImagesProps } from "../Prose.types";
 interface IBBCodeProps extends IProseWithImagesProps {
   /** The bbcode to render, such as a description written with `[b]` and `[url]` tags. */
   bbcode: string;
-  /** What its `[url]` and `[link]` tags may do; allow local files only for Vortex's own bbcode. */
+  /** What its `[url]` and `[link]` tags may do; allow local files only for mORTEX's own bbcode. */
   context?: IBBCodeContext;
   /** Shows placeholders for images from outside Nexus Mods, which are otherwise left out. */
   externalImagePlaceholders?: IExternalImagePlaceholderOptions;

@@ -19,7 +19,7 @@ import type { IExtensionApi, IExtensionContext } from "../../types/IExtensionCon
 import type { IState } from "../../types/IState";
 import { log } from "../../util/log";
 import { assertCleanerGame, CLEANING_COMMANDS, isCleaningError } from "./cleaning";
-import { COMMANDS as BASE_COMMANDS, isCommandError } from "./commands";
+import { COMMANDS as BASE_COMMANDS, isCommandError, findModFor } from "./commands";
 import { DOMAIN_COMMANDS, isDomainError } from "./domains";
 
 type Args = Record<string, unknown>;
@@ -77,13 +77,49 @@ async function approve(
     throw new ApprovalError("The user refused these changes in mORTEX (nothing was changed).");
   }
   if (changes.every((c) => NO_SNAPSHOT_COMMANDS.has(c.command))) return undefined;
+  let id: string | undefined;
   try {
-    const snapshot = (await COMMANDS["snapshot.create"](api, {})) as { id?: string } | undefined;
-    return snapshot?.id;
+    id = ((await COMMANDS["snapshot.create"](api, {})) as { id?: string } | undefined)?.id;
   } catch {
-    // Time Machine indisponible pour ce jeu : les changements s'appliquent quand même
-    return undefined;
+    id = undefined;
   }
+  // la feuille promet de pouvoir annuler : ce qui ne se rattrape pas attend un point
+  if (id === undefined && changes.some((c) => NEEDS_SNAPSHOT.has(c.command))) {
+    throw new ApprovalError("No restore point could be taken, so nothing was changed.");
+  }
+  return id;
+}
+
+/** ce qui ne se rattrape qu'avec un point de restauration */
+const NEEDS_SNAPSHOT = new Set(["mod.remove", "mod.update", "profile.delete"]);
+
+/**
+ * L'accord porte sur ce qui sera fait : noms de mods résolus avant de demander (un nom partiel
+ * ne doit pas désigner en silence un autre mod), question de la boîte visée fixée et affichée.
+ */
+function pinTargets(api: IExtensionApi, change: IChange): IChange {
+  const { modLabel: _m, otherLabel: _o, question: _q, ...args } = change.args ?? {};
+  if (change.command.startsWith("mod.")) {
+    for (const [key, label] of [
+      ["mod", "modLabel"],
+      ["other", "otherLabel"],
+    ] as const) {
+      if (typeof args[key] !== "string" || args[key] === "") continue;
+      const mod = findModFor(api, args[key]);
+      args[key] = mod.id;
+      args[label] = mod.name;
+    }
+  }
+  if (change.command === "dialog.answer") {
+    const dialogs = (api.getState() as any).session.notifications.dialogs ?? [];
+    const dialog =
+      args.id === undefined ? dialogs[0] : dialogs.find((d: { id: string }) => d.id === args.id);
+    if (dialog !== undefined) {
+      args.id = dialog.id;
+      args.question = dialog.title;
+    }
+  }
+  return { command: change.command, args };
 }
 
 function offerUndo(api: IExtensionApi, agent: string, snapshotId: string | undefined) {
@@ -137,9 +173,10 @@ async function execute(api: IExtensionApi, command: string, rawArgs: Args): Prom
     const reasonText = typeof args.reason === "string" ? args.reason : reason;
     // l'accord donné dans la fenêtre vaut confirmation ; sans accord demandé, chaque étape garde la sienne
     const approved = approvalOn(api);
-    const snapshotId = await approve(api, agent, steps, reasonText);
+    const pinned = steps.map((step) => pinTargets(api, step));
+    const snapshotId = await approve(api, agent, pinned, reasonText);
     const results: Array<{ command: string; ok: boolean; result?: unknown; error?: string }> = [];
-    for (const step of steps) {
+    for (const step of pinned) {
       try {
         results.push({
           command: step.command,
@@ -171,8 +208,9 @@ async function execute(api: IExtensionApi, command: string, rawArgs: Args): Prom
   }
   if (READ_ONLY_COMMANDS.has(command)) return run(api, args);
   if (command === "plugin.clean") assertCleanerGame(api);
-  const snapshotId = await approve(api, agent, [{ command, args }], reason);
-  const result = await run(api, args);
+  const pinned = pinTargets(api, { command, args });
+  const snapshotId = await approve(api, agent, [pinned], reason);
+  const result = await run(api, pinned.args);
   offerUndo(api, agent, snapshotId);
   return result;
 }

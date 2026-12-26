@@ -61,7 +61,7 @@ export async function getDeployment(
 }
 
 export const getDocumentsPath = (game: types.IGame) => {
-  return path.join(util.getVortexPath("documents"), "The Witcher 3");
+  return path.join(util.getMortexPath("documents"), "The Witcher 3");
 };
 
 export const getDLCPath = (api: types.IExtensionApi) => {
@@ -294,8 +294,8 @@ export async function getManuallyAddedMods(api: types.IExtensionApi) {
   const modKeys = Object.keys(mods);
   const iniEntries = Object.keys(ini.data);
   const manualCandidates = [].concat(iniEntries).filter((entry) => {
-    const hasVortexKey = util.getSafe(ini.data[entry], ["VK"], undefined) !== undefined;
-    return !hasVortexKey || (ini.data[entry].VK === entry && !modKeys.includes(entry));
+    const hasMortexKey = util.getSafe(ini.data[entry], ["VK"], undefined) !== undefined;
+    return !hasMortexKey || (ini.data[entry].VK === entry && !modKeys.includes(entry));
   });
   const uniqueCandidates = new Set(new Set(manualCandidates));
   const modsPath = path.join(discovery.path, "Mods");

@@ -1,5 +1,5 @@
+import type { NexusV3Client } from "@mortex/nexus-api-v3";
 import type { ICollectionManifest } from "@nexusmods/nexus-api";
-import type { NexusV3Client } from "@vortex/nexus-api-v3";
 import { describe, it, expect, vi, beforeEach } from "vitest";
 
 vi.mock("../../../logging", () => ({
@@ -7,7 +7,7 @@ vi.mock("../../../logging", () => ({
 }));
 
 vi.mock("../nexusV3Client", () => ({
-  createVortexNexusV3Client: vi.fn(),
+  createMortexNexusV3Client: vi.fn(),
 }));
 
 vi.mock("node:fs/promises", () => {
@@ -35,12 +35,12 @@ vi.mock("../selectors", () => ({
 import { stat } from "node:fs/promises";
 
 import type { IExtensionApi } from "../../../types/IExtensionContext";
-import { createVortexNexusV3Client } from "../nexusV3Client";
+import { createMortexNexusV3Client } from "../nexusV3Client";
 import { isLoggedIn } from "../selectors";
 import { submitCollectionV3 } from "./submitCollectionV3";
 import { uploadS3Multipart } from "./uploadV3";
 
-const mockCreateClient = vi.mocked(createVortexNexusV3Client);
+const mockCreateClient = vi.mocked(createMortexNexusV3Client);
 const mockStat = stat as unknown as ReturnType<typeof vi.fn>;
 
 const SMALL_FILE_SIZE = 1024;

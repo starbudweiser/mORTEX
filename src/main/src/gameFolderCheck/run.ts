@@ -2,13 +2,13 @@
 import { stat } from "node:fs/promises";
 import path from "node:path";
 
-import { getErrorMessageOrDefault } from "@vortex/shared";
+import { getErrorMessageOrDefault } from "@mortex/shared";
 import type {
   IGameFolderCheckInput,
   GameFolderCheckOutcome,
   GameFolderCheckResult,
   IGameFolderFileReport,
-} from "@vortex/shared/ipc";
+} from "@mortex/shared/ipc";
 
 import { log } from "../logging";
 import { loadBaseline, NoBaseline } from "./baseline";

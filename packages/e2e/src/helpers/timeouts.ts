@@ -18,7 +18,7 @@ export const Timeouts = {
   /** For assertions or actions that depend on a network round-trip. */
   NETWORK: sec(30) * scalingFactor,
   /**
-   * A Mod Manager download through Vortex followed by its install. Free accounts
+   * A Mod Manager download through mORTEX followed by its install. Free accounts
    * are throttled, so SMAPI alone takes ~30s locally — past a single round-trip.
    */
   MOD_INSTALL: min(2) * scalingFactor,

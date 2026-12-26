@@ -12,13 +12,13 @@ import Toggle from "../../../controls/Toggle";
 import type { IMod } from "../../../extensions/mod_management/types/IMod";
 import type { IDiscoveredTool } from "../../../types/IDiscoveredTool";
 import type { IState } from "../../../types/IState";
-import getVortexPath from "../../../util/getVortexPath";
+import getMortexPath from "../../../util/getMortexPath";
 import * as selectors from "../../../util/selectors";
 
 function ToolIcon(props: { gameId: string; imageUrl: string }) {
   const { gameId, imageUrl } = props;
   if (imageUrl !== undefined) {
-    const src = pathToFileURL(path.join(getVortexPath("userData"), gameId, "icons", imageUrl)).href;
+    const src = pathToFileURL(path.join(getMortexPath("userData"), gameId, "icons", imageUrl)).href;
     return <Image className={"tool-icon valid"} src={src} />;
   } else {
     return <Icon className={"tool-icon valid"} name="executable" />;

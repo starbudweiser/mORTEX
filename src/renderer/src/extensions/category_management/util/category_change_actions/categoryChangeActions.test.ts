@@ -1,11 +1,11 @@
-import { VortexGameId } from "@vortex/shared";
+import { MortexGameId } from "@mortex/shared";
 import { describe, expect, it } from "vitest";
 
 import { makeMod } from "@/test-utils/builders";
 
 import { categoryChangeActions } from "./categoryChangeActions";
 
-const GAME = VortexGameId("skyrimse");
+const GAME = MortexGameId("skyrimse");
 
 const valuesOf = (actions: unknown[]) =>
   actions.map((action) => (action as { payload: { value: unknown } }).payload.value);

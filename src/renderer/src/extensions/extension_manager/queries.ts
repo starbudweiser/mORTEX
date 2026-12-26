@@ -1,6 +1,6 @@
 import * as path from "node:path";
 
-import type { NexusGameDomain, NexusGameId } from "@vortex/shared";
+import type { NexusGameDomain, NexusGameId } from "@mortex/shared";
 import * as semver from "semver";
 
 import type { IAvailableExtension, IRegisteredExtension } from "@/types/extensions";
@@ -123,7 +123,7 @@ export function findDependencyInCatalog(
 }
 
 /**
- * Checks whether a download from the "site" domain is a Vortex extension rather than a modding
+ * Checks whether a download from the "site" domain is a mORTEX extension rather than a modding
  * tool. Archive names are not reliable (CDN names rarely say "extension"), so the catalog decides
  * when the download carries its Nexus mod id.
  */

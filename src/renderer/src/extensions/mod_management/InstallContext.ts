@@ -9,7 +9,7 @@ import { startActivity, stopActivity } from "../../actions/session";
 import type { IExtensionApi } from "../../types/IExtensionContext";
 import type { INotification } from "../../types/INotification";
 import type { IState } from "../../types/IState";
-import getVortexPath from "../../util/getVortexPath";
+import getMortexPath from "../../util/getMortexPath";
 import { log } from "../../util/log";
 import type { IPrettifiedError } from "../../util/message";
 import { showError } from "../../util/message";
@@ -123,7 +123,7 @@ class InstallContext implements IInstallContext {
           {
             id: "log",
             type: "file",
-            data: path.join(getVortexPath("userData"), "vortex.log"),
+            data: path.join(getMortexPath("userData"), "mortex.log"),
             description: "mORTEX Log",
           },
         ],

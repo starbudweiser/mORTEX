@@ -1,4 +1,4 @@
-import { VortexGameId } from "@vortex/shared";
+import { MortexGameId } from "@mortex/shared";
 import { describe, expect, it } from "vitest";
 
 import type { IGameFolderCheckMarker } from "@/extensions/analytics/types/telemetry";
@@ -30,7 +30,7 @@ describe("isVortexIdle", () => {
     expect(isVortexIdle(stateWith({ downloads: ["fetching"] }))).toBe(true);
   });
 
-  it("is busy while a tool launched from Vortex runs", () => {
+  it("is busy while a tool launched from mORTEX runs", () => {
     expect(isVortexIdle(stateWith({}, { "c:/game/game.exe": { pid: 1 } }))).toBe(false);
   });
 });
@@ -54,7 +54,7 @@ describe("nextDueCheck", () => {
       a: { state: "done", status: "checked", at: 0 },
       b: pending(0),
     };
-    expect(nextDueCheck(markers, new Set([VortexGameId("b")]), 0, 1)).toBeUndefined();
+    expect(nextDueCheck(markers, new Set([MortexGameId("b")]), 0, 1)).toBeUndefined();
   });
 });
 

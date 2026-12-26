@@ -17,7 +17,7 @@
     "game": "Stardew Valley"
   },
   "dependencies": {
-    "@vortex/shared": "workspace:*",
+    "@mortex/shared": "workspace:*",
     "react": "catalog:",
     "react-bootstrap": "catalog:",
     "react-i18next": "catalog:",

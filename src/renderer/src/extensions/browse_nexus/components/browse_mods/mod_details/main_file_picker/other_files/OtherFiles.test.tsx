@@ -1,7 +1,7 @@
+import { NexusGameDomain } from "@mortex/shared";
 import type { IFileInfo } from "@nexusmods/nexus-api";
 import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { NexusGameDomain } from "@vortex/shared";
 import React from "react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 

@@ -8,7 +8,7 @@ type ContinuityKeyOf = (entry: ILoadOrderEntry) => string | undefined;
 
 // The id a continuity key pairs with the entry name.
 const ContinuityKeyKind = {
-  VortexMod: "vortex-mod",
+  MortexMod: "vortex-mod",
   NexusFile: "nexus-file",
   NexusMod: "nexus-mod",
 } as const;
@@ -25,16 +25,16 @@ function continuityKey(
 
 /**
  * The ways a freshly read entry can continue a stored one after its id changed, tried in order:
- * the same Vortex mod (an update or a reinstall from the same download keeps the Vortex mod id),
- * the same Nexus file (that file back under a new Vortex mod id), the same Nexus mod (a newer
+ * the same mORTEX mod (an update or a reinstall from the same download keeps the mORTEX mod id),
+ * the same Nexus file (that file back under a new mORTEX mod id), the same Nexus mod (a newer
  * version installed by hand). Each pairs the mod with the entry's name, since one mod can ship
  * several entries. Entries without a mod, and mods with no Nexus metadata, match by id only.
  */
-function continuityKeys(modsByVortexModId: Record<string, IMod>): ContinuityKeyOf[] {
+function continuityKeys(modsByMortexModId: Record<string, IMod>): ContinuityKeyOf[] {
   const attributesOf = (entry: ILoadOrderEntry) =>
-    entry.modId === undefined ? undefined : modsByVortexModId[entry.modId]?.attributes;
+    entry.modId === undefined ? undefined : modsByMortexModId[entry.modId]?.attributes;
   return [
-    (entry) => continuityKey(ContinuityKeyKind.VortexMod, entry.modId, entry.name),
+    (entry) => continuityKey(ContinuityKeyKind.MortexMod, entry.modId, entry.name),
     (entry) => continuityKey(ContinuityKeyKind.NexusFile, attributesOf(entry)?.fileId, entry.name),
     (entry) => continuityKey(ContinuityKeyKind.NexusMod, attributesOf(entry)?.modId, entry.name),
   ];
@@ -84,10 +84,10 @@ function uniqueKeyMatch(
 function storedIndexOf(
   stored: LoadOrder,
   fromGame: LoadOrder,
-  modsByVortexModId: Record<string, IMod>,
+  modsByMortexModId: Record<string, IMod>,
 ): (entry: ILoadOrderEntry) => number | undefined {
   const storedIndexByEntryId = new Map(stored.map((entry, storedIndex) => [entry.id, storedIndex]));
-  const keyMatches = continuityKeys(modsByVortexModId).map((keyOf) =>
+  const keyMatches = continuityKeys(modsByMortexModId).map((keyOf) =>
     uniqueKeyMatch(stored, fromGame, keyOf),
   );
   return (entry) => {
@@ -115,12 +115,12 @@ function storedIndexOf(
 export function reconcileLoadOrder(
   stored: LoadOrder | undefined,
   fromGame: LoadOrder | undefined,
-  modsByVortexModId: Record<string, IMod>,
+  modsByMortexModId: Record<string, IMod>,
 ): LoadOrder {
   if (!fromGame?.length || !stored?.length) {
     return loadOrderToPersist(stored, fromGame);
   }
-  const storedIndexFor = storedIndexOf(stored, fromGame, modsByVortexModId);
+  const storedIndexFor = storedIndexOf(stored, fromGame, modsByMortexModId);
   // unlocked entries the game reports that continue a stored one, with the game's slot
   const continued = fromGame
     .map((entry, gameSlot) => ({ entry, gameSlot, storedIndex: storedIndexFor(entry) }))

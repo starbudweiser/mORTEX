@@ -1,7 +1,7 @@
 import * as path from "path";
 
-import { unknownToError, type VortexModId } from "@vortex/shared";
-import { CycleError } from "@vortex/shared/errors";
+import { unknownToError, type MortexModId } from "@mortex/shared";
+import { CycleError } from "@mortex/shared/errors";
 import { alg, Graph } from "graphlib";
 import * as _ from "lodash";
 import type { ILookupResult, IRule } from "modmeta-db";
@@ -173,7 +173,7 @@ export function doSortMods(
   api: IExtensionApi,
   profile: IProfile,
   mods: { [modId: string]: IMod },
-  includeModId?: VortexModId,
+  includeModId?: MortexModId,
 ) {
   // sort (all) mods based on their dependencies so the right files get activated
   const modState: { [id: string]: IProfileMod } = profile !== undefined ? profile.modState : {};

@@ -1,17 +1,19 @@
 import * as path from "path";
 
-import { getErrorCode, getErrorMessageOrDefault } from "@vortex/shared";
-import type { IParameters } from "@vortex/shared/cli";
+import { getErrorCode, getErrorMessageOrDefault } from "@mortex/shared";
+import type { IParameters } from "@mortex/shared/cli";
 
 import { log } from "../logging";
 import { getApplication } from "./application";
 import Debouncer from "./Debouncer";
 import * as fs from "./fs";
 import { writeFileAtomic } from "./fsAtomic";
-import getVortexPath from "./getVortexPath";
+import getMortexPath from "./getMortexPath";
 
 const startupPath = () =>
-  path.join(getVortexPath("appData"), getApplication().name, "startup.json");
+  process.platform === "darwin"
+    ? path.join(getMortexPath("userData"), "startup.json")
+    : path.join(getMortexPath("appData"), getApplication().name, "startup.json");
 
 const settings: IParameters = {};
 

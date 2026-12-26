@@ -12,13 +12,13 @@ import { sessionReducer } from "./reducers/session/session";
 import BrowseNexusPage from "./views/BrowseNexusPage";
 
 function init(context: IExtensionContext): boolean {
-  // Vortex's own state for its Browse page, kept so whatever reads it finds its defaults
+  // mORTEX's own state for its Browse page, kept so whatever reads it finds its defaults
   context.registerReducer(["session", "browse"], sessionReducer);
   context.registerReducer(["settings", "browseModsViews"], browseModsViewsReducer);
   context.registerReducer(["persistent", "modBrowsing"], modBrowsingReducer);
 
   // mORTEX : sa page Nexus Mods (maquettes validées, revue par le support de Nexus Mods) plutôt
-  // que la page Browse de Vortex 2.12
+  // que la page Browse de mORTEX 2.12
   context.registerMainPage("search", "Browse Nexus Mods", BrowseNexusPage, {
     priority: 20,
     hotkey: "B",

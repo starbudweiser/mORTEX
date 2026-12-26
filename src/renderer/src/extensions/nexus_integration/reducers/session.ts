@@ -1,5 +1,5 @@
+import type { MortexGameId } from "@mortex/shared";
 import type { IUpdateEntry } from "@nexusmods/nexus-api";
-import type { VortexGameId } from "@vortex/shared";
 
 import { actionsToReducerSpec } from "../../../reducers/builder";
 import * as actions from "../actions/session";
@@ -17,7 +17,7 @@ export interface INexusSessionState {
   loginId?: string;
   loginError?: string;
   /** keyed by the game the check was made for */
-  lastUpdate: Record<VortexGameId, INexusLastUpdateCheck>;
+  lastUpdate: Record<MortexGameId, INexusLastUpdateCheck>;
   /** nxm urls waiting for a free user to start them */
   freeUserDLQueue: string[];
   /** the url of the OAuth login in progress */

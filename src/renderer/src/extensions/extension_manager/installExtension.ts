@@ -1,7 +1,7 @@
 import { stat, rename, rm, writeFile, readdir, readFile } from "node:fs/promises";
 import * as path from "node:path";
 
-import { getErrorMessageOrDefault, unknownToError } from "@vortex/shared";
+import { getErrorMessageOrDefault, unknownToError } from "@mortex/shared";
 import * as _ from "lodash";
 import SevenZip from "node-7z";
 
@@ -19,7 +19,7 @@ import type { IExtensionApi, IExtensionContext } from "../../types/IExtensionCon
 import type { IExtensionState, IState } from "../../types/IState";
 import { DataInvalid } from "../../util/CustomErrors";
 import { withTrackedActivity } from "../../util/errorHandling";
-import getVortexPath from "../../util/getVortexPath";
+import getMortexPath from "../../util/getMortexPath";
 import { INVALID_FILENAME_RE } from "../../util/util";
 import { webpackRequireHack } from "../../util/webpack-hacks";
 import {
@@ -251,7 +251,7 @@ async function installExtensionImpl(
   archivePath: string,
   data?: InstallData,
 ): Promise<void> {
-  const extensionsPath = path.join(getVortexPath("userData"), "plugins");
+  const extensionsPath = path.join(getMortexPath("userData"), "plugins");
   let destPath: string;
   const tempPath = path.join(extensionsPath, path.basename(archivePath)) + ".installing";
 

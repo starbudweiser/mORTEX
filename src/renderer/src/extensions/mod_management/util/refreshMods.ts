@@ -1,6 +1,6 @@
 import * as path from "path";
 
-import { getErrorCode, VortexError } from "@vortex/shared";
+import { getErrorCode, MortexError } from "@mortex/shared";
 
 import { log } from "../../../logging";
 import type { IExtensionApi } from "../../../types/IExtensionContext";
@@ -35,7 +35,7 @@ function refreshMods(
       // with mods on file, an absent staging folder means unavailable (wrong
       // drive, path not applied yet), not emptied (GH#23981).
       if (missing && knownModNames.length > 0) {
-        throw new VortexError(`Staging folder is not available: ${installPath}`, {
+        throw new MortexError(`Staging folder is not available: ${installPath}`, {
           kind: "fs:not-found",
           path: installPath,
         });

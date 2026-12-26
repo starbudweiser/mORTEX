@@ -6,7 +6,7 @@ name: Bundled Actions
 # verify makes sure that dist/index.js is up to date with the source code and tests pass.
 # rebuild rebuilds all the dist/index.js files and opens a PR if any of them changed.
 #
-# Each action is a package in the Vortex workspace named @vortex/<name>-action, so
+# Each action is a package in the Vortex workspace named @mortex/<name>-action, so
 # both jobs install once at the repo root and drive the actions through nx.
 
 on:
@@ -29,7 +29,7 @@ permissions:
 env:
   # Bundling never loads Electron, so skip the native rebuild the app needs.
   VORTEX_ELECTRON_REBUILD: "skip"
-  ACTION_PROJECTS: "@vortex/*-action"
+  ACTION_PROJECTS: "@mortex/*-action"
 
 jobs:
   verify:

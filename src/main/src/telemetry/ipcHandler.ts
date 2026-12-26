@@ -1,4 +1,4 @@
-import { deserializeSpan } from "@vortex/shared/telemetry";
+import { deserializeSpan } from "@mortex/shared/telemetry";
 
 import { betterIpcMain } from "../ipc";
 import { setRendererErrorContext, updateTelemetryConsent } from "./crashContext";

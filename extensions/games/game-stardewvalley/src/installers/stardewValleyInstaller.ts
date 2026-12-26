@@ -121,7 +121,7 @@ export async function installStardewValley(
         const versionMatch = dep.MinimumVersion !== undefined ? `>=${dep.MinimumVersion}` : "*";
         const rule = {
           // treating all dependencies as recommendations because the dependency information
-          // provided by some mod authors is a bit hit-and-miss and Vortex fairly aggressively
+          // provided by some mod authors is a bit hit-and-miss and mORTEX fairly aggressively
           // enforces requirements
           // type: (dep.IsRequired ?? true) ? 'requires' : 'recommends',
           type: "recommends",

@@ -56,7 +56,7 @@ function getVirtualFolder(userConfig: string, gameId: string): Promise<string[]>
 }
 
 function findInstances(gameId: string): Promise<string[][]> {
-  const base = path.resolve(util.getVortexPath("appData"), "..", "local", "Black_Tree_Gaming");
+  const base = path.resolve(util.getMortexPath("appData"), "..", "local", "Black_Tree_Gaming");
   return fs
     .readdirAsync(base)
     .filter((fileName: string) =>

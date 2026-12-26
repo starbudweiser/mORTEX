@@ -125,7 +125,7 @@ export interface IMissingRequiredDlc {
  * Requirements info for a single mod that has missing dependencies
  */
 export interface IModMissingRequirements {
-  /** Vortex mod ID */
+  /** mORTEX mod ID */
   modId: string;
   /** Nexus game domain ID */
   gameId: string;
@@ -149,7 +149,7 @@ export interface IModRequirementsCheckMetadata {
   modsChecked: number;
   /** Number of mods that had requirements fetched from API (not cached) */
   modsFetched: number;
-  /** Map of Vortex mod ID to its missing requirements */
+  /** Map of mORTEX mod ID to its missing requirements */
   modRequirements: { [modId: string]: IModMissingRequirements };
   /** Any errors encountered during the check */
   errors: string[];

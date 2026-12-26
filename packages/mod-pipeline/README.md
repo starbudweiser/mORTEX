@@ -11,7 +11,7 @@ scan into the operations that bring the disk to the current lockfile.
 The package has to run in Vortex's renderer, in a utility process, and later on the
 backend. Two rules keep it that way:
 
-- **Nothing from Vortex.** No `@vortex/*`, Electron, Redux, `fs` or HTTP.
+- **Nothing from Vortex.** No `@mortex/*`, Electron, Redux, `fs` or HTTP.
 - **The caller hands in explicit data.** `ResolverInput` holds the mods that
   deploy, in order, each with its origin, staged files and overridden paths.
   Anything that needs Vortex or the disk is the caller's job.

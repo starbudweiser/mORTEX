@@ -6,7 +6,7 @@
  * API, an integration internal to Vortex that third-party applications are not authorised to use.
  * Its only purpose is that report, so nothing is scheduled, scanned or sent here.
  */
-import type { VortexGameId } from "@vortex/shared";
+import type { MortexGameId } from "@mortex/shared";
 
 import type { IExtensionApi, IExtensionContext } from "../../../types/IExtensionContext";
 
@@ -21,6 +21,6 @@ export function registerGameFolderCheckAction(_context: IExtensionContext): void
 }
 
 /** Queues nothing. */
-export function queueGameFolderCheck(_api: IExtensionApi, _gameId: VortexGameId): void {
+export function queueGameFolderCheck(_api: IExtensionApi, _gameId: MortexGameId): void {
   // intentionally empty
 }

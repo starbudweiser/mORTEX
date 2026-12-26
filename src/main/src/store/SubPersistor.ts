@@ -1,4 +1,4 @@
-import type { IPersistor, PersistorKey } from "@vortex/shared/state";
+import type { IPersistor, PersistorKey } from "@mortex/shared/state";
 
 class SubPersistor implements IPersistor {
   public getAllKVs: (() => PromiseLike<Array<{ key: string[]; value: string }>>) | undefined =

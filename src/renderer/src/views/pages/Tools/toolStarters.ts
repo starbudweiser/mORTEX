@@ -1,4 +1,4 @@
-import { getErrorMessageOrDefault, unknownToError } from "@vortex/shared";
+import { getErrorMessageOrDefault, unknownToError } from "@mortex/shared";
 
 import type { IDiscoveredTool, IToolStored } from "../../../types/api";
 import type { IDiscoveryResult, IGameStored } from "../../../types/IState";

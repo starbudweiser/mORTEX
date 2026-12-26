@@ -41,7 +41,7 @@ export async function downloadScriptExtender(api: types.IExtensionApi, gameSuppo
 }
 
 /**
- * Maps a Vortex store ID to the name used in Nexus Mods file descriptions.
+ * Maps a mORTEX store ID to the name used in Nexus Mods file descriptions.
  */
 function descriptionStoreName(storeId: string): string | undefined {
   switch (storeId) {

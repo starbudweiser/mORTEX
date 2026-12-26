@@ -87,6 +87,12 @@ function findMod(api: IExtensionApi, query: string) {
   );
 }
 
+/** le mod désigné par un identifiant ou un nom, avec son nom affiché */
+export function findModFor(api: IExtensionApi, query: string): { id: string; name: string } {
+  const mod = findMod(api, query);
+  return { id: mod.id, name: modName(mod) };
+}
+
 function pluginState(api: IExtensionApi) {
   const state = api.getState() as any;
   const list: Record<string, { filePath: string; isNative: boolean; modId?: string }> =
@@ -436,6 +442,7 @@ export const COMMANDS: Record<string, Command> = {
   install: async (api, args) => {
     context(api);
     const archive = need(args, "path");
+    if (args.url !== undefined) throw new CommandError("give either url or path, not both");
     const modId = await new Promise<string>((resolve, reject) =>
       api.events.emit("start-install", archive, (err: Error | null, id: string) =>
         err ? reject(err) : resolve(id),
@@ -587,7 +594,8 @@ export const COMMANDS: Record<string, Command> = {
     const parts = Array.isArray(raw)
       ? raw.map(String)
       : (typeof raw === "string" ? raw : "").split(".").filter((p) => p !== "");
-    if (parts[0] === "confidential") throw new CommandError("this part of the state is private");
+    if (parts[0] === "confidential" || parts.some((p) => SECRET_KEY.test(p)))
+      throw new CommandError("this part of the state is private");
     let node: unknown = api.getState();
     for (const part of parts) {
       if (node === null || typeof node !== "object")
@@ -635,7 +643,7 @@ export const COMMANDS: Record<string, Command> = {
         value: c.value,
       })),
     }));
-    // le bilan de fin d'une collection n'est pas un dialogue Vortex : il attend « Done »
+    // le bilan de fin d'une collection n'est pas un dialogue mORTEX : il attend « Done »
     if (finish !== undefined) {
       listed.push({
         id: FINISH_ID,

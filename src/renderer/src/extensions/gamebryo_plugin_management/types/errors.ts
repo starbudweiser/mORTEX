@@ -4,8 +4,8 @@ import type { ICycleEdge } from "./ILoot";
 type NoPayload = Record<never, never>;
 
 /** Every error kind plugin management raises, merged into the shared catalog. */
-declare module "@vortex/shared/errors" {
-  interface VortexErrorKindMap {
+declare module "@mortex/shared/errors" {
+  interface MortexErrorKindMap {
     /** The plugin rules form a cycle; the edges walk it. */
     "loot:cyclic-interaction": { cycle: ICycleEdge[] };
     /** libloot rejected plugins it could not load or parse. */

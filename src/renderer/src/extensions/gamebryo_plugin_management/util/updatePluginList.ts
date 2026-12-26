@@ -1,7 +1,7 @@
 import { readdir, stat } from "node:fs/promises";
 import * as path from "path";
 
-import { getErrorCode, getErrorMessageOrDefault, unknownToError } from "@vortex/shared";
+import { getErrorCode, getErrorMessageOrDefault, unknownToError } from "@mortex/shared";
 
 import { dismissNotification } from "../../../actions/notifications";
 import { log } from "../../../logging";

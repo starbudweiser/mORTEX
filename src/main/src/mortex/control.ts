@@ -15,7 +15,7 @@ import path from "node:path";
 
 import { app, type BrowserWindow } from "electron";
 
-import { getVortexPath } from "../getVortexPath";
+import { getMortexPath } from "../getMortexPath";
 import { betterIpcMain } from "../ipc";
 import { log } from "../logging";
 
@@ -98,7 +98,7 @@ async function tailLog(args: Record<string, unknown>): Promise<string[]> {
   const lines = Math.min(Math.max(Number(args.lines) || 100, 1), 2000);
   const search = typeof args.search === "string" ? args.search.toLowerCase() : undefined;
   const level = typeof args.level === "string" ? args.level.toUpperCase().slice(0, 4) : undefined;
-  const file = path.join(getVortexPath("userData"), "vortex.log");
+  const file = path.join(getMortexPath("userData"), "mortex.log");
   const handle = await openFile(file, "r");
   try {
     const { size } = await handle.stat();
@@ -176,6 +176,12 @@ async function handle(
   const command = String(body.command ?? "");
   const args = body.args ?? {};
 
+  // un lien et un fichier à la fois : l'accord montrerait l'un et installerait l'autre
+  if (command === "install" && args.url !== undefined && args.path !== undefined) {
+    send(res, 400, { ok: false, error: "give either url or path, not both" });
+    return;
+  }
+
   // ce que le processus principal fait lui-même, par les chemins existants, après l'accord
   if (command === "play" || (command === "install" && typeof args.url === "string")) {
     const { _agent, _reason, ...rest } = args;
@@ -206,11 +212,19 @@ async function handle(
       return;
     }
     const image = await win.webContents.capturePage();
-    const file =
-      typeof args.path === "string" && args.path !== ""
-        ? args.path
-        : path.join(os.tmpdir(), `mortex-window-${Date.now()}.png`);
-    await writeFile(file, image.toPNG());
+    const asked = typeof args.path === "string" && args.path !== "" ? args.path : undefined;
+    if (asked !== undefined && !/\.png$/i.test(asked)) {
+      send(res, 400, { ok: false, error: "the screenshot path must end in .png" });
+      return;
+    }
+    const file = asked ?? path.join(os.tmpdir(), `mortex-window-${randomUUID()}.png`);
+    // jamais par-dessus un fichier existant
+    try {
+      await writeFile(file, image.toPNG(), { flag: "wx" });
+    } catch (err) {
+      send(res, 400, { ok: false, error: `could not write ${file}: ${String(err)}` });
+      return;
+    }
     const size = image.getSize();
     send(res, 200, { ok: true, result: { path: file, width: size.width, height: size.height } });
     return;
@@ -261,7 +275,7 @@ export function startControlServer(host: IControlHost): void {
   server.listen(0, "127.0.0.1", () => {
     const address = server?.address();
     if (address === null || address === undefined || typeof address === "string") return;
-    controlPath = path.join(getVortexPath("userData"), CONTROL_FILE);
+    controlPath = path.join(getMortexPath("userData"), CONTROL_FILE);
     try {
       writeFileSync(
         controlPath,

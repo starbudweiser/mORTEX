@@ -1,6 +1,6 @@
 import * as path from "node:path";
 
-import { getErrorMessageOrDefault } from "@vortex/shared";
+import { getErrorMessageOrDefault } from "@mortex/shared";
 import minimatch from "minimatch";
 
 import { log } from "../../../logging";

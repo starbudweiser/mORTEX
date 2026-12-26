@@ -9,8 +9,8 @@ import {
   LEGACY_FOLDER_TAG_NAME,
   LEGACY_FOLDER_TAG_NAME_HIDDEN,
   OLD_FOLDER_TAG_NAME,
-  VortexModStagingFolder,
-} from "@vortex/shared";
+  MortexModStagingFolder,
+} from "@mortex/shared";
 import type { TFunction } from "i18next";
 import * as _ from "lodash";
 import type { IEntry } from "turbowalk";
@@ -733,7 +733,7 @@ abstract class LinkingActivator implements IDeploymentMethod {
     };
 
     for (const change of input) {
-      const key = deployedFileKey(VortexModStagingFolder(change.source), change.filePath);
+      const key = deployedFileKey(MortexModStagingFolder(change.source), change.filePath);
       if (changeMap[key] === undefined || moreImportant(change, changeMap[key])) {
         changeMap[key] = change;
       }

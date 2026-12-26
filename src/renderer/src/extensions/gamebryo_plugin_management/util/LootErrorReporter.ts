@@ -1,4 +1,4 @@
-import type { VortexError } from "@vortex/shared/errors";
+import type { MortexError } from "@mortex/shared/errors";
 
 import type { IExtensionApi } from "../../../types/IExtensionContext";
 import { recordErrorSpan } from "../../../util/errorHandling";
@@ -7,7 +7,7 @@ import type { ILootFailure } from "../types/ILoot";
 import { describeLootError } from "./lootErrors";
 import { definedAttributes, SpanAttribute, type SpanAttributes } from "./spanAttributes";
 
-/** What Vortex was asking of the worker when it failed. */
+/** What mORTEX was asking of the worker when it failed. */
 export const LootPhase = {
   Init: "init",
   Lists: "lists",
@@ -52,7 +52,7 @@ interface ISpanFacts {
 }
 
 /** What a failure tells telemetry, or nothing for one that happened inside libloot. */
-function spanFacts(err: VortexError): ISpanFacts | undefined {
+function spanFacts(err: MortexError): ISpanFacts | undefined {
   switch (err.data.kind) {
     case "loot:process-died":
       return {
@@ -87,7 +87,7 @@ interface IReportOptions {
   context?: SpanAttributes;
   /** What to tell the user, where the kind alone does not explain the failure. */
   failure?: ILootFailure;
-  /** Set where Vortex puts the worker back by itself, which leaves the user nothing to do. */
+  /** Set where mORTEX puts the worker back by itself, which leaves the user nothing to do. */
   recovering?: boolean;
   /** Set where the caller answers the user itself, so only telemetry is owed. */
   silent?: boolean;
@@ -109,7 +109,7 @@ export class LootErrorReporter {
 
   public report(
     api: IExtensionApi,
-    err: VortexError,
+    err: MortexError,
     phase: LootPhase,
     options: IReportOptions = {},
   ): void {
@@ -144,7 +144,7 @@ export class LootErrorReporter {
     }
   }
 
-  #recordSpan(err: VortexError, phase: LootPhase, context: SpanAttributes): void {
+  #recordSpan(err: MortexError, phase: LootPhase, context: SpanAttributes): void {
     const facts = spanFacts(err);
     if (facts === undefined) {
       return;

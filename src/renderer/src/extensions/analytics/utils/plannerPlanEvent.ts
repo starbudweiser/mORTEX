@@ -1,4 +1,4 @@
-import type { VortexGameId } from "@vortex/shared";
+import type { MortexGameId } from "@mortex/shared";
 
 import type { IExtensionApi } from "../../../types/IExtensionContext";
 import type { IState } from "../../../types/IState";
@@ -20,7 +20,7 @@ export function isPlannerTelemetryOn(_state: IState): boolean {
 /** Sends nothing: see {@link isPlannerTelemetryOn}. Never rejects. */
 export function emitPlannerPlanEvent(
   _api: IExtensionApi,
-  _internalGameId: VortexGameId,
+  _internalGameId: MortexGameId,
   _figuresOf: () => PlannerPlanFigures,
 ): Promise<void> {
   return Promise.resolve();

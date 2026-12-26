@@ -1,6 +1,6 @@
 // Cross-platform host globals for packages that compile against a minimal
 // `lib` (i.e. `["ESNext"]`) with no `node` types or `dom` lib — currently
-// `@vortex/shared`, which runs in BOTH the Electron main (Node) and renderer
+// `@mortex/shared`, which runs in BOTH the Electron main (Node) and renderer
 // (browser) processes and must not assume either environment's extras
 // (`process`/`Buffer` or `document`/`window`).
 //

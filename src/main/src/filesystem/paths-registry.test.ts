@@ -1,5 +1,5 @@
-import type { PathResolver, ResolvedPath } from "@vortex/shared/filesystem";
-import { PathResolverError, QualifiedPath } from "@vortex/shared/filesystem";
+import type { PathResolver, ResolvedPath } from "@mortex/shared/filesystem";
+import { PathResolverError, QualifiedPath } from "@mortex/shared/filesystem";
 import { describe, expect, it } from "vitest";
 
 import { PathResolverRegistryImpl } from "./path-resolver-registry";

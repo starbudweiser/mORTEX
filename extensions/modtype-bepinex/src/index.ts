@@ -86,7 +86,7 @@ async function onCheckModVersion(
       });
 
   if (gameConf.customPackDownloader !== undefined) {
-    const res = await gameConf.customPackDownloader(util.getVortexPath("temp"));
+    const res = await gameConf.customPackDownloader(util.getMortexPath("temp"));
     if (typeof res === "string") {
       if (path.basename(res, path.extname(res)) !== injectorMod.id) {
         return forceUpdate();

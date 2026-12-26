@@ -1,6 +1,6 @@
 import * as path from "path";
 
-import { QualifiedPath } from "@vortex/shared/filesystem";
+import { QualifiedPath } from "@mortex/shared/filesystem";
 import { useEffect, useMemo, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 

@@ -1,4 +1,4 @@
-import { getErrorMessage, unknownToError } from "@vortex/shared";
+import { getErrorMessage, unknownToError } from "@mortex/shared";
 
 import { delay } from "./util";
 

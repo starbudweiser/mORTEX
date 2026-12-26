@@ -2,7 +2,7 @@
 import { readFile, stat } from "node:fs/promises";
 import path from "node:path";
 
-import type { IGameFolderCheckInput } from "@vortex/shared/ipc";
+import type { IGameFolderCheckInput } from "@mortex/shared/ipc";
 
 import {
   DEPOT_FLAG,

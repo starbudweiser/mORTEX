@@ -1,6 +1,8 @@
 import { mkdir, readFile, stat, writeFile } from "node:fs/promises";
 import * as path from "node:path";
 
+import { MortexGameId, MortexModId } from "@mortex/shared";
+import { QualifiedPath } from "@mortex/shared/filesystem";
 import {
   FileSourceKind,
   GameStore,
@@ -10,15 +12,13 @@ import {
   type Lockfile,
   type FileEntry,
 } from "@nexusmods/mod-pipeline";
-import { VortexGameId, VortexModId } from "@vortex/shared";
-import { QualifiedPath } from "@vortex/shared/filesystem";
 import { expect, onTestFinished, vi } from "vitest";
 
 import type * as StoreInstall from "../../gamemode_management/util/store_install/storeInstall";
 import type * as NexusIntegrationUtil from "../../nexus_integration/util";
 
 // util/Steam reads paths at import time and there is no ApplicationData here
-vi.mock("../../../util/getVortexPath", () => ({ default: vi.fn(() => "/tmp") }));
+vi.mock("../../../util/getMortexPath", () => ({ default: vi.fn(() => "/tmp") }));
 // the Nexus game list comes from the network
 vi.mock("../../nexus_integration/util", async (importOriginal) => ({
   ...(await importOriginal<typeof NexusIntegrationUtil>()),
@@ -66,10 +66,10 @@ const hashFile = async (filePath: string) => checksum(await readFile(filePath));
 const toPortablePath = (filePath: string) => filePath.replaceAll("\\", "/");
 const noArchiveFiles = () => Promise.resolve(new Map<string, ArchiveFiles>());
 
-const MOD_A = VortexModId("ModA");
-const MOD_B = VortexModId("ModB");
-const MOD_C = VortexModId("ModC");
-const SCRIPT_EXTENDER = VortexModId("ScriptExtender");
+const MOD_A = MortexModId("ModA");
+const MOD_B = MortexModId("ModB");
+const MOD_C = MortexModId("ModC");
+const SCRIPT_EXTENDER = MortexModId("ScriptExtender");
 // a numeric download game resolves the file version without the Nexus game list
 const NEXUS_ATTRIBUTES = { source: "nexus", fileId: 1001, downloadGame: "1704" };
 const NEXUS_FILE_UID = ((1704n << 32n) | 1001n).toString();
@@ -89,7 +89,7 @@ async function makeResolvableGame(): Promise<IDeployedGameHarness> {
 async function installMods(
   game: IDeployedGameHarness,
   stagedMods: { mod: IMod; relPaths: string[] }[],
-  disabledModIds: VortexModId[] = [],
+  disabledModIds: MortexModId[] = [],
 ): Promise<void> {
   const pathsInStaging = stagedMods.flatMap(({ mod, relPaths }) =>
     relPaths.map((relPath) => path.join(mod.installationPath, relPath)),
@@ -195,7 +195,7 @@ async function deployedFiles(game: IDeployedGameHarness): Promise<FileEntry[]> {
 
 async function expectResolvedAsDeployed(game: IDeployedGameHarness): Promise<Lockfile> {
   const lockfile = resolve(
-    await gatherResolverInput(game.api, VortexGameId(game.gameId), hashFile, noArchiveFiles),
+    await gatherResolverInput(game.api, MortexGameId(game.gameId), hashFile, noArchiveFiles),
   );
 
   const deployed = await deployedFiles(game);
@@ -250,7 +250,7 @@ test("the lockfile identifies a Steam install by its app, build and depot manife
 
   const input = await gatherResolverInput(
     game.api,
-    VortexGameId(game.gameId),
+    MortexGameId(game.gameId),
     hashFile,
     noArchiveFiles,
   );
@@ -358,7 +358,7 @@ test("a Nexus file takes its hash from the archive entries of its size at its pa
   const lockfile = resolve(
     await gatherResolverInput(
       game.api,
-      VortexGameId(game.gameId),
+      MortexGameId(game.gameId),
       hashStagedFile,
       lookupArchiveFiles,
     ),
@@ -389,7 +389,7 @@ test("a Nexus file takes its hash from the archive entries of its size at its pa
 });
 
 const seededFrom = async (game: IDeployedGameHarness) =>
-  gatherDeployedInput(game.api, VortexGameId(game.gameId), hashFile, noArchiveFiles);
+  gatherDeployedInput(game.api, MortexGameId(game.gameId), hashFile, noArchiveFiles);
 
 test("an unchanged deployment seeds the lockfile the resolver gives", async () => {
   const game = await makeResolvableGame();
@@ -414,7 +414,7 @@ test("an unchanged deployment seeds the lockfile the resolver gives", async () =
   expect(notes).toEqual([]);
   expect(resolve(input)).toEqual(
     resolve(
-      await gatherResolverInput(game.api, VortexGameId(game.gameId), hashFile, noArchiveFiles),
+      await gatherResolverInput(game.api, MortexGameId(game.gameId), hashFile, noArchiveFiles),
     ),
   );
 });
@@ -486,7 +486,7 @@ test("a file deployed into its mod's own folder is seeded under that folder", as
 
 test.each([
   [
-    "another Vortex instance's manifest",
+    "another mORTEX instance's manifest",
     (game: IDeployedGameHarness) =>
       recordManifest(
         game,
@@ -495,7 +495,7 @@ test.each([
         [makeDeployedFile({ relPath: "ModA.esp", source: MOD_A })],
         "other-instance",
       ),
-    'the "" mod type\'s manifest was written by another Vortex instance',
+    'the "" mod type\'s manifest was written by another mORTEX instance',
   ],
   [
     "a damaged manifest",

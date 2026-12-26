@@ -12,7 +12,7 @@ import { deploySMAPI } from "./lifecycle";
 /**
  * Downloads, installs, enables, and deploys SMAPI from Nexus.
  *
- * @param api Vortex extension API (`types.IExtensionApi`) used for
+ * @param api mORTEX extension API (`types.IExtensionApi`) used for
  * notifications, installation events, and deployment.
  * @param update Optional update flag (`boolean`). When true, user messaging is
  * rendered as an update flow.

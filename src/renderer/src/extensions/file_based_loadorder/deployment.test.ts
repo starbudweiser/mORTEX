@@ -10,7 +10,7 @@ import { setFBLoadOrder } from "./actions/loadOrder";
 import type { ILoadOrderEntry, LoadOrder } from "./types/types";
 
 // The acceptance suite for keeping the user's load order through deployments: the real reducers,
-// the real handlers and the real registry, driven by the events Vortex emits.
+// the real handlers and the real registry, driven by the events mORTEX emits.
 
 const entry = (id: string, overrides: Partial<ILoadOrderEntry> = {}) =>
   makeLoadOrderEntry({ id, ...overrides });
@@ -20,22 +20,22 @@ const ids = (loadOrder: readonly ILoadOrderEntry[]) => loadOrder.map((item) => i
 // a game whose load order file currently reads back as the given order
 const readsBack = (loadOrder: LoadOrder | undefined) => () => Promise.resolve(loadOrder);
 
-// a game's load order file: reads return what it holds, writes from Vortex replace it, and
-// gameRewrites models the game or a deployment changing it underneath Vortex
+// a game's load order file: reads return what it holds, writes from mORTEX replace it, and
+// gameRewrites models the game or a deployment changing it underneath mORTEX
 function gameLoadOrderFile(initial: LoadOrder) {
   let contents = initial;
-  // every order Vortex wrote, in order
-  const writtenByVortex: LoadOrder[] = [];
+  // every order mORTEX wrote, in order
+  const writtenByMortex: LoadOrder[] = [];
   return {
     contents: () => contents,
-    writtenByVortex,
+    writtenByMortex,
     gameRewrites: (loadOrder: LoadOrder) => {
       contents = loadOrder;
     },
     deserializeLoadOrder: () => Promise.resolve(contents),
     serializeLoadOrder: (loadOrder: LoadOrder) => {
       contents = loadOrder;
-      writtenByVortex.push(loadOrder);
+      writtenByMortex.push(loadOrder);
       return Promise.resolve();
     },
   };
@@ -87,7 +87,7 @@ describe("after a deployment", () => {
     expect(ids(fblo.loadOrder())).toEqual(["x.pak", "a-2.0", "y.pak"]);
   });
 
-  test("a Nexus mod reinstalled under a new Vortex id keeps its position", async ({ makeFblo }) => {
+  test("a Nexus mod reinstalled under a new mORTEX id keeps its position", async ({ makeFblo }) => {
     const fblo = makeFblo({
       mods: {
         "mod-old": makeMod({ id: "mod-old", attributes: { modId: 42 } }),
@@ -201,17 +201,17 @@ describe("after a deployment", () => {
 });
 
 describe("through a reinstall", () => {
-  const vortexModId = "mod-a";
+  const mortexModId = "mod-a";
   const userOrder = [
     entry("x.pak"),
-    entry("a-1.0", { name: "A", modId: vortexModId }),
+    entry("a-1.0", { name: "A", modId: mortexModId }),
     entry("y.pak"),
   ];
 
   type GameLoadOrderFile = ReturnType<typeof gameLoadOrderFile>;
 
   // the game extension lists a deployed mod in its file from its own did-deploy handler, as
-  // Witcher 3 does, so Vortex's own did-deploy read happens before the mod is listed
+  // Witcher 3 does, so mORTEX's own did-deploy read happens before the mod is listed
   function gameExtensionListsOnDeploy(
     fblo: IFbloHarness,
     gameFile: GameLoadOrderFile,
@@ -229,13 +229,13 @@ describe("through a reinstall", () => {
     gameFile: GameLoadOrderFile,
     fileWithoutMod: LoadOrder,
   ) {
-    await fblo.emitAndAwait("will-remove-mods", fblo.gameId, [vortexModId], {
+    await fblo.emitAndAwait("will-remove-mods", fblo.gameId, [mortexModId], {
       willBeReplaced: true,
     });
     gameFile.gameRewrites(fileWithoutMod);
   }
 
-  // A mod reinstalled in place: removed as a replacement, added back under the same Vortex id,
+  // A mod reinstalled in place: removed as a replacement, added back under the same mORTEX id,
   // enabled, then deployed. With the page open, the page reads the file back on the refresh.
   async function reinstall(
     fblo: IFbloHarness,
@@ -244,11 +244,11 @@ describe("through a reinstall", () => {
     pageOpen: boolean,
   ) {
     await removeForReplacement(fblo, gameFile, fileWithoutMod);
-    fblo.api.store.dispatch(setModEnabled(fblo.profileId, vortexModId, false));
-    fblo.api.store.dispatch(removeMod(fblo.gameId, vortexModId));
+    fblo.api.store.dispatch(setModEnabled(fblo.profileId, mortexModId, false));
+    fblo.api.store.dispatch(removeMod(fblo.gameId, mortexModId));
     await flushAsync();
-    fblo.api.store.dispatch(addMod(fblo.gameId, makeMod({ id: vortexModId })));
-    fblo.api.store.dispatch(setModEnabled(fblo.profileId, vortexModId, true));
+    fblo.api.store.dispatch(addMod(fblo.gameId, makeMod({ id: mortexModId })));
+    fblo.api.store.dispatch(setModEnabled(fblo.profileId, mortexModId, true));
     await flushAsync();
     await deploy(fblo);
     if (pageOpen) {
@@ -260,7 +260,7 @@ describe("through a reinstall", () => {
 
   // the game never received an order without the mod
   const everyWriteListsTheMod = (gameFile: GameLoadOrderFile) =>
-    gameFile.writtenByVortex.every((written) => written.some((item) => item.modId === vortexModId));
+    gameFile.writtenByMortex.every((written) => written.some((item) => item.modId === mortexModId));
 
   test.for([
     ["with the load order page closed", false],
@@ -268,10 +268,10 @@ describe("through a reinstall", () => {
   ] as const)(
     "a reinstalled mod returns to its position %s",
     async ([, pageOpen], { makeFblo }) => {
-      const fblo = makeFblo({ mods: { [vortexModId]: makeMod({ id: vortexModId }) } });
+      const fblo = makeFblo({ mods: { [mortexModId]: makeMod({ id: mortexModId }) } });
       const gameFile = gameLoadOrderFile(userOrder);
       fblo.registerLoadOrder(gameFile);
-      gameExtensionListsOnDeploy(fblo, gameFile, entry("a-2.0", { name: "A", modId: vortexModId }));
+      gameExtensionListsOnDeploy(fblo, gameFile, entry("a-2.0", { name: "A", modId: mortexModId }));
       fblo.api.store.dispatch(setFBLoadOrder(fblo.profileId, userOrder));
 
       await reinstall(fblo, gameFile, [entry("y.pak"), entry("x.pak")], pageOpen);
@@ -285,23 +285,23 @@ describe("through a reinstall", () => {
   test("a reinstalled mod the game lists during the deployment returns to its position", async ({
     makeFblo,
   }) => {
-    const fblo = makeFblo({ mods: { [vortexModId]: makeMod({ id: vortexModId }) } });
+    const fblo = makeFblo({ mods: { [mortexModId]: makeMod({ id: mortexModId }) } });
     const gameFile = gameLoadOrderFile(userOrder);
     fblo.registerLoadOrder(gameFile);
     fblo.api.store.dispatch(setFBLoadOrder(fblo.profileId, userOrder));
     fblo.api.onAsync("will-deploy", () => {
       gameFile.gameRewrites([
         entry("y.pak"),
-        entry("a-2.0", { name: "A", modId: vortexModId }),
+        entry("a-2.0", { name: "A", modId: mortexModId }),
         entry("x.pak"),
       ]);
       return Promise.resolve();
     });
 
     await removeForReplacement(fblo, gameFile, [entry("y.pak"), entry("x.pak")]);
-    fblo.api.store.dispatch(setModEnabled(fblo.profileId, vortexModId, false));
+    fblo.api.store.dispatch(setModEnabled(fblo.profileId, mortexModId, false));
     await flushAsync();
-    fblo.api.store.dispatch(setModEnabled(fblo.profileId, vortexModId, true));
+    fblo.api.store.dispatch(setModEnabled(fblo.profileId, mortexModId, true));
     await flushAsync();
     await fblo.emitAndAwait("will-deploy", fblo.profileId);
     await deploy(fblo);
@@ -311,35 +311,35 @@ describe("through a reinstall", () => {
     expect(everyWriteListsTheMod(gameFile)).toBe(true);
   });
 
-  test("a reinstalled mod keyed by its Vortex id returns to its position", async ({ makeFblo }) => {
-    // some games key entries by the Vortex mod id and set no modId
-    const fblo = makeFblo({ mods: { [vortexModId]: makeMod({ id: vortexModId }) } });
-    const keyedByModId = [entry("x.pak"), entry(vortexModId), entry("y.pak")];
+  test("a reinstalled mod keyed by its mORTEX id returns to its position", async ({ makeFblo }) => {
+    // some games key entries by the mORTEX mod id and set no modId
+    const fblo = makeFblo({ mods: { [mortexModId]: makeMod({ id: mortexModId }) } });
+    const keyedByModId = [entry("x.pak"), entry(mortexModId), entry("y.pak")];
     const gameFile = gameLoadOrderFile(keyedByModId);
     fblo.registerLoadOrder(gameFile);
-    gameExtensionListsOnDeploy(fblo, gameFile, entry(vortexModId));
+    gameExtensionListsOnDeploy(fblo, gameFile, entry(mortexModId));
     fblo.api.store.dispatch(setFBLoadOrder(fblo.profileId, keyedByModId));
 
     await reinstall(fblo, gameFile, [entry("y.pak"), entry("x.pak")], false);
 
-    expect(ids(fblo.loadOrder())).toEqual(["x.pak", vortexModId, "y.pak"]);
-    expect(ids(gameFile.contents())).toEqual(["x.pak", vortexModId, "y.pak"]);
+    expect(ids(fblo.loadOrder())).toEqual(["x.pak", mortexModId, "y.pak"]);
+    expect(ids(gameFile.contents())).toEqual(["x.pak", mortexModId, "y.pak"]);
   });
 
   test("the user's next change after the reinstall is written to the game", async ({
     makeFblo,
   }) => {
-    const fblo = makeFblo({ mods: { [vortexModId]: makeMod({ id: vortexModId }) } });
+    const fblo = makeFblo({ mods: { [mortexModId]: makeMod({ id: mortexModId }) } });
     const gameFile = gameLoadOrderFile(userOrder);
     fblo.registerLoadOrder(gameFile);
-    gameExtensionListsOnDeploy(fblo, gameFile, entry("a-2.0", { name: "A", modId: vortexModId }));
+    gameExtensionListsOnDeploy(fblo, gameFile, entry("a-2.0", { name: "A", modId: mortexModId }));
     fblo.api.store.dispatch(setFBLoadOrder(fblo.profileId, userOrder));
     await reinstall(fblo, gameFile, [entry("y.pak"), entry("x.pak")], true);
 
     const reordered = [
       entry("y.pak"),
       entry("x.pak"),
-      entry("a-2.0", { name: "A", modId: vortexModId }),
+      entry("a-2.0", { name: "A", modId: mortexModId }),
     ];
     fblo.api.store.dispatch(setFBLoadOrder(fblo.profileId, reordered));
 
@@ -349,13 +349,13 @@ describe("through a reinstall", () => {
   test("a replacement that never lands stops holding the order at the next deployment", async ({
     makeFblo,
   }) => {
-    const fblo = makeFblo({ mods: { [vortexModId]: makeMod({ id: vortexModId }) } });
+    const fblo = makeFblo({ mods: { [mortexModId]: makeMod({ id: mortexModId }) } });
     const gameFile = gameLoadOrderFile(userOrder);
     fblo.registerLoadOrder(gameFile);
     fblo.api.store.dispatch(setFBLoadOrder(fblo.profileId, userOrder));
 
     await removeForReplacement(fblo, gameFile, [entry("y.pak"), entry("x.pak")]);
-    fblo.api.store.dispatch(removeMod(fblo.gameId, vortexModId));
+    fblo.api.store.dispatch(removeMod(fblo.gameId, mortexModId));
     await deploy(fblo);
     const reordered = [entry("x.pak"), entry("y.pak")];
     fblo.api.store.dispatch(setFBLoadOrder(fblo.profileId, reordered));
@@ -364,12 +364,12 @@ describe("through a reinstall", () => {
   });
 
   test("a mod removed for good does not hold the order", async ({ makeFblo }) => {
-    const fblo = makeFblo({ mods: { [vortexModId]: makeMod({ id: vortexModId }) } });
+    const fblo = makeFblo({ mods: { [mortexModId]: makeMod({ id: mortexModId }) } });
     const gameFile = gameLoadOrderFile(userOrder);
     fblo.registerLoadOrder(gameFile);
     fblo.api.store.dispatch(setFBLoadOrder(fblo.profileId, userOrder));
 
-    await fblo.emitAndAwait("will-remove-mods", fblo.gameId, [vortexModId], {});
+    await fblo.emitAndAwait("will-remove-mods", fblo.gameId, [mortexModId], {});
     const remaining = [entry("y.pak"), entry("x.pak")];
     fblo.api.store.dispatch(setFBLoadOrder(fblo.profileId, remaining));
 

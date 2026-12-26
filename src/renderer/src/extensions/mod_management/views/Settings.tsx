@@ -1,6 +1,6 @@
 import * as path from "path";
 
-import { getErrorCode, getErrorMessageOrDefault, unknownToError } from "@vortex/shared";
+import { getErrorCode, getErrorMessageOrDefault, unknownToError } from "@mortex/shared";
 import * as React from "react";
 import {
   Alert,
@@ -46,9 +46,9 @@ import {
 } from "../../../util/CustomErrors";
 import { withTrackedActivity } from "../../../util/errorHandling";
 import * as fs from "../../../util/fs";
+import getMortexPath from "../../../util/getMortexPath";
 import getNormalizeFunc from "../../../util/getNormalizeFunc";
 import { getVolumePath } from "../../../util/getVolumePath";
-import getVortexPath from "../../../util/getVortexPath";
 import { adoptLegacyDirTag } from "../../../util/legacyDirTag";
 import { log } from "../../../util/log";
 import { showError } from "../../../util/message";
@@ -278,7 +278,7 @@ class Settings extends ComponentEx<IProps, IComponentState> {
 
     return (
       // Prevent default submit event for the form as it will
-      //  cause Vortex to refresh (same thing as pressing F5).
+      //  cause mORTEX to refresh (same thing as pressing F5).
       <form onSubmit={this.submitEvt}>
         {...panels.reduce<React.ReactNode[]>((prev, panel, idx) => {
           if (idx > 0) {
@@ -429,7 +429,7 @@ class Settings extends ComponentEx<IProps, IComponentState> {
       to: newInstallPath,
     });
 
-    const vortexPath = getVortexPath("application");
+    const mortexPath = getMortexPath("application");
 
     try {
       const statNew = fs.statSync(newInstallPath, { bigint: true });
@@ -463,13 +463,13 @@ class Settings extends ComponentEx<IProps, IComponentState> {
       );
     }
 
-    if (isChildPath(newInstallPath, vortexPath, normalize)) {
+    if (isChildPath(newInstallPath, mortexPath, normalize)) {
       return onShowDialog(
         "error",
         "Invalid path selected",
         {
           text:
-            "You can not put mods into the vortex application directory. " +
+            "You can not put mods into the mORTEX application directory. " +
             "This directory gets removed during updates so you would lose all your " +
             "files on the next update.",
         },
@@ -627,7 +627,7 @@ class Settings extends ComponentEx<IProps, IComponentState> {
             onShowError("Invalid path", err.message, false);
           } else if (err.code === "EIO") {
             // Input/Output file operations have been interrupted.
-            //  this is not a bug in Vortex but rather a hardware/networking
+            //  this is not a bug in mORTEX but rather a hardware/networking
             //  issue (depending on the user's setup).
             onShowError(
               "File operations interrupted",

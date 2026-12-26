@@ -1,5 +1,6 @@
 import * as path from "path";
 
+import { NexusGameDomain, getErrorMessageOrDefault, unknownToError } from "@mortex/shared";
 import type {
   IDownloadURL,
   IFileInfo,
@@ -14,7 +15,6 @@ import type {
 } from "@nexusmods/nexus-api";
 import type NexusT from "@nexusmods/nexus-api";
 import { TimeoutError } from "@nexusmods/nexus-api";
-import { NexusGameDomain, getErrorMessageOrDefault, unknownToError } from "@vortex/shared";
 import PromiseBB from "bluebird";
 import * as fuzz from "fuzzball";
 import type { TFunction } from "i18next";
@@ -52,7 +52,7 @@ import { getApplication } from "@/util/application";
 import { ProcessCanceled } from "@/util/CustomErrors";
 import Debouncer from "@/util/Debouncer";
 import * as fs from "@/util/fs";
-import getVortexPath from "@/util/getVortexPath";
+import getMortexPath from "@/util/getMortexPath";
 import type { LogLevel } from "@/util/log";
 import { showError } from "@/util/message";
 import { activeGameId, downloadPathForGame, gameById } from "@/util/selectors";
@@ -330,7 +330,7 @@ function framePos(frame: any) {
 
 const requestLog = {
   requests: [],
-  logPath: path.join(getVortexPath("userData"), "network.log"),
+  logPath: path.join(getMortexPath("userData"), "network.log"),
   debouncer: new Debouncer(() => {
     // TODO: why does "this" not point to the right object here?
     const reqs = requestLog.requests;
@@ -968,7 +968,7 @@ function once(api: IExtensionApi, callbacks: Array<(nexus: NexusT) => void>) {
     }
 
     // main entry point for nxm protocol links to be handled
-    // registerProtocol resolves to `true` only when Vortex was not already the
+    // registerProtocol resolves to `true` only when mORTEX was not already the
     // default handler and we just registered it — only then do we want to
     // notify the user about the change.
     const didRegister: boolean = await api.registerProtocol(
@@ -1195,7 +1195,7 @@ function once(api: IExtensionApi, callbacks: Array<(nexus: NexusT) => void>) {
     })
     .catch((err) => {
       // typically just missing the api key or a downtime
-      log("info", "failed to determine newest Vortex version", {
+      log("info", "failed to determine newest mORTEX version", {
         error: getErrorMessageOrDefault(err),
       });
     });

@@ -1,7 +1,7 @@
 import * as path from "node:path";
 
+import { QualifiedPath } from "@mortex/shared/filesystem";
 import { act, renderHook, waitFor } from "@testing-library/react";
-import { QualifiedPath } from "@vortex/shared/filesystem";
 import React, { type ReactNode } from "react";
 import { Provider } from "react-redux";
 import { afterEach, describe, expect, it, vi } from "vitest";

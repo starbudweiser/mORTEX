@@ -22,7 +22,7 @@ import { createRequire } from "node:module";
 import * as os from "node:os";
 import * as path from "node:path";
 
-// Resolve @duckdb/node-api from the @vortex/main workspace where it is declared
+// Resolve @duckdb/node-api from the @mortex/main workspace where it is declared
 // as a dependency, since this script lives at the repo root.
 const mainRequire = createRequire(path.resolve(__dirname, "..", "src", "main", "package.json"));
 

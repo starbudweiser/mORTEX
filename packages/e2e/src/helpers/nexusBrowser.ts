@@ -5,7 +5,7 @@ export interface NexusBrowserOptions {
    * Path to a Playwright storage-state file (cookies + localStorage) to preload.
    * Use this to skip credential entry when Nexus session cookies are already valid.
    *
-   * Generate with `pnpm -F @vortex/e2e auth:capture`.
+   * Generate with `pnpm -F @mortex/e2e auth:capture`.
    * The file location is gitignored (`packages/e2e/.auth/`); never commit it.
    */
   storageStatePath?: string;

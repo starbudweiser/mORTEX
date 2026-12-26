@@ -1,4 +1,4 @@
-import { InMemoryFS, InMemoryFSBuilder, QualifiedPath } from "@vortex/shared/filesystem";
+import { InMemoryFS, InMemoryFSBuilder, QualifiedPath } from "@mortex/shared/filesystem";
 import { beforeEach, describe, expect, it, assert } from "vitest";
 
 import { getFileSystem, initFileSystem, resetFileSystem, setFileSystem } from "./instance";

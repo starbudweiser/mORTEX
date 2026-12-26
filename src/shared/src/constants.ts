@@ -6,12 +6,12 @@ export const VCREDIST_URL: string =
 
 /**
  * Marker file a linking deployment leaves in each folder it creates in a game folder, so a purge
- * knows the folder is Vortex's to remove.
+ * knows the folder is mORTEX's to remove.
  */
 export const FOLDER_TAG_NAME: string = "__folder_managed_by_mortex";
 /** The folder marker's name off Windows, hidden by the leading dot. */
 export const FOLDER_TAG_NAME_HIDDEN: string = `.${FOLDER_TAG_NAME}`;
-/** The folder marker's name in early Vortex versions. */
+/** The folder marker's name in early mORTEX versions. */
 export const OLD_FOLDER_TAG_NAME: string = "__delete_if_empty";
 
 /** mORTEX: the marker written before the rename, still recognised and removed on purge */

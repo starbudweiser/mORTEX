@@ -30,6 +30,16 @@ export function useGamePath(): string | undefined {
   );
 }
 
+let health: { path: string; at: number; checks: ReturnType<typeof checkBottleHealth> } | undefined;
+
+/** la barre latérale et l'Accueil la demandent en même temps : une seule lecture */
+function sharedHealth(bottle: Parameters<typeof checkBottleHealth>[0], gamePath: string) {
+  if (health?.path !== gamePath || Date.now() - health.at > 5000) {
+    health = { path: gamePath, at: Date.now(), checks: checkBottleHealth(bottle, gamePath) };
+  }
+  return health.checks;
+}
+
 /** État de la bouteille qui contient le jeu actif (undefined hors bouteille ou en cours de lecture). */
 export function useBottle(): IBottleState | undefined {
   const gamePath = useGamePath();
@@ -41,7 +51,7 @@ export function useBottle(): IBottleState | undefined {
       return undefined;
     }
     let live = true;
-    void checkBottleHealth(found, gamePath)
+    void sharedHealth(found, gamePath)
       .then((checks) => {
         if (live) {
           setBottle({

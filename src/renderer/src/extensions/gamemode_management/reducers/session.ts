@@ -1,4 +1,4 @@
-import type { VortexGameId } from "@vortex/shared";
+import type { MortexGameId } from "@mortex/shared";
 
 import { actionsToReducerSpec } from "@/reducers/builder";
 import type { IAvailableExtension } from "@/types/extensions";
@@ -20,7 +20,7 @@ type DefaultState = {
    * The store the user picked the game from while adding it. Unlike `gameAddOrigin` it's
    * cleared when the add ends, because discovery acts on it.
    */
-  gameAddStore: { gameId: VortexGameId; store: string } | null;
+  gameAddStore: { gameId: MortexGameId; store: string } | null;
   /**
    * The extension of the tile the user is adding a game from, for a game nothing is registered
    * for. Cleared with `gameAddStore`, when the add ends.

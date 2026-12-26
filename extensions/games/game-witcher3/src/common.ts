@@ -1,6 +1,6 @@
 import path from "path";
 
-import { log, util, VortexGameId } from "@nexusmods/vortex-api";
+import { log, util, MortexGameId } from "@nexusmods/vortex-api";
 export class ResourceInaccessibleError extends Error {
   private mIsReportingAllowed;
   private mFilePath;
@@ -65,11 +65,11 @@ export class MergeDataViolationError extends Error {
 }
 
 export function getLoadOrderFilePath() {
-  return path.join(util.getVortexPath("documents"), "The Witcher 3", LOAD_ORDER_FILENAME);
+  return path.join(util.getMortexPath("documents"), "The Witcher 3", LOAD_ORDER_FILENAME);
 }
 
 export function getDx12UserSettingsPath() {
-  return path.join(util.getVortexPath("documents"), "The Witcher 3", DX12_USER_SETTINGS_FILENAME);
+  return path.join(util.getMortexPath("documents"), "The Witcher 3", DX12_USER_SETTINGS_FILENAME);
 }
 
 export function getRemasterNoticeSeenBranch() {
@@ -80,14 +80,14 @@ export function getSuppressModLimitBranch() {
   return ["settings", "witcher3", "suppressModLimitPatch"];
 }
 
-export const GAME_ID = VortexGameId("witcher3");
+export const GAME_ID = MortexGameId("witcher3");
 
 // File used by some mods to define hotkey/input mapping
 export const INPUT_XML_FILENAME = "input.xml";
 
 // The original file is backed up on deployment - we will use the backup
 //  during merges if it exists.
-export const VORTEX_BACKUP_TAG = ".mortex_backup";
+export const MORTEX_BACKUP_TAG = ".mortex_backup";
 
 // The W3MM menu mod pattern seems to enforce a modding pattern
 //  where {filename}.part.txt holds a diff of what needs to be
@@ -115,7 +115,7 @@ export { CONFIG_MATRIX_FILES } from "./edition";
 // Resolved lazily: getVortexPath isn't available at module load in every
 // context this file gets imported from.
 export function getW3TempDataDir() {
-  return path.join(util.getVortexPath("temp"), "W3TempData");
+  return path.join(util.getMortexPath("temp"), "W3TempData");
 }
 
 export const UNI_PATCH = "mod0000____CompilationTrigger";

@@ -1,6 +1,6 @@
+import type { IParameters } from "@mortex/shared/cli";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import type { IParameters } from "@vortex/shared/cli";
 import React from "react";
 import type * as ReactReduxTypes from "react-redux";
 import { beforeEach, describe, expect, it, vi } from "vitest";

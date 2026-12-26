@@ -1,5 +1,5 @@
+import { NexusGameDomain, MortexGameId } from "@mortex/shared";
 import type { IFileInfo } from "@nexusmods/nexus-api";
-import { NexusGameDomain, VortexGameId } from "@vortex/shared";
 import { describe, expect, it } from "vitest";
 
 import type { IDownload } from "@/extensions/download_management/types/IDownload";
@@ -7,7 +7,7 @@ import type { IMod } from "@/extensions/mod_management/types/IMod";
 
 import { otherFilesOf } from "./otherFiles";
 
-const GAME = VortexGameId("skyrimse");
+const GAME = MortexGameId("skyrimse");
 const DOMAIN = NexusGameDomain("skyrimspecialedition");
 const MOD_ID = 44329;
 
@@ -124,7 +124,7 @@ describe("otherFilesOf", () => {
     } as IMod;
     const downloads = {
       running: { ...downloaded(2), state: "started" } as IDownload,
-      elsewhere: { ...downloaded(2), game: [VortexGameId("fallout4")] },
+      elsewhere: { ...downloaded(2), game: [MortexGameId("fallout4")] },
     };
 
     expect(groupsOf([site(2, "OPTIONAL")], { other }, downloads)).toEqual([]);

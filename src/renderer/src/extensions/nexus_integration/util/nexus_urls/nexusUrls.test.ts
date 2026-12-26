@@ -1,4 +1,4 @@
-import { NexusGameDomain } from "@vortex/shared";
+import { NexusGameDomain } from "@mortex/shared";
 import { describe, expect, it } from "vitest";
 
 import {
@@ -27,7 +27,7 @@ describe("nexusSiteModPageUrl", () => {
 });
 
 describe("nexusFilePageUrl", () => {
-  it("is the file on its mod's Files tab, offered to Vortex", () => {
+  it("is the file on its mod's Files tab, offered to mORTEX", () => {
     expect(nexusFilePageUrl(SKYRIM, 12604, "42")).toBe(
       "https://www.nexusmods.com/skyrimspecialedition/mods/12604?tab=files&file_id=42&nmm=1",
     );

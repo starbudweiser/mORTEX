@@ -2,7 +2,7 @@
  * Shared test helpers for filesystem tests in `src/main`.
  */
 
-import { QualifiedPath } from "@vortex/shared/filesystem";
+import { QualifiedPath } from "@mortex/shared/filesystem";
 
 import { LinuxPathProvider } from "./paths.linux";
 import { WindowsPathProvider } from "./paths.windows";

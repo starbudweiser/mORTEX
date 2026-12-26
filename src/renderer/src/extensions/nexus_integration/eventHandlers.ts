@@ -1,5 +1,12 @@
 import * as path from "path";
 
+import {
+  NexusGameDomain,
+  getErrorMessageOrDefault,
+  parseError,
+  unknownToError,
+} from "@mortex/shared";
+import { AlreadyDownloaded } from "@mortex/shared/errors";
 import type {
   EndorsedStatus,
   ICollection,
@@ -25,13 +32,6 @@ import type {
 } from "@nexusmods/nexus-api";
 import type Nexus from "@nexusmods/nexus-api";
 import { NexusError, TimeoutError } from "@nexusmods/nexus-api";
-import {
-  NexusGameDomain,
-  getErrorMessageOrDefault,
-  parseError,
-  unknownToError,
-} from "@vortex/shared";
-import { AlreadyDownloaded } from "@vortex/shared/errors";
 import Bluebird from "bluebird";
 import * as semver from "semver";
 
@@ -373,7 +373,7 @@ function downloadFile(
   const gameId = game?.id ?? SITE_ID;
   if (game != null && gameId !== SITE_ID && !isPremium(state)) {
     // The cached membership is the only thing saying no, and a plan bought on the website pushes
-    // nothing to Vortex - so confirm it before refusing a download the user can now make.
+    // nothing to mORTEX - so confirm it before refusing a download the user can now make.
     return Bluebird.resolve(ensureFreshMembership(api, nexus)).then(() => {
       if (isPremium(api.getState())) {
         return downloadFile(api, nexus, game, modId, fileId, fileName, allowInstall);

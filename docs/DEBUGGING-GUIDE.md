@@ -1,6 +1,6 @@
-# Vortex Debugging Guide
+# mORTEX Debugging Guide
 
-This guide covers various methods for debugging Vortex, from simple console logging to advanced debugging techniques with breakpoints and inspection tools. It assumes you can build Vortex per `CONTRIBUTING.md`.
+This guide covers various methods for debugging mORTEX, from simple console logging to advanced debugging techniques with breakpoints and inspection tools. It assumes you can build mORTEX per `CONTRIBUTING.md`.
 
 ---
 
@@ -33,9 +33,9 @@ pnpm run build
 ls src/main/build/main.cjs
 ```
 
-1. Open VS Code in the Vortex project root
+1. Open VS Code in the mORTEX project root
 2. Press **F5** or select **Debug Electron**
-3. Vortex launches with debuggers attached to both main and renderer processes
+3. mORTEX launches with debuggers attached to both main and renderer processes
 
 ### Hot Reload (`pnpm run dev`)
 
@@ -116,7 +116,7 @@ Use **Debug Main Process** (or its staging variant) when you want to inspect sta
 
 ### Debugging Renderer Process Only
 
-1. Start Vortex with **Debug Main Process**, **Debug Main Process (Staging)**, or `pnpm run start`.
+1. Start mORTEX with **Debug Main Process**, **Debug Main Process (Staging)**, or `pnpm run start`.
 2. Launch **Debug Renderer Process** to attach to port `9222`.
 3. Set breakpoints in `src/renderer/src/renderer.tsx`, `src/renderer/src/views/*.tsx`, and `src/renderer/src/extensions/**/*.ts`.
 
@@ -166,15 +166,15 @@ JSON.stringify(download, null, 2);
 
 ## Log Files
 
-Vortex writes detailed logs that are invaluable for debugging.
+mORTEX writes detailed logs that are invaluable for debugging.
 
 ### Log Locations
 
 **Development Build** (run from source; Electron names the folder after the
-`@vortex/main` package):
+`@mortex/main` package):
 
 ```
-%appdata%/@vortex/main/*.log
+%appdata%/@mortex/main/*.log
 ```
 
 **Production Build:**
@@ -274,7 +274,7 @@ Off by default. With the variable unset, the same code path still emits a
 
 **During Development:**
 
-- Press **F12** or **Ctrl+Shift+I** in the running Vortex window
+- Press **F12** or **Ctrl+Shift+I** in the running mORTEX window
 
 **From Command Line:**
 
@@ -328,7 +328,7 @@ state.persistent.profiles[state.settings.profiles.activeProfileId];
 
 ## Chrome DevTools
 
-Vortex uses Electron, which provides Chrome DevTools for debugging.
+mORTEX uses Electron, which provides Chrome DevTools for debugging.
 
 ### Opening DevTools Programmatically
 
@@ -400,7 +400,7 @@ Inspect storage:
 
 ## Redux DevTools
 
-Vortex uses Redux for state management. Redux DevTools Extension provides powerful debugging.
+mORTEX uses Redux for state management. Redux DevTools Extension provides powerful debugging.
 
 ### Setup
 
@@ -613,7 +613,7 @@ If a native module crashes:
 **React DevTools Profiler:**
 
 1. Install React DevTools extension
-2. Open Vortex
+2. Open mORTEX
 3. Go to React DevTools → Profiler tab
 4. Click Record
 5. Perform action
@@ -678,7 +678,7 @@ console.timeEnd("operation-name"); // Logs: "operation-name: 1234ms"
 
 ### Remote Debugging
 
-Debug Vortex running on another machine:
+Debug mORTEX running on another machine:
 
 ```bash
 # On remote machine

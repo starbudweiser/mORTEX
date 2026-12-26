@@ -4,7 +4,7 @@
  * preuve de travail et les limites du relais. `enabled` est à true depuis la 3.0.1 ; le relais coupe
  * le module à distance si besoin.
  */
-import type { IRetoursConfig } from "@vortex/shared/mloop-renderer";
+import type { IRetoursConfig } from "@mortex/shared/mloop-renderer";
 
 export const retoursConfig: IRetoursConfig = {
   v: 1,

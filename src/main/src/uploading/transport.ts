@@ -5,8 +5,8 @@
  */
 import { createReadStream } from "node:fs";
 
-import { type VortexError, redactUrlForLog } from "@vortex/shared";
-import type { RetryStrategy } from "@vortex/shared/download";
+import { type MortexError, redactUrlForLog } from "@mortex/shared";
+import type { RetryStrategy } from "@mortex/shared/download";
 import type { ExtendOptions, Got, Response } from "got";
 import got from "got";
 
@@ -176,7 +176,7 @@ function logRejection(
   label: string,
   size: number,
   sentHeaders: string[],
-  err: VortexError,
+  err: MortexError,
 ): void {
   const { data } = err;
   const statusCode = data.kind === "http:bad-status" ? data.statusCode : undefined;

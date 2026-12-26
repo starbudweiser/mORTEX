@@ -6,7 +6,7 @@ import type { NexusUser } from "./users";
 /**
  * Directory holding captured Nexus website session storage-state files.
  *
- * Populated by `pnpm -F @vortex/e2e auth:capture` (a one-time headed login where
+ * Populated by `pnpm -F @mortex/e2e auth:capture` (a one-time headed login where
  * you solve the captcha by hand) and consumed by the auth-snapshot fixture to
  * skip the captcha-gated credential login on local runs. Gitignored — the files
  * contain live session cookies and must never be committed. Absent on CI, so the

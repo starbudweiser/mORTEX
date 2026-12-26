@@ -1,4 +1,4 @@
-import { VortexGameId, type VortexModId } from "@vortex/shared";
+import { MortexGameId, type MortexModId } from "@mortex/shared";
 import { type AnyAction, createStore } from "redux";
 
 import type { ICategoryDictionary } from "@/extensions/category_management/types/ICategoryDictionary";
@@ -18,7 +18,7 @@ export interface IModsTableTestTables {
   };
 }
 
-export const MODS_TABLE_TEST_GAME = VortexGameId("game");
+export const MODS_TABLE_TEST_GAME = MortexGameId("game");
 
 /**
  * A store with what the new Mods table reads: its views in `settings.modsTableViews`, the
@@ -51,10 +51,10 @@ export const makeModsTableStore = ({
   betaTable?: boolean;
   /** Whether the Properties panel was left open, as `settings.mods.propertiesOpen` keeps it. */
   propertiesOpen?: boolean;
-  /** The games Vortex supports, as `session.gameMode.known` lists them. */
+  /** The games mORTEX supports, as `session.gameMode.known` lists them. */
   knownGames?: object[];
   /** Where each game is installed, as `settings.gameMode.discovered` keeps it. */
-  discovered?: Partial<Record<VortexGameId, object>>;
+  discovered?: Partial<Record<MortexGameId, object>>;
   /** What's under way, by group, as `session.base.activity` lists it. */
   activity?: { [group: string]: string[] };
   /** The new table's views, as `settings.modsTableViews` keeps them. */
@@ -62,9 +62,9 @@ export const makeModsTableStore = ({
   /** A group the table is asked to show, as `session.mods.focusedGroupId` keeps it. */
   focusedGroupId?: string;
   /** A mod the table is asked to show, as `session.mods.focusedModId` keeps it. */
-  focusedModId?: VortexModId;
+  focusedModId?: MortexModId;
   /** The active profile's game, which its mods and categories are kept under. */
-  gameId?: VortexGameId;
+  gameId?: MortexGameId;
 } = {}) => {
   const initial = {
     settings: {

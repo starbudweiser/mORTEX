@@ -37,7 +37,7 @@ export const workspaceYaml = (
 export const packageJson = (node = "24.22.0"): string =>
   [
     "{",
-    '  "name": "@vortex/monorepo",',
+    '  "name": "@mortex/monorepo",',
     '  "engines": {',
     `    "node": "${node}",`,
     '    "runtime": {',

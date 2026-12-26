@@ -1,7 +1,7 @@
 import { PathError } from "@nexusmods/paths";
 
 import { z } from "../zodJitless";
-import { VortexError, type VortexErrorKindMap } from "./base";
+import { MortexError, type MortexErrorKindMap } from "./base";
 
 /**
  * Tries to parse the input as an error.
@@ -11,28 +11,28 @@ import { VortexError, type VortexErrorKindMap } from "./base";
 export function parseError(
   cause: unknown,
   context?: { path?: string; url?: string },
-  getMessage?: (values: { data: VortexError["data"]; isTransient: boolean }) => string | undefined,
-): VortexError {
-  if (cause instanceof VortexError) return cause;
+  getMessage?: (values: { data: MortexError["data"]; isTransient: boolean }) => string | undefined,
+): MortexError {
+  if (cause instanceof MortexError) return cause;
 
   if (!(cause instanceof Error)) {
     if (typeof cause !== "string") {
-      return new VortexError(
+      return new MortexError(
         `Unknown value thrown as error. Type=${typeof cause} Value=${String(cause)}`,
         { kind: "unknown" },
       );
     }
 
-    return new VortexError(`Unknown error thrown as string: '${cause}'`, { kind: "unknown" });
+    return new MortexError(`Unknown error thrown as string: '${cause}'`, { kind: "unknown" });
   }
 
   if (cause instanceof PathError) {
-    return new VortexError(cause.message, { kind: "fs:invalid-path", path: cause.path }, { cause });
+    return new MortexError(cause.message, { kind: "fs:invalid-path", path: cause.path }, { cause });
   }
 
   const parsedSystemError = parseNodeSystemError(cause, context);
   if (!parsedSystemError) {
-    return new VortexError(
+    return new MortexError(
       `Unknown error thrown: ${cause.name} ${cause.message}`,
       { kind: "unknown" },
       { cause },
@@ -42,7 +42,7 @@ export function parseError(
   const { message: originalMessage, data, isTransient } = parsedSystemError;
   const message =
     getMessage?.({ data: { ...data }, isTransient: isTransient ?? false }) ?? originalMessage;
-  return new VortexError(message, data, { cause, isTransient: isTransient ?? false });
+  return new MortexError(message, data, { cause, isTransient: isTransient ?? false });
 }
 
 /** POSIX codes for network-level failures. */
@@ -59,7 +59,7 @@ const NETWORK_POSIX_CODES = new Set([
 function parseNodeSystemError(
   cause: Error,
   context?: { path?: string; url?: string },
-): { message: string; data: VortexError["data"]; isTransient?: boolean } | undefined {
+): { message: string; data: MortexError["data"]; isTransient?: boolean } | undefined {
   const data = parseNodeSystemErrorData(cause);
   if (!data) {
     // Node reports a peer closing the socket with a plain Error carrying only `code: "ECONNRESET"`,
@@ -153,10 +153,10 @@ function parseNodeSystemError(
 }
 
 function networkError(
-  osData: VortexErrorKindMap["os:generic"],
+  osData: MortexErrorKindMap["os:generic"],
   message: string,
   context?: { path?: string; url?: string },
-): { message: string; data: VortexError["data"]; isTransient: boolean } {
+): { message: string; data: MortexError["data"]; isTransient: boolean } {
   const isTransient = osData.originalCode === "ETIMEDOUT";
 
   if (context?.url !== undefined) {

@@ -6,7 +6,7 @@ extension tests.
 ## Running tests
 
 `pnpm run test` from the repo root runs unit and integration tests across every
-package. It **excludes the E2E suite** (`@vortex/e2e`), which needs a packaged
+package. It **excludes the E2E suite** (`@mortex/e2e`), which needs a packaged
 app and a real game install and runs separately.
 
 To run a single test file or directory, use `pnpm exec vitest run <path>` from
@@ -213,7 +213,7 @@ export const log = vi.fn();
 
 ## In-memory filesystem
 
-`@vortex/shared/filesystem` exports `InMemoryFS`, a `FileSystem` implementation
+`@mortex/shared/filesystem` exports `InMemoryFS`, a `FileSystem` implementation
 backed by a pure in-memory store instead of the OS, plus an `InMemoryFSBuilder`
 for seeding it and a `ChaosFS` decorator for injected faults. Tests use them to
 drive the same `FileSystem` surface production code uses, with deterministic

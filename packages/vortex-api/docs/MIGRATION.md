@@ -36,7 +36,7 @@ Three things behave differently from the git dependency:
 | --------------------------------- | ------------------------------------ | ------------------------------------------------------------------------------------------------------------------ |
 | Bundler                           | webpack                              | webpack (still supported) or Rolldown                                                                              |
 | Runtime dependencies              | Manually listed as `devDependencies` | Automatically installed via `vortex-api` peer dependencies (registry packages); git-based packages listed manually |
-| Development Vortex plugins folder | `%APPDATA%/vortex_devel/plugins`     | `%APPDATA%/@vortex/main/plugins`                                                                                   |
+| Development Vortex plugins folder | `%APPDATA%/vortex_devel/plugins`     | `%APPDATA%/@mortex/main/plugins`                                                                                   |
 
 ## Choose Your Migration Path
 
@@ -348,10 +348,10 @@ These types will be included in a future `vortex-api` release. If your extension
 
 ## Step 5: Replace `VORTEX_VERSION` Constant
 
-The `VORTEX_VERSION` constant from `@vortex/shared` is no longer available to extensions. Read the version from Redux state instead:
+The `VORTEX_VERSION` constant from `@mortex/shared` is no longer available to extensions. Read the version from Redux state instead:
 
 ```diff
-- import { VORTEX_VERSION } from "@vortex/shared";
+- import { VORTEX_VERSION } from "@mortex/shared";
 - const version = VORTEX_VERSION;
 + const state = context.api.getState();
 + const version = state.app.appVersion;
@@ -365,7 +365,7 @@ If your build scripts copy the extension to Vortex's dev plugins folder, update 
 
 ```diff
 - const deployPath = "vortex_devel/plugins";
-+ const deployPath = "@vortex/main/plugins";
++ const deployPath = "@mortex/main/plugins";
 ```
 
 The production path (`Vortex/plugins`) remains unchanged.
@@ -407,7 +407,7 @@ context.registerMainPage("savegame", "Save games", MySavegamePage, {
 - [ ] Add local `collections` type declarations if needed
 - [ ] Replace `VORTEX_VERSION` imports with `state.app.appVersion`
 - [ ] Update `priority` for custom Load Order pages to `30` and Save pages to `50`
-- [ ] If using a dev build of Vortex, update dev deployment path from `vortex_devel/plugins` to `@vortex/main/plugins`
+- [ ] If using a dev build of Vortex, update dev deployment path from `vortex_devel/plugins` to `@mortex/main/plugins`
 - [ ] If using ESLint, add `typings.custom/**` to ignores (if applicable)
 - [ ] Verify your extension builds and loads correctly
 

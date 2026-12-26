@@ -1,5 +1,5 @@
-import { unknownToError } from "@vortex/shared";
-import { VortexError, type VortexErrorData } from "@vortex/shared/errors";
+import { unknownToError } from "@mortex/shared";
+import { MortexError, type MortexErrorData } from "@mortex/shared/errors";
 
 import type { IExtensionApi } from "../../../types/IExtensionContext";
 import { NAMESPACE } from "../statics";
@@ -18,7 +18,7 @@ const asString = (value: unknown): string | undefined =>
   typeof value === "string" && value.length > 0 ? value : undefined;
 
 /** The raw error a libloot call rejected with, classified into its loot kind. */
-export function toLootError(raw: unknown): VortexError {
+export function toLootError(raw: unknown): MortexError {
   const err = unknownToError(raw) as Error & {
     plugin?: unknown;
     cycle?: unknown;
@@ -27,7 +27,7 @@ export function toLootError(raw: unknown): VortexError {
     code?: unknown;
     frameBytes?: unknown;
   };
-  const wrap = (data: VortexErrorData) => new VortexError(err.message, data, { cause: raw });
+  const wrap = (data: MortexErrorData) => new MortexError(err.message, data, { cause: raw });
 
   // node sets the code whatever language Windows phrased the failure in
   if (err.code === "ERR_DLOPEN_FAILED") {
@@ -93,7 +93,7 @@ export function toLootError(raw: unknown): VortexError {
  */
 export function describeLootError(
   translate: IExtensionApi["translate"],
-  err: VortexError,
+  err: MortexError,
 ): ILootFailure {
   const options = { ns: NAMESPACE };
   switch (err.data.kind) {
@@ -138,8 +138,8 @@ export function describeLootError(
               options,
             )
           : translate(
-              "Vortex couldn't load LOOT's library (node-loot.node): {{reason}}. " +
-                "Reinstalling Vortex usually fixes this.",
+              "mORTEX couldn't load LOOT's library (node-loot.node): {{reason}}. " +
+                "Reinstalling mORTEX usually fixes this.",
               { replace: { reason: err.data.reason.replace(/\.$/, "") }, ...options },
             ),
       };

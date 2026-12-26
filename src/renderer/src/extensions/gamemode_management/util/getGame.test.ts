@@ -1,4 +1,4 @@
-import { VortexGameId } from "@vortex/shared";
+import { MortexGameId } from "@mortex/shared";
 import { afterEach, describe, expect, it } from "vitest";
 
 import type { IExtensionDownloadInfo } from "../../../types/extensions";
@@ -28,7 +28,7 @@ describe("isGameRegistered", () => {
   it("is true for a game a game extension registered", () => {
     registry.extensionGames.push(makeGame("skyrimse"));
 
-    expect(isGameRegistered(VortexGameId("skyrimse"))).toBe(true);
+    expect(isGameRegistered(MortexGameId("skyrimse"))).toBe(true);
   });
 
   it("is false for a stub, which getGame still returns", () => {
@@ -38,10 +38,10 @@ describe("isGameRegistered", () => {
     });
 
     expect(getGame("mountandblade2bannerlord")).toBeDefined();
-    expect(isGameRegistered(VortexGameId("mountandblade2bannerlord"))).toBe(false);
+    expect(isGameRegistered(MortexGameId("mountandblade2bannerlord"))).toBe(false);
   });
 
   it("is false for an unknown game", () => {
-    expect(isGameRegistered(VortexGameId("unknown"))).toBe(false);
+    expect(isGameRegistered(MortexGameId("unknown"))).toBe(false);
   });
 });

@@ -1,5 +1,5 @@
+import { NexusGameDomain } from "@mortex/shared";
 import { useQuery } from "@tanstack/react-query";
-import { NexusGameDomain } from "@vortex/shared";
 import numeral from "numeral";
 import React, { forwardRef, type KeyboardEvent, useState } from "react";
 import { useTranslation } from "react-i18next";

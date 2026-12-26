@@ -35,7 +35,7 @@ export async function groupsPath(
 
 /** A loot failure in the user's words. The raw error goes to the log, never in here. */
 export interface ILootFailure {
-  // error when the plugin list or Vortex is at fault, warning for state the user can fix; a
+  // error when the plugin list or mORTEX is at fault, warning for state the user can fix; a
   // failure that leaves the load order as it was is never fatal
   severity: Exclude<ProblemSeverity, "fatal">;
   // the reason, phrased to follow "Plugins not sorted because:"

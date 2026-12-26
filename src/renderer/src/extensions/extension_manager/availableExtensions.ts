@@ -1,5 +1,5 @@
-import type { components } from "@vortex/nexus-api-v3";
-import { NexusGameId } from "@vortex/shared";
+import type { components } from "@mortex/nexus-api-v3";
+import { NexusGameId } from "@mortex/shared";
 
 import { log } from "@/logging";
 
@@ -7,7 +7,7 @@ import type { IAvailableExtension } from "../../types/extensions";
 import type { IExtensionApi } from "../../types/IExtensionContext";
 
 /**
- * Mapping from the Vortex extension catalog's wire format: everything past this module works
+ * Mapping from the mORTEX extension catalog's wire format: everything past this module works
  * with IAvailableExtension, the wire types stay in here.
  */
 export type VortexAsset = components["schemas"]["VortexAsset"];

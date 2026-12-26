@@ -8,7 +8,7 @@ import type * as fomodT from "@nexusmods/fomod-installer-native";
 
 import lazyRequire from "../../../util/lazyRequire";
 
-export class VortexModInstallerFileSystem {
+export class MortexModInstallerFileSystem {
   private fomod: typeof fomodT;
   private mFileSystem: fomodT.NativeFileSystem;
 
@@ -21,7 +21,7 @@ export class VortexModInstallerFileSystem {
     );
   }
 
-  public useVortexFunctions = () => {
+  public useMortexFunctions = () => {
     this.mFileSystem.setCallbacks();
   };
 

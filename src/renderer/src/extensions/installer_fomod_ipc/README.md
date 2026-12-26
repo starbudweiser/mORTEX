@@ -23,7 +23,7 @@ Main IPC connection handler that:
 **CoreDelegates.ts**
 Implements game/mod state queries:
 
-- `getAppVersion()` - Return Vortex version
+- `getAppVersion()` - Return mORTEX version
 - `getCurrentGameVersion()` - Return game version
 - `getExtenderVersion()` - Check script extender version (SKSE, F4SE, etc.)
 - `isExtenderPresent()` - Check if script extender is installed
@@ -204,7 +204,7 @@ All delegate methods are stubbed with `log('debug', ...)` calls. You need to imp
 
 **CoreDelegates**
 
-- [ ] `getAppVersion()` - Read from Vortex version
+- [ ] `getAppVersion()` - Read from mORTEX version
 - [ ] `getCurrentGameVersion()` - Query game discovery
 - [ ] `getExtenderVersion()` - Check for SKSE/F4SE/etc
 - [ ] `isExtenderPresent()` - Check if extender installed
@@ -284,7 +284,7 @@ protected abstract fileExists(filePath: string): Promise<boolean>;
 protected abstract getExecutablePaths(exeName: string): string[];
 ```
 
-**No Vortex dependencies** - Can be used in:
+**No mORTEX dependencies** - Can be used in:
 
 - Console applications
 - Different Electron apps
@@ -297,7 +297,7 @@ protected abstract getExecutablePaths(exeName: string): string[];
 
 Extends `BaseIPCConnection` with Vortex-specific integrations.
 
-**Vortex Integrations**:
+**mORTEX Integrations**:
 
 - Logging via `log()` from `../../util/log`
 - File system via `fs` from `../..`
@@ -314,7 +314,7 @@ public async install(...): Promise<IInstallResult>
 
 ### Benefits of This Architecture
 
-1. **Separation of Concerns** - Core IPC logic independent of Vortex
+1. **Separation of Concerns** - Core IPC logic independent of mORTEX
 2. **Reusability** - Base class can be used in other projects
 3. **Maintainability** - Clear separation makes code easier to understand
 4. **Testability** - Base class can be tested with minimal mocking

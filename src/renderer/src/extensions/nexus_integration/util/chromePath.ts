@@ -3,7 +3,7 @@ import * as path from "path";
 import PromiseBB from "bluebird";
 
 import * as fs from "../../../util/fs";
-import getVortexPath from "../../../util/getVortexPath";
+import getMortexPath from "../../../util/getMortexPath";
 import { deBOM, truthy } from "../../../util/util";
 
 /**
@@ -12,7 +12,7 @@ import { deBOM, truthy } from "../../../util/util";
  * @returns
  */
 function chromePath(): PromiseBB<string> {
-  const appPath = getVortexPath("appData");
+  const appPath = getMortexPath("appData");
   if (process.platform === "win32") {
     const userData =
       process.env.LOCALAPPDATA !== undefined

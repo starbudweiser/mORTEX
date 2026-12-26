@@ -4,7 +4,7 @@
  * Responsibilities:
  * - discover eligible config files in deployed mod folders,
  * - import them into the synthetic staging mod,
- * - run purge/deploy transitions so Vortex deployment state stays consistent.
+ * - run purge/deploy transitions so mORTEX deployment state stays consistent.
  */
 import path from "path";
 
@@ -216,7 +216,7 @@ function emitLifecycleEvent(
   return new Promise<void>((resolve, reject) => {
     const cb = (err: any) => (err !== null ? reject(err) : resolve());
     if (eventType === "purge-mods") {
-      // `purge-mods` accepts an extra boolean argument in the Vortex event API.
+      // `purge-mods` accepts an extra boolean argument in the mORTEX event API.
       api.events.emit(eventType, false, cb);
       return;
     }

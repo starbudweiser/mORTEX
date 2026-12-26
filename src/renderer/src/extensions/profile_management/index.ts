@@ -21,10 +21,10 @@ import * as path from "path";
 import {
   getErrorMessageOrDefault,
   isEnvironmentalError,
-  VortexError,
-  VortexGameId,
-  VortexProfileId,
-} from "@vortex/shared";
+  MortexError,
+  MortexGameId,
+  MortexProfileId,
+} from "@mortex/shared";
 import PromiseBB from "bluebird";
 import type * as Redux from "redux";
 import { generate as shortid } from "shortid";
@@ -49,7 +49,7 @@ import {
 } from "../../util/CustomErrors";
 import { withTrackedActivity } from "../../util/errorHandling";
 import * as fs from "../../util/fs";
-import getVortexPath from "../../util/getVortexPath";
+import getMortexPath from "../../util/getMortexPath";
 import { showError } from "../../util/message";
 import onceCB from "../../util/onceCB";
 import {
@@ -106,7 +106,7 @@ const profileFiles: {
 const profileFeatures: IProfileFeature[] = [];
 
 function profilePath(profile: IProfile): string {
-  return path.join(getVortexPath("userData"), profile.gameId, "profiles", profile.id);
+  return path.join(getMortexPath("userData"), profile.gameId, "profiles", profile.id);
 }
 
 function checkProfile(store: Redux.Store<any>, currentProfile: IProfile): PromiseBB<void> {
@@ -255,8 +255,8 @@ const SWITCH_STEP_LABEL: Record<ProfileSwitchStep, string> = {
   [ProfileSwitchStep.NextProfile]: "next active profile",
 };
 
-const isSwitchDeployFailure = (err: unknown): err is VortexError =>
-  err instanceof VortexError && err.data.kind === "profile-switch:deploy-failed";
+const isSwitchDeployFailure = (err: unknown): err is MortexError =>
+  err instanceof MortexError && err.data.kind === "profile-switch:deploy-failed";
 
 /** Deploys the profile unless it is its game's last active one with nothing pending. */
 function deploy(
@@ -298,7 +298,7 @@ function deploy(
         setProgress(
           "profile",
           "deploying",
-          api.translate("Stuck? Please check your vortex.log file."),
+          api.translate("Stuck? Please check your mortex.log file."),
           0,
         ),
       );
@@ -316,9 +316,9 @@ function deploy(
         } else if (err instanceof UserCanceled) {
           reject(err);
         } else {
-          const failure = new VortexError(
+          const failure = new MortexError(
             `Deploying the ${what} failed`,
-            { kind: "profile-switch:deploy-failed", step, profileId: VortexProfileId(profileId) },
+            { kind: "profile-switch:deploy-failed", step, profileId: MortexProfileId(profileId) },
             { cause: err },
           );
           if (isEnvironmentalError(err)) {
@@ -417,7 +417,7 @@ function genOnProfileChange(
         }
 
         if (profile !== undefined) {
-          if (!isGameRegistered(VortexGameId(profile.gameId))) {
+          if (!isGameRegistered(MortexGameId(profile.gameId))) {
             showError(
               store.dispatch,
               "Game no longer supported, please install the game extension",
@@ -547,7 +547,7 @@ function genOnProfileChange(
         cancelSwitch();
         return PromiseBB.reject(err);
       })
-      .catch(isSwitchDeployFailure, (err: VortexError) => {
+      .catch(isSwitchDeployFailure, (err: MortexError) => {
         // the deployment already reported its own error in detail
         showError(store.dispatch, "Failed to set profile", err.message, {
           id: PROFILE_SWITCH_FAILED_NOTIFICATION_ID,
@@ -570,7 +570,7 @@ function genOnProfileChange(
       })
       .catch(CorruptActiveProfile, (err) => {
         // AFAICT the only way for this error to pop up is when upgrading from
-        //  an ancient version of Vortex which probably had a bug in it which we
+        //  an ancient version of mORTEX which probably had a bug in it which we
         //  fixed a long time ago. Corrupt profiles are automatically removed by
         //  our verifiers and the user will just have to create a new profile for
         //  their game - not much we can do to help him with that.
@@ -585,7 +585,7 @@ function genOnProfileChange(
   };
 }
 
-function manageGameDiscovered(api: IExtensionApi, gameId: VortexGameId) {
+function manageGameDiscovered(api: IExtensionApi, gameId: MortexGameId) {
   const profileId = shortid();
   // initialize the staging directory.
   // It's not great that this is here, the code would better fit into mod_management
@@ -606,7 +606,7 @@ function manageGameDiscovered(api: IExtensionApi, gameId: VortexGameId) {
       );
       api.store.dispatch(setNextProfile(profileId));
       emitGameManaged(api, gameId);
-      queueGameFolderCheck(api, VortexGameId(gameId));
+      queueGameFolderCheck(api, MortexGameId(gameId));
     })
     .catch((err) => {
       const instPath = installPathForGame(api.store.getState(), gameId);
@@ -618,7 +618,7 @@ function manageGameDiscovered(api: IExtensionApi, gameId: VortexGameId) {
 }
 
 /** The store the user picked this game from, if they picked one while adding it. */
-function pickedStore(state: IState, gameId: VortexGameId): string | undefined {
+function pickedStore(state: IState, gameId: MortexGameId): string | undefined {
   const picked = state.session.gameMode.gameAddStore;
   return picked?.gameId === gameId ? picked.store : undefined;
 }
@@ -630,7 +630,7 @@ function pickedStore(state: IState, gameId: VortexGameId): string | undefined {
  */
 export async function discoverPickedGame(
   api: IExtensionApi,
-  gameId: VortexGameId,
+  gameId: MortexGameId,
   store: string | undefined,
 ): Promise<void> {
   await api.emitAndAwait("discover-game", gameId, store);
@@ -644,7 +644,7 @@ export async function discoverPickedGame(
   const found = api.getState().settings.gameMode.discovered[gameId];
   // A path no store claims is kept by discovery, so it has no store to compare.
   if (found?.path === undefined || (found.store !== undefined && found.store !== store)) {
-    throw new VortexError(`"${gameId}" was not found in the game store "${store}"`, {
+    throw new MortexError(`"${gameId}" was not found in the game store "${store}"`, {
       kind: "game-not-found",
       gameId,
     });
@@ -678,7 +678,7 @@ function offerGameExtension(
               setUIBlocker(
                 "installing-game",
                 "download",
-                "Installing Game, Vortex will restart upon completion.",
+                "Installing Game, mORTEX will restart upon completion.",
                 true,
               ),
             );
@@ -718,7 +718,7 @@ function offerGameExtension(
     .then(() => PromiseBB.resolve());
 }
 
-function manageGameUndiscovered(api: IExtensionApi, gameId: VortexGameId): PromiseBB<void> {
+function manageGameUndiscovered(api: IExtensionApi, gameId: MortexGameId): PromiseBB<void> {
   let state: IState = api.store.getState();
   // read now: the add that recorded it clears it as soon as this returns, and the
   // download below runs on after that
@@ -780,7 +780,7 @@ function manageGameUndiscovered(api: IExtensionApi, gameId: VortexGameId): Promi
     });
 }
 
-function manageGame(api: IExtensionApi, gameId: VortexGameId): PromiseLike<void> {
+function manageGame(api: IExtensionApi, gameId: MortexGameId): PromiseLike<void> {
   const state = api.store.getState() as IState;
   const profiles = state.persistent.profiles || {};
 
@@ -806,7 +806,7 @@ function manageGame(api: IExtensionApi, gameId: VortexGameId): PromiseLike<void>
  * What Manage does on the tile of a game: the Tier 0 opt-in for a game nothing provides an
  * extension for, discovery held to the store the user picked it from, then managing it.
  */
-function manageTile(api: IExtensionApi, gameId: VortexGameId): Promise<void> {
+function manageTile(api: IExtensionApi, gameId: MortexGameId): Promise<void> {
   // Managing a game nothing provides an extension for is the Tier 0 opt-in; the
   // game has to be registered before discovery, whose path resolution reads the
   // synthesized game's queryArgs. Any other Manage behaves exactly as before.
@@ -894,7 +894,7 @@ function removeMod(api: IExtensionApi, gameId: string, modId: string): PromiseBB
 
 function unmanageGame(
   api: IExtensionApi,
-  gameId: VortexGameId,
+  gameId: MortexGameId,
   gameName?: string,
 ): PromiseBB<void> {
   const state = api.getState();
@@ -916,7 +916,7 @@ function unmanageGame(
       "Confirm Removal",
       {
         bbcode:
-          "This will uninstall all mods managed by vortex and delete all profiles " +
+          "This will uninstall all mods managed by mORTEX and delete all profiles " +
           'for "{{gameName}}", ' +
           "potentially including associated savegames, ini files and everything else mORTEX " +
           "stores per-profile." +
@@ -1042,13 +1042,13 @@ function init(context: IExtensionContext): boolean {
               state.session.gameMode.gameAddStore?.store,
             ),
           )
-        : manageTile(context.api, VortexGameId(instanceIds[0]))
+        : manageTile(context.api, MortexGameId(instanceIds[0]))
       )
         .catch((err) => {
           if (!(err instanceof UserCanceled)) {
             // a game missing from the store the user picked isn't a bug to report
             context.api.showErrorNotification("Failed to manage game", err, {
-              allowReport: !(err instanceof VortexError && err.data.kind === "game-not-found"),
+              allowReport: !(err instanceof MortexError && err.data.kind === "game-not-found"),
             });
           }
         })
@@ -1120,7 +1120,7 @@ function init(context: IExtensionContext): boolean {
     {},
     "Stop Managing",
     (instanceIds: string[]) => {
-      unmanageGame(context.api, VortexGameId(instanceIds[0]));
+      unmanageGame(context.api, MortexGameId(instanceIds[0]));
     },
   );
 
@@ -1178,7 +1178,7 @@ function init(context: IExtensionContext): boolean {
   context.registerAPI(
     "unmanageGame",
     (gameId: string, gameName?: string) =>
-      unmanageGame(context.api, VortexGameId(gameId), gameName),
+      unmanageGame(context.api, MortexGameId(gameId), gameName),
     {},
   );
 
@@ -1260,12 +1260,12 @@ function init(context: IExtensionContext): boolean {
           // startQuickDiscovery in gamemode_management.once() and pops the
           // "Game not discovered" dialog even though discovery would have
           // succeeded.
-          const gameId = VortexGameId(game.id);
+          const gameId = MortexGameId(game.id);
           discoverPickedGame(context.api, gameId, commandLine.gameStore)
             .then(() => manageGame(context.api, gameId))
             .catch((err) => {
               context.api.showErrorNotification("Failed to manage game", err, {
-                allowReport: !(err instanceof VortexError && err.data.kind === "game-not-found"),
+                allowReport: !(err instanceof MortexError && err.data.kind === "game-not-found"),
               });
             });
         } else {

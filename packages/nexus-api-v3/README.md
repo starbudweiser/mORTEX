@@ -1,4 +1,4 @@
-# @vortex/nexus-api-v3
+# @mortex/nexus-api-v3
 
 Typed HTTP client for the Nexus Mods OpenAPI v3 API.
 

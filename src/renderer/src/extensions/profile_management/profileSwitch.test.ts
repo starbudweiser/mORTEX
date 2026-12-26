@@ -1,5 +1,5 @@
-import { VortexProfileId } from "@vortex/shared";
-import { UserCanceled } from "@vortex/shared/errors";
+import { MortexProfileId } from "@mortex/shared";
+import { UserCanceled } from "@mortex/shared/errors";
 import { describe, expect } from "vitest";
 
 import { fireNotificationAction } from "../../actions/notifications";
@@ -18,10 +18,10 @@ const isNotification = (
   action: ITrackedAction,
 ): action is ITrackedAction & { payload: INotification } => action.type === "ADD_NOTIFICATION";
 
-const skyrim1 = VortexProfileId("skyrim1");
-const skyrim2 = VortexProfileId("skyrim2");
+const skyrim1 = MortexProfileId("skyrim1");
+const skyrim2 = MortexProfileId("skyrim2");
 
-const failing = (profileId: VortexProfileId): IProfileSwitchOpts["failingDeploys"] => ({
+const failing = (profileId: MortexProfileId): IProfileSwitchOpts["failingDeploys"] => ({
   [profileId]: new Error("deployment failed"),
 });
 

@@ -1,5 +1,5 @@
-import { getErrorMessageOrDefault } from "@vortex/shared";
-import { QualifiedPath } from "@vortex/shared/filesystem";
+import { getErrorMessageOrDefault } from "@mortex/shared";
+import { QualifiedPath } from "@mortex/shared/filesystem";
 
 import { log } from "@/logging";
 import type { IGameStoreEntry } from "@/types/IGameStoreEntry";

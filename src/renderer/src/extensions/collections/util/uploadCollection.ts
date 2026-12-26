@@ -1,4 +1,4 @@
-import { unknownToError } from "@vortex/shared";
+import { unknownToError } from "@mortex/shared";
 
 import type { IMod } from "../../../extensions/mod_management/types/IMod";
 import { findModByRef } from "../../../extensions/mod_management/util/findModByRef";

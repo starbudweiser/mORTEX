@@ -12,7 +12,7 @@ import * as path from "node:path";
 
 import { log } from "../../logging";
 import type { IExtensionApi, IExtensionContext } from "../../types/IExtensionContext";
-import getVortexPath from "../../util/getVortexPath";
+import getMortexPath from "../../util/getMortexPath";
 import {
   type IRefusedPlugin,
   type RefusalKind,
@@ -148,7 +148,7 @@ function watch(api: IExtensionApi): () => void {
     const file =
       known === undefined
         ? undefined
-        : path.join(getVortexPath("documents"), "My Games", known.folder, known.name, known.log);
+        : path.join(getMortexPath("documents"), "My Games", known.folder, known.name, known.log);
     if (file === watched) return;
     if (watched !== undefined) fs.unwatchFile(watched, onPoll);
     watched = file;

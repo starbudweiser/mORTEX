@@ -9,7 +9,7 @@ import type {
 import { actionsToReducerSpec } from "@/reducers/builder";
 
 /** Owns the store-game-version cache and the game folder check markers under
-    persistent.analyticsTelemetry; both must survive Vortex sessions. */
+    persistent.analyticsTelemetry; both must survive mORTEX sessions. */
 export interface IAnalyticsTelemetryState {
   storeGameVersions: { [gameId: string]: IStoreGameVersionCacheEntry };
   /** missing from state persisted before the game folder check existed */

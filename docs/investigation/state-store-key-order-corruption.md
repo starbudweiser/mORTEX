@@ -9,7 +9,7 @@
   not the cause.
 - [Trigger](#trigger): **not identified.** Evidence points away from disk
   corruption and towards a stale block being served during a compaction.
-- [Amplification](#amplification): Vortex's reconcilers read "absent" as "the
+- [Amplification](#amplification): mORTEX's reconcilers read "absent" as "the
   user deleted it" and persist the absence, converting a read fault into
   permanent damage. **This is the part we fixed.**
 - [Why no store-level fix shipped](#why-no-store-level-fix-shipped): detection and
@@ -20,7 +20,7 @@
 
 ## Symptom
 
-The reporter (GH#23981, Vortex 2.5.0) saw nine game branches - roughly 750 mod
+The reporter (GH#23981, mORTEX 2.5.0) saw nine game branches - roughly 750 mod
 records - disappear from the app across launches, with different subsets missing
 each time. A prefix seek for `persistent###mods###cyberpunk2077` returned 0 rows
 on his store while a full scan of the same attached store returned 14,701. The
@@ -123,8 +123,8 @@ It was dropped anyway:
   vendored upstream, against one confirmed affected user - and it would be
   obsoleted the moment upstream fixed either problem.
 
-Vortex's "Repair" button is a separate, pre-existing no-op: the dialog promises
-"Vortex will now try to repair the database", and `LevelPersist.create` logs
+mORTEX's "Repair" button is a separate, pre-existing no-op: the dialog promises
+"mORTEX will now try to repair the database", and `LevelPersist.create` logs
 `repair requested but not supported, ignoring`. The repair implementation was
 dropped in the leveldb-to-DuckDB migration while the copy and call chain stayed.
 The reporter described this verbatim - "clicking Repair there doesn't seem to fix

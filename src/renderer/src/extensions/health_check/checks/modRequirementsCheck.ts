@@ -1,4 +1,3 @@
-import type { IModRequirements } from "@nexusmods/nexus-api";
 /**
  * Mod Requirements Health Check
  * Validates that all Nexus mod requirements are satisfied
@@ -8,7 +7,8 @@ import {
   NexusGameId,
   getErrorMessageOrDefault,
   unknownToError,
-} from "@vortex/shared";
+} from "@mortex/shared";
+import type { IModRequirements } from "@nexusmods/nexus-api";
 
 import { getGame } from "@/extensions/gamemode_management/util/getGame";
 import { getModFilesWithCache } from "@/extensions/health_check/utils/modRequirements/modFiles";
@@ -24,7 +24,7 @@ import { isLoggedIn } from "@/extensions/nexus_integration/selectors";
 import { nexusGamesProm, numericGameIdToDomainName } from "@/extensions/nexus_integration/util";
 import { nexusGameId } from "@/extensions/nexus_integration/util/convertGameId";
 import { nexusModPageUrl } from "@/extensions/nexus_integration/util/nexus_urls/nexusUrls";
-import { makeModUID, VORTEX_MOD_UID } from "@/extensions/nexus_integration/util/UIDs";
+import { makeModUID, MORTEX_MOD_UID } from "@/extensions/nexus_integration/util/UIDs";
 import { activeProfile } from "@/extensions/profile_management/selectors";
 import type { IProfile } from "@/extensions/profile_management/types/IProfile";
 import { log } from "@/logging";
@@ -141,7 +141,7 @@ function getEnabledMods(api: IExtensionApi, gameId: string): IMod[] {
 
 /**
  * Resolve a non-external requirement to its target mod id, Nexus domain, and UID,
- * or null when it has no usable Nexus mod id, or when it targets the Vortex mod page
+ * or null when it has no usable Nexus mod id, or when it targets the mORTEX mod page
  * itself (always considered satisfied, with no version to check).
  */
 export function resolveRequirementTarget(
@@ -160,14 +160,14 @@ export function resolveRequirementTarget(
   const requiredGameId = req.gameId ? parseInt(req.gameId, 10) : undefined;
   const requiredDomain =
     requiredGameId != null ? numericGameIdToDomainName(NexusGameId(requiredGameId)) : undefined;
-  // a requirement with no game is on the requiring mod's game, whose id here is Vortex's
+  // a requirement with no game is on the requiring mod's game, whose id here is mORTEX's
   const domainName =
     requiredGameId != null ? requiredDomain : nexusGameId(getGame(fallbackGameId), fallbackGameId);
   const gameIdForStorage = requiredDomain ?? fallbackGameId;
   const uid = makeModUID({ modId: req.modId, fileId: "0", gameId: gameIdForStorage });
 
-  // Filter out requirements that target Vortex itself, treat as always satisfied.
-  if (uid === VORTEX_MOD_UID) {
+  // Filter out requirements that target mORTEX itself, treat as always satisfied.
+  if (uid === MORTEX_MOD_UID) {
     return null;
   }
 

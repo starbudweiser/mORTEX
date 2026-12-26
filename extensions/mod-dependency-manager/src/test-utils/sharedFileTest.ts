@@ -1,5 +1,5 @@
+import { MortexModId } from "@mortex/shared";
 import type { types } from "@nexusmods/vortex-api";
-import { VortexModId } from "@vortex/shared";
 
 import { setAttributeVisible } from "../../../../src/renderer/src/actions/tables";
 import { tableReducer } from "../../../../src/renderer/src/reducers/tables";
@@ -18,8 +18,8 @@ import { enabledModIds } from "../selectors";
 import type { IConflict } from "../types/IConflict";
 import { type FileOverridesByMod, planOverrideUpdate } from "../util/fileOverrides";
 
-export const DINPUT_MOD = VortexModId("dinput-mod");
-export const ENB_MOD = VortexModId("enb-mod");
+export const DINPUT_MOD = MortexModId("dinput-mod");
+export const ENB_MOD = MortexModId("enb-mod");
 export const SHARED_FILE = "D:\\Games\\fnv\\d3d9.dll";
 
 export interface ISharedFileOptions {
@@ -41,10 +41,10 @@ export interface ISharedFileFixtures {
   makeSharedFile: (options?: ISharedFileOptions) => ISharedFileHarness;
 }
 
-export const loadOrderRule = (type: "before" | "after", otherModId: VortexModId) =>
+export const loadOrderRule = (type: "before" | "after", otherModId: MortexModId) =>
   makeRule({ type, reference: { id: otherModId } });
 
-const conflictWith = (otherModId: VortexModId): IConflict => ({
+const conflictWith = (otherModId: MortexModId): IConflict => ({
   otherMod: { ...makeLookup(), id: otherModId },
   files: [SHARED_FILE],
   suggestion: null,
@@ -75,7 +75,7 @@ function makeSharedFile(options: ISharedFileOptions = {}): ISharedFileHarness {
       { path: ["settings", "tables"], reducer: tableReducer },
     ],
   );
-  const conflicts: Record<VortexModId, IConflict[]> = {
+  const conflicts: Record<MortexModId, IConflict[]> = {
     [DINPUT_MOD]: [conflictWith(ENB_MOD)],
     [ENB_MOD]: [conflictWith(DINPUT_MOD)],
   };

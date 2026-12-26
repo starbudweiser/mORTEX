@@ -1,4 +1,4 @@
-import type { NexusGameDomain } from "@vortex/shared";
+import type { NexusGameDomain } from "@mortex/shared";
 
 import { NEXUS_BASE_URL } from "@/extensions/nexus_integration/constants";
 
@@ -26,7 +26,7 @@ const WEBSITE_SORTS: Record<ModSortField, string> = {
  * The game's mods on Nexus Mods, searched, sorted and filtered as Browse has them, in the query the
  * website's mod listing reads. All time, and all content, are the site's defaults, so they're left
  * out; with all content the site also goes by the user's own preference. Mods that don't support
- * Vortex aren't left out, so the site can show what Browse hides.
+ * mORTEX aren't left out, so the site can show what Browse hides.
  */
 export const websiteModSearchUrl = (
   domain: NexusGameDomain,

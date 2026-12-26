@@ -1,8 +1,8 @@
 import { stat } from "node:fs/promises";
 import * as path from "node:path";
 
-import type { VortexGameId } from "@vortex/shared";
-import { getErrorCode, getErrorMessageOrDefault, unknownToError } from "@vortex/shared";
+import type { MortexGameId } from "@mortex/shared";
+import { getErrorCode, getErrorMessageOrDefault, unknownToError } from "@mortex/shared";
 import Bluebird from "bluebird";
 import * as fsExtra from "fs-extra";
 import turbowalk from "turbowalk";
@@ -18,10 +18,10 @@ import type { ITool } from "../../../types/ITool";
 import { ProcessCanceled, SetupError } from "../../../util/CustomErrors";
 import extractExeIcon from "../../../util/exeIcon";
 import * as fs from "../../../util/fs";
+import getMortexPath from "../../../util/getMortexPath";
 import type { Normalize } from "../../../util/getNormalizeFunc";
 import getNormalizeFunc from "../../../util/getNormalizeFunc";
 import { getVolumePath } from "../../../util/getVolumePath";
-import getVortexPath from "../../../util/getVortexPath";
 import StarterInfo from "../../../util/StarterInfo";
 import { getSafe } from "../../../util/storeHelper";
 import * as storeLookup from "../../../util/storeLookup";
@@ -138,7 +138,7 @@ async function updateManuallyConfigured(
  * picked, so discovery for this game looks at this store's install and no other.
  */
 export interface IStorePreference {
-  gameId: VortexGameId;
+  gameId: MortexGameId;
   store: string;
 }
 
@@ -765,7 +765,7 @@ export async function suggestStagingPath(api: IExtensionApi, gameId: string): Pr
   };
 
   await idModPath(modPaths[""]);
-  const statUserData = await fs.statAsync(getVortexPath("userData"));
+  const statUserData = await fs.statAsync(getMortexPath("userData"));
 
   let suggestion: string;
 

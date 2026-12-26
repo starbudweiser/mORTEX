@@ -13,7 +13,7 @@ const localAppData: () => string = (() => {
   return () => {
     if (cached === undefined) {
       // %LOCALAPPDATA% on Windows, the active bottle's AppData/Local on macOS
-      cached = util.getVortexPath("localAppData");
+      cached = util.getMortexPath("localAppData");
     }
     return cached;
   };
@@ -22,40 +22,40 @@ const localAppData: () => string = (() => {
 const gameSupport = util.makeOverlayableDictionary<string, IGameSupport>(
   {
     fallout3: {
-      settingsPath: () => path.join(util.getVortexPath("documents"), "My Games", "Fallout3"),
+      settingsPath: () => path.join(util.getMortexPath("documents"), "My Games", "Fallout3"),
       appDataPath: () => path.join(localAppData(), "Fallout3"),
     },
     falloutnv: {
-      settingsPath: () => path.join(util.getVortexPath("documents"), "My Games", "FalloutNV"),
+      settingsPath: () => path.join(util.getMortexPath("documents"), "My Games", "FalloutNV"),
       appDataPath: () => path.join(localAppData(), "FalloutNV"),
     },
     fallout4: {
-      settingsPath: () => path.join(util.getVortexPath("documents"), "My Games", "Fallout4"),
+      settingsPath: () => path.join(util.getMortexPath("documents"), "My Games", "Fallout4"),
       appDataPath: () => path.join(localAppData(), "Fallout4"),
     },
     fallout4vr: {
-      settingsPath: () => path.join(util.getVortexPath("documents"), "My Games", "Fallout4VR"),
+      settingsPath: () => path.join(util.getMortexPath("documents"), "My Games", "Fallout4VR"),
       appDataPath: () => path.join(localAppData(), "Fallout4VR"),
     },
     starfield: {
-      settingsPath: () => path.join(util.getVortexPath("documents"), "My Games", "Starfield"),
+      settingsPath: () => path.join(util.getMortexPath("documents"), "My Games", "Starfield"),
       appDataPath: () => path.join(localAppData(), "Starfield"),
     },
     oblivion: {
-      settingsPath: () => path.join(util.getVortexPath("documents"), "My Games", "Oblivion"),
+      settingsPath: () => path.join(util.getMortexPath("documents"), "My Games", "Oblivion"),
       appDataPath: () => path.join(localAppData(), "Oblivion"),
     },
     skyrim: {
-      settingsPath: () => path.join(util.getVortexPath("documents"), "My Games", "Skyrim"),
+      settingsPath: () => path.join(util.getMortexPath("documents"), "My Games", "Skyrim"),
       appDataPath: () => path.join(localAppData(), "Skyrim"),
     },
     skyrimse: {
       settingsPath: () =>
-        path.join(util.getVortexPath("documents"), "My Games", "Skyrim Special Edition"),
+        path.join(util.getMortexPath("documents"), "My Games", "Skyrim Special Edition"),
       appDataPath: () => path.join(localAppData(), "Skyrim Special Edition"),
     },
     skyrimvr: {
-      settingsPath: () => path.join(util.getVortexPath("documents"), "My Games", "SkyrimVR"),
+      settingsPath: () => path.join(util.getMortexPath("documents"), "My Games", "SkyrimVR"),
       appDataPath: () => path.join(localAppData(), "SkyrimVR"),
     },
   },
@@ -63,34 +63,34 @@ const gameSupport = util.makeOverlayableDictionary<string, IGameSupport>(
     xbox: {
       skyrimse: {
         settingsPath: () =>
-          path.join(util.getVortexPath("documents"), "My Games", "Skyrim Special Edition MS"),
+          path.join(util.getMortexPath("documents"), "My Games", "Skyrim Special Edition MS"),
         appDataPath: () => path.join(localAppData(), "Skyrim Special Edition MS"),
       },
       fallout4: {
-        settingsPath: () => path.join(util.getVortexPath("documents"), "My Games", "Fallout4 MS"),
+        settingsPath: () => path.join(util.getMortexPath("documents"), "My Games", "Fallout4 MS"),
         appDataPath: () => path.join(localAppData(), "Fallout4 MS"),
       },
     },
     gog: {
       skyrimse: {
         settingsPath: () =>
-          path.join(util.getVortexPath("documents"), "My Games", "Skyrim Special Edition GOG"),
+          path.join(util.getMortexPath("documents"), "My Games", "Skyrim Special Edition GOG"),
         appDataPath: () => path.join(localAppData(), "Skyrim Special Edition GOG"),
       },
       enderalspecialedition: {
         settingsPath: () =>
-          path.join(util.getVortexPath("documents"), "My Games", "Enderal Special Edition GOG"),
+          path.join(util.getMortexPath("documents"), "My Games", "Enderal Special Edition GOG"),
         appDataPath: () => path.join(localAppData(), "Enderal Special Edition GOG"),
       },
     },
     epic: {
       skyrimse: {
         settingsPath: () =>
-          path.join(util.getVortexPath("documents"), "My Games", "Skyrim Special Edition EPIC"),
+          path.join(util.getMortexPath("documents"), "My Games", "Skyrim Special Edition EPIC"),
         appDataPath: () => path.join(localAppData(), "Skyrim Special Edition EPIC"),
       },
       fallout4: {
-        settingsPath: () => path.join(util.getVortexPath("documents"), "My Games", "Fallout4 EPIC"),
+        settingsPath: () => path.join(util.getMortexPath("documents"), "My Games", "Fallout4 EPIC"),
         appDataPath: () => path.join(localAppData(), "Fallout4 EPIC"),
       },
     },

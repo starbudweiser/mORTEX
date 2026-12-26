@@ -3,7 +3,7 @@ import { describe, expect, it, vi } from "vitest";
 // util/Steam reaches this at import time, through the eventHandlers graph, and
 // off Windows it resolves a Steam install from the home directory. There is no
 // ApplicationData to read paths from here.
-vi.mock("../../util/getVortexPath", () => ({ default: vi.fn(() => "/tmp") }));
+vi.mock("../../util/getMortexPath", () => ({ default: vi.fn(() => "/tmp") }));
 
 import { makeExactRef, makeGameHarness, makeMod, makeRule } from "../../test-utils/builders";
 import { onModsChanged } from "./eventHandlers";

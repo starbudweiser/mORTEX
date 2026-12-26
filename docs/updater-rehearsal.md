@@ -4,7 +4,7 @@ The mock feed (`docs/updater-testing.md`) covers most of the updater matrix
 offline. What it can't cover is GitHub itself: real API shapes and rate
 limits, the `objects.githubusercontent.com` redirect on asset downloads,
 prerelease and draft semantics, and Authenticode verification against
-CI-signed installers. This rehearsal covers those with a packaged Vortex
+CI-signed installers. This rehearsal covers those with a packaged mORTEX
 pointed at a scratch repo. It never touches `Nexus-Mods/Vortex` or
 `Nexus-Mods/Vortex-Staging` releases that users can see.
 
@@ -20,8 +20,8 @@ changes.
   unauthenticated. A fresh, empty repo is fine: the setup script seeds it
   with a README commit, since GitHub can't tag (and so can't release) on an
   empty repo.
-- A Windows machine you're happy to install throwaway Vortex builds on.
-  The rehearsal replaces whatever Vortex is in `C:\Program Files\Vortex`.
+- A Windows machine you're happy to install throwaway mORTEX builds on.
+  The rehearsal replaces whatever mORTEX is in `C:\Program Files\Vortex`.
   Reinstall production afterwards.
 
 ## 1. Build signed fixtures
@@ -82,9 +82,9 @@ curl -s https://api.github.com/repos/Nexus-Mods/vortex-updater-e2e/releases | \
   jq -r '.[] | "\(.tag_name) pre=\(.prerelease) \(.published_at)"'
 ```
 
-## 3. Point Vortex at it
+## 3. Point mORTEX at it
 
-Vortex reads three env vars at startup. For Start menu launches they have
+mORTEX reads three env vars at startup. For Start menu launches they have
 to be user-level, not shell-level:
 
 ```powershell
@@ -94,7 +94,7 @@ to be user-level, not shell-level:
 ```
 
 The two `_BASE` vars must be empty. If they're left over from a mock feed
-session, Vortex will hit localhost instead of GitHub and the rehearsal
+session, mORTEX will hit localhost instead of GitHub and the rehearsal
 proves nothing.
 
 Then install the oldest fixture:
@@ -106,7 +106,7 @@ Get-AuthenticodeSignature .\vortex-setup-9.0.0.exe   # Status should be Valid
 ```
 
 No `publisherName` strip is needed. These are signed builds, which is the
-point. Do not launch Vortex from a terminal; the inherited handles cause
+point. Do not launch mORTEX from a terminal; the inherited handles cause
 file-lock failures at install time. Use the Start menu.
 
 ## 4. Watch the log
@@ -115,7 +115,7 @@ file-lock failures at install time. Use the Start menu.
 
 ```
 tail -F "$APPDATA/Vortex/vortex.log" | grep --line-buffered -E \
-  "Updater state|Differential download|fallback to full|Verifying signature|Vortex Version|Installing|elevate.exe|Downgrade"
+  "Updater state|Differential download|fallback to full|Verifying signature|mORTEX Version|Installing|elevate.exe|Downgrade"
 ```
 
 Progress ticks log at debug as `downloading 9.0.1 (patch 42%)`; everything
@@ -128,17 +128,17 @@ Transitions below are written `a -> b` for short; the actual log line is
 
 | #   | do this                            | expect in the UI                                                                                      | expect in the log                                                                                                                                        |
 | --- | ---------------------------------- | ----------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 1   | Launch 9.0.0, Stable               | nothing, then "Vortex will update on restart" [Restart Now]                                           | `checking -> downloading 9.0.1 (patch)`, `Differential download`, `Verifying signature`, `staged 9.0.1 (patch)`. 9.0.1 picked over the newer-dated beta. |
-| 2   | Quit Vortex, cancel the UAC prompt | nothing installs                                                                                      | `Installing staged update on quit`, `elevate.exe`. Next launch re-stages.                                                                                |
-| 3   | Restart Now, accept UAC            | NSIS wizard, then "Vortex was updated to 9.0.1" [View changes]                                        | `Vortex Version "9.0.1"`, `checking -> idle`                                                                                                             |
-| 4   | Switch channel to Beta             | "Vortex 9.1.0-beta.1 is available to download" [What's New, Download]                                 | `checking(manual) -> available 9.1.0-beta.1`                                                                                                             |
+| 1   | Launch 9.0.0, Stable               | nothing, then "mORTEX will update on restart" [Restart Now]                                           | `checking -> downloading 9.0.1 (patch)`, `Differential download`, `Verifying signature`, `staged 9.0.1 (patch)`. 9.0.1 picked over the newer-dated beta. |
+| 2   | Quit mORTEX, cancel the UAC prompt | nothing installs                                                                                      | `Installing staged update on quit`, `elevate.exe`. Next launch re-stages.                                                                                |
+| 3   | Restart Now, accept UAC            | NSIS wizard, then "mORTEX was updated to 9.0.1" [View changes]                                        | `Vortex Version "9.0.1"`, `checking -> idle`                                                                                                             |
+| 4   | Switch channel to Beta             | "mORTEX 9.1.0-beta.1 is available to download" [What's New, Download]                                 | `checking(manual) -> available 9.1.0-beta.1`                                                                                                             |
 | 5   | What's New                         | dialog shows the scratch release body                                                                 |                                                                                                                                                          |
-| 6   | Download                           | "Downloading Vortex 9.1.0-beta.1 (n%)", no buttons, then "ready to install" [What's New, Restart Now] | `downloading … (update)`, `staged … (update)`                                                                                                            |
+| 6   | Download                           | "Downloading mORTEX 9.1.0-beta.1 (n%)", no buttons, then "ready to install" [What's New, Restart Now] | `downloading … (update)`, `staged … (update)`                                                                                                            |
 | 7   | Restart Now, accept UAC            | 9.1.0-beta.1 boots with "was updated"                                                                 | `Vortex Version "9.1.0-beta.1"`, `checking -> idle`                                                                                                      |
-| 8   | Switch channel to Stable           | "Vortex 9.0.1 is a downgrade and older than your current version" [More]                              | `checking(manual) -> downgrade-offered 9.0.1`                                                                                                            |
+| 8   | Switch channel to Stable           | "mORTEX 9.0.1 is a downgrade and older than your current version" [More]                              | `checking(manual) -> downgrade-offered 9.0.1`                                                                                                            |
 | 9   | More, Stay on current version      | notification gone; Check now says up to date                                                          | `Downgrade offer declined`, `-> idle`                                                                                                                    |
 | 10  | Beta, then Stable again            | offer comes back                                                                                      | `-> downgrade-offered 9.0.1`                                                                                                                             |
-| 11  | More, Downgrade                    | "Downgrading to Vortex 9.0.1 (n%)", then "Vortex will update on restart" [Restart Now]                | `Downgrade download confirmed`, `downloading … (downgrade)`, `staged … (downgrade)`                                                                      |
+| 11  | More, Downgrade                    | "Downgrading to mORTEX 9.0.1 (n%)", then "mORTEX will update on restart" [Restart Now]                | `Downgrade download confirmed`, `downloading … (downgrade)`, `staged … (downgrade)`                                                                      |
 | 12  | Restart Now, accept UAC            | 9.0.1 boots. **No** "Downgrade detected" dialog.                                                      | `Expected downgrade detected, skipping warning {"from":"9.1.0-beta.1","to":"9.0.1"}`                                                                     |
 
 Differential downloads need `%LOCALAPPDATA%\vortex-updater\installer.exe`,

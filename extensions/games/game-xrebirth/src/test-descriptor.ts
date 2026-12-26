@@ -1,8 +1,8 @@
 /**
- * Per-game test harness descriptor. Consumed by `@vortex/game-extension-test`.
+ * Per-game test harness descriptor. Consumed by `@mortex/game-extension-test`.
  *
  * The shape is mirrored from `IGameExtensionTestDescriptor` in
- * `@vortex/game-extension-test` to avoid the import dependency cycle during
+ * `@mortex/game-extension-test` to avoid the import dependency cycle during
  * normalization. Once the harness package is a devDep, the import can be
  * restored.
  */

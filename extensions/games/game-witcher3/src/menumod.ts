@@ -567,7 +567,7 @@ export async function ensureMenuMod(api, profile) {
   } else {
     // give the user an indication when this was last updated
     api.store.dispatch(actions.setModAttribute(profile.gameId, modName, "installTime", new Date()));
-    // the rest here is only required to update mods from previous vortex versions
+    // the rest here is only required to update mods from previous mORTEX versions
     api.store.dispatch(
       actions.setModAttribute(profile.gameId, modName, "name", "Witcher 3 Menu Mod"),
     );

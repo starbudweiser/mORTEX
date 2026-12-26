@@ -1,6 +1,6 @@
+import { MortexModStagingFolder } from "@mortex/shared";
+import type { QualifiedPath } from "@mortex/shared/filesystem";
 import { relativePath, type RelativePath } from "@nexusmods/paths";
-import { VortexModStagingFolder } from "@vortex/shared";
-import type { QualifiedPath } from "@vortex/shared/filesystem";
 
 import { log } from "@/logging";
 import { parentPath } from "@/ui/components/file_tree/types";
@@ -15,7 +15,7 @@ export type DestinationFileStatus =
   /** The mod being installed, or the one it replaces, has deployed a file to the same path. */
   | { kind: "replacesOwnFile" }
   /** Another mod has deployed a file to the same path; this is its staging folder. */
-  | { kind: "conflictsWithMod"; stagingFolder: VortexModStagingFolder };
+  | { kind: "conflictsWithMod"; stagingFolder: MortexModStagingFolder };
 
 export interface IDestinationFile {
   /** Relative to the game root. */
@@ -36,7 +36,7 @@ function pathKey(value: string): string | undefined {
 /** What `deployedFiles` found, keyed by lowercased path in the game folder. */
 export interface IDeployedFiles {
   /** The files other mods have deployed, with the staging folder of the mod that deployed each. */
-  byOtherMods: ReadonlyMap<string, VortexModStagingFolder>;
+  byOtherMods: ReadonlyMap<string, MortexModStagingFolder>;
   /** The files the mod being installed, or the one it replaces, has deployed. */
   byOwnMod: ReadonlySet<string>;
 }
@@ -51,10 +51,10 @@ export interface IDeployedFiles {
  */
 export function deployedFiles(
   manifest: IDeploymentManifest,
-  ownStagingFolders: readonly VortexModStagingFolder[],
+  ownStagingFolders: readonly MortexModStagingFolder[],
 ): IDeployedFiles {
   const own = new Set<string>(ownStagingFolders);
-  const byOtherMods = new Map<string, VortexModStagingFolder>();
+  const byOtherMods = new Map<string, MortexModStagingFolder>();
   const byOwnMod = new Set<string>();
 
   for (const file of manifest.files) {
@@ -73,7 +73,7 @@ export function deployedFiles(
       byOwnMod.add(key);
     } else {
       byOwnMod.delete(key);
-      byOtherMods.set(key, VortexModStagingFolder(file.source));
+      byOtherMods.set(key, MortexModStagingFolder(file.source));
     }
   }
 

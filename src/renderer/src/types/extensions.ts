@@ -1,4 +1,4 @@
-import type { NexusGameDomain, NexusGameId } from "@vortex/shared";
+import type { NexusGameDomain, NexusGameId } from "@mortex/shared";
 
 import type { Contributes } from "../extensions/extension_manager/contributes";
 import type { IExtensionContext, IReducerSpec } from "./IExtensionContext";
@@ -57,7 +57,7 @@ export interface ExtensionInfo {
   bundled?: boolean;
   /** @deprecated not read from info.json anymore */
   path?: string;
-  /** @deprecated only read to re-link extensions installed before Vortex 2.7 */
+  /** @deprecated only read to re-link extensions installed before mORTEX 2.7 */
   modId?: number;
   /** @deprecated not read from info.json anymore */
   fileId?: number;

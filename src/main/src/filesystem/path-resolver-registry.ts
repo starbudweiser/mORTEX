@@ -3,8 +3,8 @@ import type {
   PathResolverRegistry,
   QualifiedPath,
   ResolvedPath,
-} from "@vortex/shared/filesystem";
-import { PathResolverError } from "@vortex/shared/filesystem";
+} from "@mortex/shared/filesystem";
+import { PathResolverError } from "@mortex/shared/filesystem";
 
 /**
  * Default {@link PathResolverRegistry} implementation backed by a `Map`.

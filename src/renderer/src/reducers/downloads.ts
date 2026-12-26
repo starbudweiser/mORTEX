@@ -1,4 +1,4 @@
-import type { DownloadCheckpoint } from "@vortex/shared/download";
+import type { DownloadCheckpoint } from "@mortex/shared/download";
 
 import * as actions from "../actions/downloads";
 import { actionsToReducerSpec } from "./builder";

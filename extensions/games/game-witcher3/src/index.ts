@@ -84,7 +84,7 @@ const tools: types.ITool[] = [
   },
   {
     id: GAME_ID + "_DX11",
-    // Vortex shows every declared tool whether its files resolve or not, so the
+    // mORTEX shows every declared tool whether its files resolve or not, so the
     // remaster (which has no DirectX 11 binary) gets a permanently unconfigured
     // tile. Naming it plainly is better than removing the only way 4.x and
     // Classic users have of forcing DirectX 11.
@@ -215,7 +215,7 @@ function main(context: types.IExtensionContext) {
     setup: prepareForModding(context.api) as any,
     supportedTools: tools,
     requiresCleanup: true,
-    // Must exist in every edition. Vortex re-checks these on startup and drops
+    // Must exist in every edition. mORTEX re-checks these on startup and drops
     // the discovery when one is missing, so the DirectX 11 binary can't be used
     // here: the remaster ships without it and would un-discover the game for
     // anyone who updates in place.

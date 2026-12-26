@@ -1,4 +1,4 @@
-import { unknownToError, type VortexGameId } from "@vortex/shared";
+import { unknownToError, type MortexGameId } from "@mortex/shared";
 
 import { isTierZeroManagedGame } from "../../../extensions/gamemode_management/tiered/tierZero";
 import type { IMod, IModRule } from "../../../extensions/mod_management/types/IMod";
@@ -9,7 +9,7 @@ import { MOD_TYPE } from "../constants";
 
 export async function createCollection(
   api: IExtensionApi,
-  gameId: VortexGameId,
+  gameId: MortexGameId,
   id: string,
   name: string,
   rules: IModRule[],

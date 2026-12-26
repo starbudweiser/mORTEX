@@ -3,7 +3,7 @@ import { pathToFileURL } from "url";
 
 import sass from "sass";
 
-import { getVortexPath } from "./getVortexPath";
+import { getMortexPath } from "./getMortexPath";
 import { betterIpcMain } from "./ipc";
 import { log } from "./logging";
 
@@ -18,8 +18,8 @@ export default class StylesheetCompiler {
     this.#compiler = sass.initCompiler();
     this.#style = process.env.NODE_ENV === "development" ? "expanded" : "compressed";
 
-    const assetsPath = path.join(getVortexPath("assets_unpacked"), "css");
-    const modulesPath = getVortexPath("modules_unpacked");
+    const assetsPath = path.join(getMortexPath("assets_unpacked"), "css");
+    const modulesPath = getMortexPath("modules_unpacked");
     this.#loadPaths = [assetsPath, modulesPath];
 
     log("debug", "using load paths for stylesheet compilation", this.#loadPaths);

@@ -1,11 +1,11 @@
-import { parseError, unknownToError } from "@vortex/shared";
-import type { VortexErrorKind } from "@vortex/shared";
-import type { RetryContext, RetryStrategy, RetryVerdict } from "@vortex/shared/download";
+import { parseError, unknownToError } from "@mortex/shared";
+import type { MortexErrorKind } from "@mortex/shared";
+import type { RetryContext, RetryStrategy, RetryVerdict } from "@mortex/shared/download";
 import { HTTPError } from "got";
 
 import { isCancellation } from "./cancellation";
 
-const nonRetryableKinds = new Set<VortexErrorKind>([
+const nonRetryableKinds = new Set<MortexErrorKind>([
   // Local filesystems errors never resolve themselves.
   "fs:not-found",
   "fs:no-space",

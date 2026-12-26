@@ -1,4 +1,4 @@
-import type { UpdaterSnapshot, UpdaterState } from "@vortex/shared/ipc";
+import type { UpdaterSnapshot, UpdaterState } from "@mortex/shared/ipc";
 
 import { setDialogVisible } from "../../actions";
 import type { IExtensionContext } from "../../types/IExtensionContext";
@@ -199,7 +199,7 @@ function init(context: IExtensionContext): boolean {
     // ---- state -> notifications -------------------------------------------
 
     // The updater is a state machine (see UpdaterState); this is the single
-    // mapping from states to Vortex notifications. Everything the user sees
+    // mapping from states to mORTEX notifications. Everything the user sees
     // derives from the current state plus two rules:
     //   - background work is silent unless it changed something the user can
     //     see; button-pressed work is visible from press to settle
@@ -403,7 +403,7 @@ function init(context: IExtensionContext): boolean {
               ],
             });
           } else {
-            // staged patches and confirmed downgrades install when Vortex
+            // staged patches and confirmed downgrades install when mORTEX
             // closes; the wording says so, Restart Now does it straight away
             context.api.sendNotification({
               id: NOTIF_UPDATE,
@@ -506,7 +506,7 @@ function init(context: IExtensionContext): boolean {
       }
     }, 5000);
 
-    // Vortex sessions stay open for days; without a periodic re-check a
+    // mORTEX sessions stay open for days; without a periodic re-check a
     // long-running instance never hears about updates (including hotfix
     // patches, which auto-download) until the next launch.
     const PERIODIC_CHECK_INTERVAL_MS = 4 * 60 * 60 * 1000;

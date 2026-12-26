@@ -103,7 +103,7 @@ describe("sanitizeSpanAttributes (strict / no consent)", () => {
   });
 
   it("sends the native stack scan with consent only", () => {
-    // the scan names third-party modules loaded into Vortex
+    // the scan names third-party modules loaded into mORTEX
     const stack = {
       "crash.native.stack": ["KERNELBASE.dll+0x52bdc", "Vortex.exe+0x398fe0"],
       "crash.native.stackModules": ["Vortex.exe|2.11.0.0|E9212FAA5978A9E44C4C44205044422E1"],

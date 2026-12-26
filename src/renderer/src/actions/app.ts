@@ -3,7 +3,7 @@ import { createAction } from "redux-act";
 
 import type { IExtensionState } from "@/types/IState";
 
-import type { VortexInstallType } from "../types/VortexInstallType";
+import type { MortexInstallType } from "../types/MortexInstallType";
 
 const id = <T>(input: T): T => input;
 
@@ -52,6 +52,6 @@ export const setInstanceId = createAction("SET_INSTANCE_ID", id<string>);
 
 export const setWarnedAdmin = createAction("SET_WARNED_ADMIN", id<number>);
 
-export const setInstallType = createAction("SET_INSTALL_TYPE", id<VortexInstallType>);
+export const setInstallType = createAction("SET_INSTALL_TYPE", id<MortexInstallType>);
 
 export const setUpdaterActive = createAction("SET_UPDATER_ACTIVE", id<boolean>);

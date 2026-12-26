@@ -57,7 +57,7 @@ ui/
 
 ## Importing Components
 
-### Within Vortex Source
+### Within mORTEX Source
 
 Import directly from the source file:
 
@@ -147,7 +147,7 @@ import { Icon } from "../../ui/components/icon/Icon";
 import { nxmVortex } from "@/ui/icon-paths";
 
 <Icon name="person" filled size="md" />
-<Icon path={nxmVortex} size="lg" title="Vortex" />
+<Icon path={nxmVortex} size="lg" title="mORTEX" />
 ```
 
 **Sizes:** `xs` (12px), `sm` (16px), `md` (20px), `lg` (24px), `xl` (32px), `2xl` (48px), `none` (controlled via className)
@@ -343,12 +343,12 @@ import { Button } from "../../ui/components/button/Button";
 <Alert
     action={
         <Button brand="neutral" size="xs" onClick={relaunch}>
-            {t("Restart Vortex")}
+            {t("Restart mORTEX")}
         </Button>
     }
     severity="warning"
 >
-    {t("You need to restart Vortex to apply changes.")}
+    {t("You need to restart mORTEX to apply changes.")}
 </Alert>;
 
 {
@@ -522,7 +522,7 @@ import { Switch } from "../../ui/components/form/switch/Switch";
 ```tsx
 import { SwitchField } from "../../ui/components/form/switch_field/SwitchField";
 
-<SwitchField label="Auto-update" hints="Checks when Vortex starts" checked={on} onChange={setOn} />;
+<SwitchField label="Auto-update" hints="Checks when mORTEX starts" checked={on} onChange={setOn} />;
 ```
 
 `SwitchField` takes everything `Switch` does except `id`, plus `label` (required), `hideLabel`, `hints` and `fieldClassName`. Clicking the label toggles the switch, and `disabled` covers both. There's no `errorMessage`: a switch is never invalid. To lay the parts out differently, such as the label before the switch, compose `Field`, `Label` and `Switch` yourself.

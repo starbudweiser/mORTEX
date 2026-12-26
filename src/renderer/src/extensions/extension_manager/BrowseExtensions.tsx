@@ -1,4 +1,4 @@
-import { getErrorMessageOrDefault } from "@vortex/shared";
+import { getErrorMessageOrDefault } from "@mortex/shared";
 import * as React from "react";
 import { Button, FormControl, ListGroup, ListGroupItem, ModalHeader } from "react-bootstrap";
 

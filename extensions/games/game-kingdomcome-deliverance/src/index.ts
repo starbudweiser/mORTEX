@@ -178,7 +178,7 @@ function getManuallyAddedMods(disabledMods, enabledMods, modOrderFilepath, api) 
       .catch((err) => (err.code === "ENOENT" ? Promise.resolve("") : Promise.reject(err)))
       .then((data) => {
         // 1. Confirmed to exist (deployed) inside the mods directory.
-        // 2. Is not part of any of the mod lists which Vortex manages.
+        // 2. Is not part of any of the mod lists which mORTEX manages.
         const manuallyAdded = data
           .split("\n")
           .filter(

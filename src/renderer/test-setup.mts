@@ -10,7 +10,7 @@ import { install } from "temporal-polyfill/shim";
 install();
 
 import "@testing-library/jest-dom/vitest";
-import type { VortexPaths } from "@vortex/shared/ipc";
+import type { MortexPaths } from "@mortex/shared/ipc";
 import type * as ReactDOMModule from "react-dom";
 import { afterAll, afterEach, beforeAll, vi } from "vitest";
 
@@ -174,7 +174,7 @@ vi.mock("react-i18next", async (importOriginal) => ({
 // (downloadPathForGame, etc.) resolve real strings instead of throwing in tests.
 const TEST_ROOT = path.join(os.tmpdir(), "vortex-test");
 const p = (...segments: string[]): string => path.join(TEST_ROOT, ...segments);
-const testPaths: VortexPaths = {
+const testPaths: MortexPaths = {
   base: TEST_ROOT,
   base_unpacked: TEST_ROOT,
   assets: p("assets"),
@@ -203,7 +203,7 @@ if (typeof window !== "undefined" && !(window as any).api) {
     app: {
       getName: () => Promise.resolve("vortex"),
       getVersion: () => Promise.resolve("0.0.0-test"),
-      getVortexPaths: () => Promise.resolve(testPaths),
+      getMortexPaths: () => Promise.resolve(testPaths),
     },
     window: { getId: () => Promise.resolve(0) },
   };

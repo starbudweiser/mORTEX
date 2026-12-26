@@ -31,7 +31,7 @@ import { sanitizeFramePath } from "../errors";
  */
 
 /** Resource attributes permitted to leave the process. Everything the
- *  Vortex resource sets (see telemetry/resources.ts) and nothing host- or
+ *  mORTEX resource sets (see telemetry/resources.ts) and nothing host- or
  *  user-identifying (hostnames, usernames). */
 export const RESOURCE_ATTRIBUTE_ALLOWLIST: ReadonlySet<string> = new Set([
   "service.name",
@@ -77,7 +77,7 @@ export const SPAN_ATTRIBUTE_ALLOWLIST: ReadonlySet<string> = new Set([
   "crash.native.processType",
   "crash.native.fatalMessage",
   // crash.native.stack and crash.native.stackModules are left out on purpose:
-  // they name up to 32 modules, third-party DLLs injected into Vortex among
+  // they name up to 32 modules, third-party DLLs injected into mORTEX among
   // them, which says what else is installed. They are sent with consent only.
   // Ambient context (setErrorContext) — active game, extension + deployment context
   "context.gamemode",

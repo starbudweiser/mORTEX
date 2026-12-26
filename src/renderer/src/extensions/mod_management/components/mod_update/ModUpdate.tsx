@@ -1,4 +1,4 @@
-import { VortexGameId } from "@vortex/shared";
+import { MortexGameId } from "@mortex/shared";
 import React from "react";
 import { useTranslation } from "react-i18next";
 
@@ -36,7 +36,7 @@ interface IChangelog {
 
 /** What there is to say about updating a mod, worked out once for its Version cell. */
 export interface IModUpdateDetails {
-  /** Whether Vortex can tell which mod it is, so check it for updates. */
+  /** Whether mORTEX can tell which mod it is, so check it for updates. */
   valid: boolean;
   /** Its update state, as the update check leaves it. */
   state: UpdateState;
@@ -77,7 +77,7 @@ export const modUpdateDetails = (mod: IMod): IModUpdateDetails => {
 
 /**
  * What a mod's Version cell says about updating it, as the legacy table's did: a warning
- * while Vortex can't tell which mod it is, so can't check; otherwise a button to update it,
+ * while mORTEX can't tell which mod it is, so can't check; otherwise a button to update it,
  * or to open its page to pick the file when the newest can't be told, and the newest
  * version's changelog. Nothing while it's up to date. The bugged states are left out, as
  * nothing marks a version bugged.
@@ -126,7 +126,7 @@ export const ModUpdate = ({ mod, details = modUpdateDetails(mod) }: IModUpdatePr
     return null;
   }
 
-  const gameId = () => VortexGameId(attributes.downloadGame ?? activeGameId(api.getState()));
+  const gameId = () => MortexGameId(attributes.downloadGame ?? activeGameId(api.getState()));
 
   return (
     <div className="flex shrink-0 items-center gap-x-1">

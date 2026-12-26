@@ -1,7 +1,7 @@
 import { QualifiedPath } from "@nexusmods/paths";
 import { assert, describe, expect, it } from "vitest";
 
-import { VortexError } from "../errors/base";
+import { MortexError } from "../errors/base";
 import { ChaosFS } from "./chaos";
 import { InMemoryFS } from "./in-memory";
 import { Builder } from "./in-memory-builder";
@@ -16,12 +16,12 @@ function memory(seed: (builder: Builder) => void): InMemoryFS {
   return builder.build();
 }
 
-async function fsError(promise: Promise<unknown>): Promise<VortexError> {
+async function fsError(promise: Promise<unknown>): Promise<MortexError> {
   try {
     await promise;
     return expect.unreachable("expected the fs call to reject");
   } catch (err) {
-    assert(err instanceof VortexError, `expected VortexError, got: ${String(err)}`);
+    assert(err instanceof MortexError, `expected VortexError, got: ${String(err)}`);
     return err;
   }
 }

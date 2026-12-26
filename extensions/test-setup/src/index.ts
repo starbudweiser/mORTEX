@@ -31,7 +31,7 @@ async function verifyUninstallEntry(api: types.IExtensionApi): Promise<types.ITe
           const match = (uninstallString.value as string).match(/\w+|"(?:\\"|[^"])+"/g);
           if (match !== null) {
             const value = path.dirname(match[0].replace(/^"|"$/g, ""));
-            let expected = util.getVortexPath("application");
+            let expected = util.getMortexPath("application");
             if (path.basename(expected) === "app.asar") {
               expected = path.dirname(path.dirname(expected));
             }
@@ -62,7 +62,7 @@ async function verifyUninstallEntry(api: types.IExtensionApi): Promise<types.ITe
     let long =
       t(
         "The uninstall key for mORTEX is missing or corrupted. This may lead to " +
-          "problems the next time Vortex gets updated. Please reinstall Vortex.",
+          "problems the next time mORTEX gets updated. Please reinstall Vortex.",
       ) +
       "<br/><br/>" +
       invalid;

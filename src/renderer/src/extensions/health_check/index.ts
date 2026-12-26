@@ -55,7 +55,7 @@ function init(context: IExtensionContext): boolean {
   // Register persistent reducer for health check settings (hidden mods, etc.)
   context.registerReducer(["persistent", "healthCheck"], persistentReducer);
 
-  // Register health check settings on the Vortex tab (priority 90 = above Data & Privacy)
+  // Register health check settings on the mORTEX tab (priority 90 = above Data & Privacy)
   context.registerSettings("Vortex", SettingsHealthCheck, undefined, undefined, 100);
 
   // Register the Health Check page

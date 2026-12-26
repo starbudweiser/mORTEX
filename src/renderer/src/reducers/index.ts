@@ -4,7 +4,7 @@
 
 import * as path from "path";
 
-import { unknownToError } from "@vortex/shared";
+import { unknownToError } from "@mortex/shared";
 import { pick } from "lodash";
 import type { Reducer, ReducersMapObject } from "redux";
 import { combineReducers } from "redux";
@@ -20,7 +20,7 @@ import { applySilentRepairs, verify } from "./verify";
 export { verify, verifyElement } from "./verify";
 import deepMerge from "../util/deepMerge";
 import * as fs from "../util/fs";
-import getVortexPath from "../util/getVortexPath";
+import getMortexPath from "../util/getMortexPath";
 import { deleteOrNop, getSafe, rehydrate, setSafe } from "../util/storeHelper";
 import { appReducer } from "./app";
 import { downloadsReducer } from "./downloads";
@@ -161,7 +161,7 @@ function hydrateRed(
       }
       const decision = querySanitize(errors);
       if (decision === Decision.SANITIZE) {
-        const backupPath = path.join(getVortexPath("temp"), STATE_BACKUP_PATH);
+        const backupPath = path.join(getMortexPath("temp"), STATE_BACKUP_PATH);
         log("info", "sanitizing application state");
         let backupData;
         if (backupTime !== undefined) {
@@ -371,7 +371,7 @@ export async function sanitizeHydrationState(
   const decision = await queryDecision(allErrors);
 
   if (decision === Decision.SANITIZE) {
-    const backupPath = path.join(getVortexPath("temp"), STATE_BACKUP_PATH);
+    const backupPath = path.join(getMortexPath("temp"), STATE_BACKUP_PATH);
     log("info", "sanitizing application state");
     const backupStamp = Date.now();
     fs.ensureDirSync(backupPath);

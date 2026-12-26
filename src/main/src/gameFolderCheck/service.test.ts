@@ -1,11 +1,11 @@
-import { VortexGameId } from "@vortex/shared";
-import type { IGameFolderCheckInput } from "@vortex/shared/ipc";
+import { MortexGameId } from "@mortex/shared";
+import type { IGameFolderCheckInput } from "@mortex/shared/ipc";
 import { describe, expect, it } from "vitest";
 
 import type { IRunOutput } from "./run";
 import { GameFolderCheckService } from "./service";
 
-const input = (gameId: string) => ({ gameId: VortexGameId(gameId) }) as IGameFolderCheckInput;
+const input = (gameId: string) => ({ gameId: MortexGameId(gameId) }) as IGameFolderCheckInput;
 const output = (gameId: string) =>
   ({ result: { input: input(gameId) }, files: [] }) as unknown as IRunOutput;
 
@@ -44,7 +44,7 @@ describe("GameFolderCheckService", () => {
     const service = new GameFolderCheckService(run);
     const check = service.schedule(input("a"));
     await Promise.resolve();
-    service.cancel(VortexGameId("a"));
+    service.cancel(MortexGameId("a"));
     await expect(check).resolves.toBeUndefined();
   });
 
@@ -53,7 +53,7 @@ describe("GameFolderCheckService", () => {
     const service = new GameFolderCheckService(run);
     const first = service.schedule(input("a"));
     const second = service.schedule(input("b"));
-    service.cancel(VortexGameId("b"));
+    service.cancel(MortexGameId("b"));
     await expect(second).resolves.toBeUndefined();
     finish("a");
     await first;

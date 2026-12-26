@@ -1,5 +1,5 @@
+import { getErrorMessageOrDefault } from "@mortex/shared";
 import type { IRevision } from "@nexusmods/nexus-api";
-import { getErrorMessageOrDefault } from "@vortex/shared";
 import memoize from "memoize-one";
 import * as React from "react";
 import { Badge, Panel, Tab, Tabs } from "react-bootstrap";

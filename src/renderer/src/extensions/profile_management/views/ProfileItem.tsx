@@ -10,7 +10,7 @@ import { ComponentEx } from "../../../controls/ComponentEx";
 import type { IActionDefinition } from "../../../types/IActionDefinition";
 import type { IMod } from "../../../types/IState";
 import * as fs from "../../../util/fs";
-import getVortexPath from "../../../util/getVortexPath";
+import getMortexPath from "../../../util/getMortexPath";
 import { log } from "../../../util/log";
 import { getSafe } from "../../../util/storeHelper";
 import { getGame } from "../../gamemode_management/util/getGame";
@@ -59,7 +59,7 @@ class ProfileItem extends ComponentEx<IProps, IComponentState> {
       hasProfileImage: false,
       counter: 0,
     });
-    this.mUserData = getVortexPath("userData");
+    this.mUserData = getMortexPath("userData");
   }
 
   public componentDidMount() {

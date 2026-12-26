@@ -1,7 +1,7 @@
 import { readFile } from "node:fs/promises";
 import * as path from "path";
 
-import { CycleError } from "@vortex/shared/errors";
+import { CycleError } from "@mortex/shared/errors";
 
 import type { IExtensionContext } from "../../types/IExtensionContext";
 import type { IState } from "../../types/IState";
@@ -63,7 +63,7 @@ export default function init(context: IExtensionContext) {
           const state = context.api.getState();
           const profile = profileById(state, profileId);
           const loadOrder = loadOrderForProfile(state, profileId, loadOrderId);
-          // keyed by Vortex mod id
+          // keyed by mORTEX mod id
           const mods: Record<string, IMod> = currentGameMods(state);
           const filtered: IMod[] = Object.values(mods).filter(
             (m: IMod) => loadOrder.find((lo) => lo.modId === m.id) !== undefined,
@@ -175,7 +175,7 @@ export default function init(context: IExtensionContext) {
   context.optional.registerCollectionFeature(
     "file_based_load_order_collection_data",
     (gameId: string, includedMods: string[]) => {
-      // keyed by Vortex mod id
+      // keyed by mORTEX mod id
       const mods: Record<string, IMod> = currentGameMods(context.api.getState());
       return generate(context.api, registry.entries(gameId).filter(isInUse), includedMods, mods);
     },

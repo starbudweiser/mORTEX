@@ -8,9 +8,9 @@ import { util } from "@nexusmods/vortex-api";
 import { GAME_ID, SMAPI_MOD_ID } from "../common";
 
 /**
- * Downloads the latest SMAPI main archive into Vortex downloads.
+ * Downloads the latest SMAPI main archive into mORTEX downloads.
  *
- * @param api Vortex extension API (`types.IExtensionApi`) used for Nexus auth
+ * @param api mORTEX extension API (`types.IExtensionApi`) used for Nexus auth
  * and download events.
  * @returns Download id (`string`) emitted by Vortex.
  * @throws util.ProcessCanceled if Nexus APIs are unavailable or no main file

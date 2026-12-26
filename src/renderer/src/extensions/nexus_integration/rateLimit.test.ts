@@ -1,5 +1,5 @@
+import { V3ApiError } from "@mortex/nexus-api-v3";
 import { RateLimitError } from "@nexusmods/nexus-api";
-import { V3ApiError } from "@vortex/nexus-api-v3";
 import { describe, expect, it } from "vitest";
 
 import { isRateLimited } from "./rateLimit";

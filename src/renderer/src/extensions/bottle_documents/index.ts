@@ -8,13 +8,13 @@
  */
 import * as path from "node:path";
 
-import { getErrorMessageOrDefault } from "@vortex/shared";
+import { getErrorMessageOrDefault } from "@mortex/shared";
 import Bluebird from "bluebird";
 
 import { log } from "../../logging";
 import type { IExtensionApi, IExtensionContext } from "../../types/IExtensionContext";
 import type { ITestResult } from "../../types/ITestResult";
-import getVortexPath from "../../util/getVortexPath";
+import getMortexPath from "../../util/getMortexPath";
 import {
   isolateDocuments,
   restoreSharedDocuments,
@@ -29,7 +29,7 @@ import { activeGameId } from "../profile_management/selectors";
 function gameFolders(api: IExtensionApi, gameId: string): string[] {
   const discovery = discoveryByGame(api.getState(), gameId);
   if (discovery?.path === undefined) return [];
-  const myGames = path.join(getVortexPath("documents"), "My Games");
+  const myGames = path.join(getMortexPath("documents"), "My Games");
   const folders = iniFiles(gameId, discovery)
     .map((file) => path.relative(myGames, path.dirname(file)).split(path.sep)[0])
     .filter((folder) => folder !== "" && !folder.startsWith(".."));
@@ -37,7 +37,7 @@ function gameFolders(api: IExtensionApi, gameId: string): string[] {
 }
 
 async function isolate(api: IExtensionApi, gameId: string): Promise<void> {
-  const documents = getVortexPath("documents");
+  const documents = getMortexPath("documents");
   try {
     await isolateDocuments(documents, gameFolders(api, gameId));
   } catch (err) {
@@ -71,7 +71,7 @@ async function isolate(api: IExtensionApi, gameId: string): Promise<void> {
 
 function checkSharedDocuments(api: IExtensionApi): Bluebird<ITestResult | undefined> {
   if (process.platform !== "darwin") return Bluebird.resolve(undefined);
-  const documents = getVortexPath("documents");
+  const documents = getMortexPath("documents");
   // seules les bouteilles (drive_c/users/<u>/Documents) sont concernées
   if (!documents.includes(`${path.sep}drive_c${path.sep}users${path.sep}`)) {
     return Bluebird.resolve(undefined);

@@ -42,7 +42,7 @@ vi.mock("../../../logging", () => {
   return { default: log, log };
 });
 
-import { VortexError } from "@vortex/shared";
+import { MortexError } from "@mortex/shared";
 
 import { refreshDownloads } from "./refreshDownloads";
 
@@ -123,8 +123,8 @@ describe("refreshDownloads", () => {
     onDisk = undefined;
 
     const err = await run(["skyui.7z", "ussep.7z"]).catch((e: unknown) => e);
-    expect(err).toBeInstanceOf(VortexError);
-    expect((err as VortexError).data).toMatchObject({ kind: "fs:not-found", path: DL_PATH });
+    expect(err).toBeInstanceOf(MortexError);
+    expect((err as MortexError).data).toMatchObject({ kind: "fs:not-found", path: DL_PATH });
     expect(created).toEqual([]);
   });
 

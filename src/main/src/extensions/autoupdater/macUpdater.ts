@@ -25,8 +25,8 @@ import { Readable } from "node:stream";
 import { pipeline } from "node:stream/promises";
 import { promisify } from "node:util";
 
-import { getErrorMessageOrDefault } from "@vortex/shared";
-import type { UpdaterSnapshot, UpdaterState, UpdaterStatusResponse } from "@vortex/shared/ipc";
+import { getErrorMessageOrDefault } from "@mortex/shared";
+import type { UpdaterSnapshot, UpdaterState, UpdaterStatusResponse } from "@mortex/shared/ipc";
 import { app } from "electron";
 import * as semver from "semver";
 

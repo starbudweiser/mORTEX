@@ -1,8 +1,8 @@
+import { getErrorMessage, unknownToError } from "@mortex/shared";
 import {
   checkFileLevelRequirements,
   type InstalledFile,
 } from "@nexusmods/file-dependency-resolver";
-import { getErrorMessage, unknownToError } from "@vortex/shared";
 
 import { activeProfile } from "@/extensions/profile_management/selectors";
 import { log } from "@/logging";
@@ -81,7 +81,7 @@ function surfacedModUIDs(metadata: IFileRequirementsCheckMetadata): string[] {
 /**
  * Resolve the active game's file-level requirements: gather installed and
  * downloaded files, run the dependency resolver against the Nexus v3 ports,
- * then map the report onto Vortex's check metadata.
+ * then map the report onto mORTEX's check metadata.
  */
 export async function runFileLevelRequirements(
   api: IExtensionApi,

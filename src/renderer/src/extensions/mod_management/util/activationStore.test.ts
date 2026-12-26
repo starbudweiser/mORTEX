@@ -1,7 +1,7 @@
 import { mkdir, rename, rm, symlink, writeFile } from "node:fs/promises";
 import * as path from "node:path";
 
-import { UserCanceled } from "@vortex/shared/errors";
+import { UserCanceled } from "@mortex/shared/errors";
 import { expect } from "vitest";
 
 import { makeDeployedFile } from "../../../test-utils/builders";

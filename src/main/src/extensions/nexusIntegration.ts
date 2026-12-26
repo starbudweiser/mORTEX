@@ -6,7 +6,7 @@
 import fs from "node:fs";
 import path from "node:path";
 
-import { getVortexPath } from "../getVortexPath";
+import { getMortexPath } from "../getMortexPath";
 import { log } from "../logging";
 
 /**
@@ -15,7 +15,7 @@ import { log } from "../logging";
  */
 export function initNexusIntegration(): void {
   try {
-    const logPath = path.join(getVortexPath("userData"), "network.log");
+    const logPath = path.join(getMortexPath("userData"), "network.log");
     const stat = fs.statSync(logPath);
     const now = new Date();
 

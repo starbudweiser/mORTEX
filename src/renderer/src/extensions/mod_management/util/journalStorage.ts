@@ -1,8 +1,8 @@
 import * as fs from "node:fs/promises";
 import * as path from "node:path";
 
+import { getErrorCode } from "@mortex/shared";
 import type { JournalStorage } from "@nexusmods/mod-pipeline";
-import { getErrorCode } from "@vortex/shared";
 
 /**
  * Apply's journal on disk, through node:fs: FileSystem's write streams can't append, and a kill can

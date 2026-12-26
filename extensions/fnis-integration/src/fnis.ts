@@ -67,7 +67,7 @@ async function ensureFNISMod(api: types.IExtensionApi, profile: types.IProfile):
   } else {
     // give the user an indication when this was last updated
     api.store.dispatch(actions.setModAttribute(profile.gameId, modName, "installTime", new Date()));
-    // the rest here is only required to update mods from previous vortex versions
+    // the rest here is only required to update mods from previous mORTEX versions
     api.store.dispatch(actions.setModAttribute(profile.gameId, modName, "name", "FNIS Data"));
     api.store.dispatch(
       actions.setModAttribute(profile.gameId, modName, "logicalFileName", "FNIS Data"),

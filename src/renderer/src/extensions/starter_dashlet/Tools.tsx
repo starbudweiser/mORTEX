@@ -1,4 +1,4 @@
-import { getErrorMessageOrDefault, unknownToError } from "@vortex/shared";
+import { getErrorMessageOrDefault, unknownToError } from "@mortex/shared";
 import type PromiseBB from "bluebird";
 import * as React from "react";
 import { Media } from "react-bootstrap";

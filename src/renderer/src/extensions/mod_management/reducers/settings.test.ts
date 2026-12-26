@@ -14,7 +14,7 @@ const defaults: ISettingsMods = {
   modlistState: {},
   activator: {},
   installPathMode: "userData",
-  suggestInstallPathDirectory: "Vortex Mods",
+  suggestInstallPathDirectory: "mORTEX Mods",
   showDropzone: true,
   confirmPurge: true,
   cleanupOnDeploy: false,

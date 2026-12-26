@@ -27,7 +27,7 @@ import * as path from "node:path";
 import * as actions from "../../actions";
 import type { IExtensionApi } from "../../types/IExtensionContext";
 import type { SymbolName } from "../../ui/components/icon/Icon";
-import { getVortexPath } from "../../util/api";
+import { getMortexPath } from "../../util/api";
 import { installDotnetRuntime } from "../../util/macos/bottleSetup";
 import {
   type IDxmtCheck,
@@ -160,7 +160,7 @@ export function fixFor(check: IDxmtCheck, context: IFixContext): IDxmtFix | unde
         run: async () => {
           const undoBridge = await installBridge(
             gamePath,
-            path.join(getVortexPath("assets_unpacked"), "mdlss", "d3d11.dll"),
+            path.join(getMortexPath("assets_unpacked"), "mdlss", "d3d11.dll"),
           );
           const undoDlss = await useDlss(gamePath);
           return {

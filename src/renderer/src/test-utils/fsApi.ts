@@ -1,14 +1,14 @@
 import { mkdir, readFile, rename, rm, writeFile } from "node:fs/promises";
 import * as path from "node:path";
 
-import { parseError } from "@vortex/shared";
+import { parseError } from "@mortex/shared";
 import {
   type FileSystem,
   type InMemoryFS,
   InMemoryFSBuilder,
   NativePathResolver,
   type QualifiedPath,
-} from "@vortex/shared/filesystem";
+} from "@mortex/shared/filesystem";
 
 export type InstalledInMemoryFS = {
   fs: InMemoryFS;

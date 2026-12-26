@@ -1,4 +1,4 @@
-import { VortexModStagingFolder } from "@vortex/shared";
+import { MortexModStagingFolder } from "@mortex/shared";
 import { expect, test } from "vitest";
 
 import { makeFileChange } from "../../../test-utils/builders";
@@ -6,8 +6,8 @@ import { setExternalChangeAction } from "../actions/session";
 import { changeToEntry } from "../util/externalChanges";
 import { sessionReducer } from "./session";
 
-const MOD_A = VortexModStagingFolder("mod-a");
-const MOD_B = VortexModStagingFolder("mod-b");
+const MOD_A = MortexModStagingFolder("mod-a");
+const MOD_B = MortexModStagingFolder("mod-b");
 
 // two mods' ModInfo.xml, each deleted from its mod's staging folder
 const changes = [MOD_A, MOD_B].map((source) =>

@@ -50,7 +50,7 @@ describe("makeCollectionIndex", () => {
     expect(index.sourceOf("mod-a")).toEqual({ collectionSlug: "other", revisionNumber: 4 });
   });
 
-  // only the first tag is the one older Vortex versions stamped, so every tag has to be tried
+  // only the first tag is the one older mORTEX versions stamped, so every tag has to be tried
   it("names a collection reached through a later reference tag", () => {
     const member = makeMod({
       id: "mod-a",

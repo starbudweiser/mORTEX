@@ -1,5 +1,5 @@
+import { MortexError } from "@mortex/shared";
 import { relativePath } from "@nexusmods/paths";
-import { VortexError } from "@vortex/shared";
 import { describe, expect, it } from "vitest";
 
 import { buildFileTree, type FileTreeEntry } from "./buildTree";
@@ -104,17 +104,17 @@ describe("buildFileTree", () => {
 
   describe("contradictory entries", () => {
     it("throws for a path listed as both a file and a directory", () => {
-      expect(() => buildFileTree([file("foo"), directory("foo")])).toThrow(VortexError);
-      expect(() => buildFileTree([directory("foo"), file("foo")])).toThrow(VortexError);
+      expect(() => buildFileTree([file("foo"), directory("foo")])).toThrow(MortexError);
+      expect(() => buildFileTree([directory("foo"), file("foo")])).toThrow(MortexError);
     });
 
     it("throws for a file with entries beneath it, whichever comes first", () => {
-      expect(() => buildFileTree([file("foo/bar"), file("foo/bar/baz")])).toThrow(VortexError);
-      expect(() => buildFileTree([file("foo/bar/baz"), file("foo/bar")])).toThrow(VortexError);
+      expect(() => buildFileTree([file("foo/bar"), file("foo/bar/baz")])).toThrow(MortexError);
+      expect(() => buildFileTree([file("foo/bar/baz"), file("foo/bar")])).toThrow(MortexError);
     });
 
     it("throws for a file with a directory beneath it", () => {
-      expect(() => buildFileTree([file("foo"), directory("foo/bar")])).toThrow(VortexError);
+      expect(() => buildFileTree([file("foo"), directory("foo/bar")])).toThrow(MortexError);
     });
 
     it("names the offending path", () => {
@@ -123,6 +123,6 @@ describe("buildFileTree", () => {
   });
 
   it("throws for an empty path", () => {
-    expect(() => buildFileTree([file("")])).toThrow(VortexError);
+    expect(() => buildFileTree([file("")])).toThrow(MortexError);
   });
 });

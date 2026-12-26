@@ -1,7 +1,7 @@
 import * as path from "path";
 
+import { unknownToError } from "@mortex/shared";
 import type { ICollection, IDownloadURL, IRevision } from "@nexusmods/nexus-api";
-import { unknownToError } from "@vortex/shared";
 import Bluebird from "bluebird";
 import SevenZip from "node-7z";
 
@@ -13,7 +13,7 @@ import type { IDialogResult } from "../../types/IDialog";
 import type { IExtensionApi } from "../../types/IExtensionContext";
 import { ProcessCanceled, UserCanceled } from "../../util/CustomErrors";
 import * as fs from "../../util/fs";
-import getVortexPath from "../../util/getVortexPath";
+import getMortexPath from "../../util/getMortexPath";
 import * as selectors from "../../util/selectors";
 import { batchDispatch, sanitizeFilename, toPromise } from "../../util/util";
 import {
@@ -122,7 +122,7 @@ async function collectionUpdate(
     const dlPath = selectors.downloadPathForGame(api.getState(), downloadGameId);
     const localPath = api.getState().persistent.downloads.files[dlId]?.localPath;
     const archivePath = path.join(dlPath, localPath);
-    const tempDir = path.join(getVortexPath("temp"), "collection-update-" + oldModId);
+    const tempDir = path.join(getMortexPath("temp"), "collection-update-" + oldModId);
 
     let newRules: IModRule[];
     const szip = new SevenZip();

@@ -1,5 +1,5 @@
+import { getErrorMessageOrDefault, unknownToError } from "@mortex/shared";
 import type { IRevision } from "@nexusmods/nexus-api";
-import { getErrorMessageOrDefault, unknownToError } from "@vortex/shared";
 import type { TFunction } from "i18next";
 import * as _ from "lodash";
 import React, { type ComponentClass, useEffect, useRef } from "react";

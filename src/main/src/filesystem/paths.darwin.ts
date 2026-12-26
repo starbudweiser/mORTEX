@@ -1,8 +1,8 @@
 import { homedir, tmpdir } from "node:os";
 import { join } from "node:path/posix";
 
-import type { DarwinPathBase, IDarwinPathProvider } from "@vortex/shared/filesystem";
-import { DarwinPath, QualifiedPath, PathProviderError } from "@vortex/shared/filesystem";
+import type { DarwinPathBase, IDarwinPathProvider } from "@mortex/shared/filesystem";
+import { DarwinPath, QualifiedPath, PathProviderError } from "@mortex/shared/filesystem";
 
 /**
  * Node-backed implementation of {@link IDarwinPathProvider} (mORTEX).

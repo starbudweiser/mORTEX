@@ -3,13 +3,13 @@ import type * as fomodT from "@nexusmods/fomod-installer-native";
 import { log } from "@/logging";
 import type { ISupportedResult } from "@/types/api";
 
-export class VortexModTester {
+export class MortexModTester {
   readonly #fomod: typeof fomodT;
 
-  static async create(): Promise<VortexModTester | null> {
+  static async create(): Promise<MortexModTester | null> {
     try {
       const nativeModule = await import("@nexusmods/fomod-installer-native");
-      return new VortexModTester(nativeModule);
+      return new MortexModTester(nativeModule);
     } catch (err) {
       log("error", "Failed to load native FOMOD module", err);
       return null;
@@ -21,7 +21,7 @@ export class VortexModTester {
   }
 
   /**
-   * Calls FOMOD's testSupport and converts the result to Vortex data
+   * Calls FOMOD's testSupport and converts the result to mORTEX data
    */
   public testSupport = (files: string[], allowedTypes: string[]): ISupportedResult => {
     try {

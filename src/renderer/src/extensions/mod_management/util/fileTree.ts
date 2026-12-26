@@ -1,6 +1,6 @@
+import { parseError } from "@mortex/shared";
+import type { QualifiedPath } from "@mortex/shared/filesystem";
 import type { RelativePath } from "@nexusmods/paths";
-import { parseError } from "@vortex/shared";
-import type { QualifiedPath } from "@vortex/shared/filesystem";
 
 import type { FileTreeEntry } from "@/ui/components/file_tree/buildTree";
 

@@ -1,6 +1,6 @@
 {
   "$schema": "https://www.schemastore.org/package.json",
-  "name": "@vortex/renderer",
+  "name": "@mortex/renderer",
   "version": "1.0.0",
   "private": true,
   "type": "commonjs",
@@ -29,13 +29,13 @@
         "dependsOn": [
           "^build",
           {
-            "projects": "@vortex/main",
+            "projects": "@mortex/main",
             "target": "build"
           }
         ],
         "executor": "nx:run-commands",
         "options": {
-          "command": "pnpm -F @vortex/renderer exec node ./dev.mjs"
+          "command": "pnpm -F @mortex/renderer exec node ./dev.mjs"
         }
       },
       "api:dts": {
@@ -130,8 +130,8 @@
     "@types/ws": "catalog:",
     "@types/xml2js": "catalog:",
     "@vitejs/plugin-react": "catalog:",
-    "@vortex/nexus-api-v3": "workspace:*",
-    "@vortex/shared": "workspace:*",
+    "@mortex/nexus-api-v3": "workspace:*",
+    "@mortex/shared": "workspace:*",
     "@welldone-software/why-did-you-render": "catalog:",
     "ajv": "catalog:",
     "babel-loader": "catalog:",

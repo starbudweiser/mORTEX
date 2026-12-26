@@ -1,4 +1,4 @@
-import type { NexusGameId } from "@vortex/shared";
+import type { NexusGameId } from "@mortex/shared";
 
 import type { MixpanelEvent } from "@/extensions/analytics/mixpanel/MixpanelEvents";
 import type { IExtensionApi } from "@/types/IExtensionContext";

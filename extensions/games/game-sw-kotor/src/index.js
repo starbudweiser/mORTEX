@@ -211,7 +211,7 @@ function testTSLModSupported(files, gameId) {
 function installTSLModContent(api) {
   api.showErrorNotification(
     "Invalid Mod",
-    "The mod you're installing is meant to be installed/run with the TSLPatcher tool - Vortex cannot install this mod",
+    "The mod you're installing is meant to be installed/run with the TSLPatcher tool - mORTEX cannot install this mod",
     { allowReport: false },
   );
   return Promise.reject(new util.ProcessCanceled("Invalid mod"));
@@ -229,7 +229,7 @@ function testTSLSupported(files, gameId) {
 function installTSLContent(api) {
   api.showErrorNotification(
     "Invalid Mod",
-    "Vortex cannot install TSLPatcher as a mod - this is a separate utility application which should be installed and used separately.",
+    "mORTEX cannot install TSLPatcher as a mod - this is a separate utility application which should be installed and used separately.",
     { allowReport: false },
   );
   return Promise.reject(new util.ProcessCanceled("Invalid mod"));

@@ -3,7 +3,7 @@
  *
  * Other extension modules import from this file only. It wires:
  * - the manual "Sync Mod Configurations" toolbar action,
- * - runtime handlers for Vortex events,
+ * - runtime handlers for mORTEX events,
  * - and settings-driven revert behavior.
  */
 import { selectors } from "@nexusmods/vortex-api";

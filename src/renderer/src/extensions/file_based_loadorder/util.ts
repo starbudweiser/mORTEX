@@ -1,4 +1,4 @@
-import { DataInvalid, ProcessCanceled, UserCanceled } from "@vortex/shared/errors";
+import { DataInvalid, ProcessCanceled, UserCanceled } from "@mortex/shared/errors";
 
 import type { IExtensionApi } from "../../types/IExtensionContext";
 import type { IMod } from "../mod_management/types/IMod";
@@ -28,7 +28,7 @@ export function isModInCollection(collection: IMod, mod: IMod) {
 export async function genCollectionLoadOrder(
   api: IExtensionApi,
   gameEntry: IRegisteredLoadOrder,
-  // keyed by Vortex mod id
+  // keyed by mORTEX mod id
   mods: Record<string, IMod>,
   profileId: string,
   collection?: IMod,

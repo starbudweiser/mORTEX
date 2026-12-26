@@ -35,7 +35,7 @@ describe("latestMergerRelease", () => {
   });
 
   it("reads the version from the tag, not the release name", () => {
-    // Release names are not versions, so older Vortex builds skip them.
+    // Release names are not versions, so older mORTEX builds skip them.
     expect(latestMergerRelease([release("v0.7.0", { name: "anything" })])?.version).toBe("0.7.0");
   });
 

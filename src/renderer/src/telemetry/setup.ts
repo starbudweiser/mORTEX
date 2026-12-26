@@ -1,9 +1,9 @@
+import { serializeSpan } from "@mortex/shared/telemetry";
 import type { Context } from "@opentelemetry/api";
 import { context, trace } from "@opentelemetry/api";
 import { ZoneContextManager } from "@opentelemetry/context-zone";
 import type { ReadableSpan, Span, SpanProcessor } from "@opentelemetry/sdk-trace-base";
 import { BasicTracerProvider } from "@opentelemetry/sdk-trace-base";
-import { serializeSpan } from "@vortex/shared/telemetry";
 
 import { log } from "../logging";
 import { patchBluebirdContext } from "./bluebird-patch";

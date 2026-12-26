@@ -19,7 +19,7 @@ describe("parseModEntries", () => {
     const modEntry = [
       {
         nexusId: "1",
-        vortexId: "TestMod",
+        mortexId: "TestMod",
         downloadId: 1,
         modName: "TestMod",
         modFilename: "TestMod",

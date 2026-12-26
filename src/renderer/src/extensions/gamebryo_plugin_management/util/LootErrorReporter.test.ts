@@ -1,4 +1,4 @@
-import { VortexError } from "@vortex/shared/errors";
+import { MortexError } from "@mortex/shared/errors";
 import { describe, expect, test, vi } from "vitest";
 
 import { makeApiHarness } from "../../../test-utils/builders";
@@ -22,7 +22,7 @@ describe("LootErrorReporter", () => {
 
     reporter.report(api, died(), LootPhase.Sort);
 
-    expect(record).toHaveBeenCalledWith(expect.any(String), expect.any(VortexError), {
+    expect(record).toHaveBeenCalledWith(expect.any(String), expect.any(MortexError), {
       "loot.kind": "loot:process-died",
       "loot.call": "sortPlugins",
       "loot.phase": "sort",
@@ -41,7 +41,7 @@ describe("LootErrorReporter", () => {
 
     expect(record).toHaveBeenCalledWith(
       expect.any(String),
-      expect.any(VortexError),
+      expect.any(MortexError),
       expect.objectContaining({ "loot.call": "getUserGroups", "loot.error_code": "ECONNRESET" }),
     );
   });
@@ -57,7 +57,7 @@ describe("LootErrorReporter", () => {
 
     expect(record).toHaveBeenCalledWith(
       expect.any(String),
-      expect.any(VortexError),
+      expect.any(MortexError),
       expect.objectContaining({ "loot.call": "getUserGroups", "loot.frame_bytes": 512 }),
     );
   });
@@ -182,7 +182,7 @@ describe("LootErrorReporter", () => {
     ]);
   });
 
-  // a worker Vortex restarts by itself leaves the user nothing to do
+  // a worker mORTEX restarts by itself leaves the user nothing to do
   test("says nothing to the user about a failure it recovers from", () => {
     const { api, errorNotifications, notifications, record, reporter } = harness();
 
@@ -190,7 +190,7 @@ describe("LootErrorReporter", () => {
 
     expect(record).toHaveBeenCalledWith(
       expect.any(String),
-      expect.any(VortexError),
+      expect.any(MortexError),
       expect.objectContaining({ "loot.recovering": true }),
     );
     expect(errorNotifications).toEqual([]);

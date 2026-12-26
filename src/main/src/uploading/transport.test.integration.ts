@@ -3,7 +3,7 @@ import { writeFile, mkdtemp, rm } from "node:fs/promises";
 import * as os from "node:os";
 import * as path from "node:path";
 
-import { VortexError } from "@vortex/shared";
+import { MortexError } from "@mortex/shared";
 import { assert, describe, it, expect, beforeAll, afterAll, beforeEach } from "vitest";
 
 import { defaultRetryStrategy } from "../transfer/retry";
@@ -92,7 +92,7 @@ describe("putFile", () => {
       (e: unknown) => e,
     );
 
-    assert(err instanceof VortexError && err.data.kind === "http:bad-status");
+    assert(err instanceof MortexError && err.data.kind === "http:bad-status");
     expect(err.data.statusCode).toBe(403);
     expect(server.requests).toHaveLength(1);
   });
@@ -139,7 +139,7 @@ describe("putFile", () => {
       (e: unknown) => e,
     );
 
-    assert(err instanceof VortexError);
+    assert(err instanceof MortexError);
     // A bare "Server returned 403" is unactionable; the code names the cause.
     expect(err.message).toContain("SignatureDoesNotMatch");
     expect(err.message).toContain("403");
@@ -160,7 +160,7 @@ describe("putFile", () => {
       fastRetry,
     ).catch((e: unknown) => e);
 
-    assert(err instanceof VortexError);
+    assert(err instanceof MortexError);
     expect(err.data).toMatchObject({
       url: `${server.baseUrl}/denied?X-Amz-Signature=<redacted>`,
     });

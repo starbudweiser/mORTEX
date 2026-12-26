@@ -1,6 +1,6 @@
+import { getErrorMessageOrDefault } from "@mortex/shared";
 import type { IModCategory } from "@nexusmods/nexus-api";
 import type NexusT from "@nexusmods/nexus-api";
-import { getErrorMessageOrDefault } from "@vortex/shared";
 
 import { log } from "../../../util/log";
 import type { ICategoryDictionary } from "../../category_management/types/ICategoryDictionary";

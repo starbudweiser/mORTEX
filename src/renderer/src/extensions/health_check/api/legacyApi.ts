@@ -1,6 +1,6 @@
 /**
  * Legacy Test API
- * Adapter for converting old Vortex tests to health checks
+ * Adapter for converting old mORTEX tests to health checks
  */
 
 import type { CheckFunction } from "../../../types/IExtensionContext";

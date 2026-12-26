@@ -2,7 +2,7 @@ import * as util from "util";
 
 export interface IModEntry {
   nexusId: string;
-  vortexId: string;
+  mortexId: string;
   downloadId: number;
   modName: string;
   modFilename: string;

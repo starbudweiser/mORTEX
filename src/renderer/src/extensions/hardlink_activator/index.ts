@@ -2,7 +2,7 @@ import { lstat } from "node:fs/promises";
 import * as path from "path";
 import * as util from "util";
 
-import { getErrorCode, getErrorMessageOrDefault, unknownToError } from "@vortex/shared";
+import { getErrorCode, getErrorMessageOrDefault, unknownToError } from "@mortex/shared";
 import PromiseBB from "bluebird";
 import type { TFunction } from "i18next";
 

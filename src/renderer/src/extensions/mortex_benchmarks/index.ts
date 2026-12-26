@@ -1,5 +1,5 @@
 /**
- * Vortex Benchmarks Extension
+ * mORTEX Benchmarks Extension
  * Only registers when running in development mode
  */
 

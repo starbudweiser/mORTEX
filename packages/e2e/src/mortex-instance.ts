@@ -10,7 +10,7 @@ const REPO_ROOT = path.resolve(PACKAGE_ROOT, "..", "..");
 
 const require = createRequire(path.join(PACKAGE_ROOT, "package.json"));
 
-export interface VortexInstanceSetup {
+export interface MortexInstanceSetup {
   /** Root temp directory containing appData/ and userData/ subdirs. */
   userDataDir: string;
   /** Full environment to pass to the Electron process. */
@@ -27,19 +27,19 @@ export function resolveElectronBinary(): string {
 }
 
 /**
- * Prepares an isolated Vortex instance: creates a temp directory (or uses the
- * provided one), sets up the subdirectory structure Vortex expects on startup,
+ * Prepares an isolated mORTEX instance: creates a temp directory (or uses the
+ * provided one), sets up the subdirectory structure mORTEX expects on startup,
  * and builds the environment variables needed to point Electron at those dirs.
  *
  * Call cleanupVortexInstance() with the returned userDataDir when done.
  */
-export function prepareVortexInstance(rootDir?: string): VortexInstanceSetup {
+export function prepareMortexInstance(rootDir?: string): MortexInstanceSetup {
   const userDataDir = rootDir ?? fs.mkdtempSync(path.join(os.tmpdir(), "vortex-e2e-"));
 
   const appDataDir = path.join(userDataDir, "appData");
   const userDataSubDir = path.join(userDataDir, "userData");
-  // Pre-create the app name subdirectory that Vortex expects for startup.json.
-  // The app name comes from src/main/package.json ('@vortex/main').
+  // Pre-create the app name subdirectory that mORTEX expects for startup.json.
+  // The app name comes from src/main/package.json ('@mortex/main').
   const appNameDir = path.join(appDataDir, "@vortex", "main");
   fs.mkdirSync(appNameDir, { recursive: true });
   fs.mkdirSync(userDataSubDir, { recursive: true });
@@ -72,7 +72,7 @@ export function prepareVortexInstance(rootDir?: string): VortexInstanceSetup {
  * the Electron process exits, causing EPERM on rmSync. Retry with backoff so
  * transient handle release doesn't fail the test.
  */
-export function cleanupVortexInstance(userDataDir: string): void {
+export function cleanupMortexInstance(userDataDir: string): void {
   const maxAttempts = 3;
   for (let attempt = 1; attempt <= maxAttempts; attempt++) {
     try {
@@ -85,10 +85,10 @@ export function cleanupVortexInstance(userDataDir: string): void {
   }
 }
 
-// Script mode: launch a Vortex instance and wait for it to exit.
+// Script mode: launch a mORTEX instance and wait for it to exit.
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const debug = process.argv.includes("--debug");
-  const { userDataDir, env } = prepareVortexInstance();
+  const { userDataDir, env } = prepareMortexInstance();
   const mainDir = resolveMainDir();
   const electronBinary = resolveElectronBinary();
 
@@ -98,7 +98,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   ];
 
   console.log(
-    `Starting Vortex (userDataDir: ${userDataDir}${debug ? ", debug ports: Node 9229, CDP 9222" : ""})`,
+    `Starting mORTEX (userDataDir: ${userDataDir}${debug ? ", debug ports: Node 9229, CDP 9222" : ""})`,
   );
 
   const child = spawn(electronBinary, electronArgs, {
@@ -107,7 +107,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     stdio: "inherit",
   });
 
-  const cleanup = (): void => cleanupVortexInstance(userDataDir);
+  const cleanup = (): void => cleanupMortexInstance(userDataDir);
 
   process.on("SIGINT", () => {
     child.kill("SIGKILL");

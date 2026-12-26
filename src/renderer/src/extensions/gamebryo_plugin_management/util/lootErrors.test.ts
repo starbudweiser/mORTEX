@@ -1,4 +1,4 @@
-import { VortexError } from "@vortex/shared/errors";
+import { MortexError } from "@mortex/shared/errors";
 import { describe, expect, test } from "vitest";
 
 import { makeApiHarness } from "../../../test-utils/builders";
@@ -17,7 +17,7 @@ describe("toLootError", () => {
 
     const err = toLootError(raw);
 
-    expect(err).toBeInstanceOf(VortexError);
+    expect(err).toBeInstanceOf(MortexError);
     expect(err.data).toEqual({ kind: "loot:cyclic-interaction", cycle });
     expect(err.message).toBe(raw.message);
     expect(err.cause).toBe(raw);
@@ -222,8 +222,8 @@ describe("describeLootError", () => {
     const failure = describe_(dlopenFailure("Le module spécifié est introuvable.\r\n\\\\?\\C:\\V"));
 
     expect(failure.message).toBe(
-      "Vortex couldn't load LOOT's library (node-loot.node): Le module spécifié est introuvable. " +
-        "Reinstalling Vortex usually fixes this.",
+      "mORTEX couldn't load LOOT's library (node-loot.node): Le module spécifié est introuvable. " +
+        "Reinstalling mORTEX usually fixes this.",
     );
   });
 });

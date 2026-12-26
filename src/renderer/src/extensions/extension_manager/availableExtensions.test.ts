@@ -1,4 +1,4 @@
-import { NexusGameId } from "@vortex/shared";
+import { NexusGameId } from "@mortex/shared";
 import { describe, expect, it } from "vitest";
 
 import { makeAvailableExtension } from "../../test-utils/builders";

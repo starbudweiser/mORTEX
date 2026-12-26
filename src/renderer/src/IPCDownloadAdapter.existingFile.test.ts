@@ -1,7 +1,7 @@
 import { mkdir, rm, writeFile } from "node:fs/promises";
 import * as path from "node:path";
 
-import { AlreadyDownloaded } from "@vortex/shared/errors";
+import { AlreadyDownloaded } from "@mortex/shared/errors";
 import { afterEach, describe, expect } from "vitest";
 
 import { addLocalDownload } from "./extensions/download_management/actions/state";

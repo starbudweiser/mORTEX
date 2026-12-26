@@ -11,7 +11,7 @@ import * as fs from "fs";
 import * as https from "https";
 import * as path from "path";
 
-import { getErrorMessageOrDefault } from "@vortex/shared";
+import { getErrorMessageOrDefault } from "@mortex/shared";
 
 const API_KEY = process.env.NEXUS_API_KEY;
 if (!API_KEY) {

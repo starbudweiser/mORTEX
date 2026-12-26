@@ -1,6 +1,6 @@
 /**
  * How a mod changes game scripts. Recorded as a mod attribute at install time,
- * so later checks read a value instead of the file system. Kept free of Vortex
+ * so later checks read a value instead of the file system. Kept free of mORTEX
  * API imports so it can be unit tested.
  */
 

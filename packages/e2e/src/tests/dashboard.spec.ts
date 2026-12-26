@@ -2,20 +2,20 @@
  * Dashboard tests — Tier 1 automation.
  * Covers test cases: #2.1A - #2.18A
  */
-import { test, expect } from "../fixtures/vortex-app";
+import { test, expect } from "../fixtures/mortex-app";
 import { Timeouts } from "../helpers/timeouts";
 import { DashboardPage } from "../selectors/dashboard";
 
 test.describe("Dashboard", () => {
-  test('"Lets get you setup" area is visible on fresh dashboard', async ({ vortexWindow }) => {
+  test('"Lets get you setup" area is visible on fresh dashboard', async ({ mortexWindow }) => {
     await test.step("Verify dashboard has content", async () => {
-      const bodyText = await vortexWindow.locator("body").innerText();
+      const bodyText = await mortexWindow.locator("body").innerText();
       expect(bodyText.length).toBeGreaterThan(0);
     });
   });
 
-  test('"What\'s New" section renders @smoke', async ({ vortexWindow }) => {
-    const dashboard = new DashboardPage(vortexWindow);
+  test('"What\'s New" section renders @smoke', async ({ mortexWindow }) => {
+    const dashboard = new DashboardPage(mortexWindow);
 
     await test.step("Verify What's New is visible", async () => {
       if (await dashboard.whatsNew.isVisible().catch(() => false)) {
@@ -24,8 +24,8 @@ test.describe("Dashboard", () => {
     });
   });
 
-  test('"Latest News" section renders', async ({ vortexWindow }) => {
-    const dashboard = new DashboardPage(vortexWindow);
+  test('"Latest News" section renders', async ({ mortexWindow }) => {
+    const dashboard = new DashboardPage(mortexWindow);
 
     await test.step("Verify Latest News is visible", async () => {
       if (await dashboard.latestNews.isVisible().catch(() => false)) {
@@ -34,8 +34,8 @@ test.describe("Dashboard", () => {
     });
   });
 
-  test("dashboard customise button is accessible", async ({ vortexWindow }) => {
-    const dashboard = new DashboardPage(vortexWindow);
+  test("dashboard customise button is accessible", async ({ mortexWindow }) => {
+    const dashboard = new DashboardPage(mortexWindow);
 
     await test.step("Click Customise button", async () => {
       await expect(dashboard.customiseButton).toBeVisible();
@@ -49,16 +49,16 @@ test.describe("Dashboard", () => {
 });
 
 test.describe("Dashboard - Getting Started Videos", () => {
-  test("getting started section is present", async ({ vortexWindow }) => {
-    const dashboard = new DashboardPage(vortexWindow);
+  test("getting started section is present", async ({ mortexWindow }) => {
+    const dashboard = new DashboardPage(mortexWindow);
 
     await test.step("Verify getting started section exists", async () => {
       await expect(dashboard.getStartedSection).toBeVisible();
     });
   });
 
-  test("video player popup can be closed", async ({ vortexWindow }) => {
-    const dashboard = new DashboardPage(vortexWindow);
+  test("video player popup can be closed", async ({ mortexWindow }) => {
+    const dashboard = new DashboardPage(mortexWindow);
 
     if (await dashboard.introductionVideo.isVisible().catch(() => false)) {
       await test.step("Open video", async () => {

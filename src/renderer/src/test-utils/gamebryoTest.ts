@@ -67,7 +67,7 @@ export async function seedPluginDir(dir: string, names: string[]): Promise<strin
 
 /**
  * A gamebryo harness plus a LootInterface constructed against it, awaited through its init: fresh
- * temp vortex paths with the game's masterlist.yaml in place (so init loads lists cleanly) and a
+ * temp mORTEX paths with the game's masterlist.yaml in place (so init loads lists cleanly) and a
  * fresh fake loot behind the lootMocks seams (torn down when the test finishes). Mock call
  * records are cleared after init so tests assert only their own traffic - so arrange mocks after
  * building the harness. Requires the suite to vi.mock the five modules the lootMocks replacements

@@ -1,6 +1,6 @@
 import { type ElectronApplication, expect, type Page } from "@playwright/test";
 
-import { test } from "../fixtures/vortex-app";
+import { test } from "../fixtures/mortex-app";
 import { NexusModPage } from "../selectors/nexusModPage";
 import { acceptConsent } from "./consent";
 import { installNxmCapture, waitForNxmUrl } from "./nxmCapture";
@@ -8,7 +8,7 @@ import { Timeouts } from "./timeouts";
 
 export async function downloadModViaModManager(
   nexusPage: Page,
-  vortexApp: ElectronApplication,
+  mortexApp: ElectronApplication,
   modUrl: string,
 ): Promise<void> {
   const modPage = new NexusModPage(nexusPage);
@@ -67,16 +67,16 @@ export async function downloadModViaModManager(
     expect(nxmUrl).not.toBeNull();
   });
 
-  await test.step("Forward the nxm:// URL to Vortex", async () => {
+  await test.step("Forward the nxm:// URL to mORTEX", async () => {
     // waitForNxmUrl may scrape the URL from the page DOM, where the query
-    // separators are HTML-entity-encoded (&amp;). Left encoded, Vortex's
+    // separators are HTML-entity-encoded (&amp;). Left encoded, mORTEX's
     // download_link request is malformed and the server returns HTTP 403.
     const url = (nxmUrl as string).replace(/&amp;/g, "&");
-    await vortexApp.evaluate(({ BrowserWindow }, u) => {
+    await mortexApp.evaluate(({ BrowserWindow }, u) => {
       const target = BrowserWindow.getAllWindows().find((win) =>
         win.webContents.getURL().includes("index.html"),
       );
-      if (target === undefined) throw new Error("Vortex main window not found");
+      if (target === undefined) throw new Error("mORTEX main window not found");
       target.webContents.send("external-url", u, undefined, false);
     }, url);
   });

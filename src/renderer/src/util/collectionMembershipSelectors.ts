@@ -29,7 +29,7 @@ function sourceOfCollection(mod: IMod | undefined): ICollectionSource | undefine
 
 /**
  * Resolves which collection each mod came from. A mod only carries the collection's own attributes
- * when a recent Vortex installed it, so the fallback is the collections' membership rules: every
+ * when a recent mORTEX installed it, so the fallback is the collections' membership rules: every
  * member is stamped with the reference tag of the rule that pulled it in. Indexing those tags keeps
  * a lookup to one map hit, where matching each rule against every mod is quadratic.
  */

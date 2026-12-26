@@ -38,7 +38,7 @@ export const GameUid: Brander<GameUid> = make<GameUid>(validateNonEmptyString);
 
 /**
  * A {@link GameUid} as it was written, which the catalogue may since have retired. Declared uids
- * (a manifest's `contributes`) parse into it, and it is the type of every uid Vortex stores: a
+ * (a manifest's `contributes`) parse into it, and it is the type of every uid mORTEX stores: a
  * stored uid is never rewritten, a query resolves it.
  *
  * @public */
@@ -54,7 +54,7 @@ export const RecordedGameUid: Brander<RecordedGameUid> =
   make<RecordedGameUid>(validateNonEmptyString);
 
 /**
- * The id Vortex gives a game internally: the key of `session.gameMode.known`,
+ * The id mORTEX gives a game internally: the key of `session.gameMode.known`,
  * `settings.gameMode.discovered`, the game registry ($ .extensionGames) and
  * `persistent.profiles[...].gameId`. For extension-backed games this is the
  * extension's game id (e.g. "skyrimse"); for games managed without an
@@ -69,7 +69,7 @@ export const RecordedGameUid: Brander<RecordedGameUid> =
  * list only.
  *
  * @public */
-export type VortexGameId = Brand<string, "VortexGameId">;
+export type MortexGameId = Brand<string, "MortexGameId">;
 
 /**
  * Brands a string as a {@link VortexGameId}.
@@ -77,14 +77,14 @@ export type VortexGameId = Brand<string, "VortexGameId">;
  * @throws {@link VortexError} with kind `argument-invalid` for an empty string.
  *
  * @public */
-export const VortexGameId: Brander<VortexGameId> = make<VortexGameId>(validateNonEmptyString);
+export const MortexGameId: Brander<MortexGameId> = make<MortexGameId>(validateNonEmptyString);
 
 /**
- * The id Vortex gives an installed mod, the key of `persistent.mods[gameId]`. Not a Nexus Mods mod id, which
+ * The id mORTEX gives an installed mod, the key of `persistent.mods[gameId]`. Not a Nexus Mods mod id, which
  * a mod carries as its `modId` attribute.
  *
  * @public */
-export type VortexModId = Brand<string, "VortexModId">;
+export type MortexModId = Brand<string, "MortexModId">;
 
 /**
  * Brands a string as a {@link VortexModId}.
@@ -92,13 +92,13 @@ export type VortexModId = Brand<string, "VortexModId">;
  * @throws {@link VortexError} with kind `argument-invalid` for an empty string.
  *
  * @public */
-export const VortexModId: Brander<VortexModId> = make<VortexModId>(validateNonEmptyString);
+export const MortexModId: Brander<MortexModId> = make<MortexModId>(validateNonEmptyString);
 
 /**
- * The id of a Vortex profile, the key of `persistent.profiles`.
+ * The id of a mORTEX profile, the key of `persistent.profiles`.
  *
  * @public */
-export type VortexProfileId = Brand<string, "VortexProfileId">;
+export type MortexProfileId = Brand<string, "MortexProfileId">;
 
 /**
  * Brands a string as a {@link VortexProfileId}.
@@ -106,5 +106,5 @@ export type VortexProfileId = Brand<string, "VortexProfileId">;
  * @throws {@link VortexError} with kind `argument-invalid` for an empty string.
  *
  * @public */
-export const VortexProfileId: Brander<VortexProfileId> =
-  make<VortexProfileId>(validateNonEmptyString);
+export const MortexProfileId: Brander<MortexProfileId> =
+  make<MortexProfileId>(validateNonEmptyString);

@@ -1,4 +1,4 @@
-import { getErrorCode } from "@vortex/shared";
+import { getErrorCode } from "@mortex/shared";
 import type { IEntry, IWalkOptions } from "turbowalk";
 import turbowalk from "turbowalk";
 

@@ -3,9 +3,9 @@ import { readFile, mkdtemp, mkdir, open, rm } from "node:fs/promises";
 import * as os from "node:os";
 import * as path from "node:path";
 
-import { VortexError } from "@vortex/shared";
-import type { ResolvedResource, ResolvedEndpoint, Resolver, Chunk } from "@vortex/shared/download";
-import { staticChunker } from "@vortex/shared/download";
+import { MortexError } from "@mortex/shared";
+import type { ResolvedResource, ResolvedEndpoint, Resolver, Chunk } from "@mortex/shared/download";
+import { staticChunker } from "@mortex/shared/download";
 import { RateLimiter } from "limiter";
 import { CookieJar } from "tough-cookie";
 import { assert, describe, it, expect, vi, beforeAll, afterAll, test } from "vitest";
@@ -879,7 +879,7 @@ describe("download", () => {
         abortController,
       }).promise.catch((e) => e);
 
-      assert(err instanceof VortexError && err.data.kind === "user-canceled");
+      assert(err instanceof MortexError && err.data.kind === "user-canceled");
     });
   });
 
@@ -1017,7 +1017,7 @@ describe("download", () => {
         },
       ).catch((e) => e);
 
-      assert(err instanceof VortexError && err.data.kind === "user-canceled");
+      assert(err instanceof MortexError && err.data.kind === "user-canceled");
     });
   });
 

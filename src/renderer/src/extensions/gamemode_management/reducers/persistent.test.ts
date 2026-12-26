@@ -1,4 +1,4 @@
-import { GameUid, NexusGameDomain, NexusGameId } from "@vortex/shared";
+import { GameUid, NexusGameDomain, NexusGameId } from "@mortex/shared";
 import { describe, it, expect, vi } from "vitest";
 
 import { log } from "@/logging";

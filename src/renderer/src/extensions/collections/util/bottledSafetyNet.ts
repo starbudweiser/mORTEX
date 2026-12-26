@@ -14,7 +14,7 @@
 import { readdir } from "node:fs/promises";
 import * as path from "node:path";
 
-import { getErrorMessageOrDefault } from "@vortex/shared";
+import { getErrorMessageOrDefault } from "@mortex/shared";
 
 import { setModAttribute } from "../../../actions";
 import { log } from "../../../logging";

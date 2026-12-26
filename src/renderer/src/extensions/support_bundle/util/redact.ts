@@ -5,7 +5,7 @@
  * else: paths keep their shape, URLs keep their host, file and expiry, so a log still says
  * exactly which file on which server failed and when.
  *
- * The username rule matches the convention `sanitizeFramePath` in `@vortex/shared` uses for
+ * The username rule matches the convention `sanitizeFramePath` in `@mortex/shared` uses for
  * telemetry (`<USER>`), but does not share its code: that helper also strips install prefixes
  * and flips every backslash to a slash, which would rewrite the very paths we want to keep.
  */
@@ -39,7 +39,7 @@ export function redactUserPaths(text: string): string {
 }
 
 /**
- * Not `redactUrlsInText` from `@vortex/shared`: that one redacts every query value as a line is
+ * Not `redactUrlsInText` from `@mortex/shared`: that one redacts every query value as a line is
  * logged, while this runs over whole files after the fact, including logs written before that
  * existed and JSON-escaped `&amp;` separators, and keeps the non-secret values a diagnosis needs.
  */

@@ -1,5 +1,5 @@
+import { MortexError } from "@mortex/shared";
 import { renderHook } from "@testing-library/react";
-import { VortexError } from "@vortex/shared";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { startActivity, stopActivity } from "@/actions/session";
@@ -60,7 +60,7 @@ describe("useInstallMods", () => {
   });
 
   it("lists each archive as installing until its install ends, cancelled or not", async () => {
-    results.b = [new VortexError("canceled by user", { kind: "user-canceled", skipped: false })];
+    results.b = [new MortexError("canceled by user", { kind: "user-canceled", skipped: false })];
 
     await install(["a", "b"]);
 
@@ -76,9 +76,9 @@ describe("useInstallMods", () => {
     delete results.b;
   });
 
-  it("enables what it installed when the user has Vortex enable mods when installed", async () => {
+  it("enables what it installed when the user has mORTEX enable mods when installed", async () => {
     api.getState.mockReturnValue(stateWith(true));
-    results.b = [new VortexError("canceled by user", { kind: "user-canceled", skipped: false })];
+    results.b = [new MortexError("canceled by user", { kind: "user-canceled", skipped: false })];
 
     const onEnable = await install(["a", "b"]);
 
@@ -95,7 +95,7 @@ describe("useInstallMods", () => {
   });
 
   it.each([
-    ["one Vortex no longer knows about", {}],
+    ["one mORTEX no longer knows about", {}],
     ["an unfinished download", { a: { state: "started", localPath: "archive.7z" } }],
     ["a download without its path", { a: { state: "finished" } }],
   ])("says why it can't install %s, without starting or hanging", async (_case, files) => {
@@ -113,20 +113,20 @@ describe("useInstallMods", () => {
   });
 
   it("says why the handler wouldn't start an install, which it only passes on", async () => {
-    results.a = [new VortexError("Download file not accessible", { kind: "data-invalid" })];
+    results.a = [new MortexError("Download file not accessible", { kind: "data-invalid" })];
 
     await install(["a"]);
 
     expect(api.showErrorNotification).toHaveBeenCalledWith(
       "Failed to install mod",
-      expect.any(VortexError),
+      expect.any(MortexError),
       { allowReport: false },
     );
     delete results.a;
   });
 
   it("leaves a cancel, and a failure the install reports itself, unsaid", async () => {
-    results.a = [new VortexError("canceled by user", { kind: "user-canceled", skipped: false })];
+    results.a = [new MortexError("canceled by user", { kind: "user-canceled", skipped: false })];
     results.b = [new Error("installer failed")];
 
     await install(["a", "b"]);

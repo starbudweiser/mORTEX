@@ -90,7 +90,7 @@ python3 flatpak/scripts/flatpak_bundle.py --skip-build
 - `flatpak_install.py --skip-build` re-exports from an existing build without
   rebuilding
 - `flatpak_bundle.py` creates a `.flatpak` file for distribution
-- `nxm://` protocol switching should work out of the box. Whichever Vortex
+- `nxm://` protocol switching should work out of the box. Whichever mORTEX
   build you launched last should become the active handler
 
 ## Script Differences

@@ -27,7 +27,7 @@ interface IComponentState {
   oldMultiUser: boolean;
 }
 
-class SettingsVortex extends ComponentEx<IProps, IComponentState> {
+class SettingsMortex extends ComponentEx<IProps, IComponentState> {
   constructor(props: IProps) {
     super(props);
 
@@ -105,5 +105,5 @@ function mapDispatchToProps(dispatch: ThunkDispatch<any, null, Redux.Action>): I
 }
 
 export default translate(["common"])(
-  connect(mapStateToProps, mapDispatchToProps)(SettingsVortex),
+  connect(mapStateToProps, mapDispatchToProps)(SettingsMortex),
 ) as React.ComponentClass<{}>;

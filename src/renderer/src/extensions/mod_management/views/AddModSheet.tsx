@@ -24,7 +24,7 @@ export interface IAddModHandlers {
 type Tab = "nexus" | "file" | "link";
 
 /**
- * Flat Mat : la feuille « Ajouter un mod ». Trois chemins, tous ceux de Vortex : Nexus Mods
+ * Flat Mat : la feuille « Ajouter un mod ». Trois chemins, tous ceux de mORTEX : Nexus Mods
  * (la page de navigation), un fichier (dépôt ou sélecteur) et un lien.
  */
 export const AddModSheet: FC = () => {

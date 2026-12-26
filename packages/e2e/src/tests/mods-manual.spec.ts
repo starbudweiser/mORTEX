@@ -8,7 +8,7 @@ import path from "node:path";
  * dialog.showOpenDialog from the test side.
  */
 import { SDV_MOD_URL } from "../constants";
-import { test, expect, type NexusUser } from "../fixtures/vortex-app";
+import { test, expect, type NexusUser } from "../fixtures/mortex-app";
 import { acceptConsent } from "../helpers/consent";
 import { stubOpenDialog } from "../helpers/dialogs";
 import { Timeouts } from "../helpers/timeouts";
@@ -28,8 +28,8 @@ test.describe("Mods - Manual Downloads", () => {
       test.use({ nexusUser: user });
 
       test(`[QA-176] ${tier} user can manually download SMAPI and Install From File`, async ({
-        vortexApp,
-        vortexWindow,
+        mortexApp,
+        mortexWindow,
         managedGame: _g,
         nexusPage,
       }) => {
@@ -79,22 +79,22 @@ test.describe("Mods - Manual Downloads", () => {
           if (downloadedFilePath === null) {
             throw new Error("File path was not captured");
           }
-          await stubOpenDialog(vortexApp, downloadedFilePath);
+          await stubOpenDialog(mortexApp, downloadedFilePath);
         });
 
-        await test.step("Click Install From File in Vortex", async () => {
-          const navbar = new NavBar(vortexWindow);
+        await test.step("Click Install From File in mORTEX", async () => {
+          const navbar = new NavBar(mortexWindow);
           await navbar.modsLink.click();
 
-          const modsPage = new ModsPage(vortexWindow);
+          const modsPage = new ModsPage(mortexWindow);
           await expect(modsPage.installFromFileButton).toBeVisible({
             timeout: Timeouts.NETWORK,
           });
           await modsPage.installFromFileButton.click({ timeout: Timeouts.NETWORK });
         });
 
-        await test.step("Verify SMAPI is installed in Vortex", async () => {
-          const smapiRow = new ModsPage(vortexWindow).rowByModIdPrefix(archivePrefix);
+        await test.step("Verify SMAPI is installed in mORTEX", async () => {
+          const smapiRow = new ModsPage(mortexWindow).rowByModIdPrefix(archivePrefix);
           await expect(smapiRow).toHaveCount(1, { timeout: Timeouts.NETWORK });
           await expect(smapiRow.locator("#btn-mods-enabled")).toHaveText(MOD_STATUS.enabled, {
             timeout: Timeouts.MOD_INSTALL,

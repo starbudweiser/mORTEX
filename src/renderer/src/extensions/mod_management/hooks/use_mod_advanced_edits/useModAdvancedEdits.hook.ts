@@ -1,4 +1,4 @@
-import { getErrorMessageOrDefault, NexusGameDomain, type VortexGameId } from "@vortex/shared";
+import { getErrorMessageOrDefault, NexusGameDomain, type MortexGameId } from "@mortex/shared";
 import type { TFunction } from "i18next";
 import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
@@ -49,8 +49,8 @@ const fromExtension = <T>(typeId: string, what: string, read: () => T): T | unde
 /** Where the active game is installed, if it's been found. */
 const activeGamePath = (state: IState): string | undefined => currentGameDiscovery(state)?.path;
 
-/** The games found installed, by their Vortex id. */
-type InstalledGames = Readonly<Record<VortexGameId, IDiscoveryResult>>;
+/** The games found installed, by their mORTEX id. */
+type InstalledGames = Readonly<Record<MortexGameId, IDiscoveryResult>>;
 
 /** What a mod's game section is kept as, alone or first in a list; none if not kept. */
 const keptDownloadGame = (mod: IModWithState): string | undefined => {
@@ -60,15 +60,15 @@ const keptDownloadGame = (mod: IModWithState): string | undefined => {
 };
 
 /**
- * The Nexus Mods game a mod's section is, from how the legacy field keeps it: the Vortex game's id,
- * or, for a game Vortex has no extension for, its domain, as the games data says it is. Also the
- * Vortex game it names, if it's one, to name a section the site doesn't have yet. No section where
+ * The Nexus Mods game a mod's section is, from how the legacy field keeps it: the mORTEX game's id,
+ * or, for a game mORTEX has no extension for, its domain, as the games data says it is. Also the
+ * mORTEX game it names, if it's one, to name a section the site doesn't have yet. No section where
  * it's neither, or where the game has none on the site.
  */
 const keptSection = (
   games: IGameData,
   kept: string,
-): { section?: NexusGameDomain; vortexGameName?: string } => {
+): { section?: NexusGameDomain; mortexGameName?: string } => {
   const query = storedGameQuery(games, kept);
   if (query === undefined) {
     return {};
@@ -79,12 +79,12 @@ const keptSection = (
 
   return {
     section: convertId(games, query, "gameDomain"),
-    vortexGameName: findGame(games, query)?.name,
+    mortexGameName: findGame(games, query)?.name,
   };
 };
 
 /** Where a game puts mods of a type, "" for one that doesn't deploy, none if the game's unknown. */
-const deployPath = (gameId: VortexGameId, typeId: string, gamePath: string | undefined) => {
+const deployPath = (gameId: MortexGameId, typeId: string, gamePath: string | undefined) => {
   const game = getGame(gameId);
   if (game === undefined) {
     return undefined;
@@ -97,14 +97,14 @@ const deployPath = (gameId: VortexGameId, typeId: string, gamePath: string | und
 };
 
 /**
- * What a Nexus Mods game section is kept as, as the legacy field keeps it: the Vortex game for it,
- * the installed one where games share it, else, for a game Vortex has no extension for, its domain.
+ * What a Nexus Mods game section is kept as, as the legacy field keeps it: the mORTEX game for it,
+ * the installed one where games share it, else, for a game mORTEX has no extension for, its domain.
  */
 const keptGameFor = (
   games: IGameData,
   gameDomain: NexusGameDomain,
   installed: InstalledGames,
-): VortexGameId | NexusGameDomain =>
+): MortexGameId | NexusGameDomain =>
   convertId(games, { gameDomain, discovered: installed }, "vortexGameId") ?? gameDomain;
 
 /** What the Advanced fields are built from. */
@@ -112,7 +112,7 @@ interface IAdvancedContext {
   t: TFunction;
   api: IExtensionApi;
   dispatch: Dispatch;
-  gameId: VortexGameId;
+  gameId: MortexGameId;
   gamePath: string | undefined;
   /** The games found installed, which picks between games that share a section. */
   discovered: InstalledGames;
@@ -196,7 +196,7 @@ const gameSectionProperties = (
     return [];
   }
 
-  const { section, vortexGameName } = keptSection(games, keptDownloadGame(mod) ?? gameId);
+  const { section, mortexGameName } = keptSection(games, keptDownloadGame(mod) ?? gameId);
 
   return [
     {
@@ -205,8 +205,8 @@ const gameSectionProperties = (
       label: t("modsTable::properties::gameSection"),
       hint: t("modsTable::properties::gameSectionHint"),
       value: section ?? "",
-      // A game Vortex knows that has no Nexus Mods section yet is named, not guessed at.
-      valueLabel: section === undefined ? vortexGameName : undefined,
+      // A game mORTEX knows that has no Nexus Mods section yet is named, not guessed at.
+      valueLabel: section === undefined ? mortexGameName : undefined,
       isVarious: false,
       disabled: mod.state === "downloaded",
       required: true,

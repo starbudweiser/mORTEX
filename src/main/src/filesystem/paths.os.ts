@@ -1,5 +1,5 @@
-import { VortexError } from "@vortex/shared";
-import type { IOSPathProvider } from "@vortex/shared/filesystem";
+import { MortexError } from "@mortex/shared";
+import type { IOSPathProvider } from "@mortex/shared/filesystem";
 
 import { DarwinPathProvider } from "./paths.darwin";
 import { LinuxPathProvider } from "./paths.linux";
@@ -25,7 +25,7 @@ function create(): IOSPathProvider {
   else if (process.platform === "linux") return new LinuxPathProvider();
   else if (process.platform === "darwin") return new DarwinPathProvider();
   else
-    throw new VortexError(`Unsupported platform: '${process.platform}'`, {
+    throw new MortexError(`Unsupported platform: '${process.platform}'`, {
       kind: "os:unsupported",
     });
 }

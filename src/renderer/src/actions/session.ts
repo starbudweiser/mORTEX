@@ -1,4 +1,4 @@
-import type { IParameters } from "@vortex/shared/cli";
+import type { IParameters } from "@mortex/shared/cli";
 import { createAction } from "redux-act";
 
 import type { IExtensionLoadFailure } from "../types/IState";

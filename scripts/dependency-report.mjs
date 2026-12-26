@@ -9,7 +9,7 @@ const ROOT_DIR = path.resolve(import.meta.dirname, "..");
 const REPORT_FILE = path.join(ROOT_DIR, "etc", "Dependency Report.md");
 
 async function writeReport() {
-  const { stdout: raw } = await execAsync("pnpm -F @vortex/main list --prod --json");
+  const { stdout: raw } = await execAsync("pnpm -F @mortex/main list --prod --json");
 
   // pnpm list returns an array of workspace packages, grab the first entry
   const [{ dependencies = {} }] = JSON.parse(raw);
@@ -23,7 +23,7 @@ async function writeReport() {
 
 This file was auto-generated, don't edit it directly!
 
-This is a list of all modules leaked by Vortex to extensions. Any module listed here is importable by extensions thanks to nodeIntegration.
+This is a list of all modules leaked by mORTEX to extensions. Any module listed here is importable by extensions thanks to nodeIntegration.
 
 ## Direct Production Dependencies
 

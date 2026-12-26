@@ -3,7 +3,7 @@ import { writeFile, mkdtemp, rm } from "node:fs/promises";
 import * as os from "node:os";
 import * as path from "node:path";
 
-import { VortexError } from "@vortex/shared";
+import { MortexError } from "@mortex/shared";
 import { assert, describe, it, expect, beforeAll, afterAll, beforeEach } from "vitest";
 
 import { defaultRetryStrategy } from "../transfer/retry";
@@ -94,7 +94,7 @@ describe("uploadS3Multipart", () => {
       (e: unknown) => e,
     );
 
-    assert(err instanceof VortexError && err.data.kind === "http:protocol-violation");
+    assert(err instanceof MortexError && err.data.kind === "http:protocol-violation");
     expect(err.message).toMatch(/Multipart layout mismatch/);
     expect(server.requests).toHaveLength(0);
   });
@@ -111,7 +111,7 @@ describe("uploadS3Multipart", () => {
       (e: unknown) => e,
     );
 
-    assert(err instanceof VortexError && err.data.kind === "http:protocol-violation");
+    assert(err instanceof MortexError && err.data.kind === "http:protocol-violation");
     expect(err.message).toMatch(/ETag/);
   });
 
@@ -152,7 +152,7 @@ describe("uploadS3Multipart", () => {
       (e: unknown) => e,
     );
 
-    assert(err instanceof VortexError && err.data.kind === "http:protocol-violation");
+    assert(err instanceof MortexError && err.data.kind === "http:protocol-violation");
     expect(err.message).toContain("InternalError");
   });
 });

@@ -2,7 +2,7 @@
 
 /**
  * This extension is a host for automated tests against the current
- * setup to find problems with Vortex in general, the setup for the current game,
+ * setup to find problems with mORTEX in general, the setup for the current game,
  * ...
  *
  * This extension is only responsible to run checks provided by other extensions
@@ -28,7 +28,7 @@
  * Further event types can be triggered by extensions
  */
 
-import { getErrorMessageOrDefault } from "@vortex/shared";
+import { getErrorMessageOrDefault } from "@mortex/shared";
 import PromiseBB from "bluebird";
 import * as _ from "lodash";
 

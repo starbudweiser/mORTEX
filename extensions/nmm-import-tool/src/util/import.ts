@@ -6,8 +6,8 @@ import { generate as shortid } from "shortid";
 
 import { IModEntry } from "../types/nmmEntries";
 import { transferArchive } from "./modFileImport";
+import { addMetaData } from "./mortexImports";
 import TraceImport from "./TraceImport";
-import { addMetaData } from "./vortexImports";
 
 function getInner(ele: Element): string {
   if (ele !== undefined && ele !== null) {
@@ -23,7 +23,7 @@ function enhance(
   sourcePath: string,
   input: IModEntry,
   nmmCategories: { [id: string]: string },
-  vortexCategory: (name: string) => string,
+  mortexCategory: (name: string) => string,
 ): Promise<IModEntry> {
   // this id is currently identically to what we store as the vortexId but I don't want
   // to rely on that always being the case
@@ -48,7 +48,7 @@ function enhance(
         getInner(xmlDoc.querySelector("fomod CategoryId"));
       const category = categoryId !== undefined ? nmmCategories[categoryId] : undefined;
 
-      categoryId = category !== undefined ? vortexCategory(category) : undefined;
+      categoryId = category !== undefined ? mortexCategory(category) : undefined;
 
       return {
         ...input,
@@ -74,17 +74,17 @@ function importArchives(
 ): Promise<string[]> {
   const store = api.store;
   const state: types.IState = store.getState();
-  const vortexCategories = state.persistent.categories[gameId];
+  const mortexCategories = state.persistent.categories[gameId];
 
-  const makeVortexCategory = (name: string): string => {
-    const existing = Object.keys(vortexCategories).find(
-      (key) => vortexCategories[key].name === name,
+  const makeMortexCategory = (name: string): string => {
+    const existing = Object.keys(mortexCategories).find(
+      (key) => mortexCategories[key].name === name,
     );
     if (existing !== undefined) {
       return existing;
     }
 
-    if (vortexCategories["nmm_0"] === undefined) {
+    if (mortexCategories["nmm_0"] === undefined) {
       trace.log("info", "Adding root for imported NMM categories");
       store.dispatch(
         actions.setCategory(gameId, "nmm_0", {
@@ -96,7 +96,7 @@ function importArchives(
     }
 
     let id = 1;
-    while (vortexCategories[`nmm_${id}`] !== undefined) {
+    while (mortexCategories[`nmm_${id}`] !== undefined) {
       ++id;
     }
 
@@ -150,7 +150,7 @@ function importArchives(
       trace.log("info", "transfer archive files");
       const downloadPath = selectors.downloadPath(state);
       return Promise.map(mods, (mod) =>
-        enhance(modsPath, mod, categories, makeVortexCategory),
+        enhance(modsPath, mod, categories, makeMortexCategory),
       ).then((modsEx) =>
         Promise.mapSeries(modsEx, (mod, idx) => {
           trace.log("info", "transferring", JSON.stringify(mod.modFilename, undefined, 2));

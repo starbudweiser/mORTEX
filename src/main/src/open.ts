@@ -1,7 +1,7 @@
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 
-import { redactUrlForLog } from "@vortex/shared";
+import { redactUrlForLog } from "@mortex/shared";
 import { shell } from "electron";
 
 import { log } from "./logging";

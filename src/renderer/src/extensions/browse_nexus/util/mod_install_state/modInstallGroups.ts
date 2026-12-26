@@ -1,4 +1,4 @@
-import type { VortexGameId } from "@vortex/shared";
+import type { MortexGameId } from "@mortex/shared";
 
 import {
   downloadKey,
@@ -38,7 +38,7 @@ export interface IModInstallGroup {
 export const groupModInstallSources = (
   mods: IModInstallSources["mods"],
   downloadKeys: { [downloadId: string]: string | undefined },
-  gameId: VortexGameId,
+  gameId: MortexGameId,
   domainOf: IModInstallSources["domainOf"],
 ): Map<string, IModInstallGroup> => {
   const groups = new Map<string, IModInstallGroup>();

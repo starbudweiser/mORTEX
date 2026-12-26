@@ -1,5 +1,5 @@
-import { VortexError } from "@vortex/shared";
-import type { WireS3MultipartRequest } from "@vortex/shared/ipc";
+import { MortexError } from "@mortex/shared";
+import type { WireS3MultipartRequest } from "@mortex/shared/ipc";
 
 import { isCancellation } from "../transfer/cancellation";
 import { uploadS3Multipart } from "./s3Multipart";
@@ -87,7 +87,7 @@ export class UploadManager {
       });
     } catch (err) {
       if (isCancellation(err)) {
-        throw new VortexError(
+        throw new MortexError(
           "Upload canceled",
           { kind: "user-canceled", skipped: false },
           { cause: err },

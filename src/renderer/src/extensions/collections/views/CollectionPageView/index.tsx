@@ -1,3 +1,4 @@
+import { getErrorMessageOrDefault, unknownToError } from "@mortex/shared";
 import type {
   ICollection,
   ICollectionRevisionMod,
@@ -5,7 +6,6 @@ import type {
   IRevision,
   RatingOptions,
 } from "@nexusmods/nexus-api";
-import { getErrorMessageOrDefault, unknownToError } from "@vortex/shared";
 import Bluebird from "bluebird";
 import type { TFunction } from "i18next";
 import memoizeOne from "memoize-one";

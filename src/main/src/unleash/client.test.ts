@@ -1,6 +1,6 @@
 import * as fs from "node:fs/promises";
 
-import type { FeatureFlag } from "@vortex/shared/flags";
+import type { FeatureFlag } from "@mortex/shared/flags";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import createFetchMock from "vitest-fetch-mock";
 

@@ -3,12 +3,12 @@ import * as path from "path";
 import {
   getErrorCode,
   unknownToError,
-  type VortexGameId,
-  VortexModId,
-  VortexProfileId,
-  VortexStagingFolder,
-} from "@vortex/shared";
-import { CycleError } from "@vortex/shared/errors";
+  type MortexGameId,
+  MortexModId,
+  MortexProfileId,
+  MortexStagingFolder,
+} from "@mortex/shared";
+import { CycleError } from "@mortex/shared/errors";
 import * as _ from "lodash";
 import React from "react";
 import type * as Redux from "redux";
@@ -44,8 +44,8 @@ import type { IDiscoveryResult, IState } from "../../types/IState";
 import { ProcessCanceled, TemporaryError, UserCanceled } from "../../util/CustomErrors";
 import Debouncer from "../../util/Debouncer";
 import * as fs from "../../util/fs";
+import getMortexPath from "../../util/getMortexPath";
 import getNormalizeFunc from "../../util/getNormalizeFunc";
-import getVortexPath from "../../util/getVortexPath";
 import onceCB from "../../util/onceCB";
 import {
   activeGameId,
@@ -836,8 +836,8 @@ function genUpdateModDeployment(installManager: InstallManager) {
               await dealWithExternalChanges(
                 api,
                 activator,
-                VortexProfileId(profile.id),
-                VortexStagingFolder(stagingPath),
+                MortexProfileId(profile.id),
+                MortexStagingFolder(stagingPath),
                 modPaths,
                 lastDeployment,
                 recentChanges,
@@ -1285,7 +1285,7 @@ function onDeploySingleMod(api: IExtensionApi) {
           const profile = profileById(state, lastActiveProfileForGame(state, gameId));
           const sorted =
             profile !== undefined
-              ? await doSortMods(api, profile, state.persistent.mods[gameId], VortexModId(mod.id))
+              ? await doSortMods(api, profile, state.persistent.mods[gameId], MortexModId(mod.id))
               : [];
           await activateSingleMod({
             method: activator,
@@ -1760,7 +1760,7 @@ function once(api: IExtensionApi) {
         : activeGameId(state);
       const downloadPath: string = downloadPathForGame(state, internalGameId);
       const archivePath: string = path.join(downloadPath, download.localPath);
-      const tempPath = path.join(getVortexPath("temp"), `simulating_${archiveId}`);
+      const tempPath = path.join(getMortexPath("temp"), `simulating_${archiveId}`);
       return installManager
         .simulate(
           api,
@@ -1983,10 +1983,10 @@ function checkStagingFolder(api: IExtensionApi): Promise<ITestResult> {
 
   const discovery = currentGameDiscovery(state);
   const instPath = installPath(state);
-  const basePath = getVortexPath("application");
+  const basePath = getMortexPath("application");
   log("debug", "[checking staging folder]", {
     stagingPath: instPath,
-    vortexPath: basePath,
+    mortexPath: basePath,
     gamePath: discovery?.path,
   });
   if (isChildPath(instPath, basePath)) {
@@ -2271,7 +2271,7 @@ function init(context: IExtensionContext): boolean {
   context.registerDialog("collection-update-warning", CollectionUpdateWarning);
 
   // one function, as the dialog loads the manifest again whenever it changes
-  const loadManifest = (gameId: VortexGameId) => getManifest(context.api, "", gameId);
+  const loadManifest = (gameId: MortexGameId) => getManifest(context.api, "", gameId);
 
   // the request itself is read from the state by the host, see there
   context.registerDialog(MANUAL_INSTALLER_DIALOG_ID, ManualInstallerDialogHost, () => {

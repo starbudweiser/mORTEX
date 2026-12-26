@@ -1,7 +1,7 @@
 /**
- * Handles Vortex `added-files` events for Stardew Valley.
+ * Handles mORTEX `added-files` events for Stardew Valley.
  *
- * When Vortex detects new files in the game folder, this module decides whether
+ * When mORTEX detects new files in the game folder, this module decides whether
  * each file should be merged into the synthetic config mod or routed back into
  * a regular mod staging folder.
  */
@@ -92,7 +92,7 @@ async function addRegularFiles(api: types.IExtensionApi, files: IFileEntry[]): P
   const modPaths = game.getModPaths(discovery.path);
   const installPath = selectors.installPathForGame(state, GAME_ID);
   for (const entry of files) {
-    // Vortex only auto-routes when candidate ownership is unambiguous.
+    // mORTEX only auto-routes when candidate ownership is unambiguous.
     if (entry.candidates.length !== 1) {
       continue;
     }

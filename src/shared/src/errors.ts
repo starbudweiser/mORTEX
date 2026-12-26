@@ -1,4 +1,4 @@
-import { CAUSE_SEPARATOR, type VortexErrorKind } from "./errors/base";
+import { CAUSE_SEPARATOR, type MortexErrorKind } from "./errors/base";
 import { parseError } from "./errors/parser";
 
 /** Extracts an error message from an unknown value in a catch statement */
@@ -59,7 +59,7 @@ export function getErrorCode(err: unknown): string | null {
 /**
  * Extracts the HTTP status code from a potential error object. What carries it
  * varies by source - nexus-api raises both `NexusError` and `HTTPError` with a
- * `statusCode` getter, and Vortex's own `HTTPError` matches them - so read the
+ * `statusCode` getter, and mORTEX's own `HTTPError` matches them - so read the
  * property rather than test for a class.
  */
 export function getErrorStatusCode(err: unknown): number | null {
@@ -107,11 +107,11 @@ export function getErrorNativeCode(err: unknown): number | bigint | null {
 
 /**
  * Error codes that indicate a user-environment problem (write-protected
- * folder, disk full, file locked by another process) rather than a Vortex
+ * folder, disk full, file locked by another process) rather than a mORTEX
  * bug. Telemetry export filters these out — exporting them spams our error
  * tracking with issues we cannot fix in code.
  */
-const ENVIRONMENTAL_ERROR_KINDS = new Set<VortexErrorKind>([
+const ENVIRONMENTAL_ERROR_KINDS = new Set<MortexErrorKind>([
   "fs:no-permissions", // write-protected folder, ACL, or a file held by another process
   "fs:no-space", // disk full
   "fs:read-only", // read-only mount or hardware switch
@@ -119,7 +119,7 @@ const ENVIRONMENTAL_ERROR_KINDS = new Set<VortexErrorKind>([
 
 /**
  * Returns true if the error represents a user-environment problem rather
- * than a Vortex bug. Honors an explicit `allowReport === false` flag set
+ * than a mORTEX bug. Honors an explicit `allowReport === false` flag set
  * by `prettifyNodeErrorMessage`, falling back to the classified kind.
  *
  * Deliberately keyed on the kind rather than the raw code: the classifier only
@@ -160,12 +160,12 @@ export function isErrorWithSystemCode(err: unknown): err is ErrorWithSystemCode 
  * Sanitize paths embedded in a string — stack frames, error messages, or any
  * free-form text that may contain absolute paths. Two passes:
  *
- *   1. Install-prefix strip: when a path reaches a known Vortex anchor (src/,
+ *   1. Install-prefix strip: when a path reaches a known mORTEX anchor (src/,
  *      node_modules/, app.asar, plugins/) everything before the anchor is
  *      dropped, making fingerprints stable across machines.
  *   2. User-home redact: any remaining `C:/Users/<name>/`, `/Users/<name>/`,
  *      or `/home/<name>/` has the username replaced with `<USER>`. This
- *      covers paths with no Vortex anchor (e.g. game install dirs in ENOENT
+ *      covers paths with no mORTEX anchor (e.g. game install dirs in ENOENT
  *      messages) where we want to keep diagnostic context but not the OS
  *      username — GDPR Art. 5(1)(c) data minimisation.
  *

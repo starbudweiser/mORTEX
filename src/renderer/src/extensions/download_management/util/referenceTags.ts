@@ -1,7 +1,7 @@
 /**
  * Recording collection-rule tags on a download. One archive can satisfy rules in several
  * collections, so the tag set is append-only: `modInfo.referenceTag` keeps the first tag stamped
- * (older Vortex versions read only that field) and `modInfo.referenceTags` carries all of them.
+ * (older mORTEX versions read only that field) and `modInfo.referenceTags` carries all of them.
  *
  * The read side lives with the rest of the identity matching (testModReference).
  */

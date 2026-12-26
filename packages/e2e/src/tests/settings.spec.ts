@@ -2,24 +2,24 @@
  * Settings page tests — Tier 1 automation.
  * Covers test cases: #13.1A - #13.49A
  */
-import { test, expect } from "../fixtures/vortex-app";
+import { test, expect } from "../fixtures/mortex-app";
 import { navigateToSettings } from "../helpers/navigation";
 import { SettingsPage } from "../selectors/settings";
 
 test.describe("Settings - Interface Tab", () => {
-  test.beforeEach(async ({ vortexWindow }) => {
-    await navigateToSettings(vortexWindow);
+  test.beforeEach(async ({ mortexWindow }) => {
+    await navigateToSettings(mortexWindow);
   });
 
-  test("[QA-127] opens on the Interface tab by default", async ({ vortexWindow }) => {
+  test("[QA-127] opens on the Interface tab by default", async ({ mortexWindow }) => {
     await test.step("Verify the Interface tab is the active tab", async () => {
-      const activeTab = vortexWindow.getByRole("tab", { selected: true });
+      const activeTab = mortexWindow.getByRole("tab", { selected: true });
       await expect(activeTab).toHaveText("Interface");
     });
   });
 
-  test("[QA-128] default language is set to English", async ({ vortexWindow }) => {
-    const settings = new SettingsPage(vortexWindow);
+  test("[QA-128] default language is set to English", async ({ mortexWindow }) => {
+    const settings = new SettingsPage(mortexWindow);
 
     await test.step("Verify English is selected", async () => {
       await expect(settings.languagePicker).toHaveText(/^English/);
@@ -27,15 +27,15 @@ test.describe("Settings - Interface Tab", () => {
   });
 
   test("language picker menu opens fully visible (not clipped by the settings pane)", async ({
-    vortexWindow,
+    mortexWindow,
   }) => {
     await test.step("Open the language picker", async () => {
-      await new SettingsPage(vortexWindow).languagePicker.click();
-      await expect(vortexWindow.getByRole("listbox")).toBeVisible();
+      await new SettingsPage(mortexWindow).languagePicker.click();
+      await expect(mortexWindow.getByRole("listbox")).toBeVisible();
     });
 
     await test.step("Verify the open menu is hit-testable at its corners", async () => {
-      const hits = await vortexWindow.getByRole("listbox").evaluate((menu) => {
+      const hits = await mortexWindow.getByRole("listbox").evaluate((menu) => {
         // the e2e tsconfig has no DOM lib; type the in-page APIs structurally
         interface InPageElement {
           getBoundingClientRect(): { left: number; top: number; right: number; bottom: number };
@@ -62,8 +62,8 @@ test.describe("Settings - Interface Tab", () => {
     });
   });
 
-  test("customisation toggles can be switched on and off", async ({ vortexWindow }) => {
-    const settings = new SettingsPage(vortexWindow);
+  test("customisation toggles can be switched on and off", async ({ mortexWindow }) => {
+    const settings = new SettingsPage(mortexWindow);
     const toggleCount = await settings.checkboxes.count();
 
     if (toggleCount > 0) {
@@ -84,15 +84,15 @@ test.describe("Settings - Interface Tab", () => {
 });
 
 test.describe("Settings - Tab Navigation", () => {
-  test.beforeEach(async ({ vortexWindow }) => {
-    await navigateToSettings(vortexWindow);
+  test.beforeEach(async ({ mortexWindow }) => {
+    await navigateToSettings(mortexWindow);
   });
 
   const settingsTabs = ["Interface", "Vortex", "Mods", "Download", "Workarounds", "Theme"];
 
   for (const tabName of settingsTabs) {
-    test(`can navigate to ${tabName} settings tab`, async ({ vortexWindow }) => {
-      const settings = new SettingsPage(vortexWindow);
+    test(`can navigate to ${tabName} settings tab`, async ({ mortexWindow }) => {
+      const settings = new SettingsPage(mortexWindow);
       const tab = settings.tabByName(tabName);
 
       await test.step(`Click ${tabName} tab`, async () => {
@@ -102,7 +102,7 @@ test.describe("Settings - Tab Navigation", () => {
       });
 
       await test.step("Verify tab content loaded", async () => {
-        const content = await vortexWindow.locator("body").innerText();
+        const content = await mortexWindow.locator("body").innerText();
         expect(content.length).toBeGreaterThan(0);
       });
     });
@@ -110,23 +110,23 @@ test.describe("Settings - Tab Navigation", () => {
 });
 
 test.describe("Settings - Theme Tab", () => {
-  test.beforeEach(async ({ vortexWindow }) => {
-    await navigateToSettings(vortexWindow);
-    const settings = new SettingsPage(vortexWindow);
+  test.beforeEach(async ({ mortexWindow }) => {
+    await navigateToSettings(mortexWindow);
+    const settings = new SettingsPage(mortexWindow);
     if (await settings.themeTab.isVisible()) {
       await settings.themeTab.click();
     }
   });
 
-  test("theme list is visible", async ({ vortexWindow }) => {
+  test("theme list is visible", async ({ mortexWindow }) => {
     await test.step("Verify theme content exists", async () => {
-      const content = await vortexWindow.locator("body").innerText();
+      const content = await mortexWindow.locator("body").innerText();
       expect(content).toBeTruthy();
     });
   });
 
-  test("dark theme toggle is visible", async ({ vortexWindow }) => {
-    const settings = new SettingsPage(vortexWindow);
+  test("dark theme toggle is visible", async ({ mortexWindow }) => {
+    const settings = new SettingsPage(mortexWindow);
 
     await test.step("Verify dark theme option exists", async () => {
       if (await settings.darkThemeLabel.isVisible()) {

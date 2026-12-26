@@ -1,4 +1,4 @@
-import { NexusGameDomain, NexusGameId } from "@vortex/shared";
+import { NexusGameDomain, NexusGameId } from "@mortex/shared";
 import { describe, expect, it } from "vitest";
 
 import type { ExtensionInfo, IRegisteredExtension } from "@/types/extensions";
@@ -218,7 +218,7 @@ describe("extensionStateFromScan", () => {
     expect(extensionStateFromScan(scanned, recorded).remove).toBe(true);
   });
 
-  // Vortex before 2.7 recorded the Nexus link in info.json
+  // mORTEX before 2.7 recorded the Nexus link in info.json
   it("keeps the mod id the extension's info.json records", () => {
     const linked = makeRegisteredExtension({
       name: "game-cyberpunk2077",
@@ -308,7 +308,7 @@ describe("isExtensionDownload", () => {
   });
 
   it("falls back to the archive name without a nexus mod id", () => {
-    expect(isExtensionDownload(catalog, "Vortex Extension Update - Foo", undefined)).toBe(true);
+    expect(isExtensionDownload(catalog, "mORTEX Extension Update - Foo", undefined)).toBe(true);
     expect(isExtensionDownload(catalog, "some-modding-tool-1-0", undefined)).toBe(false);
   });
 });

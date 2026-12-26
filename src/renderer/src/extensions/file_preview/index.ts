@@ -1,4 +1,4 @@
-import { getErrorMessageOrDefault } from "@vortex/shared";
+import { getErrorMessageOrDefault } from "@mortex/shared";
 import Bluebird from "bluebird";
 
 import type { IExtensionApi, IExtensionContext, IPreviewFile } from "../../types/IExtensionContext";

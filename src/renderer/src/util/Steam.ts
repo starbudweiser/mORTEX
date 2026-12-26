@@ -1,8 +1,8 @@
 import * as path from "node:path";
 
+import { parseError } from "@mortex/shared";
+import { QualifiedPath } from "@mortex/shared/filesystem";
 import { parse as parseKV, type KVBlock } from "@nexusmods/steam-kv-parser";
-import { parseError } from "@vortex/shared";
-import { QualifiedPath } from "@vortex/shared/filesystem";
 import { parse, type VDFObject, type VDFValue } from "simple-vdf";
 import * as winapi from "winapi-bindings";
 
@@ -34,8 +34,8 @@ const STORE_PRIORITY = 40;
 
 export interface ISteamEntry extends IGameStoreEntry {
   /** Install-relevant appmanifest fields as the store scan read them; undefined when those
-      fields are missing. Vortex reads the current manifest through `manifestPath` instead,
-      as Steam may update the game while Vortex runs. */
+      fields are missing. mORTEX reads the current manifest through `manifestPath` instead,
+      as Steam may update the game while mORTEX runs. */
   installData?: ISteamInstallData;
   /** Absolute native path of the appmanifest_<appid>.acf the entry was read from. */
   manifestPath: string;
@@ -246,8 +246,8 @@ class Steam implements IGameStore {
       //  part of the base Steam installation folder)
       log("warn", "failed to read steam library folders file", err);
 
-      const vortexError = parseError(err);
-      if (vortexError.data.kind === "fs:not-found" || vortexError.data.kind === "fs:no-permissions")
+      const mortexError = parseError(err);
+      if (mortexError.data.kind === "fs:not-found" || mortexError.data.kind === "fs:no-permissions")
         return steamPaths;
       throw err;
     }

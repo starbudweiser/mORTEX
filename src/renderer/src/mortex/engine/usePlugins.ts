@@ -1,7 +1,7 @@
 /**
  * Ce que montre la page Plugins, lu dans le moteur : liste des plugins, ordre de chargement,
  * en-têtes des fichiers (maître, light, maîtres requis) et avis de LOOT. Comme l'ancienne
- * liste de Vortex, ce module lit les en-têtes, interroge LOOT et publie le résultat dans
+ * liste de mORTEX, ce module lit les en-têtes, interroge LOOT et publie le résultat dans
  * `session.plugins.pluginInfo`, dont dépendent les vérifications de santé et l'assistant.
  */
 import { stat } from "node:fs/promises";

@@ -1,9 +1,9 @@
-import { V3ApiError } from "@vortex/nexus-api-v3";
+import { V3ApiError } from "@mortex/nexus-api-v3";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 
 import type { IExtensionApi } from "@/types/IExtensionContext";
 
-import { createVortexNexusV3Client } from "./nexusV3Client";
+import { createMortexNexusV3Client } from "./nexusV3Client";
 import { getAccessToken } from "./util/oauthSession";
 import { retryAfterMs } from "./util/rateLimitWait";
 
@@ -55,7 +55,7 @@ describe("createVortexNexusV3Client oauth", () => {
     fetchMock.mockResolvedValueOnce(ok());
 
     const api = makeApi("stale");
-    await createVortexNexusV3Client(api).getModsBatch(["1"]);
+    await createMortexNexusV3Client(api).getModsBatch(["1"]);
 
     expect(getToken).toHaveBeenCalledWith(api, undefined);
     expect(sentRequest(0).headers.get("Authorization")).toBe("Bearer fresh");
@@ -66,7 +66,7 @@ describe("createVortexNexusV3Client oauth", () => {
     fetchMock.mockResolvedValueOnce(unauthorized()).mockResolvedValueOnce(ok());
 
     const api = makeApi("expired");
-    const result = await createVortexNexusV3Client(api).getModsBatch(["1", "2"]);
+    const result = await createMortexNexusV3Client(api).getModsBatch(["1", "2"]);
 
     expect(result).toEqual([]);
     expect(getToken).toHaveBeenNthCalledWith(2, api, "expired");
@@ -80,7 +80,7 @@ describe("createVortexNexusV3Client oauth", () => {
     getToken.mockResolvedValue("dead");
     fetchMock.mockResolvedValueOnce(unauthorized());
 
-    const pending = createVortexNexusV3Client(makeApi("dead")).getModsBatch(["1"]);
+    const pending = createMortexNexusV3Client(makeApi("dead")).getModsBatch(["1"]);
 
     await expect(pending).rejects.toBeInstanceOf(V3ApiError);
     await expect(pending).rejects.toMatchObject({ status: 401 });
@@ -91,7 +91,7 @@ describe("createVortexNexusV3Client oauth", () => {
     getToken.mockResolvedValueOnce("dead").mockRejectedValueOnce(new Error("invalid_grant"));
     fetchMock.mockResolvedValueOnce(unauthorized());
 
-    const pending = createVortexNexusV3Client(makeApi("dead")).getModsBatch(["1"]);
+    const pending = createMortexNexusV3Client(makeApi("dead")).getModsBatch(["1"]);
 
     await expect(pending).rejects.toMatchObject({ status: 401 });
     expect(fetchMock).toHaveBeenCalledTimes(1);
@@ -101,7 +101,7 @@ describe("createVortexNexusV3Client oauth", () => {
     getToken.mockResolvedValue(undefined);
     fetchMock.mockResolvedValueOnce(unauthorized());
 
-    const pending = createVortexNexusV3Client(makeApi(undefined)).getModsBatch(["1"]);
+    const pending = createMortexNexusV3Client(makeApi(undefined)).getModsBatch(["1"]);
 
     await expect(pending).rejects.toMatchObject({ status: 401 });
     expect(getToken).toHaveBeenCalledTimes(1);
@@ -114,7 +114,7 @@ describe("createVortexNexusV3Client identification", () => {
     getToken.mockResolvedValue(undefined);
     fetchMock.mockResolvedValueOnce(ok());
 
-    await createVortexNexusV3Client(makeApi(undefined)).getModsBatch(["1"]);
+    await createMortexNexusV3Client(makeApi(undefined)).getModsBatch(["1"]);
 
     const headers = sentRequest(0).headers;
     expect(headers.get("Application-Name")).toBe("mORTEX");
@@ -145,7 +145,7 @@ describe("createVortexNexusV3Client rate limit", () => {
   test("waits as long as Retry-After says, then sends the request again", async () => {
     fetchMock.mockResolvedValueOnce(tooManyRequests("3")).mockResolvedValueOnce(ok());
 
-    const pending = createVortexNexusV3Client(makeApi("token")).getModsBatch(["1"]);
+    const pending = createMortexNexusV3Client(makeApi("token")).getModsBatch(["1"]);
 
     await vi.advanceTimersByTimeAsync(2_999);
     expect(fetchMock).toHaveBeenCalledTimes(1);
@@ -164,7 +164,7 @@ describe("createVortexNexusV3Client rate limit", () => {
       .mockResolvedValueOnce(tooManyRequests())
       .mockResolvedValueOnce(tooManyRequests());
 
-    const pending = createVortexNexusV3Client(makeApi("token")).getModsBatch(["1"]);
+    const pending = createMortexNexusV3Client(makeApi("token")).getModsBatch(["1"]);
     const settled = expect(pending).rejects.toMatchObject({ status: 429 });
 
     // 2 s, then 4 s, when the response names no delay
@@ -176,7 +176,7 @@ describe("createVortexNexusV3Client rate limit", () => {
   test("never waits longer than thirty seconds", async () => {
     fetchMock.mockResolvedValueOnce(tooManyRequests("3600")).mockResolvedValueOnce(ok());
 
-    const pending = createVortexNexusV3Client(makeApi("token")).getModsBatch(["1"]);
+    const pending = createMortexNexusV3Client(makeApi("token")).getModsBatch(["1"]);
 
     await vi.advanceTimersByTimeAsync(30_000);
     await expect(pending).resolves.toEqual([]);
@@ -186,7 +186,7 @@ describe("createVortexNexusV3Client rate limit", () => {
   test("leaves other statuses alone", async () => {
     fetchMock.mockResolvedValueOnce(json({ title: "Server Error", status: 500 }, 500));
 
-    const pending = createVortexNexusV3Client(makeApi("token")).getModsBatch(["1"]);
+    const pending = createMortexNexusV3Client(makeApi("token")).getModsBatch(["1"]);
 
     await expect(pending).rejects.toMatchObject({ status: 500 });
     expect(fetchMock).toHaveBeenCalledTimes(1);

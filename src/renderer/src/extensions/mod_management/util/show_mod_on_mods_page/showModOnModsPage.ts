@@ -1,4 +1,4 @@
-import { VortexModId } from "@vortex/shared";
+import { MortexModId } from "@mortex/shared";
 
 import type { IExtensionApi } from "@/types/IExtensionContext";
 import { sanitizeCSSId } from "@/util/util";
@@ -13,7 +13,7 @@ const CLASSIC_TABLE_DELAY_MS = 2000;
  * page asks it to show a group; the classic one, which the new table's request can't reach, is
  * scrolled to the mod's row and highlights it once it has mounted.
  */
-export const showModOnModsPage = (api: IExtensionApi, modId: VortexModId) => {
+export const showModOnModsPage = (api: IExtensionApi, modId: MortexModId) => {
   const { settings } = api.getState();
 
   if (settings.mods?.betaTable === true && (settings.window.useModernLayout ?? true)) {
@@ -34,4 +34,4 @@ export const showModOnModsPage = (api: IExtensionApi, modId: VortexModId) => {
  * `downloaded` whose id is the download's, so that's the mod id its row is shown by.
  */
 export const showDownloadOnModsPage = (api: IExtensionApi, downloadId: string) =>
-  showModOnModsPage(api, VortexModId(downloadId));
+  showModOnModsPage(api, MortexModId(downloadId));

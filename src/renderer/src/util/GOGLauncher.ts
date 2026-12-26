@@ -1,7 +1,7 @@
 import * as path from "node:path";
 
-import { getErrorCode, unknownToError } from "@vortex/shared";
-import { QualifiedPath } from "@vortex/shared/filesystem";
+import { getErrorCode, unknownToError } from "@mortex/shared";
+import { QualifiedPath } from "@mortex/shared/filesystem";
 import * as winapi from "winapi-bindings";
 
 import { log } from "@/logging";

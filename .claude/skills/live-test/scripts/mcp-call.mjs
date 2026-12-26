@@ -1,10 +1,10 @@
-// Drives the running Vortex through the chrome-devtools MCP server from a shell, for sessions where
-// the server's tools aren't connected (it only connects when the session starts, and only if Vortex
+// Drives the running mORTEX through the chrome-devtools MCP server from a shell, for sessions where
+// the server's tools aren't connected (it only connects when the session starts, and only if mORTEX
 // was already listening on 127.0.0.1:9222). Starts the server exactly as .mcp.json configures it.
 //
 // Usage: node mcp-call.mjs [--config <.mcp.json>] [--wait-for-app] <step>...
 //
-//   --wait-for-app        keep looking for the Vortex main window for up to 5 minutes instead of
+//   --wait-for-app        keep looking for the mORTEX main window for up to 5 minutes instead of
 //                         failing at once (right after starting the app)
 //
 //   steps:<file>          the steps in the file, one per line (blank lines and lines starting with

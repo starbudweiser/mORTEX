@@ -1,5 +1,5 @@
-import { getErrorMessageOrDefault } from "@vortex/shared";
-import type { UpdaterSnapshot, UpdaterStatusResponse } from "@vortex/shared/ipc";
+import { getErrorMessageOrDefault } from "@mortex/shared";
+import type { UpdaterSnapshot, UpdaterStatusResponse } from "@mortex/shared/ipc";
 
 import { log } from "../../util/log";
 
@@ -10,7 +10,7 @@ import { log } from "../../util/log";
  * Shaped like the uploader's loop: it runs only while something is happening.
  * Every updater activity starts in this process (launch check, periodic timer,
  * button presses), so the loop is woken just before and stops once the state
- * settles. An idle Vortex makes no updater IPC.
+ * settles. An idle mORTEX makes no updater IPC.
  *
  * Unlike a transfer, the UI reacts to transitions: a manual check that finds
  * nothing is `checking` for ~300 ms then `idle`, and the "up to date" toast

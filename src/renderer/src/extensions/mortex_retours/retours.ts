@@ -3,7 +3,7 @@
  * est monté une seule fois par l'extension ; ce fichier garde l'instance et prévient quand son
  * état change (interrupteur, coupure à distance, retours non lus).
  */
-import type { IRetoursModule } from "@vortex/shared/mloop-renderer";
+import type { IRetoursModule } from "@mortex/shared/mloop-renderer";
 
 let instance: IRetoursModule | undefined;
 const listeners = new Set<() => void>();

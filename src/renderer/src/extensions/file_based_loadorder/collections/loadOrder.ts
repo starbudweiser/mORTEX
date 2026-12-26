@@ -26,7 +26,7 @@ export async function generate(
   api: IExtensionApi,
   gameEntries: IRegisteredLoadOrder[],
   modIds: string[],
-  // keyed by Vortex mod id
+  // keyed by mORTEX mod id
   mods: Record<string, IMod>,
 ): Promise<ICollectionLoadOrder> {
   if (gameEntries.length === 0) {

@@ -1,4 +1,4 @@
-import { getErrorCode, unknownToError } from "@vortex/shared";
+import { getErrorCode, unknownToError } from "@mortex/shared";
 
 import type { IExtensionApi } from "../../../types/IExtensionContext";
 import { activeProfile } from "../../profile_management/selectors";

@@ -1,5 +1,5 @@
+import { NexusGameDomain, NexusGameId, MortexGameId } from "@mortex/shared";
 import type { IGameListEntry } from "@nexusmods/nexus-api";
-import { NexusGameDomain, NexusGameId, VortexGameId } from "@vortex/shared";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const { nexusGames } = vi.hoisted(() => ({ nexusGames: vi.fn(() => [] as IGameListEntry[]) }));
@@ -10,7 +10,7 @@ import type { IGameStored, IState, ITierZeroGame } from "@/types/IState";
 import { makeGameStored } from "../../test-utils/builders";
 import { gameData } from "./gameData";
 
-const known: IGameStored[] = [makeGameStored({ id: VortexGameId("game-a"), name: "game-a" })];
+const known: IGameStored[] = [makeGameStored({ id: MortexGameId("game-a"), name: "game-a" })];
 const tier0: Record<NexusGameId, ITierZeroGame> = {
   [NexusGameId(1001)]: {
     gameId: NexusGameId(1001),

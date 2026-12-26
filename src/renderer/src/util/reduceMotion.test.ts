@@ -69,7 +69,7 @@ describe("useReduceMotion", () => {
   });
 
   // The whole point of the setting: someone whose OS says nothing, or says the opposite
-  // of what they want in Vortex, gets to decide.
+  // of what they want in mORTEX, gets to decide.
   it("lets the user's choice win over the OS, in both directions", () => {
     settings.interface.reduceMotion = true;
     const { result: on } = renderHook(() => useReduceMotion());

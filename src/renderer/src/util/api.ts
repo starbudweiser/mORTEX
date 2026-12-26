@@ -123,8 +123,8 @@ import {
 import ReduxProp from "../ReduxProp";
 import { getReduxLog } from "../store/reduxLogger";
 import { copyFileAtomic, writeFileAtomic } from "./fsAtomic";
+import getMortexPath from "./getMortexPath";
 import getNormalizeFunc, { makeNormalizingDict } from "./getNormalizeFunc";
-import getVortexPath from "./getVortexPath";
 import github from "./github";
 import type { TFunction } from "./i18n";
 import { getCurrentLanguage } from "./i18n";
@@ -244,7 +244,8 @@ export {
   getNormalizeFunc,
   getReduxLog,
   getVisibleWindow,
-  getVortexPath,
+  getMortexPath,
+  getMortexPath as getVortexPath,
   github,
   installIconSet,
   isChildPath,

@@ -1,4 +1,4 @@
-import { VortexGameId } from "@vortex/shared";
+import { MortexGameId } from "@mortex/shared";
 import * as _ from "lodash";
 import type * as Redux from "redux";
 
@@ -16,7 +16,7 @@ import { parseGameSpecifics } from "./util/gameSupport";
 
 /** The actions that put one collection rule on its (installed) source mod. */
 function collectionRuleActions(
-  gameId: VortexGameId,
+  gameId: MortexGameId,
   collectionRule: ICollectionModRule,
   sourceMod: IMod,
   mods: { [modId: string]: IMod },
@@ -73,7 +73,7 @@ function applyCollectionRules(
   collection: ICollection,
   mods: { [modId: string]: IMod },
 ) {
-  const vortexGameId = VortexGameId(gameId);
+  const vortexGameId = MortexGameId(gameId);
   const batch = (collection.modRules ?? []).flatMap((rule) => {
     const sourceMod = findModByRef(rule.source, mods);
     return sourceMod !== undefined
@@ -129,7 +129,7 @@ function hasOrderRuleFor(
  */
 export function applyCollectionRulesForMod(
   api: IExtensionApi,
-  gameId: VortexGameId,
+  gameId: MortexGameId,
   modRules: ICollectionModRule[],
   modId: string,
 ): void {

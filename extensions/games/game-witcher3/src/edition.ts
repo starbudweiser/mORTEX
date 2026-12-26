@@ -8,7 +8,7 @@ import path from "node:path";
  * extension does differs between them; the Remastered build (5.0) dropped
  * DirectX 11, restructured the game tree and added an in-game mod manager.
  *
- * This module deliberately imports nothing from the Vortex API so the detection
+ * This module deliberately imports nothing from the mORTEX API so the detection
  * logic stays unit-testable.
  */
 export const W3Edition = {
@@ -100,7 +100,7 @@ export const DX12_EXECUTABLE = "bin/x64_DX12/witcher3.exe";
 /**
  * Pure form of the executable probe.
  *
- * The DirectX 11 path stays the fallback because Vortex calls the game's
+ * The DirectX 11 path stays the fallback because mORTEX calls the game's
  * `executable()` with no arguments to establish a default, and that default is
  * what every install predating the remaster launches through.
  */

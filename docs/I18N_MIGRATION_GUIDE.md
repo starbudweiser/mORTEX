@@ -1,4 +1,4 @@
-# How to Properly Use i18n in Vortex
+# How to Properly Use i18n in mORTEX
 
 ## The Right Way
 

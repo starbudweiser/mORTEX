@@ -379,7 +379,7 @@ async function createReport(api: types.IExtensionApi, modId: string, gameId?: st
         {
           title: "Save to file",
           action: async () => {
-            const modReportsPath = path.join(util.getVortexPath("temp"), "mod reports");
+            const modReportsPath = path.join(util.getMortexPath("temp"), "mod reports");
             await fs.ensureDirWritableAsync(modReportsPath, () => Promise.resolve());
             const sanitizedModName = util.sanitizeFilename(modName);
             const tmpPath = path.join(

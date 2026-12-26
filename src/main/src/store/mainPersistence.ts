@@ -1,6 +1,6 @@
 import * as path from "node:path";
 
-import { getErrorMessageOrDefault } from "@vortex/shared";
+import { getErrorMessageOrDefault } from "@mortex/shared";
 /**
  * Main process persistence setup.
  *
@@ -15,11 +15,11 @@ import { getErrorMessageOrDefault } from "@vortex/shared";
  * 3. Persists diffs to LevelDB
  * 4. Provides hydration data to renderer
  */
-import type { DiffOperation, Serializable } from "@vortex/shared/ipc";
-import type { PersistedHive } from "@vortex/shared/state";
+import type { DiffOperation, Serializable } from "@mortex/shared/ipc";
+import type { PersistedHive } from "@mortex/shared/state";
 import { BrowserWindow } from "electron";
 
-import { getVortexPath } from "../getVortexPath";
+import { getMortexPath } from "../getMortexPath";
 import { betterIpcMain } from "../ipc";
 import { log } from "../logging";
 import { Database } from "./Database";
@@ -98,7 +98,7 @@ async function initQuerySystem(levelPersistor: LevelPersist): Promise<void> {
   const queryConnection = await singleton.createConnection();
 
   // Parse all SQL query files
-  const queriesDir = path.join(getVortexPath("base"), "queries");
+  const queriesDir = path.join(getMortexPath("base"), "queries");
   let queries: ParsedQuery[];
   try {
     queries = parseAllQueries(queriesDir);

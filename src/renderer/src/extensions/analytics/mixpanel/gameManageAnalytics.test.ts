@@ -8,7 +8,7 @@
  */
 import { EventEmitter } from "events";
 
-import { NexusGameId } from "@vortex/shared";
+import { NexusGameId } from "@mortex/shared";
 import { describe, expect, it, vi } from "vitest";
 
 import type { IExtensionApi } from "../../../types/IExtensionContext";
@@ -90,7 +90,7 @@ describe("game manage analytics", () => {
     expect(h.events[0].properties.discovery_method).toBe("manual");
   });
 
-  it("reports a game Vortex found itself as automatic", () => {
+  it("reports a game mORTEX found itself as automatic", () => {
     const h = harness({ skyrimse: { store: "steam" } });
     emitGameManaged(h.api, "skyrimse");
     expect(h.events[0].properties.discovery_method).toBe("automatic");

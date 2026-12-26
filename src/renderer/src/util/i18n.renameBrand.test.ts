@@ -18,6 +18,10 @@ describe("renameBrand", () => {
     });
   });
 
+  it("keeps the credit to the original engine", () => {
+    expect(renameBrand({ a: "Basé sur Vortex (© Black Tree Gaming Ltd.)." })).toBeUndefined();
+  });
+
   it("leaves paths and longer words alone", () => {
     expect(
       renameBrand({ a: "Dossier ~/Library/Application Support/Vortex/", b: "VortexStaging" }),

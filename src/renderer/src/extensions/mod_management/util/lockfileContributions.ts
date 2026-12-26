@@ -1,5 +1,5 @@
+import { getErrorMessageOrDefault } from "@mortex/shared";
 import { FileSourceKind, HashType, type GeneratedFileSource } from "@nexusmods/mod-pipeline";
-import { getErrorMessageOrDefault } from "@vortex/shared";
 
 import { log } from "../../../logging";
 import type { IState } from "../../../types/IState";
@@ -14,7 +14,7 @@ export interface IGeneratedFile {
   content: Uint8Array;
 }
 
-/** Whether a contribution handles a game, by Vortex's game id. */
+/** Whether a contribution handles a game, by mORTEX's game id. */
 export type LockfileContributionCondition = (state: IState, gameMode: string) => boolean;
 
 /** Declares the files a module or game extension generates for a game's deployment. */
@@ -76,7 +76,7 @@ export class LockfileContributions {
         }
         contributorByDestination.set(portablePath, contributor);
         return {
-          source: FileSourceKind.VortexGenerated,
+          source: FileSourceKind.MortexGenerated,
           destinationPath: portablePath,
           fileHash: checksum(Buffer.from(content)),
           hashType: HashType.Md5,

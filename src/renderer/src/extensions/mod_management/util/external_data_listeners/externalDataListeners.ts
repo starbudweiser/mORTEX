@@ -1,4 +1,4 @@
-import { getErrorMessageOrDefault } from "@vortex/shared";
+import { getErrorMessageOrDefault } from "@mortex/shared";
 
 import type { ITableAttribute } from "@/types/ITableAttribute";
 import { log } from "@/util/log";

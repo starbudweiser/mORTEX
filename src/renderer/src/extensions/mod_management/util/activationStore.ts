@@ -2,9 +2,9 @@ import type { Stats } from "node:fs";
 import { lstat } from "node:fs/promises";
 import * as path from "path";
 
+import { getErrorCode, getErrorMessageOrDefault, unknownToError } from "@mortex/shared";
+import { MortexError } from "@mortex/shared/errors";
 import type msgpackT from "@msgpack/msgpack";
-import { getErrorCode, getErrorMessageOrDefault, unknownToError } from "@vortex/shared";
-import { VortexError } from "@vortex/shared/errors";
 import { sync as writeAtomicSync } from "write-file-atomic";
 
 import { showDialog } from "../../../actions/notifications";
@@ -15,7 +15,7 @@ import ConcurrencyLimiter from "../../../util/ConcurrencyLimiter";
 import { ProcessCanceled, UserCanceled } from "../../../util/CustomErrors";
 import * as fs from "../../../util/fs";
 import { writeFileAtomic } from "../../../util/fsAtomic";
-import getVortexPath from "../../../util/getVortexPath";
+import getMortexPath from "../../../util/getMortexPath";
 import type { TFunction } from "../../../util/i18n";
 import { log } from "../../../util/log";
 import { activeGameId, discoveryByGame, installPathForGame } from "../../../util/selectors";
@@ -102,7 +102,7 @@ function readManifest(data: string | Buffer): IDeploymentManifest {
   try {
     parsed = typeof data === "string" ? JSON.parse(deBOM(data)) : msgpack.decode(data);
   } catch (err) {
-    const newErr = new VortexError(
+    const newErr = new MortexError(
       `Failed to parse manifest: "${getErrorMessageOrDefault(err)}"`,
       { kind: "data-invalid" },
       { cause: err },
@@ -145,7 +145,7 @@ export async function filesStillDeployed(
     files.map((file) =>
       limit.do(() =>
         lstat(deployedFilePath(basePath, file.target, file.relPath)).then(
-          // a link left behind is still Vortex's, whatever its target
+          // a link left behind is still mORTEX's, whatever its target
           (stats) => stats.isSymbolicLink() || isDeployedFile(stats, file),
           (err: unknown) => getErrorCode(err) !== "ENOENT",
         ),
@@ -218,7 +218,7 @@ function queryPurgeTextUnsafe(t: TFunction) {
       "mORTEX can only proceed by purging the mods from that other instance.\n\n" +
       "This will irreversibly **destroy** the mod installations from that other " +
       "instance!\n\n" +
-      "You should instead cancel now, open that other vortex instance and purge " +
+      "You should instead cancel now, open that other mORTEX instance and purge " +
       "from there. This can also be caused by switching between shared and " +
       "single-user mode.",
   );
@@ -299,7 +299,7 @@ function getManifestImpl(
         return Promise.reject(errObj);
       }
 
-      if (err instanceof VortexError && err.data.kind === "data-invalid") {
+      if (err instanceof MortexError && err.data.kind === "data-invalid") {
         errObj.message =
           `The manifest file "${manifestPath}" is corrupted.\n` +
           'You should delete it, then immediately click the "Purge" button ' +
@@ -477,9 +477,9 @@ export async function ownDeployedFiles(
 }
 
 /**
- * return a manifest (detailing which files are currently deployed by Vortex)
+ * return a manifest (detailing which files are currently deployed by mORTEX)
  * Please note that the manifest is intended only as kind of a fallback, core functionality
- * of Vortex is designed to work cleanly even if the manifest is deleted by the user and
+ * of mORTEX is designed to work cleanly even if the manifest is deleted by the user and
  * the same should be true for any extension using this function: Work on the assumption
  * that the manifest may be missing or outdated.
  * @remarks
@@ -592,7 +592,7 @@ export function saveActivation(
   try {
     JSON.parse(dataJSON);
   } catch (err) {
-    const failedPath = path.join(getVortexPath("temp"), "failed_manifest.json");
+    const failedPath = path.join(getMortexPath("temp"), "failed_manifest.json");
     fs.writeFileSync(failedPath, dataJSON, { encoding: "utf8" });
     const repErr = new Error(
       `failed to serialize deployment information: "${getErrorMessageOrDefault(err)}"`,

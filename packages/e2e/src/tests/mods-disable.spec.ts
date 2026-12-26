@@ -1,4 +1,4 @@
-import { test } from "../fixtures/vortex-app";
+import { test } from "../fixtures/mortex-app";
 import {
   expectModDeployed,
   expectModStatus,
@@ -14,13 +14,13 @@ test.describe("Mods - Disable", () => {
   test.use({ nexusUser: freeUser });
 
   test("[QA-245] free user can disable a mod and its files are undeployed", async ({
-    vortexApp,
-    vortexWindow,
+    mortexApp,
+    mortexWindow,
     managedGame,
     nexusPage,
   }) => {
-    await installStardewTestMods(nexusPage, vortexApp, vortexWindow);
-    const modsPage = new ModsPage(vortexWindow);
+    await installStardewTestMods(nexusPage, mortexApp, mortexWindow);
+    const modsPage = new ModsPage(mortexWindow);
 
     await test.step("The mod's files are deployed to the game folder", async () => {
       await expectModDeployed(managedGame.gamePath, SDV_GAME_ID, TARGET_MOD_NAME, true, {
@@ -30,7 +30,7 @@ test.describe("Mods - Disable", () => {
 
     await test.step("Disable the mod", async () => {
       await modsPage.statusButtonInRow(TARGET_MOD_NAME).click();
-      await expectModStatus(vortexWindow, TARGET_MOD_NAME, MOD_STATUS.disabled);
+      await expectModStatus(mortexWindow, TARGET_MOD_NAME, MOD_STATUS.disabled);
     });
 
     await test.step("The mod's files are removed from the game folder", async () => {

@@ -1,5 +1,5 @@
+import { QualifiedPath } from "@mortex/shared/filesystem";
 import { relativePath } from "@nexusmods/paths";
-import { QualifiedPath } from "@vortex/shared/filesystem";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 
 import { installInMemoryFS } from "@/test-utils/fsApi";

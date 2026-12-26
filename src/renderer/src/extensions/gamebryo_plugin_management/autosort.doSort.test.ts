@@ -23,8 +23,8 @@ vi.mock(
   async () => (await import("./lootMocks.js")).webpackHacksModule,
 );
 vi.mock(
-  "../../util/getVortexPath",
-  async () => (await import("./lootMocks.js")).getVortexPathModule,
+  "../../util/getMortexPath",
+  async () => (await import("./lootMocks.js")).getMortexPathModule,
 );
 vi.mock("./util/gameSupport", async () => (await import("./lootMocks.js")).gameSupportModule);
 vi.mock("./util/masterlist", async () => (await import("./lootMocks.js")).masterlistModule);

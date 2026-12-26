@@ -1,7 +1,7 @@
 /**
  * Recording collection-rule tags on an installed mod. A mod can be a member of more than one
  * collection, so the tag set is append-only: `attributes.referenceTag` keeps the first tag stamped
- * (older Vortex versions read only that field) and `attributes.referenceTags` carries all of them.
+ * (older mORTEX versions read only that field) and `attributes.referenceTags` carries all of them.
  *
  * The read side lives with the rest of the identity matching (testModReference).
  */

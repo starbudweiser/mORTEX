@@ -1,6 +1,6 @@
+import { getErrorMessageOrDefault } from "@mortex/shared";
 import { actions, log } from "@nexusmods/vortex-api";
 import type { types } from "@nexusmods/vortex-api";
-import { getErrorMessageOrDefault } from "@vortex/shared";
 /**
  * Updates persisted mod compatibility attributes using SMAPI metadata.
  */

@@ -80,7 +80,7 @@ export function masterCheckOf(state: IStateWithGamebryo, gameMode: string): IMas
 }
 
 /**
- * Whether the state contradicts what Vortex itself did: a deployed master gone from the game
+ * Whether the state contradicts what mORTEX itself did: a deployed master gone from the game
  * folder, a file the list never picked up, or a master still undeployed once everything settled.
  */
 function contradictsPluginList(state: MasterState, settled: boolean): boolean {

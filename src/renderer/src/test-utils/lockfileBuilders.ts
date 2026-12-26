@@ -21,7 +21,7 @@ export function makeGeneratedFileSource(
   overrides: Partial<GeneratedFileSource> = {},
 ): GeneratedFileSource {
   return {
-    source: FileSourceKind.VortexGenerated,
+    source: FileSourceKind.MortexGenerated,
     destinationPath: "/fixture-root/appdata/Skyrim Special Edition/plugins.txt",
     fileHash: "plugins-txt-hash",
     hashType: HashType.Md5,

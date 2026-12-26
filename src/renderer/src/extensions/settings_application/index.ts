@@ -1,13 +1,13 @@
 import LazyComponent from "../../controls/LazyComponent";
 import { markNativeSettings } from "../../mortex/engine/nativeSettings";
 import type { IExtensionContext } from "../../types/IExtensionContext";
-import {} from "./SettingsVortex";
+import {} from "./SettingsMortex";
 
 function init(context: IExtensionContext): boolean {
   context.registerSettings(
     "Vortex",
     markNativeSettings(
-      LazyComponent(() => require("./SettingsVortex")),
+      LazyComponent(() => require("./SettingsMortex")),
       "multi-user",
     ),
     undefined,

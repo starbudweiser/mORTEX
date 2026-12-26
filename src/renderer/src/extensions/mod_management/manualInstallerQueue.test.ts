@@ -1,4 +1,4 @@
-import { VortexGameId } from "@vortex/shared";
+import { MortexGameId } from "@mortex/shared";
 import { combineReducers, createStore } from "redux";
 import { createReducer } from "redux-act";
 import { describe, expect, it } from "vitest";
@@ -30,7 +30,7 @@ const makeApi = () => {
 };
 
 const request = (batchId?: string) => ({
-  gameId: VortexGameId("game"),
+  gameId: MortexGameId("game"),
   modName: "mod",
   remaining: 0,
   gameFolder: "",

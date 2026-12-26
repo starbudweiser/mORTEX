@@ -15,8 +15,8 @@ import * as os from "node:os";
 import * as path from "node:path";
 import { Worker } from "node:worker_threads";
 
-import { getErrorMessageOrDefault, VortexError } from "@vortex/shared";
-import type { HashAlgorithm } from "@vortex/shared/ipc";
+import { getErrorMessageOrDefault, MortexError } from "@mortex/shared";
+import type { HashAlgorithm } from "@mortex/shared/ipc";
 
 import type { HashJob, HashResult } from "./protocol";
 
@@ -62,8 +62,8 @@ function defaultCreateWorker(): HashWorker {
 
 // Surface pool failures as VortexError so the reworked error system classifies
 // them by data.kind; prototype identity is lost across the worker/IPC boundaries.
-function hashWorkerError(message: string, cause?: unknown): VortexError {
-  return new VortexError(message, { kind: "setup-error", component: "hash-worker" }, { cause });
+function hashWorkerError(message: string, cause?: unknown): MortexError {
+  return new MortexError(message, { kind: "setup-error", component: "hash-worker" }, { cause });
 }
 
 export class HashWorkerPool {

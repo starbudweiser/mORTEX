@@ -46,7 +46,7 @@ export function transferUnpackedMod(
 ): Promise<void> {
   const operation = keepSource ? util.copyRecursive : fs.renameAsync;
 
-  const destPath = path.join(installPath, mod.vortexId);
+  const destPath = path.join(installPath, mod.mortexId);
 
   // determine list of directories in the output directory. We create those
   // in a first step in the hope that this is faster than calling mkdirs

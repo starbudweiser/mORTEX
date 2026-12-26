@@ -1,7 +1,7 @@
 import * as path from "path";
 
-import { getErrorCode } from "@vortex/shared";
-import { ProcessCanceled, UserCanceled } from "@vortex/shared/errors";
+import { getErrorCode } from "@mortex/shared";
+import { ProcessCanceled, UserCanceled } from "@mortex/shared/errors";
 import type { Action } from "redux";
 
 import { setAttributeFilter, setAttributeVisible } from "../../../actions/tables";

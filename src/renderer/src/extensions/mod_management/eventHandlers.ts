@@ -4,8 +4,8 @@ import {
   getErrorCode,
   getErrorMessageOrDefault,
   unknownToError,
-  VortexError,
-} from "@vortex/shared";
+  MortexError,
+} from "@mortex/shared";
 import * as _ from "lodash";
 import type { RuleType } from "modmeta-db";
 
@@ -504,8 +504,8 @@ export function onGameModeActivated(
         log("warn", "Failed to refresh mods", getErrorMessageOrDefault(err));
         return;
       }
-      if (err instanceof VortexError && err.data.kind === "fs:not-found") {
-        // reconciling against a folder Vortex can't see would list every mod as
+      if (err instanceof MortexError && err.data.kind === "fs:not-found") {
+        // reconciling against a folder mORTEX can't see would list every mod as
         // removed, so reconciliation is skipped
         showError(store.dispatch, "Staging folder is not available", err, { allowReport: false });
         return;
@@ -538,7 +538,7 @@ export function onPathsChanged(
     )
       .then(() => updateDeploymentMethod(api, profile))
       .catch((err: Error) => {
-        if (err instanceof VortexError && err.data.kind === "fs:not-found") {
+        if (err instanceof MortexError && err.data.kind === "fs:not-found") {
           showError(store.dispatch, "Staging folder is not available", err, {
             allowReport: false,
           });

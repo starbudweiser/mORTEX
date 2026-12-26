@@ -2,9 +2,9 @@ import { randomUUID } from "node:crypto";
 import { readFile, writeFile } from "node:fs/promises";
 import { platform } from "node:os";
 
-import type { FeatureFlag, KnownFlagName } from "@vortex/shared/flags";
-import { flagVariantSchemas } from "@vortex/shared/flags";
-import type { FlagContext, FlagMetricsBucket } from "@vortex/shared/ipc";
+import type { FeatureFlag, KnownFlagName } from "@mortex/shared/flags";
+import { flagVariantSchemas } from "@mortex/shared/flags";
+import type { FlagContext, FlagMetricsBucket } from "@mortex/shared/ipc";
 import { dequal } from "dequal";
 import createClient from "openapi-fetch";
 import { z } from "zod";

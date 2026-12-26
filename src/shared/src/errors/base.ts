@@ -25,7 +25,7 @@
  * wherever it's thrown:
  *
  * ```typescript
- * declare module "@vortex/shared/errors" {
+ * declare module "@mortex/shared/errors" {
  *   interface VortexErrorKindMap {
  *     "load-order:validation-failed": { loadOrderEntryNames: string };
  *   }
@@ -34,7 +34,7 @@
  *
  * @public
  */
-export interface VortexErrorKindMap {
+export interface MortexErrorKindMap {
   /** An argument was invalid. */
   "argument-invalid": { argument: string };
   /** Input data failed validation. */
@@ -130,7 +130,7 @@ export type FileSystemErrorData = Partial<OsErrorData> & {
  *
  * @public
  */
-export type VortexErrorKind = keyof VortexErrorKindMap;
+export type MortexErrorKind = keyof MortexErrorKindMap;
 
 /**
  * Union of every possible `{ kind, ...payload }` shape, one member per entry
@@ -140,14 +140,14 @@ export type VortexErrorKind = keyof VortexErrorKindMap;
  *
  * @public
  */
-export type VortexErrorData = {
-  [K in VortexErrorKind]: { kind: K } & VortexErrorKindMap[K];
-}[VortexErrorKind];
+export type MortexErrorData = {
+  [K in MortexErrorKind]: { kind: K } & MortexErrorKindMap[K];
+}[MortexErrorKind];
 
 /**
- * The one error class Vortex constructs. Identity lives in `data.kind`,
+ * The one error class mORTEX constructs. Identity lives in `data.kind`,
  * not in the class prototype, because prototype identity doesn't survive
- * every boundary Vortex has.
+ * every boundary mORTEX has.
  *
  * `instanceof VortexError` still works for the narrow set of cases that need
  * it, but internal code should prefer checking `.data.kind`.
@@ -165,9 +165,9 @@ export const CAUSE_SEPARATOR = "Caused by: ";
 /** How deep a cause chain is followed: by the stack walk here and by the wire form. */
 export const MAX_CAUSE_DEPTH = 5;
 
-export class VortexError extends Error {
+export class MortexError extends Error {
   /** Error data keyed on the error kind. */
-  readonly data: VortexErrorData;
+  readonly data: MortexErrorData;
 
   /**
    * Whether the root cause is transient (retrying may succeed without any
@@ -191,7 +191,7 @@ export class VortexError extends Error {
    */
   constructor(
     message: string,
-    data: VortexErrorData,
+    data: MortexErrorData,
     meta?: {
       isTransient?: boolean;
       cause?: unknown;
@@ -212,7 +212,7 @@ export class VortexError extends Error {
       if (cause.stack !== undefined) {
         this.stack = `${this.stack}\n${CAUSE_SEPARATOR}${cause.stack}`;
       }
-      if (cause instanceof VortexError) break;
+      if (cause instanceof MortexError) break;
       cause = cause.cause;
     }
   }
@@ -221,7 +221,7 @@ export class VortexError extends Error {
 const MARK = Symbol.for("vortex.errors.VortexError");
 
 interface TripwireRegistration {
-  ctor: typeof VortexError;
+  ctor: typeof MortexError;
   /** Where this copy of the module was loaded from, for the error message below. */
   origin: string;
 }
@@ -254,9 +254,9 @@ const isTripwireRegistration = (value: unknown): value is TripwireRegistration =
 const existingRaw = (globalThis as Record<symbol, unknown>)[MARK];
 const existing = isTripwireRegistration(existingRaw) ? existingRaw : undefined;
 
-if (existing !== undefined && existing.ctor !== VortexError) {
+if (existing !== undefined && existing.ctor !== MortexError) {
   throw new Error(
-    "Duplicate @vortex/shared error module detected in this process. " +
+    "Duplicate @mortex/shared error module detected in this process. " +
       `First instance loaded at: ${existing.origin}\n` +
       `This instance loaded at:  ${captureOrigin()}`,
   );
@@ -264,7 +264,7 @@ if (existing !== undefined && existing.ctor !== VortexError) {
 
 if (existing === undefined) {
   (globalThis as Record<symbol, unknown>)[MARK] = {
-    ctor: VortexError,
+    ctor: MortexError,
     origin: captureOrigin(),
   } satisfies TripwireRegistration;
 }

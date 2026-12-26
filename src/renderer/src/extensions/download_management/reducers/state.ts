@@ -74,7 +74,7 @@ function setNested(level: unknown, keys: readonly string[], value: unknown): act
 }
 
 /**
- * reducer for the downloads Vortex knows about. Partial: the core downloads reducer owns
+ * reducer for the downloads mORTEX knows about. Partial: the core downloads reducer owns
  * checkpoints in the same slice.
  */
 export const stateReducer = actionsToPartialReducerSpec<IStateDownloads, typeof stateActions>(

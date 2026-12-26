@@ -83,7 +83,7 @@ PAUSE_FILE="$TMP/vortex-e2e-pause"
 LOG_FILE="$TMP/vortex-e2e-dev.log"
 DONE_FILE="$TMP/vortex-e2e-dev.done"
 rm -f "$PAUSE_FILE" "$LOG_FILE" "$DONE_FILE"
-( VORTEX_E2E_GREP="<test name>" pnpm nx run @vortex/e2e:dev > "$LOG_FILE" 2>&1; echo $? > "$DONE_FILE" )
+( VORTEX_E2E_GREP="<test name>" pnpm nx run @mortex/e2e:dev > "$LOG_FILE" 2>&1; echo $? > "$DONE_FILE" )
 ```
 
 `VORTEX_E2E_GREP` is read by `playwright.config.ts` as the test grep, so it must
@@ -166,5 +166,5 @@ Remove the `llmBreakpoint` calls, then run the test normally (headless, as CI
 does) to confirm it passes without the inspector:
 
 ```bash
-pnpm -F @vortex/e2e exec playwright test -g "<test name>"
+pnpm -F @mortex/e2e exec playwright test -g "<test name>"
 ```

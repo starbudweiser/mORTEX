@@ -2,7 +2,7 @@ import {
   SDV_FILE_REQUIREMENT_TARGET_URL_PATTERN,
   SDV_FILE_REQUIREMENT_TARGET_URLS,
 } from "../constants";
-import { test, expect } from "../fixtures/vortex-app";
+import { test, expect } from "../fixtures/mortex-app";
 import { installExternalOpenSpy, readExternalOpens } from "../helpers/externalOpen";
 import {
   openFileRequirementWarning,
@@ -20,12 +20,12 @@ test.describe("Health Check - file requirement warnings", () => {
     test.use({ nexusUser: freeUser });
 
     test("Check the warning and detail render, and 1-click shows the Premium upsell", async ({
-      vortexApp,
-      vortexWindow,
+      mortexApp,
+      mortexWindow,
       managedGame: _game,
       nexusPage,
     }) => {
-      const { hc, warnings } = await openFileRequirementWarning(nexusPage, vortexApp, vortexWindow);
+      const { hc, warnings } = await openFileRequirementWarning(nexusPage, mortexApp, mortexWindow);
 
       await test.step("The warning uses the plural title (two requirements)", async () => {
         await expect(warnings.title()).toHaveText(/Missing required mods for:/);
@@ -39,7 +39,7 @@ test.describe("Health Check - file requirement warnings", () => {
         await expect(hc.premiumBanner).toBeVisible();
       });
 
-      const detail = await openWarningDetail(vortexWindow, warnings);
+      const detail = await openWarningDetail(mortexWindow, warnings);
 
       await test.step("Detail states the plural file-requirement summary", async () => {
         await expect(detail.requiresFileSummary(2)).toBeVisible();
@@ -62,7 +62,7 @@ test.describe("Health Check - file requirement warnings", () => {
         await expect(hc.title).toBeVisible();
       });
 
-      const premiumModal = new HealthCheckPremiumModal(vortexWindow);
+      const premiumModal = new HealthCheckPremiumModal(mortexWindow);
 
       await test.step("List 1-click opens the multi-file Premium upsell", async () => {
         await warnings.installOneClick().click();
@@ -79,12 +79,12 @@ test.describe("Health Check - file requirement warnings", () => {
     });
 
     test("Check that health check items can be moved between the Active and Hidden tabs", async ({
-      vortexApp,
-      vortexWindow,
+      mortexApp,
+      mortexWindow,
       managedGame: _game,
       nexusPage,
     }) => {
-      const { hc, warnings } = await openFileRequirementWarning(nexusPage, vortexApp, vortexWindow);
+      const { hc, warnings } = await openFileRequirementWarning(nexusPage, mortexApp, mortexWindow);
 
       await test.step("The warning starts on the Active tab", async () => {
         await expect(warnings.row()).toBeVisible();
@@ -95,7 +95,7 @@ test.describe("Health Check - file requirement warnings", () => {
       });
 
       await test.step("Reveal the warning's row actions on hover", async () => {
-        await dismissAllNotifications(vortexWindow);
+        await dismissAllNotifications(mortexWindow);
         await warnings.title().hover();
         await expect(warnings.hideButton()).toBeVisible();
       });
@@ -115,7 +115,7 @@ test.describe("Health Check - file requirement warnings", () => {
       });
 
       await test.step("Reveal the hidden warning's row actions on hover", async () => {
-        await dismissAllNotifications(vortexWindow);
+        await dismissAllNotifications(mortexWindow);
         await warnings.title().hover();
         await expect(warnings.unhideButton()).toBeVisible();
       });
@@ -132,20 +132,20 @@ test.describe("Health Check - file requirement warnings", () => {
     });
 
     test("Check that the feedback controls are present and operational", async ({
-      vortexApp,
-      vortexWindow,
+      mortexApp,
+      mortexWindow,
       managedGame: _game,
       nexusPage,
     }) => {
-      const { warnings } = await openFileRequirementWarning(nexusPage, vortexApp, vortexWindow);
-      const feedback = new HealthCheckFeedbackModal(vortexWindow);
+      const { warnings } = await openFileRequirementWarning(nexusPage, mortexApp, mortexWindow);
+      const feedback = new HealthCheckFeedbackModal(mortexWindow);
 
       await test.step("Hovering the warning reveals its feedback controls", async () => {
         await warnings.title().hover();
         await expect(warnings.notHelpfulButton()).toBeVisible();
       });
 
-      const detail = await openWarningDetail(vortexWindow, warnings);
+      const detail = await openWarningDetail(mortexWindow, warnings);
 
       await test.step("Detail shows the 'Was this warning helpful?' prompt", async () => {
         await expect(detail.feedbackPrompt).toBeVisible();
@@ -172,18 +172,18 @@ test.describe("Health Check - file requirement warnings", () => {
     });
 
     test("Check that a manual website download resolves the warning for a free user", async ({
-      vortexApp,
-      vortexWindow,
+      mortexApp,
+      mortexWindow,
       managedGame: _game,
       nexusPage,
     }) => {
-      const { hc, warnings } = await openFileRequirementWarning(nexusPage, vortexApp, vortexWindow);
+      const { hc, warnings } = await openFileRequirementWarning(nexusPage, mortexApp, mortexWindow);
 
       for (const [index, url] of SDV_FILE_REQUIREMENT_TARGET_URLS.entries()) {
         const isLast = index === SDV_FILE_REQUIREMENT_TARGET_URLS.length - 1;
 
         await test.step(`Manually download required mod ${index + 1} and refresh`, async () => {
-          await downloadModViaModManager(nexusPage, vortexApp, url);
+          await downloadModViaModManager(nexusPage, mortexApp, url);
           await hc.refreshButton.click();
           await expect(warnings.row()).toHaveCount(isLast ? 0 : 1, { timeout: Timeouts.LIFECYCLE });
         });
@@ -191,13 +191,13 @@ test.describe("Health Check - file requirement warnings", () => {
     });
 
     test("Check the 'Install via mod page' link opens the required mod and its download resolves the requirement", async ({
-      vortexApp,
-      vortexWindow,
+      mortexApp,
+      mortexWindow,
       managedGame: _game,
       nexusPage,
     }) => {
-      const { warnings } = await openFileRequirementWarning(nexusPage, vortexApp, vortexWindow);
-      const detail = await openWarningDetail(vortexWindow, warnings);
+      const { warnings } = await openFileRequirementWarning(nexusPage, mortexApp, mortexWindow);
+      const detail = await openWarningDetail(mortexWindow, warnings);
 
       await test.step("The detail starts with two outstanding requirements", async () => {
         await expect(detail.requiresFileSummary(2)).toBeVisible();
@@ -206,14 +206,14 @@ test.describe("Health Check - file requirement warnings", () => {
       let modPageUrl = "";
 
       await test.step("Arm the external-open spy", async () => {
-        await installExternalOpenSpy(vortexApp);
-        expect(await readExternalOpens(vortexApp)).toEqual([]);
+        await installExternalOpenSpy(mortexApp);
+        expect(await readExternalOpens(mortexApp)).toEqual([]);
       });
 
       await test.step("'Install via mod page' targets the required mod's Nexus page", async () => {
-        await dismissAllNotifications(vortexWindow);
+        await dismissAllNotifications(mortexWindow);
         await detail.installViaModPageButton.click();
-        const opened = await readExternalOpens(vortexApp);
+        const opened = await readExternalOpens(mortexApp);
         modPageUrl = opened.find((url) => SDV_FILE_REQUIREMENT_TARGET_URL_PATTERN.test(url)) ?? "";
         expect(modPageUrl, `opened URLs: ${opened.join(", ")}`).toMatch(
           SDV_FILE_REQUIREMENT_TARGET_URL_PATTERN,
@@ -221,18 +221,18 @@ test.describe("Health Check - file requirement warnings", () => {
       });
 
       await test.step("Downloading from that page resolves the requirement (count 2 → 1)", async () => {
-        await downloadModViaModManager(nexusPage, vortexApp, modPageUrl);
+        await downloadModViaModManager(nexusPage, mortexApp, modPageUrl);
         await expect(detail.requiresFileSummary(1)).toBeVisible({ timeout: Timeouts.LIFECYCLE });
       });
     });
 
     test("Check an OR file requirement surfaces as a warning that asks the user to pick one of several options", async ({
-      vortexApp,
-      vortexWindow,
+      mortexApp,
+      mortexWindow,
       managedGame: _game,
       nexusPage,
     }) => {
-      const { warnings } = await openOrFileRequirementWarning(nexusPage, vortexApp, vortexWindow);
+      const { warnings } = await openOrFileRequirementWarning(nexusPage, mortexApp, mortexWindow);
 
       await test.step("The OR requirement surfaces as a file-requirements warning", async () => {
         await expect(warnings.title()).toBeVisible();
@@ -242,7 +242,7 @@ test.describe("Health Check - file requirement warnings", () => {
         await expect(warnings.pickModInstall()).toBeVisible();
       });
 
-      const detail = await openWarningDetail(vortexWindow, warnings);
+      const detail = await openWarningDetail(mortexWindow, warnings);
 
       await test.step("Detail states the requirement must be picked (not just installed)", async () => {
         await expect(detail.requiresPickLine).toBeVisible();
@@ -262,18 +262,18 @@ test.describe("Health Check - file requirement warnings", () => {
     test.use({ nexusUser: premiumUser });
 
     test("Check the warning-row 1-click install button resolves all requirements", async ({
-      vortexApp,
-      vortexWindow,
+      mortexApp,
+      mortexWindow,
       managedGame: _game,
       nexusPage,
     }) => {
-      const { hc, warnings } = await openFileRequirementWarning(nexusPage, vortexApp, vortexWindow);
+      const { hc, warnings } = await openFileRequirementWarning(nexusPage, mortexApp, mortexWindow);
 
       await test.step("The warning uses the plural title (two requirements)", async () => {
         await expect(warnings.title()).toHaveText(/Missing required mods for:/);
       });
 
-      const detail = await openWarningDetail(vortexWindow, warnings);
+      const detail = await openWarningDetail(mortexWindow, warnings);
 
       await test.step("Detail states the plural file-requirement summary", async () => {
         await expect(detail.requiresFileSummary(2)).toBeVisible();
@@ -295,31 +295,31 @@ test.describe("Health Check - file requirement warnings", () => {
     });
 
     test("Check the warnings section 1-click install all resolves all requirements", async ({
-      vortexApp,
-      vortexWindow,
+      mortexApp,
+      mortexWindow,
       managedGame: _game,
       nexusPage,
     }) => {
-      const { hc, warnings } = await openFileRequirementWarning(nexusPage, vortexApp, vortexWindow);
+      const { hc, warnings } = await openFileRequirementWarning(nexusPage, mortexApp, mortexWindow);
 
       await test.step("The warnings section 1-click install all installs the requirements, clearing the warning", async () => {
-        await dismissAllNotifications(vortexWindow);
+        await dismissAllNotifications(mortexWindow);
         await hc.warningsInstallAllButton.click();
         await expect(warnings.row()).toHaveCount(0, { timeout: Timeouts.LIFECYCLE });
       });
     });
 
     test("Check the detail 'install all' button resolves all requirements", async ({
-      vortexApp,
-      vortexWindow,
+      mortexApp,
+      mortexWindow,
       managedGame: _game,
       nexusPage,
     }) => {
-      const { hc, warnings } = await openFileRequirementWarning(nexusPage, vortexApp, vortexWindow);
-      const detail = await openWarningDetail(vortexWindow, warnings);
+      const { hc, warnings } = await openFileRequirementWarning(nexusPage, mortexApp, mortexWindow);
+      const detail = await openWarningDetail(mortexWindow, warnings);
 
       await test.step("Trigger the detail's 1-click install all", async () => {
-        await dismissAllNotifications(vortexWindow);
+        await dismissAllNotifications(mortexWindow);
         await detail.installAllInGroupButton.click();
         await expect(detail.installAllInGroupButton).toBeHidden({ timeout: Timeouts.LIFECYCLE });
       });
@@ -335,44 +335,44 @@ test.describe("Health Check - file requirement warnings", () => {
     });
 
     test("Check the per-requirement 1-click install resolves one requirement and decrements the count", async ({
-      vortexApp,
-      vortexWindow,
+      mortexApp,
+      mortexWindow,
       managedGame: _game,
       nexusPage,
     }) => {
-      const { warnings } = await openFileRequirementWarning(nexusPage, vortexApp, vortexWindow);
-      const detail = await openWarningDetail(vortexWindow, warnings);
+      const { warnings } = await openFileRequirementWarning(nexusPage, mortexApp, mortexWindow);
+      const detail = await openWarningDetail(mortexWindow, warnings);
 
       await test.step("The detail starts with two outstanding requirements", async () => {
         await expect(detail.requiresFileSummary(2)).toBeVisible();
       });
 
       await test.step("Installing one requirement (per-card) decrements the count to one", async () => {
-        await dismissAllNotifications(vortexWindow);
+        await dismissAllNotifications(mortexWindow);
         await detail.installOneClickButton.click();
         await expect(detail.requiresFileSummary(1)).toBeVisible({ timeout: Timeouts.LIFECYCLE });
       });
     });
 
     test("Check picking one alternative of an OR requirement resolves it", async ({
-      vortexApp,
-      vortexWindow,
+      mortexApp,
+      mortexWindow,
       managedGame: _game,
       nexusPage,
     }) => {
       const { hc, warnings } = await openOrFileRequirementWarning(
         nexusPage,
-        vortexApp,
-        vortexWindow,
+        mortexApp,
+        mortexWindow,
       );
-      const detail = await openWarningDetail(vortexWindow, warnings);
+      const detail = await openWarningDetail(mortexWindow, warnings);
 
       await test.step("The detail offers a choice of alternatives to pick", async () => {
         await expect(detail.pickOneHeader).toBeVisible();
       });
 
       await test.step("Pick one alternative to install", async () => {
-        await dismissAllNotifications(vortexWindow);
+        await dismissAllNotifications(mortexWindow);
         await detail.installOneClickButton.click();
         await expect(detail.pickOneHeader).toBeHidden({ timeout: Timeouts.LIFECYCLE });
       });

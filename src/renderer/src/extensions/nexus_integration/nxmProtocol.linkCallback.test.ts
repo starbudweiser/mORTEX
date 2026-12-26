@@ -118,7 +118,7 @@ describe("nxm link callback", () => {
       expect(focusWindow).toHaveBeenCalled();
     });
 
-    // a link that launches Vortex is handled before the startup catalog fetch has finished
+    // a link that launches mORTEX is handled before the startup catalog fetch has finished
     test("waits for the extension catalog before deciding what the link is", async ({
       makeNxm,
     }) => {

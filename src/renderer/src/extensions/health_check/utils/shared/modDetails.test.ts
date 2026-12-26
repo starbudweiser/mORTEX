@@ -1,15 +1,15 @@
 import { beforeEach, describe, expect, test, vi } from "vitest";
 
 vi.mock("@/extensions/nexus_integration/nexusV3Client", () => ({
-  createVortexNexusV3Client: vi.fn(),
+  createMortexNexusV3Client: vi.fn(),
 }));
 
-import { createVortexNexusV3Client } from "@/extensions/nexus_integration/nexusV3Client";
+import { createMortexNexusV3Client } from "@/extensions/nexus_integration/nexusV3Client";
 import type { IExtensionApi } from "@/types/IExtensionContext";
 
 import { getModDetails } from "./modDetails";
 
-const mockCreateClient = vi.mocked(createVortexNexusV3Client);
+const mockCreateClient = vi.mocked(createMortexNexusV3Client);
 const api = { getState: () => ({}) } as unknown as IExtensionApi;
 
 /** A raw v3 mod-detail row, as /mods/batch returns it. */
@@ -29,7 +29,7 @@ function modRow(id: string) {
 function clientWithModsBatch() {
   const getModsBatch = vi.fn((ids: string[]) => Promise.resolve(ids.map(modRow)));
   mockCreateClient.mockReturnValue({ getModsBatch } as unknown as ReturnType<
-    typeof createVortexNexusV3Client
+    typeof createMortexNexusV3Client
   >);
   return getModsBatch;
 }

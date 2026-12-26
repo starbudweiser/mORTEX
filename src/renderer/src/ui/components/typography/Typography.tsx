@@ -1,6 +1,6 @@
 /**
  * Typography Component
- * Adapted from web team's "next" project for Vortex
+ * Adapted from web team's "next" project for mORTEX
  *
  * Provides a consistent typography system with predefined sizes and appearances.
  */

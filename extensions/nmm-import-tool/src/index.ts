@@ -11,7 +11,7 @@ let appPath: string;
 function nmmConfigExists(): boolean {
   try {
     if (appPath === undefined) {
-      appPath = util.getVortexPath("appData");
+      appPath = util.getMortexPath("appData");
     }
     const base = path.resolve(appPath, "..", "local", "Black_Tree_Gaming");
     fs.statSync(base);

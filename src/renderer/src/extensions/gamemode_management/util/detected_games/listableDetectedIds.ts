@@ -1,4 +1,4 @@
-import type { NexusGameId, VortexGameId } from "@vortex/shared";
+import type { NexusGameId, MortexGameId } from "@mortex/shared";
 
 import type { IGameStored } from "@/types/IState";
 
@@ -36,7 +36,7 @@ export function isTierZeroCandidate(
 export function tierZeroCandidateId(
   entry: IDetectedGame,
   options: IListableOptions,
-): VortexGameId | undefined {
+): MortexGameId | undefined {
   return options.allowTierZero === true &&
     isTierZeroCandidate(entry, options.extensionGameIds ?? new Set())
     ? tierZeroGameId(entry.gameId)
@@ -45,13 +45,13 @@ export function tierZeroCandidateId(
 
 /**
  * Whether the Games page can list a detected game. That is when the endpoint returned an
- * extension for it, Vortex already knows the game because an extension is installed (the
- * endpoint returns no extension for the ones bundled with Vortex), or with the Tier 0
+ * extension for it, mORTEX already knows the game because an extension is installed (the
+ * endpoint returns no extension for the ones bundled with mORTEX), or with the Tier 0
  * flag on, when the game may be managed without an extension.
  */
 export function isListableDetectedGame(
   game: IDetectedGame,
-  internalId: VortexGameId,
+  internalId: MortexGameId,
   knownGames: IGameStored[],
   options: IListableOptions = {},
 ): boolean {

@@ -8,19 +8,19 @@ import {
   SetupError,
   UserCanceled,
 } from "../types/errors";
-import { VortexError } from "./base";
+import { MortexError } from "./base";
 import {
   ORIGIN_REF_KEY,
   type ErrorOriginTracker,
-  deserializeVortexError,
-  serializeVortexError,
+  deserializeMortexError,
+  serializeMortexError,
   toWireError,
 } from "./serialization";
 
 // All kinds used by the tests are declared locally so the suite isn't tied to
 // the shape of the shared kind catalog (which can grow or shift).
 declare module "./base" {
-  interface VortexErrorKindMap {
+  interface MortexErrorKindMap {
     "test:simple": { flag: boolean };
     "test:list": { items: string[] };
     "test:nested": { inner: { code: number } };
@@ -33,8 +33,8 @@ declare module "./base" {
 
 const makeTracker = (
   namespace: string,
-): ErrorOriginTracker & { stash: Map<string, VortexError> } => {
-  const stash = new Map<string, VortexError>();
+): ErrorOriginTracker & { stash: Map<string, MortexError> } => {
+  const stash = new Map<string, MortexError>();
   let seq = 0;
   return {
     namespace,
@@ -50,8 +50,8 @@ const makeTracker = (
 
 describe("serializeVortexError / deserializeVortexError", () => {
   it("round-trips message, kind, and data payload", () => {
-    const original = new VortexError("hi", { kind: "test:simple", flag: true });
-    const out = deserializeVortexError(serializeVortexError(original));
+    const original = new MortexError("hi", { kind: "test:simple", flag: true });
+    const out = deserializeMortexError(serializeMortexError(original));
 
     expect(out.message).toBe("hi");
     assert(out.data.kind === "test:simple");
@@ -59,45 +59,45 @@ describe("serializeVortexError / deserializeVortexError", () => {
   });
 
   it("preserves the transient flag when the classifier set it true", () => {
-    const original = new VortexError(
+    const original = new MortexError(
       "retry",
       { kind: "test:simple", flag: false },
       { isTransient: true },
     );
-    const wire = serializeVortexError(original);
+    const wire = serializeMortexError(original);
     expect(wire.isTransient).toBe(true);
-    expect(deserializeVortexError(wire).isTransient).toBe(true);
+    expect(deserializeMortexError(wire).isTransient).toBe(true);
   });
 
   it("carries a nested cause chain of VortexErrors", () => {
-    const root = new VortexError("root", { kind: "test:deep", tag: "r" });
-    const middle = new VortexError("mid", { kind: "test:middle", value: 1 }, { cause: root });
-    const outer = new VortexError("top", { kind: "test:outer", reason: "x" }, { cause: middle });
+    const root = new MortexError("root", { kind: "test:deep", tag: "r" });
+    const middle = new MortexError("mid", { kind: "test:middle", value: 1 }, { cause: root });
+    const outer = new MortexError("top", { kind: "test:outer", reason: "x" }, { cause: middle });
 
-    const out = deserializeVortexError(serializeVortexError(outer));
+    const out = deserializeMortexError(serializeMortexError(outer));
     expect(out.data.kind).toBe("test:outer");
 
     const cause1 = out.cause;
-    assert(cause1 instanceof VortexError);
+    assert(cause1 instanceof MortexError);
     expect(cause1.data.kind).toBe("test:middle");
 
     const cause2 = cause1.cause;
-    assert(cause2 instanceof VortexError);
+    assert(cause2 instanceof MortexError);
     expect(cause2.data.kind).toBe("test:deep");
     expect(cause2.cause).toBeUndefined();
   });
 
   it("truncates the cause chain beyond MAX_CAUSE_DEPTH", () => {
     // Build a chain that exceeds the limit so truncation is observable.
-    let current: VortexError = new VortexError("innermost", { kind: "test:deep", tag: "r" });
+    let current: MortexError = new MortexError("innermost", { kind: "test:deep", tag: "r" });
     for (let i = 0; i < 8; i++) {
-      current = new VortexError(`level ${i}`, { kind: "test:deep", tag: "r" }, { cause: current });
+      current = new MortexError(`level ${i}`, { kind: "test:deep", tag: "r" }, { cause: current });
     }
-    const out = deserializeVortexError(serializeVortexError(current));
+    const out = deserializeMortexError(serializeMortexError(current));
 
     let level = 0;
-    let err: VortexError | undefined = out;
-    while (err?.cause instanceof VortexError) {
+    let err: MortexError | undefined = out;
+    while (err?.cause instanceof MortexError) {
       err = err.cause;
       level++;
     }
@@ -106,19 +106,19 @@ describe("serializeVortexError / deserializeVortexError", () => {
 
   it("coerces a non-VortexError Error cause into a VortexError cause", () => {
     const plain = new Error("root");
-    const outer = new VortexError("top", { kind: "test:outer", reason: "x" }, { cause: plain });
+    const outer = new MortexError("top", { kind: "test:outer", reason: "x" }, { cause: plain });
 
-    const wire = serializeVortexError(outer);
+    const wire = serializeMortexError(outer);
     expect(wire.cause).toBeDefined();
 
-    const out = deserializeVortexError(wire);
+    const out = deserializeMortexError(wire);
     const cause = out.cause;
-    assert(cause instanceof VortexError);
+    assert(cause instanceof MortexError);
     expect(cause.message).toContain("root");
   });
 
   it("drops non-Error causes", () => {
-    const outer = new VortexError(
+    const outer = new MortexError(
       "top",
       { kind: "test:outer", reason: "x" },
       {
@@ -126,25 +126,25 @@ describe("serializeVortexError / deserializeVortexError", () => {
       },
     );
 
-    expect(serializeVortexError(outer).cause).toBeUndefined();
+    expect(serializeMortexError(outer).cause).toBeUndefined();
   });
 
   it("clone-safely carries structured payload values", () => {
-    const original = new VortexError("list", { kind: "test:list", items: ["a", "b", "c"] });
-    const wire = serializeVortexError(original);
+    const original = new MortexError("list", { kind: "test:list", items: ["a", "b", "c"] });
+    const wire = serializeMortexError(original);
     expect(() => structuredClone(wire)).not.toThrow();
 
-    const deserialized = deserializeVortexError(wire);
+    const deserialized = deserializeMortexError(wire);
     assert(deserialized.data.kind === "test:list");
     expect(deserialized.data.items).toEqual(["a", "b", "c"]);
   });
 
   it("clone-safely carries nested payload values", () => {
-    const original = new VortexError("nested", { kind: "test:nested", inner: { code: 42 } });
-    const wire = serializeVortexError(original);
+    const original = new MortexError("nested", { kind: "test:nested", inner: { code: 42 } });
+    const wire = serializeMortexError(original);
     expect(() => structuredClone(wire)).not.toThrow();
 
-    const deserialized = deserializeVortexError(wire);
+    const deserialized = deserializeMortexError(wire);
     assert(deserialized.data.kind === "test:nested");
 
     expect(deserialized.data.inner).toMatchObject({ code: 42 });
@@ -154,7 +154,7 @@ describe("serializeVortexError / deserializeVortexError", () => {
 describe("toWireError (boundary entry point)", () => {
   it("passes a VortexError through and tags the ref token", () => {
     const tracker = makeTracker("test");
-    const original = new VortexError("boom", { kind: "test:tag", name: "x" });
+    const original = new MortexError("boom", { kind: "test:tag", name: "x" });
     const wire = toWireError(original, tracker);
 
     expect(wire.data.kind).toBe("test:tag");
@@ -176,86 +176,86 @@ describe("toWireError (boundary entry point)", () => {
   });
 
   it("does not tag a ref token when no tracker is passed", () => {
-    const wire = toWireError(new VortexError("hi", { kind: "test:tag", name: "x" }));
+    const wire = toWireError(new MortexError("hi", { kind: "test:tag", name: "x" }));
     expect(wire.data[ORIGIN_REF_KEY]).toBeUndefined();
   });
 
   it("preserves the live error object through a tracker round-trip", () => {
     const tracker = makeTracker("renderer");
-    const original = new VortexError("hi", { kind: "test:tag", name: "x" });
+    const original = new MortexError("hi", { kind: "test:tag", name: "x" });
 
-    const out = deserializeVortexError(toWireError(original, tracker), tracker);
+    const out = deserializeMortexError(toWireError(original, tracker), tracker);
     expect(out).toBe(original);
   });
 
   it("preserves the live error across a relay (re-serialization in transit)", () => {
     const tracker = makeTracker("renderer");
-    const original = new VortexError("hi", { kind: "test:tag", name: "x" });
+    const original = new MortexError("hi", { kind: "test:tag", name: "x" });
 
     const onWire = toWireError(original, tracker);
     expect(onWire.data[ORIGIN_REF_KEY]).toBe("renderer:0");
 
     // Transit (no tracker): rehydrate, then re-serialize.
-    const rehydrated = deserializeVortexError(onWire);
+    const rehydrated = deserializeMortexError(onWire);
     assert(ORIGIN_REF_KEY in rehydrated.data && rehydrated.data[ORIGIN_REF_KEY] === "renderer:0");
 
-    const relayed = serializeVortexError(rehydrated);
+    const relayed = serializeMortexError(rehydrated);
     expect(relayed.data[ORIGIN_REF_KEY]).toBe("renderer:0");
 
-    expect(deserializeVortexError(relayed, tracker)).toBe(original);
+    expect(deserializeMortexError(relayed, tracker)).toBe(original);
   });
 
   it("carries the throw-site stack across the wire", () => {
-    const original = new VortexError("from main", { kind: "test:tag", name: "x" });
-    const onWire = serializeVortexError(original);
+    const original = new MortexError("from main", { kind: "test:tag", name: "x" });
+    const onWire = serializeMortexError(original);
 
     expect(onWire.stack).toBe(original.stack);
-    expect(deserializeVortexError(onWire).stack).toBe(original.stack);
+    expect(deserializeMortexError(onWire).stack).toBe(original.stack);
   });
 
   it("gives rehydrated errors distinct stacks", () => {
     // Without a stack on the wire every rehydrated error reports the stack of
     // deserializeVortexError itself, which collapses them onto one fingerprint.
-    const first = deserializeVortexError(
-      serializeVortexError(new VortexError("one", { kind: "test:tag", name: "a" })),
+    const first = deserializeMortexError(
+      serializeMortexError(new MortexError("one", { kind: "test:tag", name: "a" })),
     );
-    const second = deserializeVortexError(
-      serializeVortexError(new VortexError("two", { kind: "test:tag", name: "b" })),
+    const second = deserializeMortexError(
+      serializeMortexError(new MortexError("two", { kind: "test:tag", name: "b" })),
     );
 
     expect(first.stack).not.toBe(second.stack);
   });
 
   it("carries stacks for the whole cause chain", () => {
-    const root = new VortexError("root", { kind: "test:tag", name: "root" });
-    const wrapper = new VortexError(
+    const root = new MortexError("root", { kind: "test:tag", name: "root" });
+    const wrapper = new MortexError(
       "wrapper",
       { kind: "test:tag", name: "outer" },
       { cause: root },
     );
 
-    const rehydrated = deserializeVortexError(serializeVortexError(wrapper));
+    const rehydrated = deserializeMortexError(serializeMortexError(wrapper));
 
     expect(rehydrated.stack).toBe(wrapper.stack);
-    assert(rehydrated.cause instanceof VortexError);
+    assert(rehydrated.cause instanceof MortexError);
     expect(rehydrated.cause.stack).toBe(root.stack);
   });
 
   it("keeps the boundary stack when the wire form carries none", () => {
-    const onWire = serializeVortexError(new VortexError("x", { kind: "test:tag", name: "x" }));
+    const onWire = serializeMortexError(new MortexError("x", { kind: "test:tag", name: "x" }));
     delete onWire.stack;
 
-    expect(deserializeVortexError(onWire).stack).toBeDefined();
+    expect(deserializeMortexError(onWire).stack).toBeDefined();
   });
 
   it("ignores a ref minted under a different namespace", () => {
     const trackerA = makeTracker("main");
-    const original = new VortexError("from main", { kind: "test:tag", name: "x" });
+    const original = new MortexError("from main", { kind: "test:tag", name: "x" });
     const onWire = toWireError(original, trackerA);
     expect(onWire.data[ORIGIN_REF_KEY]).toBe("main:0");
 
-    const stashB = new Map<string, VortexError>([
-      ["0", new VortexError("unrelated", { kind: "test:tag", name: "y" })],
+    const stashB = new Map<string, MortexError>([
+      ["0", new MortexError("unrelated", { kind: "test:tag", name: "y" })],
     ]);
     const trackerB: ErrorOriginTracker = {
       namespace: "renderer",
@@ -263,15 +263,15 @@ describe("toWireError (boundary entry point)", () => {
       resolve: (id) => stashB.get(id),
     };
 
-    const out = deserializeVortexError(onWire, trackerB);
+    const out = deserializeMortexError(onWire, trackerB);
     expect(out).not.toBe(original);
     expect(out).not.toBe(stashB.get("0"));
     expect(out.data.kind).toBe("test:tag");
   });
 });
 
-const roundTrip = (err: VortexError): VortexError =>
-  deserializeVortexError(serializeVortexError(err));
+const roundTrip = (err: MortexError): MortexError =>
+  deserializeMortexError(serializeMortexError(err));
 
 describe("class reconstruction", () => {
   it("brings back the concrete class for a kind that has one", () => {
@@ -313,25 +313,25 @@ describe("class reconstruction", () => {
   });
 
   it("preserves data, isTransient and the cause through reconstruction", () => {
-    const cause = new VortexError("root", { kind: "test:tag", name: "root" });
+    const cause = new MortexError("root", { kind: "test:tag", name: "root" });
     const original = new ProcessCanceled("outer", "info");
-    const wire = deserializeVortexError(
-      serializeVortexError(
-        new VortexError(original.message, original.data, { isTransient: true, cause }),
+    const wire = deserializeMortexError(
+      serializeMortexError(
+        new MortexError(original.message, original.data, { isTransient: true, cause }),
       ),
     );
 
     assert(wire.data.kind === "process-canceled");
     expect(wire.data.extraInfo).toBe("info");
     expect(wire.isTransient).toBe(true);
-    assert(wire.cause instanceof VortexError);
+    assert(wire.cause instanceof MortexError);
     expect(wire.cause.message).toBe("root");
   });
 
   it("falls back to a base VortexError for a kind with no class", () => {
-    const wire = roundTrip(new VortexError("no class for this", { kind: "test:tag", name: "x" }));
+    const wire = roundTrip(new MortexError("no class for this", { kind: "test:tag", name: "x" }));
 
-    expect(wire.constructor).toBe(VortexError);
+    expect(wire.constructor).toBe(MortexError);
     expect(wire.data.kind).toBe("test:tag");
   });
 });

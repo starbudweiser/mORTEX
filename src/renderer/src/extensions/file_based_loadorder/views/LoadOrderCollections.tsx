@@ -27,7 +27,7 @@ interface IBaseState {
 
 interface IConnectedProps {
   gameId: string;
-  // keyed by Vortex mod id
+  // keyed by mORTEX mod id
   mods: Record<string, IMod>;
   loadOrder: LoadOrder;
   profile: IProfile;

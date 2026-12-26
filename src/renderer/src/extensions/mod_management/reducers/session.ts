@@ -1,4 +1,4 @@
-import type { VortexModId } from "@vortex/shared";
+import type { MortexModId } from "@mortex/shared";
 
 import { actionsToReducerSpec } from "../../../reducers/builder";
 import type { IDeploymentFailure, IDeploymentProblem } from "../actions/session";
@@ -16,7 +16,7 @@ import { MAX_STORED_DEPLOYMENT_FAILURES } from "../constants";
 import type { IFileEntry } from "../types/IFileEntry";
 
 export interface IModsSessionState {
-  /** files changed outside Vortex, awaiting the user's decision */
+  /** files changed outside mORTEX, awaiting the user's decision */
   changes: IFileEntry[];
   /** keyed by gameId */
   updatingMods: Record<string, boolean>;
@@ -27,7 +27,7 @@ export interface IModsSessionState {
   /** a group the new Mods table is to open and scroll to, until it has */
   focusedGroupId?: string;
   /** a mod the new Mods table is to scroll to and select, until it has */
-  focusedModId?: VortexModId;
+  focusedModId?: MortexModId;
 }
 
 declare module "@/types/IState" {

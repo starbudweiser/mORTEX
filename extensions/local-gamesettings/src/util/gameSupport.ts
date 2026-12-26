@@ -142,7 +142,7 @@ export function gameSupported(gameMode: string): boolean {
 
 export function mygamesPath(gameMode: string): string {
   return path.join(
-    util.getVortexPath("documents"),
+    util.getMortexPath("documents"),
     "My Games",
     gameSupport.get(gameMode, "mygamesPath"),
   );
@@ -165,9 +165,9 @@ export function gameSettingsFiles(gameMode: string, customPath: string): ISettin
 }
 
 export function profilePath(profile: types.IProfile): string {
-  return path.join(util.getVortexPath("userData"), profile.gameId, "profiles", profile.id);
+  return path.join(util.getMortexPath("userData"), profile.gameId, "profiles", profile.id);
 }
 
 export function backupPath(profile: types.IProfile): string {
-  return path.join(util.getVortexPath("userData"), profile.gameId);
+  return path.join(util.getMortexPath("userData"), profile.gameId);
 }

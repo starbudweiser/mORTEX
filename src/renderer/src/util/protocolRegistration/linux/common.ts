@@ -5,7 +5,7 @@
  * IMPORTANT NOTES:
  *
  * 1. The 'nxm' protocol handler is heavily overloaded on Nexus Mods, with many tools using it
- *    (Mod Organizer 2, Vortex, NexusMods.App, etc.).
+ *    (Mod Organizer 2, mORTEX, NexusMods.App, etc.).
  *
  * 2. Community expectation is that the last program launched "wins" when registering for nxm://
  *    handler. Users frequently switch between mod managers, and they expect the active one to

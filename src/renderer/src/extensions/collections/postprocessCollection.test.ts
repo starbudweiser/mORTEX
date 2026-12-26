@@ -1,4 +1,4 @@
-import { VortexGameId } from "@vortex/shared";
+import { MortexGameId } from "@mortex/shared";
 import { describe, expect } from "vitest";
 
 import { makeMod, makeReference } from "../../test-utils/builders";
@@ -7,7 +7,7 @@ import type { IMod } from "../mod_management/types/IMod";
 import { applyCollectionRulesForMod } from "./postprocessCollection";
 import type { ICollectionModRule } from "./types/ICollection";
 
-const GAME_ID = VortexGameId("cyberpunk2077");
+const GAME_ID = MortexGameId("cyberpunk2077");
 
 // a member that installed after its collection finished, and one that was there already
 const lateMember: IMod = makeMod({ id: "late", attributes: { modId: 1, fileId: 10 } });

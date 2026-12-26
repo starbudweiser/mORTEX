@@ -1,4 +1,4 @@
-import { getErrorCode } from "@vortex/shared";
+import { getErrorCode } from "@mortex/shared";
 
 import { ESPFile } from "../esp/ESPFile";
 import type { IPlugins } from "../types/IPlugins";

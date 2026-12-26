@@ -3,7 +3,7 @@
  * Only visible in development mode
  */
 
-import { getErrorMessage } from "@vortex/shared";
+import { getErrorMessage } from "@mortex/shared";
 import React, { useCallback, useRef, useState } from "react";
 
 import { Button } from "@/ui/components/button/Button";
@@ -71,7 +71,7 @@ export const BenchmarkPage = ({ active }: IBenchmarkPageProps) => {
   }, [records]);
 
   return (
-    <Page active={active} pageId="vortex-benchmarks" scrollable={false}>
+    <Page active={active} pageId="mortex-benchmarks" scrollable={false}>
       <PageHeader
         pictogramName="tools"
         subtitle="This page is only visible in development mode."

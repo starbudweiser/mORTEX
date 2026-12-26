@@ -1,4 +1,4 @@
-import { VortexModId, VortexProfileId } from "@vortex/shared";
+import { MortexModId, MortexProfileId } from "@mortex/shared";
 import { describe, expect, it } from "vitest";
 
 import { makeInstalledCollection, makeMod } from "../../../test-utils/builders";
@@ -6,18 +6,18 @@ import type { IMod } from "../../mod_management/types/IMod";
 import { findLinkedCollection, profileCollectionTarget, profileLinkChanges } from "./profileLink";
 import { makeCollectionId } from "./transformCollection";
 
-const PROFILE_A = VortexProfileId("profile-a");
-const PROFILE_B = VortexProfileId("profile-b");
-const CLONE = VortexModId("clone");
-const OLD = VortexModId("old");
-const NEW = VortexModId("new");
-const SHARED = VortexModId("shared");
-const CONVENTIONAL_A = VortexModId(makeCollectionId(PROFILE_A));
+const PROFILE_A = MortexProfileId("profile-a");
+const PROFILE_B = MortexProfileId("profile-b");
+const CLONE = MortexModId("clone");
+const OLD = MortexModId("old");
+const NEW = MortexModId("new");
+const SHARED = MortexModId("shared");
+const CONVENTIONAL_A = MortexModId(makeCollectionId(PROFILE_A));
 
-const editable = (id: VortexModId, associatedProfile?: VortexProfileId): IMod =>
+const editable = (id: MortexModId, associatedProfile?: MortexProfileId): IMod =>
   makeInstalledCollection({ id, attributes: { editable: true, associatedProfile } });
 
-const modsOf = (...mods: IMod[]): Record<VortexModId, IMod> =>
+const modsOf = (...mods: IMod[]): Record<MortexModId, IMod> =>
   Object.fromEntries(mods.map((mod) => [mod.id, mod]));
 
 describe("findLinkedCollection", () => {

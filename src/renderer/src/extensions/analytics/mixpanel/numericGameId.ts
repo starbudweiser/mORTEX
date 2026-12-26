@@ -1,4 +1,4 @@
-import { NexusGameId } from "@vortex/shared";
+import { NexusGameId } from "@mortex/shared";
 
 import { getGame } from "../../gamemode_management/util/getGame";
 import { nexusGames } from "../../nexus_integration/util";

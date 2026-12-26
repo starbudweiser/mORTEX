@@ -27,7 +27,7 @@
     "@types/minimatch": "catalog:",
     "@types/react": "catalog:",
     "@types/semver": "catalog:",
-    "@vortex/extension-test-mocks": "workspace:*",
+    "@mortex/extension-test-mocks": "workspace:*",
     "bluebird": "catalog:",
     "exe-version": "workspace:*",
     "ini": "catalog:",

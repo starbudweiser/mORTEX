@@ -1,7 +1,7 @@
 import * as path from "path";
 
-import type { NexusGameId } from "@vortex/shared";
-import { NexusGameDomain, type VortexGameId } from "@vortex/shared";
+import type { NexusGameId } from "@mortex/shared";
+import { NexusGameDomain, type MortexGameId } from "@mortex/shared";
 import PromiseBB from "bluebird";
 import * as _ from "lodash";
 import type * as Redux from "redux";
@@ -158,7 +158,7 @@ export class GameModeManager {
   /**
    * drop games from the manager and the game registry; unknown ids are ignored
    */
-  public removeGames(ids: VortexGameId[]): void {
+  public removeGames(ids: MortexGameId[]): void {
     const remove = new Set<string>(ids);
     if (!this.mKnownGames.some((game) => remove.has(game.id))) {
       return;
@@ -255,8 +255,8 @@ export class GameModeManager {
 
     log("debug", "setup game mode", gameMode);
     if (gameDiscovery?.path === undefined) {
-      // if the user starts Vortex with --game xyz and that game was previously detected
-      // but has been uninstalled since then, Vortex initiates the profile/game switch
+      // if the user starts mORTEX with --game xyz and that game was previously detected
+      // but has been uninstalled since then, mORTEX initiates the profile/game switch
       // assuming it knows where the game is. By the time we get here, discovery may
       // have completed and reset the game discovery.
       // It would be nicer if all game switching could be deferred until after discovery

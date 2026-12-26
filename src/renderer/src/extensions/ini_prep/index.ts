@@ -13,7 +13,7 @@ import { UserCanceled } from "../../util/CustomErrors";
 import deepMerge from "../../util/deepMerge";
 import { disableErrorReport } from "../../util/errorHandling";
 import * as fs from "../../util/fs";
-import getVortexPath from "../../util/getVortexPath";
+import getMortexPath from "../../util/getMortexPath";
 import { installPathForGame } from "../../util/selectors";
 import { getSafe } from "../../util/storeHelper";
 import { objDiff, setdefault } from "../../util/util";
@@ -301,7 +301,7 @@ function testProtectedFolderAccess(): PromiseBB<ITestResult> {
     //  the documents path. This may be related to:
     // tslint:disable-next-line:max-line-length
     // https://forums.asp.net/t/1889407.aspx?GetFolderPath+Environment+GetFolderPath+Environment+SpecialFolder+MyDocuments+returning+blank+when+hosted+on+IIS
-    writablePath = getVortexPath("documents");
+    writablePath = getMortexPath("documents");
   } catch (err) {
     // We can't retrieve the documents path, but for the purpose of completing this
     //  test, we can simply query a different folder which is also guaranteed to trigger
@@ -312,7 +312,7 @@ function testProtectedFolderAccess(): PromiseBB<ITestResult> {
       "Unable to get path to my documents folder - user environment is misconfigured!",
       err,
     );
-    writablePath = getVortexPath("home");
+    writablePath = getMortexPath("home");
   }
 
   const canary = path.join(writablePath, "__vortex_canary.tmp");
@@ -322,7 +322,7 @@ function testProtectedFolderAccess(): PromiseBB<ITestResult> {
     .then(() => PromiseBB.resolve(undefined))
     .catch((err) => {
       // Theoretically the only reason why writing/removing this file would fail is if/when
-      //  an external application has blocked Vortex from running the file operation.
+      //  an external application has blocked mORTEX from running the file operation.
       //  in this case it's safe to assume that an AV or possibly Windows Defender
       //  have stepped in and blocked Vortex.
       log("warn", "reporting AV blocking access to documents", {

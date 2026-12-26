@@ -4,7 +4,7 @@ import Bluebird from "bluebird";
 
 import type { IExtensionApi } from "../../../types/IExtensionContext";
 import * as fs from "../../../util/fs";
-import getVortexPath from "../../../util/getVortexPath";
+import getMortexPath from "../../../util/getMortexPath";
 import { log } from "../../../util/log";
 import * as actions from "../actions/profiles";
 import { clearLastActiveProfile, setNextProfile } from "../actions/settings";
@@ -12,7 +12,7 @@ import { activeProfile, lastActiveProfileForGame, profileById } from "../selecto
 import type { IProfile } from "../types/IProfile";
 
 export function profilePath(profile: IProfile): string {
-  return path.join(getVortexPath("userData"), profile.gameId, "profiles", profile.id);
+  return path.join(getMortexPath("userData"), profile.gameId, "profiles", profile.id);
 }
 
 async function removeProfileImpl(api: IExtensionApi, profile: IProfile) {

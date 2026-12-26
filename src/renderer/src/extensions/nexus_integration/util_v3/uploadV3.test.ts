@@ -4,8 +4,8 @@ vi.mock("../../../logging", () => ({
   log: vi.fn(),
 }));
 
-import type { NexusV3Client } from "@vortex/nexus-api-v3";
-import type { WireUploadProgress } from "@vortex/shared/ipc";
+import type { NexusV3Client } from "@mortex/nexus-api-v3";
+import type { WireUploadProgress } from "@mortex/shared/ipc";
 
 import type { UploadOptions } from "./uploadV3";
 import { uploadS3Multipart, pollUploadAvailable } from "./uploadV3";

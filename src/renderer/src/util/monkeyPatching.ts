@@ -1,6 +1,6 @@
 import type * as pathT from "path";
 
-import { unknownToError } from "@vortex/shared";
+import { unknownToError } from "@mortex/shared";
 
 /**
  * Monkey patching is obviously considered evil but there may be cases where the alternative

@@ -3,7 +3,7 @@ import React, { forwardRef, useCallback } from "react";
 import { MainPageBody } from "./MainPageBody";
 import { MainPageHeader } from "./MainPageHeader";
 
-// Vortex's backend depends on this, be careful when changing!
+// mORTEX's backend depends on this, be careful when changing!
 
 export interface IBaseProps {
   id?: string;

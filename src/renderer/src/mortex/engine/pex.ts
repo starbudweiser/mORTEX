@@ -11,7 +11,7 @@ import { chmod, mkdir, readdir, readFile, rm, stat } from "node:fs/promises";
 import https from "node:https";
 import path from "node:path";
 
-import getVortexPath from "@/util/getVortexPath";
+import getMortexPath from "@/util/getMortexPath";
 
 export const PEX_VERSION = "0.99";
 export const PEX_REPO = "https://github.com/cecell/skqe-papyrus-tools";
@@ -21,7 +21,7 @@ const RELEASE = `${PEX_REPO}/releases/download/v${PEX_VERSION}`;
 const ZIP_SHA256 = "1554216308e3631ec47f78e1440a373c556a860c5c112cd3c4239edc4cf2626c";
 export const PEX_SIZE_MB = 2.6;
 
-export const pexRoot = (): string => path.join(getVortexPath("userData"), "tools", "pex");
+export const pexRoot = (): string => path.join(getMortexPath("userData"), "tools", "pex");
 const pexDir = () => path.join(pexRoot(), PEX_VERSION);
 export const pexBinary = (): string => path.join(pexDir(), `pex-${PEX_VERSION}-macos-arm64`, "pex");
 

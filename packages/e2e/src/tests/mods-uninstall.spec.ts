@@ -1,4 +1,4 @@
-import { test, expect } from "../fixtures/vortex-app";
+import { test, expect } from "../fixtures/mortex-app";
 import {
   clickRemoveInRow,
   expectArchiveOnDisk,
@@ -17,18 +17,18 @@ test.describe("Mods - Uninstall", () => {
   test.use({ nexusUser: freeUser });
 
   test("[QA-246] free user can uninstall a mod in two steps", async ({
-    vortexApp,
-    vortexWindow,
-    vortexUserDataDir,
+    mortexApp,
+    mortexWindow,
+    mortexUserDataDir,
     managedGame,
     nexusPage,
   }) => {
-    await installStardewTestMods(nexusPage, vortexApp, vortexWindow);
-    const modsPage = new ModsPage(vortexWindow);
-    const dialog = new ConfirmRemovalDialog(vortexWindow);
+    await installStardewTestMods(nexusPage, mortexApp, mortexWindow);
+    const modsPage = new ModsPage(mortexWindow);
+    const dialog = new ConfirmRemovalDialog(mortexWindow);
 
     await test.step("Click Remove on the target mod's row", async () => {
-      await clickRemoveInRow(vortexWindow, TARGET_MOD_NAME);
+      await clickRemoveInRow(mortexWindow, TARGET_MOD_NAME);
       await expect(dialog.root).toBeVisible();
     });
 
@@ -46,11 +46,11 @@ test.describe("Mods - Uninstall", () => {
     });
 
     await test.step("The mod is still installed and enabled", async () => {
-      await expectModStatus(vortexWindow, TARGET_MOD_NAME, MOD_STATUS.enabled);
+      await expectModStatus(mortexWindow, TARGET_MOD_NAME, MOD_STATUS.enabled);
     });
 
     await test.step("Open the removal dialog again", async () => {
-      await clickRemoveInRow(vortexWindow, TARGET_MOD_NAME);
+      await clickRemoveInRow(mortexWindow, TARGET_MOD_NAME);
       await expect(dialog.root).toBeVisible();
     });
 
@@ -60,17 +60,17 @@ test.describe("Mods - Uninstall", () => {
     });
 
     await test.step("The mod is uninstalled but its archive remains", async () => {
-      await expectModStatus(vortexWindow, TARGET_MOD_NAME, MOD_STATUS.uninstalled, {
+      await expectModStatus(mortexWindow, TARGET_MOD_NAME, MOD_STATUS.uninstalled, {
         timeout: Timeouts.NETWORK,
       });
     });
 
     await test.step("The archive is still on disk", async () => {
-      await expectArchiveOnDisk(vortexUserDataDir, SDV_GAME_ID, TARGET_MOD_NAME, true);
+      await expectArchiveOnDisk(mortexUserDataDir, SDV_GAME_ID, TARGET_MOD_NAME, true);
     });
 
     await test.step("Open the removal dialog for the archive", async () => {
-      await clickRemoveInRow(vortexWindow, TARGET_MOD_NAME);
+      await clickRemoveInRow(mortexWindow, TARGET_MOD_NAME);
       await expect(dialog.root).toBeVisible();
     });
 
@@ -92,7 +92,7 @@ test.describe("Mods - Uninstall", () => {
     });
 
     await test.step("The archive is deleted from disk", async () => {
-      await expectArchiveOnDisk(vortexUserDataDir, SDV_GAME_ID, TARGET_MOD_NAME, false, {
+      await expectArchiveOnDisk(mortexUserDataDir, SDV_GAME_ID, TARGET_MOD_NAME, false, {
         timeout: Timeouts.NETWORK,
       });
     });
@@ -105,22 +105,22 @@ test.describe("Mods - Uninstall", () => {
   });
 
   test("[QA-246] free user can uninstall a mod and delete its archive in one step", async ({
-    vortexApp,
-    vortexWindow,
-    vortexUserDataDir,
+    mortexApp,
+    mortexWindow,
+    mortexUserDataDir,
     managedGame,
     nexusPage,
   }) => {
-    await installStardewTestMods(nexusPage, vortexApp, vortexWindow);
-    const modsPage = new ModsPage(vortexWindow);
-    const dialog = new ConfirmRemovalDialog(vortexWindow);
+    await installStardewTestMods(nexusPage, mortexApp, mortexWindow);
+    const modsPage = new ModsPage(mortexWindow);
+    const dialog = new ConfirmRemovalDialog(mortexWindow);
 
     await test.step("The archive is on disk", async () => {
-      await expectArchiveOnDisk(vortexUserDataDir, SDV_GAME_ID, TARGET_MOD_NAME, true);
+      await expectArchiveOnDisk(mortexUserDataDir, SDV_GAME_ID, TARGET_MOD_NAME, true);
     });
 
     await test.step("Click Remove on the target mod's row", async () => {
-      await clickRemoveInRow(vortexWindow, TARGET_MOD_NAME);
+      await clickRemoveInRow(mortexWindow, TARGET_MOD_NAME);
       await expect(dialog.root).toBeVisible();
     });
 
@@ -143,7 +143,7 @@ test.describe("Mods - Uninstall", () => {
     });
 
     await test.step("The archive is deleted from disk", async () => {
-      await expectArchiveOnDisk(vortexUserDataDir, SDV_GAME_ID, TARGET_MOD_NAME, false, {
+      await expectArchiveOnDisk(mortexUserDataDir, SDV_GAME_ID, TARGET_MOD_NAME, false, {
         timeout: Timeouts.NETWORK,
       });
     });

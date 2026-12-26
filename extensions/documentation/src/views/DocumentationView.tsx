@@ -20,7 +20,7 @@ import { connect } from "react-redux";
 import { ThemeToCSS } from "../ThemeToCSS";
 
 // Default documentation webview "landing".
-const VORTEX_DOCUMENTS_URL = "https://github.com/Nexus-Mods/Vortex/wiki";
+const MORTEX_DOCUMENTS_URL = "https://github.com/Nexus-Mods/Vortex/wiki";
 const ALLOWED_DOMAINS = [
   "https://nexus-mods.github.io",
   "https://modding.wiki",
@@ -55,7 +55,7 @@ class DocumentationView extends ComponentEx<IProps, IComponentState> {
     super(props);
     this.initState({
       loading: false,
-      history: [VORTEX_DOCUMENTS_URL],
+      history: [MORTEX_DOCUMENTS_URL],
       historyIdx: 0,
     });
 
@@ -141,7 +141,7 @@ class DocumentationView extends ComponentEx<IProps, IComponentState> {
                     width: "100%",
                     height: loading ? 0 : "100%",
                   }}
-                  src={VORTEX_DOCUMENTS_URL}
+                  src={MORTEX_DOCUMENTS_URL}
                   onLoading={this.onLoading}
                   ref={this.setRef}
                 />
@@ -218,7 +218,7 @@ class DocumentationView extends ComponentEx<IProps, IComponentState> {
     const { history, historyIdx } = this.state;
     const newPos = Math.min(history.length - 1, historyIdx + 1);
     this.nextState.historyIdx = newPos;
-    this.mWebView.loadURL(VORTEX_DOCUMENTS_URL);
+    this.mWebView.loadURL(MORTEX_DOCUMENTS_URL);
   };
 
   private navForward = () => {

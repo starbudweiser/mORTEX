@@ -26,7 +26,7 @@ export const AlertDemo = () => (
       <Alert action={<Button brand="neutral">Find out more</Button>}>We suggest you do this</Alert>
 
       <Alert action={<Button brand="neutral">Restart mORTEX</Button>} severity="warning">
-        You need to restart Vortex to apply changes
+        You need to restart mORTEX to apply changes
       </Alert>
 
       <Alert action={<Button brand="neutral">Free up disk space</Button>} severity="danger">
@@ -72,7 +72,7 @@ export const AlertDemo = () => (
       </Alert>
 
       <Alert severity="warning" onDismiss={() => undefined}>
-        You need to restart Vortex to apply changes
+        You need to restart mORTEX to apply changes
       </Alert>
 
       <Alert severity="danger" onDismiss={() => undefined}>
@@ -97,10 +97,10 @@ export const AlertDemo = () => (
         severity="warning"
         onDismiss={() => undefined}
       >
-        You need to restart Vortex to apply changes. You need to restart Vortex to apply changes.
-        You need to restart Vortex to apply changes. You need to restart Vortex to apply changes.
-        You need to restart Vortex to apply changes. You need to restart Vortex to apply changes.
-        You need to restart Vortex to apply changes.
+        You need to restart mORTEX to apply changes. You need to restart mORTEX to apply changes.
+        You need to restart mORTEX to apply changes. You need to restart mORTEX to apply changes.
+        You need to restart mORTEX to apply changes. You need to restart mORTEX to apply changes.
+        You need to restart mORTEX to apply changes.
       </Alert>
 
       <Alert>

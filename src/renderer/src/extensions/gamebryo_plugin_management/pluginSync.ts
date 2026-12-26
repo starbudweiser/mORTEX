@@ -3,7 +3,7 @@ import { stat } from "node:fs/promises";
 import * as path from "node:path";
 import * as nodeUtil from "node:util";
 
-import { getErrorCode } from "@vortex/shared";
+import { getErrorCode } from "@mortex/shared";
 
 import { log } from "../../logging";
 import type { IExtensionApi, ThunkStore } from "../../types/IExtensionContext";

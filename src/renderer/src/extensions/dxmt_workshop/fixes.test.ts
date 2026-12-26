@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 
-vi.mock("../../util/getVortexPath", () => ({ default: vi.fn(() => "/tmp") }));
+vi.mock("../../util/getMortexPath", () => ({ default: vi.fn(() => "/tmp") }));
 
 import type { IMod } from "../mod_management/types/IMod";
 import { modsDeploying } from "./fixes";

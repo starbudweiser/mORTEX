@@ -5,7 +5,7 @@ import type {
   FileRequirementsReport,
 } from "@nexusmods/file-dependency-resolver";
 
-import { VORTEX_MOD_UID } from "@/extensions/nexus_integration/util/UIDs";
+import { MORTEX_MOD_UID } from "@/extensions/nexus_integration/util/UIDs";
 
 import type { IDownloadedFile, IInstalledFile } from "./installedFiles";
 
@@ -208,8 +208,8 @@ function classifyDependency(
 ): IFileRequirement | undefined {
   const { definitionId, branches } = dependency;
 
-  // Consider any dependencies targeting Vortex as always satisfied
-  if (branches.some((b) => b.recommended?.modUid === VORTEX_MOD_UID)) {
+  // Consider any dependencies targeting mORTEX as always satisfied
+  if (branches.some((b) => b.recommended?.modUid === MORTEX_MOD_UID)) {
     return undefined;
   }
 
@@ -352,7 +352,7 @@ function classifyOrBranch(
 }
 
 /**
- * Map the resolver report onto Vortex's file-requirements metadata, hydrating
+ * Map the resolver report onto mORTEX's file-requirements metadata, hydrating
  * files only for surfaced dependencies.
  */
 export function mapRequirementsReport(

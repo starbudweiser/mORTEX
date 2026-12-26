@@ -1,5 +1,5 @@
+import { MortexGameId } from "@mortex/shared";
 import type { ICollection, CollectionSortField, SortDirection } from "@nexusmods/nexus-api";
-import { VortexGameId } from "@vortex/shared";
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { useSelector } from "react-redux";
 
@@ -122,7 +122,7 @@ function BrowseNexusPage(props: IBrowseNexusPageProps) {
 
   // games managed without an extension get no collection support on this page
   const collectionsTabHidden = useSelector((state: IState) =>
-    gameId === undefined ? false : isTierZeroManagedGame(state, VortexGameId(gameId)),
+    gameId === undefined ? false : isTierZeroManagedGame(state, MortexGameId(gameId)),
   );
   const [refreshTrigger, setRefreshTrigger] = useState<number>(0);
   const [searchValidationError, setSearchValidationError] = useState<string>("");
@@ -172,7 +172,7 @@ function BrowseNexusPage(props: IBrowseNexusPageProps) {
         }
       });
     } else {
-      // Use the Vortex API to handle the NXM link.
+      // Use the mORTEX API to handle the NXM link.
       // Populate modInfo.nexus.ids so the persisted download is recognised as
       // a collection by `nexusIdsFromDownloadId` — without these fields the
       // download-completed analytics in DownloadObserver can't tell it apart

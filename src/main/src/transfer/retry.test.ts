@@ -1,4 +1,4 @@
-import { VortexError } from "@vortex/shared";
+import { MortexError } from "@mortex/shared";
 import { ReadError, RequestError } from "got";
 import { describe, expect, it } from "vitest";
 
@@ -21,7 +21,7 @@ function socketError(code: string, message = `${code} from socket`): Error {
 }
 
 /** A failed request as the downloader reports it: got's error classified by toNetworkError. */
-function requestFailure(code: string): VortexError {
+function requestFailure(code: string): MortexError {
   const cause = socketError(code);
   return toNetworkError(url, new RequestError(cause.message, cause, noRequest));
 }
@@ -50,7 +50,7 @@ describe("defaultRetryStrategy", () => {
   });
 
   it("looks past an unrecognised code to a retryable cause", () => {
-    const error = new VortexError(
+    const error = new MortexError(
       "Network request failed",
       { kind: "http:generic", url: url.toString(), originalCode: "ERR_SOME_WRAPPER" },
       { cause: socketError("ETIMEDOUT") },
@@ -64,7 +64,7 @@ describe("defaultRetryStrategy", () => {
   });
 
   it("does not retry a full disk", () => {
-    const error = new VortexError("No space left on device", {
+    const error = new MortexError("No space left on device", {
       kind: "fs:no-space",
       path: "C:/downloads/mod.7z",
       originalCode: "ENOSPC",

@@ -6,7 +6,7 @@ need to be upfront about.
 > [!IMPORTANT]
 > **We can only take small pull requests at the moment.**
 >
-> Vortex is going through large foundational changes, and we don't have the
+> mORTEX is going through large foundational changes, and we don't have the
 > review capacity to take on big contributions alongside that work. If you
 > send us a large PR right now, it will most likely sit unreviewed until it
 > no longer applies to the code underneath it, and we'd have to close it.
@@ -95,7 +95,7 @@ commit sometimes takes about 30 seconds and prints install output.
 
 ### Hot reload (`pnpm run dev`)
 
-For iterating on renderer (UI) code, `pnpm run dev` starts Vortex with hot
+For iterating on renderer (UI) code, `pnpm run dev` starts mORTEX with hot
 module replacement instead of the build/start cycle:
 
 - Component (`.tsx`) edits hot-swap in place via react-refresh — React and
@@ -104,7 +104,7 @@ module replacement instead of the build/start cycle:
   code) automatically trigger a clean window reload.
 - Tailwind class changes rebuild `tailwind-v4.css` and swap the stylesheet in
   place, without a reload.
-- **Not covered:** main-process (`src/main`), preload, and `@vortex/shared`
+- **Not covered:** main-process (`src/main`), preload, and `@mortex/shared`
   changes still need a restart of `pnpm run dev`; the dynamic extensions in
   `extensions/` and `extensions/games/` still require an app relaunch.
 

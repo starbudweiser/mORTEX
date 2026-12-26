@@ -1,5 +1,5 @@
+import { NexusGameDomain } from "@mortex/shared";
 import { useIsMutating, useMutation } from "@tanstack/react-query";
-import { NexusGameDomain } from "@vortex/shared";
 import React, { type ReactNode, type RefObject, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useSelector } from "react-redux";
@@ -87,7 +87,7 @@ export const useDeleteModFiles = (
     if (owned.length === 0) {
       api.sendNotification({
         type: "info",
-        message: t("There are no files of this mod for Vortex to remove."),
+        message: t("There are no files of this mod for mORTEX to remove."),
       });
       return;
     }

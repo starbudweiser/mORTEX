@@ -1,4 +1,4 @@
-import type { IGameFolderFileReport } from "@vortex/shared/ipc";
+import type { IGameFolderFileReport } from "@mortex/shared/ipc";
 import { describe, expect, it } from "vitest";
 
 import { pathKey, type IBaseline } from "./baseline";
@@ -87,7 +87,7 @@ const flagged = (paths: string[], deployed?: Record<string, number>) => {
   };
 };
 
-describe("reconcile: unknown files in Vortex folders", () => {
+describe("reconcile: unknown files in mORTEX folders", () => {
   it("flags unknown files in a marked folder and below it", () => {
     const { byPath, counts } = flagged([
       "bin/x64/plugins/cyber_engine_tweaks/__folder_managed_by_vortex",
@@ -100,15 +100,15 @@ describe("reconcile: unknown files in Vortex folders", () => {
       byPath["bin/x64/plugins/cyber_engine_tweaks/mods/AppearanceMenu/db.sqlite3"],
     ).toMatchObject({
       kind: "unknown",
-      inVortexFolder: true,
+      inMortexFolder: true,
     });
     expect(
-      byPath["bin/x64/plugins/cyber_engine_tweaks/cyber_engine_tweaks.log"]?.inVortexFolder,
+      byPath["bin/x64/plugins/cyber_engine_tweaks/cyber_engine_tweaks.log"]?.inMortexFolder,
     ).toBe(true);
-    expect(byPath["bin/x64/plugins/other.log"]?.inVortexFolder).toBeUndefined();
-    expect(byPath["imgui.ini"]?.inVortexFolder).toBeUndefined();
+    expect(byPath["bin/x64/plugins/other.log"]?.inMortexFolder).toBeUndefined();
+    expect(byPath["imgui.ini"]?.inMortexFolder).toBeUndefined();
     expect(counts.unknown.files).toBe(4);
-    expect(counts.unknownInVortexFolder.files).toBe(2);
+    expect(counts.unknownInMortexFolder.files).toBe(2);
     expect(byPath["bin/x64/plugins/cyber_engine_tweaks/__folder_managed_by_vortex"]?.kind).toBe(
       "vortex",
     );
@@ -121,11 +121,11 @@ describe("reconcile: unknown files in Vortex folders", () => {
       "red4ext/.__folder_managed_by_vortex",
       "red4ext/logs/red4ext.log",
     ]);
-    expect(byPath["r6/scripts/mod/log.txt"]?.inVortexFolder).toBe(true);
-    expect(byPath["red4ext/logs/red4ext.log"]?.inVortexFolder).toBe(true);
+    expect(byPath["r6/scripts/mod/log.txt"]?.inMortexFolder).toBe(true);
+    expect(byPath["red4ext/logs/red4ext.log"]?.inMortexFolder).toBe(true);
   });
 
-  it("keeps deployed files as Vortex files", () => {
+  it("keeps deployed files as mORTEX files", () => {
     const { byPath } = flagged(["mods/__folder_managed_by_vortex", "mods/a.archive"], {
       "mods/a.archive": 1_000,
     });
@@ -135,7 +135,7 @@ describe("reconcile: unknown files in Vortex folders", () => {
   it("sends the flag with the unknown path", () => {
     const { files } = reportedFiles(
       [
-        { relPath: "mods/log.txt", kind: "unknown", size: 1, inVortexFolder: true },
+        { relPath: "mods/log.txt", kind: "unknown", size: 1, inMortexFolder: true },
         { relPath: "imgui.ini", kind: "unknown", size: 1 },
       ],
       10,
@@ -143,7 +143,7 @@ describe("reconcile: unknown files in Vortex folders", () => {
     );
     expect(files).toEqual([
       { path: "imgui.ini", status: "unknown" },
-      { path: "mods/log.txt", status: "unknown", inVortexFolder: true },
+      { path: "mods/log.txt", status: "unknown", inMortexFolder: true },
     ]);
   });
 });

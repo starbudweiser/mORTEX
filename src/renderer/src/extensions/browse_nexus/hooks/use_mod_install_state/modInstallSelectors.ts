@@ -1,5 +1,5 @@
-import type { NexusGameDomain } from "@vortex/shared";
-import { VortexGameId } from "@vortex/shared";
+import type { NexusGameDomain } from "@mortex/shared";
+import { MortexGameId } from "@mortex/shared";
 import { shallowEqual } from "react-redux";
 import { createSelector } from "reselect";
 
@@ -20,7 +20,7 @@ const NO_MODS: { [modId: string]: IMod } = {};
 
 /** Looks games' Nexus Mods domains up by id, each once, from the known games. */
 const domainLookup = (games: IGameStored[]): IModInstallSources["domainOf"] => {
-  const domains = new Map<VortexGameId, NexusGameDomain | undefined>();
+  const domains = new Map<MortexGameId, NexusGameDomain | undefined>();
 
   return (id) => {
     if (!domains.has(id)) {
@@ -54,6 +54,6 @@ export const modInstallGroups = createSelector(
   [activeGameId, (state: IState) => state.persistent.mods, downloadKeys, gameDomains],
   (active, modsByGame, keys, domainOf) =>
     active
-      ? groupModInstallSources(modsByGame[active] ?? NO_MODS, keys, VortexGameId(active), domainOf)
+      ? groupModInstallSources(modsByGame[active] ?? NO_MODS, keys, MortexGameId(active), domainOf)
       : undefined,
 );

@@ -1,6 +1,6 @@
 import * as path from "node:path";
 
-import { getErrorCode, unknownToError } from "@vortex/shared";
+import { getErrorCode, unknownToError } from "@mortex/shared";
 import * as React from "react";
 
 import * as actions from "../../actions";

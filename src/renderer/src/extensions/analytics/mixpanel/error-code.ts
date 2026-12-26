@@ -1,7 +1,7 @@
-import { VortexError } from "@vortex/shared/errors";
+import { MortexError } from "@mortex/shared/errors";
 
 export function classifyErrorCode(err: unknown): string {
-  if (err instanceof VortexError) {
+  if (err instanceof MortexError) {
     return err.data.kind;
   }
 

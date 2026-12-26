@@ -1,3 +1,4 @@
+import type { NexusGameDomain } from "@mortex/shared";
 import type {
   EndorsedStatus,
   IModFileContentPage,
@@ -18,7 +19,6 @@ import type {
   IModInfo,
   RatingOptions,
 } from "@nexusmods/nexus-api";
-import type { NexusGameDomain } from "@vortex/shared";
 
 import type { IMod } from "@/extensions/mod_management/types/IMod";
 
@@ -115,6 +115,6 @@ export interface INexusAPIExtension {
   /** Endorsement counts for the given mod UIDs, keyed by UID. */
   nexusGetModEndorsementCounts?: (uids: string[]) => PromiseLike<Record<string, number>>;
 
-  // Retrieves user data which is persistently stored in Vortex's state.
+  // Retrieves user data which is persistently stored in mORTEX's state.
   nexusGetUserKeyData?: () => PromiseLike<IValidateKeyDataV2>;
 }

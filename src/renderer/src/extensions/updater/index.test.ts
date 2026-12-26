@@ -1,6 +1,6 @@
 import { EventEmitter } from "node:events";
 
-import type { UpdaterSnapshot, UpdaterState, UpdaterStatusResponse } from "@vortex/shared/ipc";
+import type { UpdaterSnapshot, UpdaterState, UpdaterStatusResponse } from "@mortex/shared/ipc";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import type { IExtensionContext } from "../../types/IExtensionContext";

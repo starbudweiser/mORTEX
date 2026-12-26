@@ -1,7 +1,7 @@
 import * as path from "path";
 
+import { getErrorMessageOrDefault } from "@mortex/shared";
 import type * as nexusApi from "@nexusmods/nexus-api";
-import { getErrorMessageOrDefault } from "@vortex/shared";
 import Bluebird from "bluebird";
 
 import * as installActions from "../../../actions/collectionInstallTracking";

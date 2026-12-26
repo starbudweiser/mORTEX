@@ -1,4 +1,4 @@
-import type { VortexGameId, VortexModStagingFolder } from "@vortex/shared";
+import type { MortexGameId, MortexModStagingFolder } from "@mortex/shared";
 
 import { actionsToReducerSpec } from "@/reducers/builder";
 import type { FileTreeEntry } from "@/ui/components/file_tree/buildTree";
@@ -8,7 +8,7 @@ import * as actions from "../actions/manualInstaller";
 /** a mod waiting for the user to choose its destination folder */
 export interface IManualInstallerRequest {
   id: string;
-  gameId: VortexGameId;
+  gameId: MortexGameId;
   /** name of the mod being installed */
   modName: string;
   /** how many more installs of the same batch are still to come after this one */
@@ -32,7 +32,7 @@ export interface IManualInstallerRequest {
    * the staging folders of the mod being installed, and of the mod it replaces, if any. Files
    * deployed from them don't count as another mod's.
    */
-  ownStagingFolders: VortexModStagingFolder[];
+  ownStagingFolders: MortexModStagingFolder[];
   /** the single folder all files of the archive are in, if there is one */
   topFolder?: string;
 }

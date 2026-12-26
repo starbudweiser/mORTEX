@@ -8,7 +8,7 @@ export interface IGameSupport {
   website: string;
   regex: RegExp;
   attributes: (ver: string) => types.IInstruction[];
-  toolId: string; //The ID of the tool as defined by the Vortex extension for the game.
+  toolId: string; //The ID of the tool as defined by the mORTEX extension for the game.
   ignore?: boolean;
   gitHubAPIUrl?: string;
   nexusMods?: {

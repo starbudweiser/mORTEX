@@ -7,7 +7,7 @@ import {
   getErrorMessageOrDefault,
   getErrorNativeCode,
   unknownToError,
-} from "@vortex/shared";
+} from "@mortex/shared";
 import PromiseBB from "bluebird";
 import type { TFunction } from "i18next";
 import JsonSocket from "json-socket";
@@ -23,8 +23,8 @@ import type { IState } from "../../types/IState";
 import { ProcessCanceled, UserCanceled } from "../../util/CustomErrors";
 import { runElevated } from "../../util/elevated";
 import * as fs from "../../util/fs";
+import getMortexPath from "../../util/getMortexPath";
 import type { Normalize } from "../../util/getNormalizeFunc";
-import getVortexPath from "../../util/getVortexPath";
 import makeReactive from "../../util/makeReactive";
 import { activeGameId, gameName } from "../../util/selectors";
 import { getSafe } from "../../util/storeHelper";
@@ -194,7 +194,7 @@ class DeploymentMethod extends LinkingDeployment {
     //
     // Additionally - blocking the deployment behind a collapsible notification is extremely bad UX
     //  as it is not necessarily obvious to the user that we require him to click on the notification.
-    // Finally, this will block the user from switching to other games while Vortex awaits for elevation
+    // Finally, this will block the user from switching to other games while mORTEX awaits for elevation
     //  causing the "Are you stuck?" overlay to appear and remain there, waiting for the user to click on an
     //  invisible notification button.
     //
@@ -386,7 +386,7 @@ class DeploymentMethod extends LinkingDeployment {
   }
 
   private ensureAdmin(): boolean {
-    const userData = getVortexPath("userData");
+    const userData = getMortexPath("userData");
     // any file we know exists
     const srcFile = path.join(userData, "Cookies");
     const destFile = path.join(userData, "__link_test");
@@ -752,7 +752,7 @@ function baseFunc(
 }
 
 function makeScript(args: any): string {
-  const projectRoot = getVortexPath("modules_unpacked").split("\\").join("/");
+  const projectRoot = getMortexPath("modules_unpacked").split("\\").join("/");
 
   let funcBody = baseFunc.toString();
   funcBody =
@@ -795,7 +795,7 @@ function installTask(scriptPath: string) {
   });
 
   const exePath = process.execPath;
-  const exeArgs = exePath.endsWith("electron.exe") ? getVortexPath("package") : "";
+  const exeArgs = exePath.endsWith("electron.exe") ? getMortexPath("package") : "";
 
   return runElevated(
     ipcPath,
@@ -839,7 +839,7 @@ function installTask(scriptPath: string) {
 }
 
 function ensureTaskEnabled(api: IExtensionApi, delayed: boolean) {
-  const scriptPath = path.join(getVortexPath("userData"), SCRIPT_NAME);
+  const scriptPath = path.join(getMortexPath("userData"), SCRIPT_NAME);
 
   return fs.writeFileAsync(scriptPath, makeScript({})).then(() => {
     if (findTask() !== undefined) {

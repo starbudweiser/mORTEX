@@ -176,7 +176,7 @@ export type GameFolderStatePayload = {
   status: "checked" | "no_baseline" | "aborted";
   reason: string | null;
   verification: GameFolderPartStatus | null;
-  /** a Vortex deployment was in the folder when the check ran */
+  /** a mORTEX deployment was in the folder when the check ran */
   deployed_before_check: boolean;
   full_verify: boolean;
   steam: {
@@ -211,10 +211,10 @@ export type GameFolderStatePayload = {
   /** files hashed: a random sample of the same-size executables and of the other files */
   hashed_sample: { files: number; capped: boolean };
   unknown: GameFolderFileCount;
-  /** unknown files in a folder Vortex created, or below one; included in `unknown` */
-  unknown_in_vortex_folder: GameFolderFileCount;
+  /** unknown files in a folder mORTEX created, or below one; included in `unknown` */
+  unknown_in_mortex_folder: GameFolderFileCount;
   vortex: GameFolderFileCount;
-  vortex_changed_since_deploy: GameFolderFileCount;
+  mortex_changed_since_deploy: GameFolderFileCount;
   /** game_folder_state_files events sent with this one; 0 when there were no paths to send */
   file_parts: number;
   /** the most file events a check could send when this one ran; 0 turns the paths off */
@@ -260,10 +260,10 @@ export type GameFolderFile = {
   status: "modified" | "missing" | "unknown";
   /** modified only */
   detected_by?: "size" | "sampled_chunk" | "full_hash";
-  /** modified only: the original was the .vortex_backup Vortex made when deploying over it */
+  /** modified only: the original was the .vortex_backup mORTEX made when deploying over it */
   from_backup?: true;
-  /** unknown only: in a folder Vortex created, so likely written by a deployed mod at runtime */
-  in_vortex_folder?: true;
+  /** unknown only: in a folder mORTEX created, so likely written by a deployed mod at runtime */
+  in_mortex_folder?: true;
 };
 
 export type GameFolderFolderCount = {

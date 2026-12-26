@@ -4,12 +4,12 @@ import { describe, expect, it, vi } from "vitest";
 
 import type { IExtensionApi } from "@/types/IExtensionContext";
 
-// seuls les chemins et l'état comptent ici : le reste de Vortex est remplacé
+// seuls les chemins et l'état comptent ici : le reste de mORTEX est remplacé
 vi.mock("@/contexts", () => ({ useMainContext: () => ({}) }));
 vi.mock("@/extensions/mod_management/selectors", () => ({
   installPathForGame: () => "/staging/skyrimse",
 }));
-vi.mock("@/util/getVortexPath", () => ({ default: () => "/userdata" }));
+vi.mock("@/util/getMortexPath", () => ({ default: () => "/userdata" }));
 vi.mock("@/util/selectors", () => ({ activeGameId: () => "skyrimse" }));
 
 import { redeployStaged } from "./useCleaner";

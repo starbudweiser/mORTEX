@@ -13,7 +13,7 @@ import Image from "../../../controls/Image";
 import Spinner from "../../../controls/Spinner";
 import { IconButton } from "../../../controls/TooltipControls";
 import { UserCanceled } from "../../../util/CustomErrors";
-import getVortexPath from "../../../util/getVortexPath";
+import getMortexPath from "../../../util/getMortexPath";
 import { truthy } from "../../../util/util";
 import { clearOAuthCredentials, setUserAPIKey } from "../actions/account";
 import { setUserInfo } from "../actions/persistent";
@@ -74,7 +74,7 @@ class DashboardBanner extends ComponentEx<IProps, { requested: boolean }> {
   private renderLoggedIn(userInfo: IValidateKeyData): JSX.Element {
     const { t } = this.props;
 
-    const fallback = pathToFileURL(path.join(getVortexPath("assets"), "..", FALLBACK_AVATAR)).href;
+    const fallback = pathToFileURL(path.join(getMortexPath("assets"), "..", FALLBACK_AVATAR)).href;
 
     const profileIcon =
       truthy(userInfo) && truthy(userInfo.profileUrl)

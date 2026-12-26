@@ -24,7 +24,7 @@ describe("holdCanRestore", () => {
     expect(holdCanRestore(held("mod-a", "mod-b"), fromGame)).toBe(false);
   });
 
-  it("matches an entry keyed by its mod's Vortex id", () => {
+  it("matches an entry keyed by its mod's mORTEX id", () => {
     expect(holdCanRestore(held("mod-a"), makeLoadOrder("mod-a"))).toBe(true);
   });
 

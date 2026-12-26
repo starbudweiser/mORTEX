@@ -1,6 +1,6 @@
 import * as path from "path";
 
-import { isErrorWithSystemCode, unknownToError } from "@vortex/shared";
+import { isErrorWithSystemCode, unknownToError } from "@mortex/shared";
 import { generate as shortid } from "shortid";
 import type * as winapiT from "winapi-bindings";
 
@@ -199,7 +199,7 @@ async function ensureStagingDirectoryImpl(
           const purgeError = unknownToError(purgeErr);
 
           // purge failed but we still want to recreate the staging directory
-          // so the user can continue using Vortex
+          // so the user can continue using mORTEX
           if (purgeErr instanceof ProcessCanceled) {
             log("warn", "Mods not purged", purgeError.message);
           } else {

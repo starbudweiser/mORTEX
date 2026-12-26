@@ -3,7 +3,7 @@ import {
   type NexusV3Client,
   type NexusV3ClientOptions,
   type NexusV3Middleware,
-} from "@vortex/nexus-api-v3";
+} from "@mortex/nexus-api-v3";
 
 import type { IExtensionApi } from "../../types/IExtensionContext";
 import { getApplication } from "../../util/application";
@@ -13,7 +13,7 @@ import { getOAuthTokenFromState } from "./util";
 import { getAccessToken } from "./util/oauthSession";
 import { RATE_LIMIT_RETRIES, rateLimitWaitMs, sleep } from "./util/rateLimitWait";
 
-export type VortexNexusV3ClientOptions = Omit<
+export type MortexNexusV3ClientOptions = Omit<
   NexusV3ClientOptions,
   "baseUrl" | "userAgent" | "applicationName" | "applicationVersion"
 >;
@@ -97,9 +97,9 @@ function rateLimitMiddleware(): NexusV3Middleware {
 }
 
 /** Resolve mORTEX's credentials, base URL and identification into client options. */
-function vortexV3Options(
+function mortexV3Options(
   api: IExtensionApi,
-  options: VortexNexusV3ClientOptions,
+  options: MortexNexusV3ClientOptions,
 ): NexusV3ClientOptions {
   const { confidential } = api.getState();
   const apiKey = hasConfidentialWithNexus(confidential)
@@ -122,9 +122,9 @@ function vortexV3Options(
  * Creates a Nexus v3 API client pre-configured for mORTEX.
  * Credentials can still be overridden via `options`.
  */
-export function createVortexNexusV3Client(
+export function createMortexNexusV3Client(
   api: IExtensionApi,
-  options: VortexNexusV3ClientOptions = {},
+  options: MortexNexusV3ClientOptions = {},
 ): NexusV3Client {
-  return createNexusV3Client(vortexV3Options(api, options));
+  return createNexusV3Client(mortexV3Options(api, options));
 }

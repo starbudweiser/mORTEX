@@ -1,14 +1,14 @@
-import type { VortexPaths } from "@vortex/shared/ipc";
+import type { MortexPaths } from "@mortex/shared/ipc";
 
 export class ApplicationData {
   #name: string;
   #version: string;
   #windowId: number;
-  #paths: VortexPaths;
+  #paths: MortexPaths;
 
   static #instance: ApplicationData | null;
 
-  private constructor(name: string, windowId: number, version: string, paths: VortexPaths) {
+  private constructor(name: string, windowId: number, version: string, paths: MortexPaths) {
     this.#name = name;
     this.#windowId = windowId;
     this.#version = version;
@@ -23,7 +23,7 @@ export class ApplicationData {
     const name = await window.api.app.getName();
     const windowId = await window.api.window.getId();
     const version = await window.api.app.getVersion();
-    const paths = await window.api.app.getVortexPaths();
+    const paths = await window.api.app.getMortexPaths();
 
     const instance = new ApplicationData(name, windowId, version, paths);
     this.#instance = instance;
@@ -51,7 +51,7 @@ export class ApplicationData {
     return this.#version;
   }
 
-  get paths(): VortexPaths {
+  get paths(): MortexPaths {
     return this.#paths;
   }
 }

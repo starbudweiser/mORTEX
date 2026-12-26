@@ -12,7 +12,7 @@
 | -------------------------------- | ------------------------------------------------------------------------------------ |
 | `options.allowReport === false`  | Explicit opt-out by caller                                                           |
 | `options.warning === true`       | Warnings are not bugs                                                                |
-| `err instanceof ThirdPartyError` | Extension errors aren't Vortex's to report                                           |
+| `err instanceof ThirdPartyError` | Extension errors aren't mORTEX's to report                                           |
 | `err instanceof UserCanceled`    | User-initiated, not a bug                                                            |
 | `err.code` in `noReportErrors`   | Transient network error (`ETIMEDOUT`, `ECONNREFUSED`, `ECONNABORTED`, `ENETUNREACH`) |
 | `isOutdated()`                   | Running version is behind latest release                                             |
@@ -50,7 +50,7 @@ setErrorContext("gameId", "skyrimse");
 
 | Flag           | Set by                                                        | Effect                                                   |
 | -------------- | ------------------------------------------------------------- | -------------------------------------------------------- |
-| `outdated`     | `setOutdated(api)` — watches `persistent.nexus.newestVersion` | Suppresses reporting when Vortex is behind latest        |
+| `outdated`     | `setOutdated(api)` — watches `persistent.nexus.newestVersion` | Suppresses reporting when mORTEX is behind latest        |
 | `errorIgnored` | `disableErrorReport()`, or "Ignore" on a terminal error       | Suppresses reporting after user ignores a terminal error |
 
 ## `withTrackedActivity`

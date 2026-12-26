@@ -2,14 +2,14 @@
 
 ## Two Kinds of Errors
 
-**Non-critical** — Recoverable. Vortex keeps running and shows a toast notification. If the error qualifies, a record is sent silently in the background without user interaction.
+**Non-critical** — Recoverable. mORTEX keeps running and shows a toast notification. If the error qualifies, a record is sent silently in the background without user interaction.
 
-**Critical** — Unrecoverable. Vortex shows a modal dialog and exits. The user can optionally send a crash report before quitting.
+**Critical** — Unrecoverable. mORTEX shows a modal dialog and exits. The user can optionally send a crash report before quitting.
 
 ## What Gets Reported
 
 - Error message and stack trace
-- Vortex version and OS
+- mORTEX version and OS
 - What the user was doing at the time (active game, operation in progress)
 - A short fingerprint of the stack trace for grouping identical errors on the backend
 
@@ -17,8 +17,8 @@ Log files are not sent automatically.
 
 ## When Reporting Is Suppressed
 
-- Analytics disabled in Vortex settings
-- Vortex is outdated (errors in old versions aren't actionable)
+- Analytics disabled in mORTEX settings
+- mORTEX is outdated (errors in old versions aren't actionable)
 - User previously clicked "Ignore" on a critical error (app may be in unknown state)
 - Error came from a third-party extension (directed to extension's issue tracker instead)
 - Error is a user cancellation
@@ -26,7 +26,7 @@ Log files are not sent automatically.
 
 ## User Consent
 
-Tied to the **Analytics** toggle in Vortex preferences.
+Tied to the **Analytics** toggle in mORTEX preferences.
 
 - **Off** — no data is ever transmitted, including for crashes
 - **On** — non-critical errors report silently; critical errors offer a "Report and Quit" button
@@ -88,7 +88,7 @@ Not all of these are reported — see [When Reporting Is Suppressed](#when-repor
 
 - Very early startup failure before Electron is fully initialised — shows a native OS error box only
 - User cancels during startup
-- Window reference is lost at the moment Vortex tries to display it
+- Window reference is lost at the moment mORTEX tries to display it
 - Renderer process crashes and the window reference is already gone
 
 For file locations see [critical-errors.md § Known Crash Triggers](critical-errors.md#known-crash-triggers).

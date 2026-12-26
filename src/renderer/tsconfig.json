@@ -14,7 +14,7 @@
     "./temp",
     "./lib",
     "node_modules",
-    // Shim for lib-minimal packages (e.g. @vortex/shared); the renderer's `dom`
+    // Shim for lib-minimal packages (e.g. @mortex/shared); the renderer's `dom`
     // lib already provides these globals, so including it would redeclare them.
     "../../typings.custom/web-globals.d.ts"
   ],

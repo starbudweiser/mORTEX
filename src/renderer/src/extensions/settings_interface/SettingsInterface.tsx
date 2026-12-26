@@ -1,8 +1,8 @@
 import { readdir, readFile } from "node:fs/promises";
 import * as path from "path";
 
-import { getErrorCode } from "@vortex/shared";
-import type { IParameters } from "@vortex/shared/cli";
+import { getErrorCode } from "@mortex/shared";
+import type { IParameters } from "@mortex/shared/cli";
 import React, { useCallback, useEffect, useReducer, useRef, useState } from "react";
 import { ControlLabel, FormGroup } from "react-bootstrap";
 import { useTranslation } from "react-i18next";
@@ -23,7 +23,7 @@ import { useReduceMotion } from "@/util/reduceMotion";
 import { displayBcp47, isValidBcp47 } from "../../bcp47";
 import More from "../../controls/More";
 import Toggle from "../../controls/Toggle";
-import getVortexPath from "../../util/getVortexPath";
+import getMortexPath from "../../util/getMortexPath";
 import getTextModManagement from "../mod_management/texts";
 import getTextProfiles from "../profile_management/texts";
 import {
@@ -109,7 +109,7 @@ export function SettingsInterfaceForm(props: IFormProps) {
   const adjustZoom = (value: number) => dispatch(setZoomFactor(normalizeZoom(value)));
 
   // Captured once on mount, like the class component's constructor did, so a change made
-  // during this session can be compared against the value Vortex started with.
+  // during this session can be compared against the value mORTEX started with.
   const initialTitlebarRef = useRef(customTitlebar);
   const needRestart = customTitlebar !== initialTitlebarRef.current;
 
@@ -184,7 +184,7 @@ export function SettingsInterfaceForm(props: IFormProps) {
     const startOnBoot = !autoStart === true;
     dispatch(setAutoStart(startOnBoot));
     if (!startOnBoot) {
-      // We only want to allow the user to start Vortex minimized
+      // We only want to allow the user to start mORTEX minimized
       //  if auto start is enabled - easier this way and less chances
       //  for users to forget about this setting and start sending
       //  bug reports.
@@ -512,8 +512,8 @@ async function readLocales(
   extensions: IAvailableExtension[],
   uiLocale: string,
 ): Promise<ILanguage[]> {
-  const bundledLanguages = getVortexPath("locales");
-  const userLanguages = path.normalize(path.join(getVortexPath("userData"), "locales"));
+  const bundledLanguages = getMortexPath("locales");
+  const userLanguages = path.normalize(path.join(getMortexPath("userData"), "locales"));
 
   // mORTEX (macOS) : seules les langues livrées avec l'appli sont proposées ; les packs de langue
   // écrits pour Vortex ne couvrent pas les textes de mORTEX

@@ -1,6 +1,6 @@
 import * as path from "path";
 
-import { parseError, unknownToError } from "@vortex/shared";
+import { parseError, unknownToError } from "@mortex/shared";
 import type PromiseBB from "bluebird";
 import type { TFunction } from "i18next";
 import _ from "lodash";
@@ -37,7 +37,7 @@ import {
   TemporaryError,
   UserCanceled,
 } from "../../../util/CustomErrors";
-import getVortexPath from "../../../util/getVortexPath";
+import getMortexPath from "../../../util/getMortexPath";
 import { log } from "../../../util/log";
 import { showError } from "../../../util/message";
 import * as selectors from "../../../util/selectors";
@@ -428,14 +428,14 @@ class DownloadView extends ComponentEx<IDownloadViewProps, IComponentState> {
     const title = resume ? "Failed to resume download" : "Failed to start download";
 
     // TODO: remove cases that can never be hit after error rework LAZ-751, LAZ-750, LAZ-747
-    const vortexError = parseError(err);
-    if (vortexError.data.kind === "process-canceled") {
-      this.props.onShowError(title, vortexError, undefined, false);
-    } else if (vortexError.data.kind === "user-canceled") {
+    const mortexError = parseError(err);
+    if (mortexError.data.kind === "process-canceled") {
+      this.props.onShowError(title, mortexError, undefined, false);
+    } else if (mortexError.data.kind === "user-canceled") {
       // nop
-    } else if (vortexError.data.kind === "data-invalid" || err instanceof URIError) {
+    } else if (mortexError.data.kind === "data-invalid" || err instanceof URIError) {
       this.props.onShowError(title, err, undefined, false);
-    } else if (vortexError.data.kind === "download:is-html") {
+    } else if (mortexError.data.kind === "download:is-html") {
       if (resume) {
         this.props.onShowError(
           title,
@@ -700,7 +700,7 @@ class DownloadView extends ComponentEx<IDownloadViewProps, IComponentState> {
           {
             id: "logfile",
             type: "file",
-            data: path.join(getVortexPath("userData"), "vortex.log"),
+            data: path.join(getMortexPath("userData"), "mortex.log"),
             description: "mORTEX Log",
           },
         ];

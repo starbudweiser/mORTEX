@@ -1,5 +1,5 @@
-import type { Level } from "@vortex/shared";
-export type { Level as LogLevel } from "@vortex/shared";
+import type { Level } from "@mortex/shared";
+export type { Level as LogLevel } from "@mortex/shared";
 import { log as rendererLog } from "../logging";
 
 /** @deprecated Use log method from renderer directly */

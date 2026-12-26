@@ -2,7 +2,7 @@
 
 This file was auto-generated, don't edit it directly!
 
-This is a list of all modules leaked by Vortex to extensions. Any module listed here is importable by extensions thanks to nodeIntegration.
+This is a list of all modules leaked by mORTEX to extensions. Any module listed here is importable by extensions thanks to nodeIntegration.
 
 ## Direct Production Dependencies
 
@@ -12,6 +12,8 @@ This is a list of all modules leaked by Vortex to extensions. Any module listed 
 | @electron/remote | 2.1.3 |
 | @floating-ui/react | 0.27.20 |
 | @headlessui/react | 2.2.10 |
+| @mortex/nexus-api-v3 | link:../../packages/nexus-api-v3 |
+| @mortex/shared | link:../shared |
 | @msgpack/msgpack | 2.8.0 |
 | @nexusmods/file-dependency-resolver | link:../../packages/file-dependency-resolver |
 | @nexusmods/fomod-installer-ipc | 0.13.4 |
@@ -34,8 +36,6 @@ This is a list of all modules leaked by Vortex to extensions. Any module listed 
 | @tanstack/react-virtual | 3.13.23 |
 | @types/bluebird | 3.5.20 |
 | @types/uuid | 3.4.13 |
-| @vortex/nexus-api-v3 | link:../../packages/nexus-api-v3 |
-| @vortex/shared | link:../shared |
 | bbcode-to-react | 0.2.11 |
 | big.js | 5.2.2 |
 | bluebird | 3.7.2 |

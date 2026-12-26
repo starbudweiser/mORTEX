@@ -11,7 +11,7 @@ import { existsSync } from "node:fs";
 import * as path from "node:path";
 import { pathToFileURL } from "node:url";
 
-import getVortexPath from "../../util/getVortexPath";
+import getMortexPath from "../../util/getMortexPath";
 
 const STORAGE_KEY = "mortex.tour.voice";
 const SPEECH_LANG: Record<string, string> = { fr: "fr-FR", en: "en-US", es: "es-ES", it: "it-IT" };
@@ -44,7 +44,7 @@ export class TourVoice {
   public speak(lang: string, title: string, text: string): void {
     this.stop();
     if (!this.enabled) return;
-    const file = path.join(getVortexPath("assets"), "tour", `${audioName(lang, title, text)}.m4a`);
+    const file = path.join(getMortexPath("assets"), "tour", `${audioName(lang, title, text)}.m4a`);
     if (existsSync(file)) {
       this.audio = new Audio(pathToFileURL(file).href);
       this.audio.play().catch(() => undefined);

@@ -1,4 +1,4 @@
-import { getErrorCode } from "@vortex/shared";
+import { getErrorCode } from "@mortex/shared";
 
 import type { IState } from "../../../types/IState";
 import type { IPlugin } from "../types/IPlugins";

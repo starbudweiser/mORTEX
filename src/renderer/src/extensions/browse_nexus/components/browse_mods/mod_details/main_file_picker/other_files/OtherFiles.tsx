@@ -1,5 +1,5 @@
+import { NexusGameDomain } from "@mortex/shared";
 import type { IFileInfo } from "@nexusmods/nexus-api";
-import { NexusGameDomain } from "@vortex/shared";
 import type { TFunction } from "i18next";
 import React, { useMemo } from "react";
 import { useTranslation } from "react-i18next";

@@ -1,6 +1,6 @@
 import * as nodeFs from "node:fs";
 
-import { VortexModStagingFolder } from "@vortex/shared";
+import { MortexModStagingFolder } from "@mortex/shared";
 import { expect } from "vitest";
 
 import { makeMod } from "../../../test-utils/builders";
@@ -30,7 +30,7 @@ async function redeploy(
     modPath: h.modDir(REDEPLOYED),
     subDir: "",
     laterSources: new Set(
-      (options.laterSources ?? []).map((folder) => VortexModStagingFolder(folder)),
+      (options.laterSources ?? []).map((folder) => MortexModStagingFolder(folder)),
     ),
   });
   await h.method.finalize("skyrimse", h.gameDir, h.stagingDir);

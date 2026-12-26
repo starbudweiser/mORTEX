@@ -90,7 +90,7 @@ export interface ICommonModAttributes {
   installedAsDependency?: boolean;
   referenceTag?: string;
   // every collection-rule tag this mod satisfies; append-only superset of referenceTag, which
-  // holds the first tag stamped and is what older Vortex versions read
+  // holds the first tag stamped and is what older mORTEX versions read
   referenceTags?: string[];
 
   // Installer and patching
@@ -139,7 +139,7 @@ export interface IMod {
   /**
    * mod type (empty string is the default)
    * this type is primarily used to determine how and where to deploy the mod, it
-   * could be "enb" for example to tell vortex the mod needs to be installed to the game
+   * could be "enb" for example to tell mORTEX the mod needs to be installed to the game
    * directory. Different games will have different types.
    *
    * Special types:
@@ -185,7 +185,7 @@ export interface IModReference extends IReference {
   // if this is set, it's a reference tied to a local mod, all other attributes are then treated
   // as a fallback, meaning they are only considered if a mod by this id doesn't exist.
   id?: string;
-  // this is basically a cache. Once a rule has been successfully matched to a local mod, Vortex
+  // this is basically a cache. Once a rule has been successfully matched to a local mod, mORTEX
   // will check against that mod first. It will still have to fulfill all other attributes but if it
   // does, no more check gets done.
   idHint?: string;
@@ -213,7 +213,7 @@ export interface IModReference extends IReference {
  * a mod (requires/recommends) rule can provide a list of files to control how the referenced
  * mod is to be installed if it gets installed as a dependency.
  *
- * At this time Vortex does not verify whether an already-installed mod contains these files,
+ * At this time mORTEX does not verify whether an already-installed mod contains these files,
  * meaning the requires rule will not show red if these files get removed after installation
  * of the dependency.
  */

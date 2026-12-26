@@ -15,10 +15,10 @@ import type { IState } from "../../../types/IState";
 import { UserCanceled } from "../../../util/CustomErrors";
 import { didIgnoreError, isOutdated } from "../../../util/errorHandling";
 import * as fs from "../../../util/fs";
-import getVortexPath from "../../../util/getVortexPath";
+import getMortexPath from "../../../util/getMortexPath";
 import { showError } from "../../../util/message";
 import type { ILog, ISession } from "../types/ISession";
-import { loadVortexLogs } from "../util/loadVortexLogs";
+import { loadMortexLogs } from "../util/loadMortexLogs";
 
 export interface IBaseProps {
   visible: boolean;
@@ -271,7 +271,7 @@ class DiagnosticsFilesDialog extends ComponentEx<IProps, IComponentState> {
 
   private updateLogs(): PromiseBB<void> {
     const { onShowError } = this.props;
-    return loadVortexLogs()
+    return loadMortexLogs()
       .then((sessions) => {
         this.setState(
           update(this.state, {
@@ -308,7 +308,7 @@ class DiagnosticsFilesDialog extends ComponentEx<IProps, IComponentState> {
   };
 
   private openLogFolder = () => {
-    const logPath = getVortexPath("userData");
+    const logPath = getMortexPath("userData");
     window.api.shell.openFile(logPath);
   };
 
@@ -316,7 +316,7 @@ class DiagnosticsFilesDialog extends ComponentEx<IProps, IComponentState> {
     const { onShowError } = this.props;
     const { logSessions, sessionIdx } = this.state;
 
-    const nativeCrashesPath = path.join(getVortexPath("userData"), "temp");
+    const nativeCrashesPath = path.join(getMortexPath("userData"), "temp");
     const fullLog: string = logSessions[sessionIdx].logs
       .map((line) => `${line.time} - ${line.type}: ${line.text}`)
       .join(os.EOL);

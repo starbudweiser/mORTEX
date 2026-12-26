@@ -17,9 +17,9 @@ const candidates: ILinkCandidate[] = [
   },
   {
     key: "ext-2",
-    name: "Cyberpunk 2077 Vortex Support",
+    name: "Cyberpunk 2077 mORTEX Support",
     version: "0.13.0",
-    replacementName: "Cyberpunk 2077 Vortex Support",
+    replacementName: "Cyberpunk 2077 mORTEX Support",
     replacementVersion: "0.13.1",
   },
 ];

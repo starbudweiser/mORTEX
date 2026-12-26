@@ -49,7 +49,7 @@ pnpm install
 pnpm run build
 ```
 
-6. Start Vortex:
+6. Start mORTEX:
 
 ```bash
 pnpm run start

@@ -146,7 +146,7 @@ export const GameSettings: FC<React.PropsWithChildren<{ active?: boolean; pageId
     [dispatch],
   );
 
-  const openVortexSettings = useCallback(() => {
+  const openMortexSettings = useCallback(() => {
     dispatch(setOpenMainPage("application_settings", false));
   }, [dispatch]);
 
@@ -165,7 +165,7 @@ export const GameSettings: FC<React.PropsWithChildren<{ active?: boolean; pageId
           appearance="weak"
           brand="neutral"
           rightIcon="arrow_forward"
-          onClick={openVortexSettings}
+          onClick={openMortexSettings}
         >
           {t("mORTEX settings")}
         </Button>

@@ -2,7 +2,7 @@ import { types } from "@nexusmods/vortex-api";
 
 import { IModEntry } from "../types/moEntries";
 
-function toVortexMod(input: IModEntry, md5Hash: string, archiveId: string): types.IMod {
+function toMortexMod(input: IModEntry, md5Hash: string, archiveId: string): types.IMod {
   const attributes: { [id: string]: any } = {
     name: input.modName,
     installTime: new Date(),
@@ -17,10 +17,10 @@ function toVortexMod(input: IModEntry, md5Hash: string, archiveId: string): type
   }
 
   const mod: types.IMod = {
-    id: input.vortexId,
+    id: input.mortexId,
     state: "installed",
     type: "",
-    installationPath: input.vortexId,
+    installationPath: input.mortexId,
     archiveId,
     attributes,
   };
@@ -31,4 +31,4 @@ function toVortexMod(input: IModEntry, md5Hash: string, archiveId: string): type
   return mod;
 }
 
-export default toVortexMod;
+export default toMortexMod;

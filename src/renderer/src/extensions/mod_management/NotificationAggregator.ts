@@ -1,6 +1,6 @@
 import { createHash } from "crypto";
 
-import { getErrorMessageOrDefault, unknownToError } from "@vortex/shared";
+import { getErrorMessageOrDefault, unknownToError } from "@mortex/shared";
 
 import type { IErrorOptions, IExtensionApi } from "../../types/IExtensionContext";
 import type { INotificationAction } from "../../types/INotification";

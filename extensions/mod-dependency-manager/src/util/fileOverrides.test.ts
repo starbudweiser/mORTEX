@@ -1,4 +1,4 @@
-import { VortexModId } from "@vortex/shared";
+import { MortexModId } from "@mortex/shared";
 import { describe, expect } from "vitest";
 
 import {
@@ -109,7 +109,7 @@ describe("planOverrideUpdate", () => {
   test("ignores an edit for a mod that is not installed", ({ makeSharedFile }) => {
     const shared = makeSharedFile({ enbOverrides: [SHARED_FILE] });
 
-    expect(shared.plan({ [VortexModId("removed-mod")]: [SHARED_FILE] })).toEqual({
+    expect(shared.plan({ [MortexModId("removed-mod")]: [SHARED_FILE] })).toEqual({
       overrides: { [DINPUT_MOD]: [], [ENB_MOD]: [SHARED_FILE] },
       purgeFirst: false,
     });

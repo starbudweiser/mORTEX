@@ -1,4 +1,4 @@
-import type { VortexModId, VortexModStagingFolder } from "@vortex/shared";
+import type { MortexModId, MortexModStagingFolder } from "@mortex/shared";
 
 import safeCreateAction from "../../../actions/safeCreateAction";
 import { UserCanceled } from "../../../util/CustomErrors";
@@ -59,7 +59,7 @@ export const setExternalChanges = safeCreateAction(
 /** source limits the action to that mod's files */
 export const setExternalChangeAction = safeCreateAction(
   "SET_EXTERNAL_CHANGE_ACTION",
-  (filePaths: string[], action: FileAction, source: VortexModStagingFolder | undefined) => ({
+  (filePaths: string[], action: FileAction, source: MortexModStagingFolder | undefined) => ({
     filePaths,
     action,
     source,
@@ -104,5 +104,5 @@ export const focusModsTableGroup = safeCreateAction(
 /** Asks the new Mods table to scroll to a mod and select it, by id; undefined once it has. */
 export const focusModsTableMod = safeCreateAction(
   "FOCUS_MODS_TABLE_MOD",
-  (modId: VortexModId | undefined) => modId,
+  (modId: MortexModId | undefined) => modId,
 );

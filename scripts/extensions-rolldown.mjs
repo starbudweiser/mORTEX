@@ -61,7 +61,7 @@ export function getExternals() {
 
 /**
  * Creates a plugin that rewrites selected native module imports to runtime paths.
- * Use this for native modules that should be loaded from Vortex at runtime
+ * Use this for native modules that should be loaded from mORTEX at runtime
  * rather than bundled into the extension.
  *
  * @param {Record<string, string>} mappings Native module id to runtime path mappings.

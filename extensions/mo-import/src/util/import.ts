@@ -10,7 +10,7 @@ import { generate as shortid } from "shortid";
 import { IModEntry } from "../types/moEntries";
 import { transferArchive, transferUnpackedMod } from "../util/modFileMigration";
 import { IMOConfig } from "./parseMOIni";
-import toVortexMod from "./toVortexMod";
+import toMortexMod from "./toMortexMod";
 import TraceImport from "./TraceImport";
 
 function getInner(ele: Element): string {
@@ -59,7 +59,7 @@ function importMods(
           )
           .then((md5Hash) => {
             const archiveId = shortid();
-            store.dispatch(actions.addMod(gameId, toVortexMod(mod, md5Hash, archiveId)));
+            store.dispatch(actions.addMod(gameId, toMortexMod(mod, md5Hash, archiveId)));
 
             if (importArchives && !!mod.archiveName) {
               trace.log("info", "transferring archive", archivePath);

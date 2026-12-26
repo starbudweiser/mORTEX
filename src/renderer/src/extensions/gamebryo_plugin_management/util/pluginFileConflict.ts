@@ -26,13 +26,13 @@ export function makeEmptyListNotice(api: IExtensionApi): () => void {
       type: "warning",
       title: "Plugin list was empty",
       message:
-        "Your plugin list file was empty. Vortex restored the load order, but could not tell " +
+        "Your plugin list file was empty. mORTEX restored the load order, but could not tell " +
         "which plugins were enabled, so they are all disabled. Please enable them again.",
     });
   };
 }
 
-/** Asks whether to keep the plugin files on disk or the load order Vortex holds. */
+/** Asks whether to keep the plugin files on disk or the load order mORTEX holds. */
 export function makePluginConflictPrompt(
   api: IExtensionApi,
 ): (reason: PluginFileConflict) => PromiseLike<"keep" | "revert"> {

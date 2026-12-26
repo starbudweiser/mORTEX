@@ -1,6 +1,6 @@
 import { assert, describe, expect, it } from "vitest";
 
-import { CAUSE_SEPARATOR, VortexError } from "./base";
+import { CAUSE_SEPARATOR, MortexError } from "./base";
 
 // Proves the `declare module` extensibility mechanism actually works: a kind
 // declared here, outside base.ts, must widen VortexErrorKind/VortexErrorData
@@ -9,21 +9,21 @@ import { CAUSE_SEPARATOR, VortexError } from "./base";
 // If this augmentation didn't merge, the `new VortexError(...)` call below
 // would fail to typecheck (unknown kind literal, unknown payload shape).
 declare module "./base" {
-  interface VortexErrorKindMap {
+  interface MortexErrorKindMap {
     "test:augmented-kind": { extra: string };
   }
 }
 
-describe("VortexError", () => {
+describe("MortexError", () => {
   it("is an instanceof Error", () => {
-    const err = new VortexError("foo", { kind: "unknown" });
+    const err = new MortexError("foo", { kind: "unknown" });
 
     expect(err).toBeInstanceOf(Error);
-    expect(err).toBeInstanceOf(VortexError);
+    expect(err).toBeInstanceOf(MortexError);
   });
 
   it("narrows the payload shape by kind", () => {
-    const err: VortexError = new VortexError("File not found", {
+    const err: MortexError = new MortexError("File not found", {
       kind: "fs:not-found",
       path: "/some/path",
       originalCode: "ENOENT",
@@ -41,13 +41,13 @@ describe("VortexError", () => {
 
   it("preserves the cause chain", () => {
     const cause = new Error("root cause");
-    const err = new VortexError("wrapped", { kind: "unknown" }, { cause });
+    const err = new MortexError("wrapped", { kind: "unknown" }, { cause });
 
     expect(err.cause).toBe(cause);
   });
 
   it("accepts a kind declared via declare module augmentation from another module", () => {
-    const err: VortexError = new VortexError("Augmented kind error", {
+    const err: MortexError = new MortexError("Augmented kind error", {
       kind: "test:augmented-kind",
       extra: "value",
     });
@@ -65,24 +65,24 @@ const causeWithStack = (): Error => {
 
 describe("VortexError stack", () => {
   it("keeps only its own frames when there is no cause", () => {
-    const err = new VortexError("plain", { kind: "unknown" });
+    const err = new MortexError("plain", { kind: "unknown" });
 
     expect(err.stack).not.toContain(CAUSE_SEPARATOR);
   });
 
   it("appends the cause's stack after its own", () => {
     const cause = causeWithStack();
-    const err = new VortexError("wrapper", { kind: "unknown" }, { cause });
+    const err = new MortexError("wrapper", { kind: "unknown" }, { cause });
 
     const [own, appended] = err.stack?.split(`\n${CAUSE_SEPARATOR}`) ?? [];
-    expect(own).toMatch(/^VortexError: wrapper\n\s+at /);
+    expect(own).toMatch(/^MortexError: wrapper\n\s+at /);
     expect(appended).toBe(cause.stack);
   });
 
   it("chains through nested VortexErrors, outermost first", () => {
     const root = causeWithStack();
-    const middle = new VortexError("middle", { kind: "unknown" }, { cause: root });
-    const top = new VortexError("top", { kind: "unknown" }, { cause: middle });
+    const middle = new MortexError("middle", { kind: "unknown" }, { cause: root });
+    const top = new MortexError("top", { kind: "unknown" }, { cause: middle });
 
     expect(top.stack?.split(`\n${CAUSE_SEPARATOR}`)).toHaveLength(3);
     expect(top.stack?.endsWith(root.stack ?? "")).toBe(true);
@@ -92,7 +92,7 @@ describe("VortexError stack", () => {
     const root = causeWithStack();
     const fetchFailed = new TypeError("fetch failed", { cause: root });
     fetchFailed.stack = "TypeError: fetch failed\n    at fetch (node:internal/deps/undici:1:1)";
-    const err = new VortexError("wrapper", { kind: "unknown" }, { cause: fetchFailed });
+    const err = new MortexError("wrapper", { kind: "unknown" }, { cause: fetchFailed });
 
     expect(err.stack?.split(`\n${CAUSE_SEPARATOR}`)).toHaveLength(3);
     expect(err.stack?.endsWith(root.stack ?? "")).toBe(true);
@@ -101,7 +101,7 @@ describe("VortexError stack", () => {
   it("skips a stackless link without ending the walk", () => {
     const root = causeWithStack();
     const opaque = Object.assign(new Error("opaque", { cause: root }), { stack: undefined });
-    const err = new VortexError("wrapper", { kind: "unknown" }, { cause: opaque });
+    const err = new MortexError("wrapper", { kind: "unknown" }, { cause: opaque });
 
     expect(err.stack?.split(`\n${CAUSE_SEPARATOR}`)).toHaveLength(2);
     expect(err.stack?.endsWith(root.stack ?? "")).toBe(true);
@@ -109,8 +109,8 @@ describe("VortexError stack", () => {
 
   it("stops walking at a VortexError, whose stack already carries its chain", () => {
     const root = causeWithStack();
-    const inner = new VortexError("inner", { kind: "unknown" }, { cause: root });
-    const outer = new VortexError("outer", { kind: "unknown" }, { cause: inner });
+    const inner = new MortexError("inner", { kind: "unknown" }, { cause: root });
+    const outer = new MortexError("outer", { kind: "unknown" }, { cause: inner });
 
     // Would be 4 if `root` were appended once by `inner` and again by `outer`.
     expect(outer.stack?.split(`\n${CAUSE_SEPARATOR}`)).toHaveLength(3);
@@ -121,7 +121,7 @@ describe("VortexError stack", () => {
     for (let i = 0; i < 8; i += 1) {
       tail = Object.assign(new Error(`link ${i}`, { cause: tail }), { stack: `Error: link ${i}` });
     }
-    const err = new VortexError("wrapper", { kind: "unknown" }, { cause: tail });
+    const err = new MortexError("wrapper", { kind: "unknown" }, { cause: tail });
 
     expect(err.stack?.split(`\n${CAUSE_SEPARATOR}`)).toHaveLength(6);
   });
@@ -131,13 +131,13 @@ describe("VortexError stack", () => {
     const b = new Error("b", { cause: a });
     (a as { cause?: unknown }).cause = b;
 
-    expect(() => new VortexError("wrapper", { kind: "unknown" }, { cause: a })).not.toThrow();
+    expect(() => new MortexError("wrapper", { kind: "unknown" }, { cause: a })).not.toThrow();
   });
 
   it("does not mutate the cause", () => {
     const cause = causeWithStack();
     const before = cause.stack;
-    const err = new VortexError("wrapper", { kind: "unknown" }, { cause });
+    const err = new MortexError("wrapper", { kind: "unknown" }, { cause });
 
     expect(err.cause).toBe(cause);
     expect(cause.stack).toBe(before);
@@ -148,7 +148,7 @@ describe("VortexError stack", () => {
     ["an object with a stack property", { stack: "Error: fake\n    at open (src/fs.ts:9:1)" }],
     ["an Error without a stack", Object.assign(new Error("opaque"), { stack: undefined })],
   ])("appends nothing for a cause that is %s", (_label, cause) => {
-    const err = new VortexError("wrapper", { kind: "unknown" }, { cause });
+    const err = new MortexError("wrapper", { kind: "unknown" }, { cause });
 
     expect(err.stack).not.toContain(CAUSE_SEPARATOR);
   });

@@ -1,4 +1,4 @@
-import { VortexGameId } from "@vortex/shared";
+import { MortexGameId } from "@mortex/shared";
 import { describe, it, expect } from "vitest";
 
 import { manualInstallerReducer, type IManualInstallerRequest } from "./manualInstaller";
@@ -6,7 +6,7 @@ import { manualInstallerReducer, type IManualInstallerRequest } from "./manualIn
 function makeRequest(id: string): IManualInstallerRequest {
   return {
     id,
-    gameId: VortexGameId("somegame"),
+    gameId: MortexGameId("somegame"),
     modName: `mod ${id}`,
     remaining: 0,
     gameFolder: "",

@@ -1,12 +1,12 @@
 import * as fs from "fs";
 import * as path from "path";
 
-import { getErrorCode, getErrorMessageOrDefault, unknownToError } from "@vortex/shared";
+import { getErrorCode, getErrorMessageOrDefault, unknownToError } from "@mortex/shared";
 import * as tmp from "tmp";
 import * as winapi from "winapi-bindings";
 
 import { log } from "../logging";
-import getVortexPath from "./getVortexPath";
+import getMortexPath from "./getMortexPath";
 import { getRealNodeModulePaths } from "./webpack-hacks";
 
 declare const __non_webpack_require__: NodeJS.Require;
@@ -32,7 +32,7 @@ function elevatedMain(
   let client;
 
   // stderr from the elevated child goes nowhere visible (issue #23043), so
-  // failures need to land in vortex.log to be diagnosable. userData comes
+  // failures need to land in mortex.log to be diagnosable. userData comes
   // from ELECTRON_USERDATA, set by the outer elevated Vortex.exe when
   // spawning this inner Node child.
   const logError = (message: string, error: unknown) => {
@@ -57,7 +57,7 @@ function elevatedMain(
         " " +
         JSON.stringify({ pid: process.pid, ipcPath, ...detail }) +
         "\n";
-      fs.appendFileSync(path.join(userData, "vortex.log"), line);
+      fs.appendFileSync(path.join(userData, "mortex.log"), line);
     } catch {
       // diagnostics must never throw
     }
@@ -145,7 +145,7 @@ export function runElevated(
         return reject(err);
       }
 
-      const modulePaths = getRealNodeModulePaths(getVortexPath("application")).map((p) =>
+      const modulePaths = getRealNodeModulePaths(getMortexPath("application")).map((p) =>
         p.split("\\").join("/"),
       );
 

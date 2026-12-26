@@ -4,6 +4,7 @@
 
 import * as path from "path";
 
+import { MortexModId } from "@mortex/shared";
 import {
   actions,
   fs,
@@ -14,7 +15,6 @@ import {
   types,
   util,
 } from "@nexusmods/vortex-api";
-import { VortexModId } from "@vortex/shared";
 import Bluebird from "bluebird";
 import I18next, { WithT } from "i18next";
 import * as _ from "lodash";
@@ -261,7 +261,7 @@ async function updateOverrides(
   const state = api.store.getState();
   const gameMode = selectors.activeGameId(state);
   const mods: ModsTable = state.persistent.mods?.[gameMode];
-  const knownConflicts: Record<VortexModId, IConflict[]> =
+  const knownConflicts: Record<MortexModId, IConflict[]> =
     state?.session?.["dependencies"]?.conflicts ?? {};
   if (!gameMode || !mods) {
     // No active game/no mods.
@@ -1307,7 +1307,7 @@ function once(api: types.IExtensionApi) {
   });
 
   // mORTEX : la nouvelle interface ouvre la résolution des conflits sans passer par la barre
-  // d'outils de Vortex
+  // d'outils de mORTEX
   api.events.on("mortex-show-conflicts", () => {
     showUnsolvedConflictsDialog(api, dependencyState.modRules, true);
   });
@@ -1599,7 +1599,7 @@ function main(context: types.IExtensionContext) {
         util.batchDispatch(context.api.store.dispatch, batchedActions);
       } else {
         const edits: FileOverridesByMod = Object.fromEntries(
-          batchedActions.map(({ payload }) => [VortexModId(payload.modId), payload.files]),
+          batchedActions.map(({ payload }) => [MortexModId(payload.modId), payload.files]),
         );
         updateConflictDebouncer.schedule(undefined, true, edits);
       }

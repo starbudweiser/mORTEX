@@ -9,7 +9,7 @@
 
 import { parentPort } from "node:worker_threads";
 
-import { getErrorMessageOrDefault } from "@vortex/shared";
+import { getErrorMessageOrDefault } from "@mortex/shared";
 
 import { hashFileStream } from "./compute";
 import type { HashJob, HashResult } from "./protocol";

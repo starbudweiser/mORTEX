@@ -12,7 +12,7 @@ import {
 import { getChoicesFromState } from "../installer_fomod_shared/utils/helpers";
 import { adaptChoicesToInstaller } from "../installer_fomod_shared/utils/reconcileChoices";
 import type { IInstallationDetails } from "../mod_management/types/InstallFunc";
-import { VortexModInstaller } from "./utils/VortexModInstaller";
+import { MortexModInstaller } from "./utils/MortexModInstaller";
 
 export const install = async (
   api: IExtensionApi,
@@ -55,7 +55,7 @@ export const install = async (
     // the dialog while still showing it for user modification.
     const preselect = !isUnattended && fomodChoices != null;
 
-    const modInstaller = await VortexModInstaller.create(api, instanceId, gameId, isUnattended);
+    const modInstaller = await MortexModInstaller.create(api, instanceId, gameId, isUnattended);
 
     const result = await modInstaller.installAsync(
       files,

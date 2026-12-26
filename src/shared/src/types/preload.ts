@@ -19,7 +19,7 @@ import type {
 } from "./electron";
 import type { FeatureFlag } from "./flags";
 import type { IGameFolderCheckInput, GameFolderCheckResult } from "./gameFolderCheck";
-import type { VortexGameId } from "./ids";
+import type { MortexGameId } from "./ids";
 import type { CrashReadResult, FlagContext, FlagMetricsBucket, MacActivity } from "./ipc";
 import type {
   DiffOperation,
@@ -27,7 +27,7 @@ import type {
   HashAlgorithm,
   Serializable,
   UpdaterStatusResponse,
-  VortexPaths,
+  MortexPaths,
   WireDownloadCheckpoint,
   WireDownloadState,
   WireResolvedResource,
@@ -199,7 +199,7 @@ export interface App {
   getName(): Promise<string>;
 
   /** Get app path */
-  getPath(name: keyof VortexPaths): Promise<string>;
+  getPath(name: keyof MortexPaths): Promise<string>;
 
   /** Extract file icon */
   extractFileIcon(exePath: string, iconPath: string): Promise<void>;
@@ -219,8 +219,8 @@ export interface App {
   /** Get application version (async alternative to window.appVersion) */
   getVersion(): Promise<string>;
 
-  /** Get all Vortex paths (async alternative to window.vortexPaths) */
-  getVortexPaths(): Promise<VortexPaths>;
+  /** Get all mORTEX paths (async alternative to window.vortexPaths) */
+  getMortexPaths(): Promise<MortexPaths>;
 }
 
 export interface BrowserView {
@@ -596,7 +596,7 @@ export interface IGameFolderCheckApi {
   start(input: IGameFolderCheckInput): Promise<void>;
 
   /** Cancels the queued or running check for a game. Nothing is submitted for it. */
-  cancel(gameId: VortexGameId): void;
+  cancel(gameId: MortexGameId): void;
 
   /**
    * Registers the handler main calls with each finished check. A rejection tells

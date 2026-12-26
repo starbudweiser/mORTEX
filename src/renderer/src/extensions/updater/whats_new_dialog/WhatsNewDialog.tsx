@@ -18,7 +18,7 @@ interface IProps {
 }
 
 /**
- * What's New in a Vortex version: the release notes from our own GitHub releases, so media is
+ * What's New in a mORTEX version: the release notes from our own GitHub releases, so media is
  * allowed. Shown for an update on offer, with the button that gets it, or after an update, with
  * none.
  */
@@ -53,7 +53,7 @@ export const WhatsNewDialog = ({ visible, onHide, onConfirm }: IProps) => {
             size="sm"
             text={
               action
-                ? t("A new version of Vortex is available.")
+                ? t("A new version of mORTEX is available.")
                 : t("No release notes are available for this update.")
             }
           />

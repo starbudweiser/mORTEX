@@ -1,3 +1,5 @@
+import type { ManifestDiff, PlannerOperationCounts } from "@mortex/nexus-api-v3";
+import { getErrorMessageOrDefault, parseError, MortexGameId } from "@mortex/shared";
 import {
   DiskEntryKind,
   FileSourceKind,
@@ -9,8 +11,6 @@ import {
   type Lockfile,
   type PlannedDestination,
 } from "@nexusmods/mod-pipeline";
-import type { ManifestDiff, PlannerOperationCounts } from "@vortex/nexus-api-v3";
-import { getErrorMessageOrDefault, parseError, VortexGameId } from "@vortex/shared";
 
 import { log } from "../../../logging";
 import type { IRegisteredExtension } from "../../../types/extensions";
@@ -64,7 +64,7 @@ export function registerLockfileContribution(
 /** Adds the files contributions declare for the state the lockfile was resolved from. */
 async function withGeneratedFiles(
   state: IState,
-  gameMode: VortexGameId,
+  gameMode: MortexGameId,
   contributions: LockfileContributions,
   lockfile: Lockfile,
 ): Promise<Lockfile> {
@@ -79,7 +79,7 @@ async function withGeneratedFiles(
 /** The game's lockfile: its enabled mods' files, then the files contributions declare. */
 export async function resolveLockfile(
   api: IExtensionApi,
-  gameMode: VortexGameId,
+  gameMode: MortexGameId,
   contributions: LockfileContributions,
   hashFile: (filePath: string) => Promise<string>,
 ): Promise<Lockfile> {
@@ -140,7 +140,7 @@ function planAndLogOperations(
 /** Compares the lockfile with the deployment's manifests and logs the result. */
 async function compareWithManifests(
   api: IExtensionApi,
-  gameMode: VortexGameId,
+  gameMode: MortexGameId,
   lockfile: Lockfile,
 ): Promise<ManifestDiff | null> {
   try {
@@ -173,7 +173,7 @@ export function registerResolveLockFile(
     if (!isPlannerTelemetryOn(api.getState())) {
       return;
     }
-    const gameMode = VortexGameId(gameId);
+    const gameMode = MortexGameId(gameId);
     try {
       if (previousLockfile === undefined) {
         const startedAt = Temporal.Now.instant();
@@ -234,7 +234,7 @@ export function registerResolveLockFile(
     if (!RESOLVED_GAMES.has(gameId) || scanBeforeDeployment?.deployed !== true) {
       return;
     }
-    const gameMode = VortexGameId(gameId);
+    const gameMode = MortexGameId(gameId);
     const { diskScan, scanMs } = scanBeforeDeployment;
     scanBeforeDeployment = undefined;
     const scanFigures = {
@@ -267,7 +267,7 @@ export function registerResolveLockFile(
         resolve_ms: resolveMs,
         lockfile_files: currentLockfile.files.length,
         generated_files: currentLockfile.files.filter(
-          (file) => file.source === FileSourceKind.VortexGenerated,
+          (file) => file.source === FileSourceKind.MortexGenerated,
         ).length,
         plan_ms: planMs,
         operations: counts,

@@ -1,4 +1,4 @@
-import type { VortexGameId } from "@vortex/shared";
+import type { MortexGameId } from "@mortex/shared";
 import React, {
   type FC,
   createContext,
@@ -51,7 +51,7 @@ interface ISpineContext {
   /** When selection is "downloads", the game to filter by (null = all) */
   downloadGameFilter: string | null;
   selectHome: () => void;
-  selectGame: (gameId: VortexGameId) => void;
+  selectGame: (gameId: MortexGameId) => void;
   selectDownloads: (gameId?: string) => void;
   setDownloadGameFilter: (gameId: string | null) => void;
   selectGlobalPage: (pageId: string) => void;
@@ -60,7 +60,7 @@ interface ISpineContext {
 const SpineContext = createContext<ISpineContext | undefined>(undefined);
 
 /** The page last open in a game, or on Home when no game is given. */
-const storedPage = (state: IState, gameId?: VortexGameId): string | undefined => {
+const storedPage = (state: IState, gameId?: MortexGameId): string | undefined => {
   const pages = lastPagesSelector(state);
   return gameId === undefined ? pages?.home : pages?.games?.[gameId];
 };
@@ -173,7 +173,7 @@ export const SpineProvider: FC<React.PropsWithChildren<unknown>> = ({
   const apiRef = useRef(api);
   apiRef.current = api;
   const rememberedPage = useCallback(
-    (pages: IMainPage[], gameId?: VortexGameId): string | undefined => {
+    (pages: IMainPage[], gameId?: MortexGameId): string | undefined => {
       const page = storedPage(apiRef.current.getState(), gameId);
       // Skip a page that's gone or hidden.
       return pages.some((p) => p.id === page) ? page : undefined;
@@ -184,7 +184,7 @@ export const SpineProvider: FC<React.PropsWithChildren<unknown>> = ({
   // A game picked in the spine that isn't active yet, and the page it last showed,
   // taken before the switch records the current page as its own. That page opens
   // once the game is active, after the profile switch or the profile picker.
-  const pendingGameRef = useRef<{ gameId: VortexGameId; page?: string } | undefined>(undefined);
+  const pendingGameRef = useRef<{ gameId: MortexGameId; page?: string } | undefined>(undefined);
 
   // A page opened because nothing remembered could be shown. Not saved, or a page that becomes
   // visible after startup would lose its place for good.
@@ -301,7 +301,7 @@ export const SpineProvider: FC<React.PropsWithChildren<unknown>> = ({
   );
 
   const selectGame = useCallback(
-    (gameId: VortexGameId) => {
+    (gameId: MortexGameId) => {
       const profileId = lastActiveProfile[gameId];
       const profileExists =
         profileId !== undefined && profileByIdSelector(api.getState(), profileId) !== undefined;

@@ -33,7 +33,7 @@ export function mapPlatformToMixpanel(platform: string): string {
  */
 
 /**
- * App launched event - sent when Vortex starts up
+ * App launched event - sent when mORTEX starts up
  * @param os Operating system (Node.js platform string: win32, darwin, linux)
  * @param os_version Operating system version (e.g., "10.0.22000" for Windows 11)
  * @param architecture CPU architecture (e.g., "x64", "arm64")
@@ -326,7 +326,7 @@ export class AppUpsellClickedEvent implements MixpanelEvent {
 export type SupportBundleSource = "help_menu";
 
 /**
- * Sent when the user asks Vortex to prepare a support bundle (Help > Create support bundle).
+ * Sent when the user asks mORTEX to prepare a support bundle (Help > Create support bundle).
  * Counts the request, not whether the archive was built or sent on.
  */
 export class AppSupportBundleClickedEvent implements MixpanelEvent {
@@ -337,14 +337,14 @@ export class AppSupportBundleClickedEvent implements MixpanelEvent {
   }
 }
 
-/** Whether Vortex found the game itself or the user picked its folder. */
+/** Whether mORTEX found the game itself or the user picked its folder. */
 export type GameDiscoveryMethod = "automatic" | "manual";
 
 /** Fields on the app_game_manage event. */
 export interface GameManagedProps {
   game_id: number | null;
   extension_version: string;
-  // Store id from discovery (steam, gog, epic, xbox...), null when Vortex couldn't tell.
+  // Store id from discovery (steam, gog, epic, xbox...), null when mORTEX couldn't tell.
   game_store: string | null;
   discovery_method: GameDiscoveryMethod;
   // The Games page list the user picked the game from, null when the add started
@@ -402,7 +402,7 @@ export interface GameLaunchedProps {
   launch_method: GameLaunchMethod;
   enabled_mod_count: number;
   launch_session_id: string;
-  // Store id from discovery, as on app_game_manage; null when Vortex couldn't tell.
+  // Store id from discovery, as on app_game_manage; null when mORTEX couldn't tell.
   game_store: string | null;
   support_tier?: Tier;
 }
@@ -426,7 +426,7 @@ export interface GameExitedProps {
   // stopped. False for a best-effort exit emitted because the game process never appeared (e.g. a
   // failed or undetected script-extender / mod-loader handoff), so its duration_ms is not trusted.
   duration_reliable: boolean;
-  // Process exit code, when Vortex launched the process itself; null for store launches.
+  // Process exit code, when mORTEX launched the process itself; null for store launches.
   exit_code: number | null;
   // Captured at launch like the other paired fields.
   game_store: string | null;
@@ -922,7 +922,7 @@ export interface ModsDeployedProps {
 /**
  * Sent when a deployment to the game directory completes successfully. `deployment_method` is the
  * activator (hardlink, symlink, ...); `manual` marks a user-triggered deploy over an automatic one;
- * `is_collection_postprocess` marks the deploy Vortex runs while finishing a collection install.
+ * `is_collection_postprocess` marks the deploy mORTEX runs while finishing a collection install.
  * `duration_ms` runs from the deployment activity starting to the end of post-deployment, so it
  * excludes time queued behind other deployments and running installs.
  */
@@ -957,7 +957,7 @@ export interface AppExtensionInstalledProps {
   is_update: boolean;
 }
 
-/** Sent when a Vortex extension finishes installing. */
+/** Sent when a mORTEX extension finishes installing. */
 export class AppExtensionInstalledEvent implements MixpanelEvent {
   readonly eventName = "app_extension_installed";
   readonly properties: Record<string, unknown>;

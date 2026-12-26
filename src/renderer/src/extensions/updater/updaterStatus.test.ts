@@ -1,4 +1,4 @@
-import type { UpdaterSnapshot, UpdaterStatusResponse } from "@vortex/shared/ipc";
+import type { UpdaterSnapshot, UpdaterStatusResponse } from "@mortex/shared/ipc";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 vi.mock("../../util/log", () => ({ log: vi.fn() }));
@@ -59,7 +59,7 @@ describe("updater status poller", () => {
     poller.stop();
   });
 
-  // An idle Vortex makes no updater IPC: every updater activity starts in the
+  // An idle mORTEX makes no updater IPC: every updater activity starts in the
   // renderer, so the loop is woken before anything can happen.
   it("stops polling once the state is settled", async () => {
     const main = fakeMain();

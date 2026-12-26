@@ -1,6 +1,6 @@
+import { MortexGameId, MortexModId } from "@mortex/shared";
 import type { IFileInfo } from "@nexusmods/nexus-api";
 import { useIsMutating, useMutation, useQueryClient } from "@tanstack/react-query";
-import { VortexGameId, VortexModId } from "@vortex/shared";
 import type { TFunction } from "i18next";
 import React, { useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -139,7 +139,7 @@ export const ModInstallButton = ({
 
   const install = useMutation({
     mutationKey: installKey,
-    mutationFn: ({ file, gameId }: { file: InstallFile; gameId: VortexGameId }) =>
+    mutationFn: ({ file, gameId }: { file: InstallFile; gameId: MortexGameId }) =>
       installNexusFile(api, {
         mod,
         fileId: file.game_scoped_id,
@@ -227,7 +227,7 @@ export const ModInstallButton = ({
       return;
     }
 
-    const game = VortexGameId(downloadGame);
+    const game = MortexGameId(downloadGame);
 
     if (installState.update === "update-site") {
       api.events.emit("open-mod-page", game, attributes?.modId, attributes?.source);
@@ -366,7 +366,7 @@ export const ModInstallButton = ({
     }
 
     if (installState.kind === "installed" && !installState.update) {
-      const modId = VortexModId(installState.mod.id);
+      const modId = MortexModId(installState.mod.id);
       const look: IModOptionsSplitLook = {
         label: t("Manage mod"),
         brand: "neutral",

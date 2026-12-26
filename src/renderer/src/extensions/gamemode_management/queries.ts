@@ -1,6 +1,6 @@
+import { GameUid, NexusGameDomain, NexusGameId, MortexError, MortexGameId } from "@mortex/shared";
+import type { RecordedGameUid } from "@mortex/shared";
 import type { IGameListEntry } from "@nexusmods/nexus-api";
-import { GameUid, NexusGameDomain, NexusGameId, VortexError, VortexGameId } from "@vortex/shared";
-import type { RecordedGameUid } from "@vortex/shared";
 
 import type { IGameStored, IGameUidRetirement, ITierZeroGame } from "@/types/IState";
 
@@ -75,7 +75,7 @@ export function gameUidChain(
   const visited = new Set<GameUid>(chain);
   for (let next = res.next.get(chain[0]); next !== undefined; next = res.next.get(next)) {
     if (visited.has(next)) {
-      throw new VortexError(
+      throw new MortexError(
         `The game uid history loops: ${[...chain, next].join(" -> ")} (resolving ${uid})`,
         { kind: "data-invalid", field: "gameUidHistory" },
       );
@@ -107,11 +107,11 @@ export function currentGameUid(
  * Several games can share a domain. With the discovery results the one that is installed is
  * preferred.
  */
-type Discovered = { discovered?: Readonly<Record<VortexGameId, IDiscoveryResult>> };
+type Discovered = { discovered?: Readonly<Record<MortexGameId, IDiscoveryResult>> };
 
 /** What to look a game up by. Every kind is its own brand, none stands in for another. */
 export type GameQuery =
-  | { vortexGameId: VortexGameId }
+  | { vortexGameId: MortexGameId }
   | ({ gameDomain: NexusGameDomain } & Discovered)
   | ({ gameId: NexusGameId } & Discovered);
 
@@ -151,7 +151,7 @@ function preferInstalled(
   games: IGameStored[],
   discovered: Discovered["discovered"],
 ): IGameStored | undefined {
-  const installed = games.find((game) => discovered?.[VortexGameId(game.id)]?.path !== undefined);
+  const installed = games.find((game) => discovered?.[MortexGameId(game.id)]?.path !== undefined);
 
   return installed ?? games[0];
 }
@@ -166,7 +166,7 @@ function preferInstalled(
  */
 export function nexusGameData(
   data: Pick<IGameData, "nexusGames" | "tier0">,
-  vortexGameId: VortexGameId,
+  vortexGameId: MortexGameId,
   declared?: NexusGameDomain,
 ): { gameId: NexusGameId; gameDomain: NexusGameDomain } | undefined {
   const tierZero = Object.values(data.tier0).find(
@@ -188,7 +188,7 @@ export function nexusGameData(
 }
 
 /**
- * What to look up the game a stored string names by, where it may be either a Vortex game id or,
+ * What to look up the game a stored string names by, where it may be either a mORTEX game id or,
  * for a game no extension registers, a Nexus Mods domain, as a mod's `downloadGame` is kept.
  * Branded by what the data says it is: a known game's id first, else a domain the site lists.
  * `undefined` where it's neither.
@@ -196,10 +196,10 @@ export function nexusGameData(
 export function storedGameQuery(
   data: Pick<IGameData, "known" | "nexusGames" | "tier0">,
   stored: string,
-): { vortexGameId: VortexGameId } | { gameDomain: NexusGameDomain } | undefined {
+): { vortexGameId: MortexGameId } | { gameDomain: NexusGameDomain } | undefined {
   const game = data.known.find(({ id }) => id === stored);
   if (game !== undefined) {
-    return { vortexGameId: VortexGameId(game.id) };
+    return { vortexGameId: MortexGameId(game.id) };
   }
 
   const tierZero = Object.values(data.tier0).find(({ domain }) => domain === stored);
@@ -212,7 +212,7 @@ export function storedGameQuery(
 }
 
 function unsupportedQuery(query: unknown): never {
-  throw new VortexError(`Unhandled game query: ${JSON.stringify(query)}`, {
+  throw new MortexError(`Unhandled game query: ${JSON.stringify(query)}`, {
     kind: "argument-invalid",
     argument: "query",
   });
@@ -231,9 +231,9 @@ function unsupportedQuery(query: unknown): never {
  */
 export function convertId(
   data: IGameData,
-  query: Exclude<GameQuery, { vortexGameId: VortexGameId }>,
+  query: Exclude<GameQuery, { vortexGameId: MortexGameId }>,
   to: "vortexGameId",
-): VortexGameId | undefined;
+): MortexGameId | undefined;
 export function convertId(
   data: IGameData,
   query: Exclude<GameQuery, { gameDomain: NexusGameDomain }>,
@@ -248,10 +248,10 @@ export function convertId(
   data: IGameData,
   query: GameQuery,
   to: "vortexGameId" | "gameDomain" | "gameId",
-): VortexGameId | NexusGameDomain | NexusGameId | undefined {
+): MortexGameId | NexusGameDomain | NexusGameId | undefined {
   if (to === "vortexGameId") {
     const game = findGame(data, query);
-    return game === undefined ? undefined : VortexGameId(game.id);
+    return game === undefined ? undefined : MortexGameId(game.id);
   }
 
   if (to === "gameId") {

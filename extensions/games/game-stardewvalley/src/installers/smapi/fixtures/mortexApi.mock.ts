@@ -8,11 +8,11 @@ import { vi } from "vitest";
 
 type MockFn = ReturnType<typeof vi.fn>;
 
-type VortexFsMock = {
+type MortexFsMock = {
   readFileAsync: MockFn;
 };
 
-type VortexUtilMock = {
+type MortexUtilMock = {
   DataInvalid: typeof DataInvalid;
   SevenZip: MockFn;
   walk: MockFn;
@@ -60,7 +60,7 @@ export const SevenZipMock: MockFn = vi.fn(
 /**
  * Mocked `vortex-api.fs` export.
  */
-export const fs: VortexFsMock = {
+export const fs: MortexFsMock = {
   readFileAsync: readFileAsyncMock,
 };
 
@@ -72,7 +72,7 @@ export const log: MockFn = logMock;
 /**
  * Mocked `vortex-api.util` export.
  */
-export const util: VortexUtilMock = {
+export const util: MortexUtilMock = {
   DataInvalid,
   SevenZip: SevenZipMock,
   walk: walkMock,
@@ -81,7 +81,7 @@ export const util: VortexUtilMock = {
 /**
  * Clears the shared spies and restores the default success behavior.
  */
-export function resetVortexApiMocks(): void {
+export function resetMortexApiMocks(): void {
   vi.clearAllMocks();
   readFileAsyncMock.mockResolvedValue('{"deps":true}');
   extractFullMock.mockResolvedValue(undefined);
@@ -92,5 +92,5 @@ export function resetVortexApiMocks(): void {
 // A brand is type-only, so VortexGameId only has to hand the id back.
 vi.mock(
   import("@nexusmods/vortex-api"),
-  () => ({ fs, log, util, VortexGameId: (id: string) => id }) as any,
+  () => ({ fs, log, util, MortexGameId: (id: string) => id }) as any,
 );

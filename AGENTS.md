@@ -12,7 +12,7 @@ Scope a single test with `pnpm exec vitest run <file>` from inside the project
 directory that owns it (e.g. `cd src/renderer` first). `pnpm run test` runs the
 whole suite via nx and cannot be scoped.
 
-`verify` **excludes the E2E suite** (`@vortex/e2e`), which needs a packaged app
+`verify` **excludes the E2E suite** (`@mortex/e2e`), which needs a packaged app
 and a real game install. Passing it is not evidence that E2E passes, so say which
 suite you ran. Run E2E only when asked.
 
@@ -54,7 +54,7 @@ for review. If you're on `master`, branch first.
 
 ## MCP servers
 
-**chrome-devtools** attaches to a running Vortex on `127.0.0.1:9222`, so Vortex
+**chrome-devtools** attaches to a running mORTEX on `127.0.0.1:9222`, so mORTEX
 has to be started with remote debugging first: `pnpm run dev`, or the VS Code
 "Debug Electron" profile. Use it to inspect live renderer state rather than
 adding temporary logging, which tends to get committed by accident.
@@ -64,18 +64,18 @@ adding temporary logging, which tends to get committed by accident.
 ## Game IDs
 
 `NexusGameId` is the numeric Nexus Mods id (e.g. 1303), `NexusGameDomain` the nexus
-domain slug (e.g. `stardewvalley`), and `VortexGameId` the id Vortex gives a
+domain slug (e.g. `stardewvalley`), and `VortexGameId` the id mORTEX gives a
 game internally; all three are branded types in `src/shared/src/types/ids.ts`. They are
 different concepts even where their values coincide, so don't interchange
 them.
 
-The prefix says whose thing the id identifies: `Vortex*` is a thing on the Vortex side,
+The prefix says whose thing the id identifies: `Vortex*` is a thing on the mORTEX side,
 `Nexus*` is the Nexus Mods game on the site (one of which can host mods for several
 games, e.g. 1704 hosts Skyrim Special Edition and Skyrim VR). `GameUid` is the game's own
 id in the Nexus Mods game catalogue; it is opaque, so compare it and never parse it.
 
 - Every field, parameter, return type and action payload that holds a game id, domain or
-  Vortex game id is typed with its brand (`NexusGameId`, `NexusGameDomain`, `VortexGameId`). This
+  mORTEX game id is typed with its brand (`NexusGameId`, `NexusGameDomain`, `VortexGameId`). This
   includes state interfaces, action creators, tests, and the plans and tickets you write. A
   new field next to a raw `number` or `string` is still branded: existing raw fields are
   debt, not precedent. Brand once where the value enters from outside, from data that

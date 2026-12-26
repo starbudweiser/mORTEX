@@ -6,7 +6,7 @@
 import { describe, expect, it, vi } from "vitest";
 
 // Loading the extensions reads app paths at module scope; none of it matters here.
-vi.mock("../../../util/getVortexPath", () => ({ default: () => "" }));
+vi.mock("../../../util/getMortexPath", () => ({ default: () => "" }));
 
 import type { IExtensionContext } from "../../../types/IExtensionContext";
 import nexusIntegration from "../../nexus_integration/index";

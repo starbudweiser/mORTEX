@@ -61,15 +61,15 @@ jobs:
         run: pnpm install
 
       - name: Install Playwright
-        run: pnpm -F @vortex/e2e exec playwright install chromium
+        run: pnpm -F @mortex/e2e exec playwright install chromium
 
       - name: Install Playwright Operating System Dependencies
         if: runner.os == 'Linux'
-        run: pnpm -F @vortex/e2e exec playwright install-deps chromium
+        run: pnpm -F @mortex/e2e exec playwright install-deps chromium
 
       # NOTE(erri120): https://www.electronjs.org/blog/electron-42-0#electron-no-longer-downloads-itself-via-postinstall-script
       - name: Pre-warm electron
-        run: pnpm -F @vortex/e2e exec install-electron
+        run: pnpm -F @mortex/e2e exec install-electron
 
       # Fix chrome-sandbox permissions for Electron on Linux
       # The SUID sandbox requires the binary to be owned by root with mode 4755

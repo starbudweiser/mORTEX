@@ -2,7 +2,7 @@ import { log } from "../logging";
 import { registerDeprecatedApi } from "./deprecatedApiUsage";
 import { isUrlTarget } from "./is_url_target/isUrlTarget";
 
-// Only backs util.opn in the extension API. Vortex's own code calls window.api.shell
+// Only backs util.opn in the extension API. mORTEX's own code calls window.api.shell
 // directly, and lint blocks new imports of this file.
 
 /**

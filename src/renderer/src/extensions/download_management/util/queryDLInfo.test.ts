@@ -93,7 +93,7 @@ describe("downloadDomains", () => {
     }
   });
 
-  it("falls back to the raw id for a game Vortex does not know", () => {
+  it("falls back to the raw id for a game mORTEX does not know", () => {
     expect(downloadDomains({} as any, ["hollowknightsilksong"])).toEqual(
       new Set(["hollowknightsilksong", "site"]),
     );

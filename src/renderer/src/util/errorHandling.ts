@@ -1,10 +1,10 @@
 import * as path from "path";
 import { inspect } from "util";
 
+import { isEnvironmentalError, parseError, unknownToError } from "@mortex/shared";
+import type { CrashType } from "@mortex/shared/errors";
+import { recordErrorOnSpan } from "@mortex/shared/telemetry";
 import { type Span, context, ROOT_CONTEXT, SpanStatusCode, trace } from "@opentelemetry/api";
-import { isEnvironmentalError, parseError, unknownToError } from "@vortex/shared";
-import type { CrashType } from "@vortex/shared/errors";
-import { recordErrorOnSpan } from "@vortex/shared/telemetry";
 import type PromiseBB from "bluebird";
 import type { BrowserWindow } from "electron";
 import * as fs from "fs-extra";
@@ -19,7 +19,7 @@ import type { IError } from "../types/IError";
 import { getApplication } from "./application";
 import { UserCanceled } from "./CustomErrors";
 import { genHash } from "./genHash";
-import getVortexPath from "./getVortexPath";
+import getMortexPath from "./getMortexPath";
 import { fallbackTFunc } from "./i18n";
 import { isContributed } from "./isContributed";
 import { log } from "./log";
@@ -47,7 +47,7 @@ export function createErrorReport(
   state: IState | undefined,
   sourceProcess?: string,
 ) {
-  const userData = getVortexPath("userData");
+  const userData = getMortexPath("userData");
   const reportPath = path.join(userData, "crashinfo.json");
   const consentGiven = state !== undefined && isTelemetryEnabled(state);
   fs.writeFileSync(
@@ -261,7 +261,7 @@ export function terminate(
           });
           // can't access the store at this point because we won't be waiting for the store
           // to be persisted
-          fs.writeFileSync(path.join(getVortexPath("temp"), "__disable_" + error.extension), "");
+          fs.writeFileSync(path.join(getMortexPath("temp"), "__disable_" + error.extension), "");
         }
       }
     } catch (err) {
@@ -593,7 +593,7 @@ const reportedRenderErrors = new Set<string>();
 
 /**
  * Record a render-phase error caught by a React error boundary. Writes the
- * error and its component stack to vortex.log (so user-supplied logs identify
+ * error and its component stack to mortex.log (so user-supplied logs identify
  * the failing component) and emits an OTel error span (so render crashes show
  * up in Datadog). Deduped by error hash to survive boundary re-catches.
  */

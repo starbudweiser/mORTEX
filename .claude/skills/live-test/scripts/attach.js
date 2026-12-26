@@ -1,9 +1,9 @@
 // Pass this whole file as the `function` of the chrome-devtools `evaluate_script` tool.
-// It installs `window.__vortexLive` in the Vortex window and returns a summary of the app's state.
+// It installs `window.__vortexLive` in the mORTEX window and returns a summary of the app's state.
 // Later calls are one-liners, e.g. `() => window.__vortexLive.fakeGame("skyrimse")`.
 // The handle is lost when the window reloads (every HMR reload does that): attach again.
 () => {
-  // Vortex exposes no global for its store or extension api, so find them in React's internals.
+  // mORTEX exposes no global for its store or extension api, so find them in React's internals.
   const roots = [];
   for (const el of document.querySelectorAll("body, body *")) {
     const key = Object.keys(el).find((k) => k.startsWith("__reactContainer$"));
@@ -33,7 +33,7 @@
   const path = window.require("path");
   const os = window.require("os");
 
-  // Smallest file Vortex accepts as a Windows executable: DOS stub, PE signature, x64 machine type.
+  // Smallest file mORTEX accepts as a Windows executable: DOS stub, PE signature, x64 machine type.
   const fakeExecutable = () => {
     const buffer = Buffer.alloc(512);
     buffer.write("MZ", 0);
@@ -67,7 +67,7 @@
   const hasProfiles = (gameId) =>
     Object.values(store.getState().persistent.profiles ?? {}).some((p) => p.gameId === gameId);
 
-  // Where Vortex keeps a game's staged mods and its downloads (the defaults of getInstallPath and
+  // Where mORTEX keeps a game's staged mods and its downloads (the defaults of getInstallPath and
   // getDownloadPath, or the user's own setting).
   const profileFolders = (gameId) => {
     const s = store.getState();
@@ -91,7 +91,7 @@
     };
   };
 
-  // Deletes a folder only when nothing is left in it but empty folders and Vortex's own marker.
+  // Deletes a folder only when nothing is left in it but empty folders and mORTEX's own marker.
   const removeIfEmpty = (dir) => {
     if (!path.isAbsolute(dir) || dir.includes("{")) return "not resolved: check by hand";
     if (!fs.existsSync(dir)) return "absent";
@@ -149,7 +149,7 @@
       };
     },
 
-    /** Ids and names of every game this Vortex has an extension for, optionally filtered. */
+    /** Ids and names of every game this mORTEX has an extension for, optionally filtered. */
     games(filter) {
       const needle = (filter ?? "").toLowerCase();
       return store
@@ -216,7 +216,7 @@
     },
 
     /**
-     * Tells Vortex the game is installed at `gamePath`, the way picking the folder by hand does
+     * Tells mORTEX the game is installed at `gamePath`, the way picking the folder by hand does
      * once the folder passed the requiredFiles check (which is repeated here). A game that is
      * managed with a real install is refused: stop managing it first, so its mods are purged out
      * of the real folder, then manage the fake one.
@@ -338,7 +338,7 @@
     },
 
     /**
-     * Starts "Stop managing" for the game. Vortex asks for confirmation: click "Delete profiles",
+     * Starts "Stop managing" for the game. mORTEX asks for confirmation: click "Delete profiles",
      * then call forgetFakeGame. Doesn't wait, so the dialog can be answered.
      */
     unmanage(gameId) {
@@ -425,6 +425,6 @@
     },
   };
 
-  window.__vortexLive = live;
+  window.__mortexLive = live;
   return live.summary();
 };

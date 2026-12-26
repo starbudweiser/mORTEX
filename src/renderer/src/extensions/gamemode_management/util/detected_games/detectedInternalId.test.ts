@@ -1,4 +1,4 @@
-import { NexusGameDomain } from "@vortex/shared";
+import { NexusGameDomain } from "@mortex/shared";
 import { describe, expect, it } from "vitest";
 
 import type { IGameStored } from "@/types/IState";

@@ -1,4 +1,4 @@
-import { QualifiedPath } from "@vortex/shared/filesystem";
+import { QualifiedPath } from "@mortex/shared/filesystem";
 import { describe, it, expect, vi, beforeEach } from "vitest";
 
 import { installInMemoryFS } from "../test-utils/fsApi";

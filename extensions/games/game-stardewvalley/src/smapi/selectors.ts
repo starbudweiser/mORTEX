@@ -11,7 +11,7 @@ import { selectSdvMods } from "../state/selectors";
 /**
  * Resolves the discovered SMAPI tool entry for Stardew Valley.
  *
- * @param api Vortex extension API (`types.IExtensionApi`) used to read
+ * @param api mORTEX extension API (`types.IExtensionApi`) used to read
  * discovery state.
  * @returns Discovered tool (`types.IDiscoveredTool`) when present and has a
  * path; otherwise `undefined`.
@@ -26,7 +26,7 @@ export function findSMAPITool(api: types.IExtensionApi): types.IDiscoveredTool |
 /**
  * Lists currently enabled installed mods that correspond to the SMAPI package.
  *
- * @param api Vortex extension API (`types.IExtensionApi`) used to read profile
+ * @param api mORTEX extension API (`types.IExtensionApi`) used to read profile
  * and mod state.
  * @returns Active SMAPI mods (`types.IMod[]`) for the last active Stardew
  * profile.
@@ -45,7 +45,7 @@ export function getSMAPIMods(api: types.IExtensionApi): types.IMod[] {
 /**
  * Selects the newest enabled SMAPI mod entry by semantic version.
  *
- * @param api Vortex extension API (`types.IExtensionApi`) used to resolve
+ * @param api mORTEX extension API (`types.IExtensionApi`) used to resolve
  * active SMAPI mods.
  * @returns Highest-version SMAPI mod (`types.IMod`) when any are enabled;
  * otherwise `undefined`.

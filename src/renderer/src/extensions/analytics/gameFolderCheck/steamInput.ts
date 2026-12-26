@@ -1,7 +1,7 @@
 import path from "node:path";
 
-import type { VortexGameId } from "@vortex/shared";
-import type { IGameFolderCheckInput, IGameFolderCheckLimits } from "@vortex/shared/ipc";
+import type { MortexGameId } from "@mortex/shared";
+import type { IGameFolderCheckInput, IGameFolderCheckLimits } from "@mortex/shared/ipc";
 
 import type { IState } from "../../../types/IState";
 import { normPath } from "../../../util/normPath";
@@ -13,17 +13,17 @@ import { getGame, getGameStoresSafe } from "../../gamemode_management/util/getGa
 import { numericGameIdToDomainName } from "../../nexus_integration/util";
 import { convertGameIdReverse } from "../../nexus_integration/util/convertGameId";
 
-export function isSteamGame(state: IState, gameId: VortexGameId): boolean {
+export function isSteamGame(state: IState, gameId: MortexGameId): boolean {
   const discovery = discoveryByGame(state, gameId);
   return discovery?.path !== undefined && discovery.store === "steam";
 }
 
 /**
  * Steam app ids the detected-games response matched for a game, by the id its card uses: the
- * known game's id, the domain for a game no extension knows, or the Tier 0 id once Vortex
+ * known game's id, the domain for a game no extension knows, or the Tier 0 id once mORTEX
  * manages it without one.
  */
-function detectedSteamAppIds(state: IState, gameId: VortexGameId): string[] {
+function detectedSteamAppIds(state: IState, gameId: MortexGameId): string[] {
   const { known, detectedGames } = state.session.gameMode;
   const discovered = state.settings.gameMode.discovered;
   return detectedGames.flatMap((game) => {
@@ -37,11 +37,11 @@ function detectedSteamAppIds(state: IState, gameId: VortexGameId): string[] {
 
 /**
  * The Steam scan's entry for a game: by app id first, because the depots belong to Steam's own
- * install folder, which can differ from where Vortex deploys; then by path. A game Vortex
+ * install folder, which can differ from where mORTEX deploys; then by path. A game mORTEX
  * hasn't discovered (no extension installed yet) is matched by the app ids the detected-games
  * response found for it.
  */
-export function steamEntryFor(state: IState, gameId: VortexGameId): ISteamEntry | undefined {
+export function steamEntryFor(state: IState, gameId: MortexGameId): ISteamEntry | undefined {
   const discovery = discoveryByGame(state, gameId);
   const entries = (getGameStoresSafe()
     .find((store) => store.id === "steam")
@@ -62,10 +62,10 @@ export function steamEntryFor(state: IState, gameId: VortexGameId): ISteamEntry 
 }
 
 /**
- * Whether a game's folder can be checked by hand: Steam has install data for it, and Vortex
+ * Whether a game's folder can be checked by hand: Steam has install data for it, and mORTEX
  * either discovered it through Steam or hasn't discovered it at all.
  */
-export function canCheckSteamFolder(state: IState, gameId: VortexGameId): boolean {
+export function canCheckSteamFolder(state: IState, gameId: MortexGameId): boolean {
   const discovery = discoveryByGame(state, gameId);
   if (discovery?.path !== undefined && discovery.store !== "steam") return false;
   const entry = steamEntryFor(state, gameId);
@@ -75,7 +75,7 @@ export function canCheckSteamFolder(state: IState, gameId: VortexGameId): boolea
 /** Main's input for checking a game's Steam folder, or undefined if it can't be checked. */
 export async function steamCheckInput(
   state: IState,
-  gameId: VortexGameId,
+  gameId: MortexGameId,
   limits: IGameFolderCheckLimits,
   fullVerify: boolean,
 ): Promise<IGameFolderCheckInput | undefined> {

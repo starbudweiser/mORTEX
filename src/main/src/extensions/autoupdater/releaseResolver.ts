@@ -74,7 +74,7 @@ export function repoOwner(): string {
 }
 
 // Build metadata compares equal under semver (2.5.0+build == 2.5.0); ties in
-// pickRelease keep the first-seen release. Vortex doesn't tag with metadata.
+// pickRelease keep the first-seen release. mORTEX doesn't tag with metadata.
 function versionFromTag(tag: string): string | null {
   return semver.valid(tag.replace(/^v/, ""));
 }

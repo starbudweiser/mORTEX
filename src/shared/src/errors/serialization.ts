@@ -11,7 +11,7 @@ import {
   SetupError,
   UserCanceled,
 } from "../types/errors";
-import { MAX_CAUSE_DEPTH, VortexError, type VortexErrorData } from "./base";
+import { MAX_CAUSE_DEPTH, MortexError, type MortexErrorData } from "./base";
 import { parseError } from "./parser";
 
 /**
@@ -36,9 +36,9 @@ export interface ErrorOriginTracker {
    */
   readonly namespace: string;
   /** Stash a live error and return a context-local id, or undefined to opt out. */
-  capture(err: VortexError): string | undefined;
+  capture(err: MortexError): string | undefined;
   /** Return the original for a context-local id (namespace already stripped), if still held. */
-  resolve(id: string): VortexError | undefined;
+  resolve(id: string): MortexError | undefined;
 }
 
 /** Key under which the by-reference token rides in `data`. */
@@ -47,9 +47,9 @@ export const ORIGIN_REF_KEY = "__originRef" as const;
 type WithRef<T> = T & { [ORIGIN_REF_KEY]?: string };
 
 /** The VortexError wire form. */
-export interface SerializedVortexError {
+export interface SerializedMortexError {
   message: string;
-  data: WithRef<VortexErrorData>;
+  data: WithRef<MortexErrorData>;
   isTransient: boolean;
   /**
    * Throw-site stack. Without it a rehydrated error's stack starts at
@@ -57,7 +57,7 @@ export interface SerializedVortexError {
    * crosses the boundary and so collapses them all onto one fingerprint.
    */
   stack?: string;
-  cause?: SerializedVortexError;
+  cause?: SerializedMortexError;
 }
 
 /**
@@ -66,12 +66,12 @@ export interface SerializedVortexError {
  * Non-VortexError Error causes are coerced through `parseError` so the wire
  * chain stays uniformly typed; non-Error causes are dropped.
  */
-export function serializeVortexError(err: VortexError, depth: number = 0): SerializedVortexError {
-  const payload: WithRef<VortexErrorData> = { ...err.data };
+export function serializeMortexError(err: MortexError, depth: number = 0): SerializedMortexError {
+  const payload: WithRef<MortexErrorData> = { ...err.data };
   // TODO: can throw if payload contains values that can't be cloned, what behavior do we want here?
   const serializedData = structuredClone(payload);
 
-  const result: SerializedVortexError = {
+  const result: SerializedMortexError = {
     message: err.message,
     data: serializedData,
     isTransient: err.isTransient,
@@ -89,10 +89,10 @@ export function serializeVortexError(err: VortexError, depth: number = 0): Seria
   return result;
 }
 
-function serializeCause(value: unknown, depth: number): SerializedVortexError | undefined {
+function serializeCause(value: unknown, depth: number): SerializedMortexError | undefined {
   if (depth > MAX_CAUSE_DEPTH) return undefined;
-  if (value instanceof VortexError) return serializeVortexError(value, depth);
-  if (value instanceof Error) return serializeVortexError(parseError(value), depth);
+  if (value instanceof MortexError) return serializeMortexError(value, depth);
+  if (value instanceof Error) return serializeMortexError(parseError(value), depth);
   return undefined;
 }
 
@@ -101,10 +101,10 @@ function serializeCause(value: unknown, depth: number): SerializedVortexError | 
  * Pass the same `tracker` used to serialize to recover an error this context
  * owns by reference instead of reconstructing it.
  */
-export function deserializeVortexError(
-  serialized: SerializedVortexError,
+export function deserializeMortexError(
+  serialized: SerializedMortexError,
   tracker?: ErrorOriginTracker,
-): VortexError {
+): MortexError {
   const ref = serialized.data[ORIGIN_REF_KEY];
   if (ref !== undefined && tracker !== undefined) {
     const prefix = `${tracker.namespace}:`;
@@ -115,9 +115,9 @@ export function deserializeVortexError(
   }
 
   const cause =
-    serialized.cause !== undefined ? deserializeVortexError(serialized.cause, tracker) : undefined;
+    serialized.cause !== undefined ? deserializeMortexError(serialized.cause, tracker) : undefined;
 
-  const data: WithRef<VortexErrorData> = { ...serialized.data };
+  const data: WithRef<MortexErrorData> = { ...serialized.data };
   // Preserve the origin-ref token on `data` so a context that re-serializes the
   // rehydrated error in transit (e.g. main relaying a renderer callback error
   // back) carries the token through to the renderer.
@@ -144,7 +144,7 @@ export function deserializeVortexError(
  * keep working while the codebase moves to branching on `data.kind`. Remove this
  * and the {@link revive} call above once they have.
  */
-function reviveClass(message: string, data: VortexErrorData): VortexError | undefined {
+function reviveClass(message: string, data: MortexErrorData): MortexError | undefined {
   switch (data.kind) {
     case "argument-invalid":
       return new ArgumentInvalid(data.argument);
@@ -175,13 +175,13 @@ function reviveClass(message: string, data: VortexErrorData): VortexError | unde
 
 function revive(
   message: string,
-  data: WithRef<VortexErrorData>,
+  data: WithRef<MortexErrorData>,
   isTransient: boolean,
-  cause: VortexError | undefined,
-): VortexError {
+  cause: MortexError | undefined,
+): MortexError {
   const revived = reviveClass(message, data);
   if (revived === undefined) {
-    return new VortexError(message, data, { isTransient, cause });
+    return new MortexError(message, data, { isTransient, cause });
   }
 
   // The constructors synthesize their own message and payload, so overwrite both
@@ -199,12 +199,12 @@ function revive(
  * original thrown value (if it was an Error) is captured, so the live object
  * returns on rehydration.
  */
-export function toWireError(err: unknown, tracker?: ErrorOriginTracker): SerializedVortexError {
-  const vortexErr = err instanceof VortexError ? err : parseError(err);
+export function toWireError(err: unknown, tracker?: ErrorOriginTracker): SerializedMortexError {
+  const mortexErr = err instanceof MortexError ? err : parseError(err);
   const refId =
-    tracker !== undefined && err instanceof VortexError ? tracker.capture(err) : undefined;
+    tracker !== undefined && err instanceof MortexError ? tracker.capture(err) : undefined;
 
-  const wire = serializeVortexError(vortexErr);
+  const wire = serializeMortexError(mortexErr);
 
   if (refId !== undefined && tracker !== undefined) {
     wire.data[ORIGIN_REF_KEY] = `${tracker.namespace}:${refId}`;

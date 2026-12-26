@@ -1,6 +1,6 @@
 # Installing from Source
 
-Building Vortex from a clone. Pick the page for your platform, install the
+Building mORTEX from a clone. Pick the page for your platform, install the
 prerequisites it lists, then finish with [shared.md](shared.md), which covers
 the repository bootstrap common to all of them.
 

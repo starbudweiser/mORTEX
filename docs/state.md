@@ -114,7 +114,7 @@ Don't:
 
 ## Stored game uids
 
-The catalogue retires a `GameUid` when it merges two entries, so a uid Vortex stored may no
+The catalogue retires a `GameUid` when it merges two entries, so a uid mORTEX stored may no
 longer match the uids the backend sends. Every persisted uid is a `RecordedGameUid`, and a
 stored uid is never rewritten. Each retirement is appended to `persistent.gameMode.gameUidHistory`
 (`appendGameUidRetirements`, the only write; nothing edits or removes an entry, a wrong mapping is

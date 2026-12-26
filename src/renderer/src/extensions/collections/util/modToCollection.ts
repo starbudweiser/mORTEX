@@ -1,6 +1,6 @@
 import * as path from "path";
 
-import { getErrorCode, getErrorMessageOrDefault } from "@vortex/shared";
+import { getErrorCode, getErrorMessageOrDefault } from "@mortex/shared";
 import { generate as shortid } from "shortid";
 import type { IEntry } from "turbowalk";
 import turbowalk from "turbowalk";
@@ -203,7 +203,7 @@ async function rulesToCollectionMods(
         const dlGame: IGame =
           mod.attributes?.downloadGame !== undefined ? getGame(mod.attributes.downloadGame) : game;
 
-        // workaround where Vortex has no support for the game this download came from
+        // workaround where mORTEX has no support for the game this download came from
         const domainName =
           dlGame !== undefined ? nexusGameId(dlGame) : mod.attributes?.downloadGame;
 

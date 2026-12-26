@@ -12,16 +12,16 @@ import {
 import {
   SevenZipMock,
   extractFullMock,
-  resetVortexApiMocks,
+  resetMortexApiMocks,
   walkMock,
-} from "./fixtures/vortexApi.mock";
+} from "./fixtures/mortexApi.mock";
 import { installSMAPI, linuxSMAPIPlatform } from "./index";
 
 const normalizePathSeparators = (input: string) => input.replace(/\\/g, "/");
 
 describe("installers/smapi installSMAPI (linux)", () => {
   beforeEach(() => {
-    resetVortexApiMocks();
+    resetMortexApiMocks();
   });
 
   test("uses real linux install.dat listing and extracts the Linux executable", async () => {

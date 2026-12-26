@@ -2,11 +2,11 @@ import { actionsToReducerSpec, setField } from "../../../reducers/builder";
 import * as actions from "../actions/persistent";
 import type { IValidateKeyDataV2 } from "../types/IValidateKeyData";
 
-/** persistent.nexus: what Nexus Mods told us about the user and the latest Vortex release */
+/** persistent.nexus: what Nexus Mods told us about the user and the latest mORTEX release */
 export interface INexusPersistentState {
   /** the signed-in user; undefined while logged out or not fetched yet */
   userInfo?: IValidateKeyDataV2;
-  /** the newest Vortex version available on Nexus Mods */
+  /** the newest mORTEX version available on Nexus Mods */
   newestVersion?: string;
   // nothing writes or reads this; it has always been in the defaults, so persisted state has it
   lastUpdate: Record<string, never>;

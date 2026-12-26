@@ -1,5 +1,5 @@
-import { unknownToError } from "@vortex/shared";
-import { DataInvalid } from "@vortex/shared/errors";
+import { unknownToError } from "@mortex/shared";
+import { DataInvalid } from "@mortex/shared/errors";
 
 import { log } from "../../logging";
 import type { IExtensionApi } from "../../types/IExtensionContext";
@@ -20,7 +20,7 @@ import {
 } from "./actions/session";
 import { adoptedLoadOrder, orphansLegacyOrder } from "./adoption";
 import type { LoadOrderRegistry } from "./gameSupport";
-import { holdAwaitsMods, holdCanRestore, holdIsStale, vortexModIdOf } from "./hold";
+import { holdAwaitsMods, holdCanRestore, holdIsStale, mortexModIdOf } from "./hold";
 import { diffLoadOrder } from "./loadOrderDiff";
 import { dropRemovedProfileLoadOrders } from "./profileCleanup";
 import { reconcileLoadOrder } from "./reconcile";
@@ -342,7 +342,7 @@ function holdLoadOrders(
   if (profile?.gameId === undefined || isInstallationActive(state)) {
     return;
   }
-  const awaits = (entry: ILoadOrderEntry) => awaitedVortexModIds.includes(vortexModIdOf(entry));
+  const awaits = (entry: ILoadOrderEntry) => awaitedVortexModIds.includes(mortexModIdOf(entry));
   for (const gameEntry of registry.entries(profile.gameId).filter(isInUse)) {
     const loadOrder = loadOrderForProfile(state, profileId, gameEntry.loadOrderId);
     if (loadOrder.length > 0 && (awaitedVortexModIds.length === 0 || loadOrder.some(awaits))) {
@@ -358,12 +358,12 @@ function onWillRemoveMods(
   api: IExtensionApi,
   registry: LoadOrderRegistry,
   gameId: string,
-  vortexModIds: string[],
+  mortexModIds: string[],
   removeOptions: IRemoveModOptions | undefined,
 ): Promise<void> {
   if (removeOptions?.willBeReplaced === true) {
     const profileId = lastActiveProfileForGame(api.getState(), gameId);
-    holdLoadOrders(api, registry, profileId, vortexModIds);
+    holdLoadOrders(api, registry, profileId, mortexModIds);
   }
   return Promise.resolve();
 }
@@ -467,11 +467,11 @@ export function registerLoadOrderHandlers(api: IExtensionApi, registry: LoadOrde
   api.onStateChange(["persistent", "profiles"], (previous, current) => {
     void onProfilesChanged(api, registry, previous as Profiles, current as Profiles);
   });
-  api.onAsync<"will-remove-mods">("will-remove-mods", (gameId, vortexModIds, removeOptions) =>
-    onWillRemoveMods(api, registry, gameId, vortexModIds, removeOptions),
+  api.onAsync<"will-remove-mods">("will-remove-mods", (gameId, mortexModIds, removeOptions) =>
+    onWillRemoveMods(api, registry, gameId, mortexModIds, removeOptions),
   );
-  api.onAsync<"will-remove-mod">("will-remove-mod", (gameId, vortexModId, removeOptions) =>
-    onWillRemoveMods(api, registry, gameId, [vortexModId], removeOptions),
+  api.onAsync<"will-remove-mod">("will-remove-mod", (gameId, mortexModId, removeOptions) =>
+    onWillRemoveMods(api, registry, gameId, [mortexModId], removeOptions),
   );
   api.onAsync<"will-purge">("will-purge", (profileId) => onWillPurge(api, registry, profileId));
   api.onAsync<"did-deploy">("did-deploy", (profileId) =>

@@ -391,7 +391,7 @@ function infoComponent(context, props) {
           "li",
           {},
           t(
-            "If you cannot see your manually added mod in this load order - click refresh and Vortex " +
+            "If you cannot see your manually added mod in this load order - click refresh and mORTEX " +
               "should be able to pick it up as long as it has a valid manifest.json file.",
             { ns: I18N_NAMESPACE },
           ),
@@ -414,7 +414,7 @@ function resolveGameVersion(api, discoveryPath) {
     process.env.NODE_ENV !== "development" &&
     semver.satisfies(util.getApplication().version, "<1.4.0")
   ) {
-    return Promise.reject(new util.ProcessCanceled("not supported in older Vortex versions"));
+    return Promise.reject(new util.ProcessCanceled("not supported in older mORTEX versions"));
   }
   return getMinModVersion(discoveryPath, BAS_EXEC, true)
     .then((minVer) => {
@@ -604,9 +604,9 @@ function main(context) {
               "Blade & Sorcery version mismatch",
               {
                 text:
-                  "Vortex has detected a change in the installed version of Blade & Sorcery " +
+                  "mORTEX has detected a change in the installed version of Blade & Sorcery " +
                   "since the last deployment. Some of your mods may not work correctly. " +
-                  "Please restart Vortex to fix this issue.",
+                  "Please restart mORTEX to fix this issue.",
               },
               [{ label: "Ok", action: () => resolve() }],
             );

@@ -605,7 +605,7 @@ describe("nxm protocol resolver", () => {
   });
 
   /**
-   * Cancelling a membership on the website pushes nothing to Vortex, so the cached userInfo can
+   * Cancelling a membership on the website pushes nothing to mORTEX, so the cached userInfo can
    * still say premium and send the download down the api path. The api then refuses the keyless
    * download link with a 403, which is the cue to re-read the membership - never to assume it.
    */

@@ -1,5 +1,5 @@
+import { MortexGameId } from "@mortex/shared";
 import { act, renderHook } from "@testing-library/react";
-import { VortexGameId } from "@vortex/shared";
 import React, { type ReactNode } from "react";
 import { Provider } from "react-redux";
 import { describe, expect, it, vi } from "vitest";
@@ -23,7 +23,7 @@ vi.mock("../../../gamemode_management/util/modTypeExtensions", () => {
   const types = [
     {
       typeId: "dinput",
-      isSupported: (gameId: VortexGameId) => gameId === VortexGameId("game"),
+      isSupported: (gameId: MortexGameId) => gameId === MortexGameId("game"),
       options: { name: "Engine injector" },
       getPath: () => "/games/test",
     },
@@ -103,8 +103,8 @@ const renderEdits = (mods: IModWithState[]) => {
   const store = makeModsTableStore({
     knownGames: KNOWN,
     discovered: {
-      [VortexGameId("game")]: { path: "/games/test" },
-      [VortexGameId("skyrimvr")]: { path: "/games/skyrimvr" },
+      [MortexGameId("game")]: { path: "/games/test" },
+      [MortexGameId("skyrimvr")]: { path: "/games/skyrimvr" },
     },
   });
   const dispatch = vi.spyOn(store, "dispatch");
@@ -254,26 +254,26 @@ describe("useModAdvancedEdits", () => {
       ).toMatchObject({ value: "skyrim" });
     });
 
-    it("shows a section with no Vortex game as it's kept", () => {
+    it("shows a section with no mORTEX game as it's kept", () => {
       expect(
         byId(renderEdits([nexusMod({ downloadGame: "morrowind" })]).edits, "gameSection"),
       ).toMatchObject({ value: "morrowind" });
     });
 
-    it("names a game Vortex knows with no Nexus Mods section yet, without guessing one", () => {
+    it("names a game mORTEX knows with no Nexus Mods section yet, without guessing one", () => {
       expect(
         byId(renderEdits([nexusMod({ downloadGame: "local" })]).edits, "gameSection"),
       ).toMatchObject({ value: "", valueLabel: "Another Game" });
     });
 
-    it("shows no section for one kept that's neither a game Vortex knows nor on the site", () => {
+    it("shows no section for one kept that's neither a game mORTEX knows nor on the site", () => {
       expect(
         byId(renderEdits([nexusMod({ downloadGame: "gone" })]).edits, "gameSection"),
       ).toMatchObject({ value: "" });
     });
 
     it.each([
-      ["a game Vortex knows, as its id", "testgame", "game"],
+      ["a game mORTEX knows, as its id", "testgame", "game"],
       ["one it doesn't, under its domain", "morrowind", "morrowind"],
       ["the installed one of two games sharing it", "skyrimspecialedition", "skyrimvr"],
     ])("saves the section picked: %s", (_, domain, saved) => {

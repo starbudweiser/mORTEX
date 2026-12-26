@@ -16,7 +16,7 @@ export function isFeedbackRequiredLabel(label: string): boolean {
   return ["help wanted", "waiting for reply"].indexOf(label) !== -1;
 }
 
-export function isVortexDev(comment: IGithubComment): boolean {
+export function isMortexDev(comment: IGithubComment): boolean {
   // TODO: there must be a better way to distinctly identify a staff member
   //  we could go by organisation, but that would mean having the org set to public
   //  (which I thought we already had, but I guess I was mistaken)
@@ -73,7 +73,7 @@ export function getLastDevComment(
   }
 
   return requestFromApi(issue.comments_url).then((comments: IGithubComment[]) => {
-    const relevant = comments.filter(isVortexDev);
+    const relevant = comments.filter(isMortexDev);
     if (relevant.length === 0) {
       return Promise.resolve(undefined);
     }
@@ -91,8 +91,8 @@ export function getLastDevComment(
 
     // Check if the user has already responded after our last comment
     //  it's possible that the user had responded to our comment before,
-    //  but has re-installed Vortex (taking an extra step to erase the state db as well)
-    //  in which case Vortex will raise the issue responder again asking him
+    //  but has re-installed mORTEX (taking an extra step to erase the state db as well)
+    //  in which case mORTEX will raise the issue responder again asking him
     //  a question he probably already responded to.
     const reportedByPattern = `Reported by: ${nexusUserId}`.toLowerCase();
     const lastCommentResponseMS = comments.reduce((newestCommentMS, comment) => {
@@ -103,7 +103,7 @@ export function getLastDevComment(
         lastCommentUpdatedMS < createdAtMS &&
         newestCommentMS < createdAtMS
       ) {
-        // We're looking for all comments created by the vortex feedback system
+        // We're looking for all comments created by the mORTEX feedback system
         //  that include the "reported by [username]" pattern and have been created
         //  _after_ our last developer comment. We're only interested in the highest
         //  value in milliseconds.

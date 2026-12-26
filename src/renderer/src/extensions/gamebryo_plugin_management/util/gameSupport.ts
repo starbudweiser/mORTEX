@@ -7,7 +7,7 @@ import { log } from "../../../logging";
 import type { IExtensionApi } from "../../../types/IExtensionContext";
 import type { IState } from "../../../types/IState";
 import * as fs from "../../../util/fs";
-import getVortexPath from "../../../util/getVortexPath";
+import getMortexPath from "../../../util/getMortexPath";
 import { makeOverlayableDictionary } from "../../../util/util";
 import { discoveryByGame, gameById } from "../../gamemode_management/selectors";
 import type { IDiscoveryResult } from "../../gamemode_management/types/IDiscoveryResult";
@@ -379,7 +379,7 @@ export function appDataPath(gameMode: string): string {
   const dataPath = gameSupport.get(gameMode, "appDataPath");
 
   // localAppData: %LOCALAPPDATA% on Windows, the active bottle's AppData/Local on macOS
-  return path.join(getVortexPath("localAppData"), dataPath);
+  return path.join(getMortexPath("localAppData"), dataPath);
 }
 
 export function gameDataPath(gameMode: string): string {
@@ -414,7 +414,7 @@ export function knownGame(gameMode: string): boolean {
   return gameSupport.has(gameMode);
 }
 
-/** Whether Vortex manages the profile's plugins, falling back to the game's default. */
+/** Whether mORTEX manages the profile's plugins, falling back to the game's default. */
 export function pluginManagementEnabled(
   state: IStateWithGamebryo,
   gameMode: string,
@@ -424,7 +424,7 @@ export function pluginManagementEnabled(
   return state.settings.plugins?.pluginManagementEnabled?.[profileId] ?? defaultVal;
 }
 
-/** Whether the game's last active profile has Vortex managing its plugins. */
+/** Whether the game's last active profile has mORTEX managing its plugins. */
 export function gameSupported(gameMode: string): boolean {
   const state = getApi().getState<IStateWithGamebryo>();
   if (!pluginManagementEnabled(state, gameMode, lastActiveProfileForGame(state, gameMode))) {

@@ -63,7 +63,7 @@ export const ExternalImagePlaceholderDemo = () => (
       </Typography>
 
       <Typography appearance="subdued">
-        Shown wherever a mod description embeds an image hosted outside Nexus Mods, which Vortex
+        Shown wherever a mod description embeds an image hosted outside Nexus Mods, which mORTEX
         doesn't load. The variant is picked from its alt text, whether it's a link, and whether it
         sits next to other external images.
       </Typography>

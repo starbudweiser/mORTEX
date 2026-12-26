@@ -1,6 +1,6 @@
 import type { QualifiedPath } from "@nexusmods/paths";
 
-import { VortexError } from "../errors/base";
+import { MortexError } from "../errors/base";
 import type { StatusTime } from "./filesystem";
 import { InMemoryFS } from "./in-memory";
 import type { FileNode, WalkFailure } from "./in-memory-store";
@@ -111,32 +111,32 @@ function throwSeedFailure(failure: WalkFailure): never {
   const path = failure.path.value;
   switch (failure.type) {
     case "missing-entry":
-      throw new VortexError(`Seed path '${path}' does not exist`, {
+      throw new MortexError(`Seed path '${path}' does not exist`, {
         kind: "fs:not-found",
         path,
       });
     case "not-a-directory":
-      throw new VortexError(`Seed path '${path}' is not a directory`, {
+      throw new MortexError(`Seed path '${path}' is not a directory`, {
         kind: "fs:not-a-directory",
         path,
       });
     case "not-empty":
-      throw new VortexError(`Seed path '${path}' is not empty`, {
+      throw new MortexError(`Seed path '${path}' is not empty`, {
         kind: "fs:directory-not-empty",
         path,
       });
     case "no-parent":
-      throw new VortexError(`Seed path '${path}' cannot receive children`, {
+      throw new MortexError(`Seed path '${path}' cannot receive children`, {
         kind: "fs:not-found",
         path,
       });
     case "target-exists":
-      throw new VortexError(`Seed path '${path}' already exists`, {
+      throw new MortexError(`Seed path '${path}' already exists`, {
         kind: "fs:already-exists",
         path,
       });
     case "symlink-loop":
-      throw new VortexError(`Symlink loop while seeding '${path}'`, {
+      throw new MortexError(`Symlink loop while seeding '${path}'`, {
         kind: "os:generic",
         originalCode: "ELOOP",
       });

@@ -1,4 +1,4 @@
-import { VortexGameId } from "@vortex/shared";
+import { MortexGameId } from "@mortex/shared";
 
 import { setCurrentProfile } from "@/extensions/profile_management/actions/settings";
 import { actionsToReducerSpec } from "@/reducers/builder";
@@ -24,7 +24,7 @@ export interface IBrowseSessionState {
   /** The text its mods' names are searched for, as entered, whatever the view; none for none. */
   modSearchText?: string;
   /** The active game, so activating another clears the search text. */
-  activeGameId?: VortexGameId;
+  activeGameId?: MortexGameId;
 }
 
 declare module "@/types/IState" {
@@ -63,7 +63,7 @@ export const sessionReducer = actionsToReducerSpec<IBrowseSessionState, typeof a
     setBrowseSection: (state, payload) => ({ ...state, section: payload }),
     setBrowseModSearchText: (state, payload) => ({ ...state, modSearchText: payload }),
     setCurrentProfile: (state, { gameId }) => {
-      const activeGameId = gameId ? VortexGameId(gameId) : undefined;
+      const activeGameId = gameId ? MortexGameId(gameId) : undefined;
 
       if (activeGameId === state.activeGameId) {
         return state;

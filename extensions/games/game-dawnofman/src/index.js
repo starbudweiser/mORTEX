@@ -12,7 +12,7 @@ const SCENE_FILE_EXT = ".scn.xml";
 const UMM_MOD_INFO = "Info.json";
 
 function getSceneFolder() {
-  return path.join(util.getVortexPath("documents"), "DawnOfMan", "Scenarios");
+  return path.join(util.getMortexPath("documents"), "DawnOfMan", "Scenarios");
 }
 
 function readRegistryKey(hive, key, name) {
@@ -67,7 +67,7 @@ function prepareForModding(discovery) {
           [
             { label: "Continue", action: () => resolve() },
             {
-              label: "More on Vortex Tools",
+              label: "More on mORTEX Tools",
               action: () => {
                 util
                   .opn("https://wiki.nexusmods.com/index.php/Category:Tool_Setup")

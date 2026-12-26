@@ -1,4 +1,4 @@
-import { type NexusGameId } from "@vortex/shared";
+import { type NexusGameId } from "@mortex/shared";
 
 import type { IState } from "@/types/IState";
 
@@ -20,7 +20,7 @@ export function supportTier(state: IState, gameId: NexusGameId): Tier {
 
   const domain = numericGameIdToDomainName(gameId);
   if (domain !== undefined) {
-    // a game Vortex knows is handled by its installed extension, whatever the
+    // a game mORTEX knows is handled by its installed extension, whatever the
     // endpoint says (it leaves out the bundled ones)
     if ((state.session.gameMode?.known ?? []).some((game) => nexusGameId(game) === domain)) {
       return Tiers.tier2;

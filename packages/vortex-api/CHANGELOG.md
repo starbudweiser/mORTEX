@@ -61,7 +61,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ### Changed
 
-- Package renamed from `vortex_devel` to `@vortex/renderer`; entry point changed from `index.d.ts` to `api.d.ts`
+- Package renamed from `vortex_devel` to `@mortex/renderer`; entry point changed from `index.d.ts` to `api.d.ts`
 - `runElevated` has a new signature: `(ipcPath, func, args?) => Promise<string>` using `IElevatedIpc`
 - `Icon` converted from class component to `FC<IIconProps>`
 - `DNDContainer` converted from class component to `FC<IDNDContainerProps>`

@@ -1,4 +1,4 @@
-import { NexusGameDomain, NexusGameId } from "@vortex/shared";
+import { NexusGameDomain, NexusGameId } from "@mortex/shared";
 import { describe, expect, it } from "vitest";
 
 import * as actions from "../actions/app";

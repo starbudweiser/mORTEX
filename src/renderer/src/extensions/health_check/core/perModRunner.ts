@@ -1,7 +1,7 @@
 import * as fs from "fs";
 import * as path from "path";
 
-import { unknownToError } from "@vortex/shared";
+import { unknownToError } from "@mortex/shared";
 
 import type { IExtensionApi } from "../../../types/IExtensionContext";
 import type {

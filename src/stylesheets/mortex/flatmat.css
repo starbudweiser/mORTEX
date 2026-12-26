@@ -1510,10 +1510,21 @@
 }
 /* Fichiers */
 .mx-fgc {
-    grid-template-columns: minmax(0, 1fr) calc(240px * var(--mx-ts, 1)) calc(64px * var(--mx-ts, 1));
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) calc(64px * var(--mx-ts, 1));
+}
+/* fenêtre étroite : l'arbre cède de la place aux noms de fichiers */
+@media (max-width: 1280px) {
+    .mx-files .mx-tree {
+        width: calc(150px * var(--mx-ts, 1));
+    }
+}
+/* fenêtre étroite : les filtres passent sous la recherche au lieu d'être coupés */
+.mx-files .mx-tb {
+    flex-wrap: wrap;
 }
 .mx-files .mx-tb .mx-field {
     width: calc(300px * var(--mx-ts, 1));
+    max-width: 100%;
 }
 .mx-ih h3.mx-fname {
     overflow-wrap: anywhere;
@@ -1682,9 +1693,7 @@
 }
 /* Fichiers › Abîmés */
 .mx-agc {
-    grid-template-columns: minmax(0, 1fr) calc(240px * var(--mx-ts, 1)) calc(
-            150px * var(--mx-ts, 1)
-        );
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) calc(130px * var(--mx-ts, 1));
 }
 .mx-scan {
     display: flex;
@@ -1736,9 +1745,7 @@
 }
 /* Fichiers › Poids */
 .mx-tgc {
-    grid-template-columns:
-        minmax(0, 1fr) calc(100px * var(--mx-ts, 1)) calc(110px * var(--mx-ts, 1))
-        calc(160px * var(--mx-ts, 1));
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 0.7fr) minmax(0, 0.7fr) minmax(0, 1fr);
 }
 .mx-vbar {
     height: 5px;

@@ -125,7 +125,7 @@ function emitExited(api: IExtensionApi, record: ILaunchRecord, reliable: boolean
 
 /**
  * Records the exit code for a launched exe (from runExecutable) so the paired app_game_exited can
- * report it. No-op when the launch isn't tracked, e.g. a store launch Vortex didn't spawn itself.
+ * report it. No-op when the launch isn't tracked, e.g. a store launch mORTEX didn't spawn itself.
  */
 export function recordLaunchExit(exePath: string, code: number | null): void {
   const record = pendingLaunches.get(makeExeId(exePath));

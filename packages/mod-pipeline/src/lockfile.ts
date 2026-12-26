@@ -7,7 +7,7 @@ import { z } from "./zodJitless";
 /** The kinds of origin a deployed file has. */
 export const FileSourceKind = {
   Nexus: "NEXUS",
-  VortexGenerated: "VORTEX_GENERATED",
+  MortexGenerated: "VORTEX_GENERATED",
   UserGenerated: "USER_GENERATED",
 } as const;
 export type FileSourceKind = (typeof FileSourceKind)[keyof typeof FileSourceKind];
@@ -21,7 +21,7 @@ export type HashType = (typeof HashType)[keyof typeof HashType];
 /** Where a deployed file comes from. */
 export type FileOrigin =
   | { source: typeof FileSourceKind.Nexus; nexusFileId: NexusFileId }
-  | { source: typeof FileSourceKind.VortexGenerated }
+  | { source: typeof FileSourceKind.MortexGenerated }
   | { source: typeof FileSourceKind.UserGenerated };
 
 /** A file's absolute destination and its content's hash. */
@@ -35,10 +35,10 @@ export interface FileEntry {
 /** A deployed file: its origin, its content's hash and its absolute destination. */
 export type FileSource = FileOrigin & FileEntry;
 
-/** A file Vortex or a game extension writes during a deployment. */
+/** A file mORTEX or a game extension writes during a deployment. */
 export type GeneratedFileSource = Extract<
   FileSource,
-  { source: typeof FileSourceKind.VortexGenerated }
+  { source: typeof FileSourceKind.MortexGenerated }
 >;
 
 /**
@@ -83,7 +83,7 @@ const fileSourceSchema = z.discriminatedUnion("source", [
     nexusFileId: z.string().transform(NexusFileId),
     ...fileFields,
   }),
-  z.object({ source: z.literal(FileSourceKind.VortexGenerated), ...fileFields }),
+  z.object({ source: z.literal(FileSourceKind.MortexGenerated), ...fileFields }),
   z.object({ source: z.literal(FileSourceKind.UserGenerated), ...fileFields }),
 ]);
 

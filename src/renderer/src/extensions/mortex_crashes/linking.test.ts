@@ -1,4 +1,4 @@
-import type { CrashEvent } from "@vortex/shared/ipc";
+import type { CrashEvent } from "@mortex/shared/ipc";
 import { describe, expect, it } from "vitest";
 
 import { buildFileIndex, linkEvent, modAppearance, sortNewestFirst } from "./linking";

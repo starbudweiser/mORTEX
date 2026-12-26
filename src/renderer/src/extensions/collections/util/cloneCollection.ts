@@ -1,6 +1,6 @@
 import * as path from "path";
 
-import { unknownToError } from "@vortex/shared";
+import { unknownToError } from "@mortex/shared";
 
 import type { IDialogResult } from "../../../types/IDialog";
 import type { IExtensionApi } from "../../../types/IExtensionContext";

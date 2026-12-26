@@ -8,7 +8,7 @@
 import { stat } from "node:fs/promises";
 import path from "path";
 
-import { getErrorCode } from "@vortex/shared";
+import { getErrorCode } from "@mortex/shared";
 
 import type { IExtensionApi } from "../../../types/IExtensionContext";
 import type { IState } from "../../../types/IState";
@@ -41,7 +41,7 @@ async function setDownloadGames(
       const moveOperation = async () => {
         const filePath = await moveDownload(state, download.localPath, fromGameId, gameIds[0]);
         // game may be undefined if the download is recognized but it's for a
-        // game Vortex doesn't support
+        // game mORTEX doesn't support
         const batched = [setCompatibleGames(dlId, gameIds)];
         const fileName = path.basename(filePath);
         // the name may have changed if the target path already existed because a counter would

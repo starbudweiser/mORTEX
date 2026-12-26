@@ -1,6 +1,6 @@
+import { NexusGameDomain, getErrorMessageOrDefault, redactUrlForLog } from "@mortex/shared";
 import type { IModFile, IModFileQuery } from "@nexusmods/nexus-api";
 import type Nexus from "@nexusmods/nexus-api";
-import { NexusGameDomain, getErrorMessageOrDefault, redactUrlForLog } from "@vortex/shared";
 import type { TFunction } from "i18next";
 import React, { useCallback, useContext, useEffect, useRef, useState } from "react";
 import { Button } from "react-bootstrap";

@@ -1,6 +1,6 @@
 import * as path from "path";
 
-import { getErrorCode, getErrorMessageOrDefault } from "@vortex/shared";
+import { getErrorCode, getErrorMessageOrDefault } from "@mortex/shared";
 import type PromiseBB from "bluebird";
 import * as React from "react";
 import { Button, ControlLabel, FormGroup, HelpBlock } from "react-bootstrap";
@@ -23,7 +23,7 @@ import type { IExtensionApi } from "../../types/IExtensionContext";
 import type { IState } from "../../types/IState";
 import { relaunch } from "../../util/commandLine";
 import * as fs from "../../util/fs";
-import getVortexPath from "../../util/getVortexPath";
+import getMortexPath from "../../util/getMortexPath";
 import type { TFunction } from "../../util/i18n";
 import { log } from "../../util/log";
 import relativeTime from "../../util/relativeTime";
@@ -103,7 +103,7 @@ export async function selectAndRestoreBackup(api: IExtensionApi, t: TFunction): 
     actions: DialogActions,
   ) => (api.showDialog as NonNullable<IExtensionApi["showDialog"]>)(type, title, content, actions);
 
-  const basePath = path.join(getVortexPath("temp"), FULL_BACKUP_PATH);
+  const basePath = path.join(getMortexPath("temp"), FULL_BACKUP_PATH);
   const locale = api.locale();
 
   const choices: ICheckbox[] = [

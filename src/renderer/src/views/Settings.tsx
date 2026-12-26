@@ -135,7 +135,7 @@ export const Settings: React.FC<React.PropsWithChildren<{ active?: boolean; page
     .sort(sortByPriority);
 
   // The active tab is persisted (and deep-linked into, e.g. from Health Check via
-  // setSettingsPage("Vortex")) by its untranslated title, so that stays the tab
+  // setSettingsPage("mORTEX")) by its untranslated title, so that stays the tab
   // identity (panelId). The label shown is the translated title.
   const page =
     visibleTabs.find((iter) => iter.title === settingsPage) !== undefined

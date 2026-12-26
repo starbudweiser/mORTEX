@@ -1,7 +1,7 @@
+import type { components } from "@mortex/nexus-api-v3";
+import { V3ApiError } from "@mortex/nexus-api-v3";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { act, renderHook, waitFor } from "@testing-library/react";
-import type { components } from "@vortex/nexus-api-v3";
-import { V3ApiError } from "@vortex/nexus-api-v3";
 import React, { type ReactNode } from "react";
 import { Provider } from "react-redux";
 import { combineReducers, createStore, type Store } from "redux";
@@ -30,7 +30,7 @@ vi.mock("../use_game_domain_name/useGameDomainName.hook", () => ({
   useGameDomainName: () => mocks.gameDomainName,
 }));
 vi.mock("@/extensions/nexus_integration/nexusV3Client", () => ({
-  createVortexNexusV3Client: () => ({
+  createMortexNexusV3Client: () => ({
     searchMods: (search: ModsSearchRequest) => {
       mocks.requestCount += 1;
       return new Promise((resolve, reject) => mocks.pending.push({ search, resolve, reject }));

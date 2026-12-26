@@ -825,7 +825,7 @@ class ImportDialog extends ComponentEx<IProps, IComponentState> {
       return;
     }
 
-    // Check whether the user wants Vortex to automatically install all imported
+    // Check whether the user wants mORTEX to automatically install all imported
     //  mod archives.
     if (installModsOnFinish) {
       this.installMods(imported);
@@ -947,7 +947,7 @@ class ImportDialog extends ComponentEx<IProps, IComponentState> {
 
     if (autoSortEnabled) {
       // We don't want the sorting functionality to kick off as the user
-      //  is removing plugins through NMM with Vortex open.
+      //  is removing plugins through NMM with mORTEX open.
       this.context.api.events.emit("autosort-plugins", false);
     }
 

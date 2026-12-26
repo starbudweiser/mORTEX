@@ -287,7 +287,9 @@ export const DOMAIN_COMMANDS: Record<string, (api: IExtensionApi, args: Args) =>
     const profile = findProfile(api, need(args, "profile"));
     confirmed(args, `Deleting the profile ${profile.name}`);
     const done = removeProfile(api, profile.id);
-    if (!done) throw new DomainError("mORTEX refused to delete it now (a deployment is running?)");
+    // ne rend `false` que sur un refus : rien sur une suppression lancée
+    if (done === false)
+      throw new DomainError("mORTEX refused to delete it now (a deployment is running?)");
     return { deleted: profile.id, name: profile.name };
   },
 
@@ -543,7 +545,8 @@ export const DOMAIN_COMMANDS: Record<string, (api: IExtensionApi, args: Args) =>
   versions: async (api) => {
     const { gameId } = ctx(api);
     const vctx = versionContext(api);
-    if (vctx === undefined) throw new DomainError(`game versions are not kept for ${gameId}`);
+    if (vctx === undefined)
+      throw new DomainError(`game versions of ${gameId} are kept only inside a CrossOver bottle`);
     const [now, kept] = await Promise.all([readGameNow(vctx.gamePath), listVersions(vctx.root)]);
     const stats = await dllStats(vctx.gamePath, kept);
     return {
@@ -576,7 +579,8 @@ export const DOMAIN_COMMANDS: Record<string, (api: IExtensionApi, args: Args) =>
   "versions.restore": async (api, args) => {
     const { gameId } = ctx(api);
     const vctx = versionContext(api);
-    if (vctx === undefined) throw new DomainError(`game versions are not kept for ${gameId}`);
+    if (vctx === undefined)
+      throw new DomainError(`game versions of ${gameId} are kept only inside a CrossOver bottle`);
     const id = need(args, "id");
     if (!(await listVersions(vctx.root)).some((v) => v.id === id)) {
       throw new DomainError(`no kept game version "${id}"`);

@@ -23,7 +23,7 @@ export interface IItemRendererProps {
   loadOrderId?: string;
 
   // Function components cannot be given refs, which means that DnD
-  //  will not work when using the Vortex API's DraggableItem without
+  //  will not work when using the mORTEX API's DraggableItem without
   //  forwarding the ref to the itemRenderer.
   setRef?: (ref: any) => void;
 }
@@ -45,7 +45,7 @@ export interface ILoadOrderEntry<T = any> {
 
   // The id of the mod to which this LO entry belongs.
   //  It's extremely important to set this property for entries
-  //  generated from mods that are actively managed by Vortex; forgetting
+  //  generated from mods that are actively managed by mORTEX; forgetting
   //  to do so can result in unexpected behaviour (such as entries not
   //  being included in a collection)
   //  can be left undefined if the entry is not managed by Vortex.

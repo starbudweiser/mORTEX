@@ -1,4 +1,4 @@
-import { ChaosFS, InMemoryFSBuilder, QualifiedPath, toWire } from "@vortex/shared/filesystem";
+import { ChaosFS, InMemoryFSBuilder, QualifiedPath, toWire } from "@mortex/shared/filesystem";
 import { describe, expect, it, vi } from "vitest";
 
 const { handlers } = vi.hoisted(() => ({
@@ -13,7 +13,7 @@ vi.mock("./ipc", () => ({
   },
 }));
 vi.mock("electron", () => ({ app: {}, ipcMain: { on: vi.fn() } }));
-vi.mock("./getVortexPath", () => ({ getVortexPath: vi.fn(() => "/vortex") }));
+vi.mock("./getMortexPath", () => ({ getMortexPath: vi.fn(() => "/vortex") }));
 
 import { init } from "./ipcHandlers";
 

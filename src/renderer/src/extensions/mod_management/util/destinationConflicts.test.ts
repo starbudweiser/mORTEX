@@ -1,6 +1,6 @@
+import { MortexModStagingFolder } from "@mortex/shared";
+import { type InMemoryFS, QualifiedPath } from "@mortex/shared/filesystem";
 import { relativePath } from "@nexusmods/paths";
-import { VortexModStagingFolder } from "@vortex/shared";
-import { type InMemoryFS, QualifiedPath } from "@vortex/shared/filesystem";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 
 import { installInMemoryFS } from "@/test-utils/fsApi";
@@ -26,7 +26,7 @@ const manifest = (
   files: files.map((file) => ({ time: 0, ...file })),
 });
 
-const folder = VortexModStagingFolder;
+const folder = MortexModStagingFolder;
 
 const paths = (...values: string[]) => values.map((value) => relativePath(value));
 

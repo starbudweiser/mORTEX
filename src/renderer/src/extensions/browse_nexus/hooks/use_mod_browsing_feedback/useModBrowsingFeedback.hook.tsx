@@ -100,7 +100,7 @@ export const useModBrowsingFeedback = (
             { key: "easy_to_find", label: t("Easy to find mods") },
             { key: "search_and_filters", label: t("Useful search and filters") },
             { key: "clear_details", label: t("Clear mod details") },
-            { key: "install_in_vortex", label: t("Installing without leaving Vortex") },
+            { key: "install_in_vortex", label: t("Installing without leaving mORTEX") },
             { key: "fast", label: t("Fast and responsive") },
             { key: "other", label: t("Other") },
           ],

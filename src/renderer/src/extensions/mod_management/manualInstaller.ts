@@ -1,7 +1,7 @@
 import * as path from "node:path";
 
+import { MortexGameId, type MortexModStagingFolder } from "@mortex/shared";
 import { relativePath } from "@nexusmods/paths";
-import { VortexGameId, type VortexModStagingFolder } from "@vortex/shared";
 
 import type { IExtensionApi } from "@/types/IExtensionContext";
 import type { FileTreeEntry } from "@/ui/components/file_tree/buildTree";
@@ -110,7 +110,7 @@ export function createManualInstaller(api: IExtensionApi): {
   const testSupported: TestSupported = (_, vortexGameId) => {
     const supported =
       FlagService.instance?.getFlag("vortex-tier-0-game-support") !== undefined &&
-      isTierZeroManagedGame(api.getState(), VortexGameId(vortexGameId));
+      isTierZeroManagedGame(api.getState(), MortexGameId(vortexGameId));
     return Promise.resolve({ supported, requiredFiles: [] });
   };
 
@@ -133,10 +133,10 @@ export function createManualInstaller(api: IExtensionApi): {
   );
 
   const queryDestination = async (
-    vortexGameId: VortexGameId,
+    vortexGameId: MortexGameId,
     files: string[],
     modName: string,
-    ownStagingFolders: VortexModStagingFolder[],
+    ownStagingFolders: MortexModStagingFolder[],
     batchId: string | undefined,
     uids: { mod_uid?: string; file_uid?: string },
   ): Promise<{ destination: IDestination; confirmed: boolean }> => {
@@ -191,10 +191,10 @@ export function createManualInstaller(api: IExtensionApi): {
   };
 
   const resolveDestination = async (
-    vortexGameId: VortexGameId,
+    vortexGameId: MortexGameId,
     files: string[],
     modName: string,
-    ownStagingFolders: VortexModStagingFolder[],
+    ownStagingFolders: MortexModStagingFolder[],
     unattended: boolean | undefined,
     previous: IDestination | undefined,
     batchId: string | undefined,
@@ -263,7 +263,7 @@ export function createManualInstaller(api: IExtensionApi): {
     let destination: IDestination;
     try {
       destination = await resolveDestination(
-        VortexGameId(vortexGameId),
+        MortexGameId(vortexGameId),
         files,
         path.basename(archivePath ?? "", path.extname(archivePath ?? "")),
         [

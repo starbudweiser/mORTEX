@@ -3,7 +3,7 @@ import * as actions from "../actions/settings";
 
 /** settings.nexus */
 export interface INexusSettings {
-  /** whether Vortex is registered as the handler for nxm:// links; undefined until decided */
+  /** whether mORTEX is registered as the handler for nxm:// links; undefined until decided */
   associateNXM?: boolean;
 }
 

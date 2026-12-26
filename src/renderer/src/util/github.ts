@@ -74,7 +74,7 @@ export class RateLimitExceeded extends Error {
 }
 
 /**
- * wrap requests to the Vortex GitHub repo, caching results where appropriate
+ * wrap requests to the mORTEX GitHub repo, caching results where appropriate
  *
  * @class GitHub
  */

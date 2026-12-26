@@ -114,7 +114,7 @@ function prepare(api, discovery) {
     type: "info",
     title: "ESL Support",
     message:
-      "Fallout 4 VR requires a mod to enable ESL support. Mod must be installed through Vortex for ESL support to work.",
+      "Fallout 4 VR requires a mod to enable ESL support. Mod must be installed through mORTEX for ESL support to work.",
     actions: [
       {
         title: "Download",

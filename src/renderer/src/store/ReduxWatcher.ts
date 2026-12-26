@@ -1,4 +1,4 @@
-import { unknownToError } from "@vortex/shared";
+import { unknownToError } from "@mortex/shared";
 import { isEqual } from "lodash";
 import type * as Redux from "redux";
 

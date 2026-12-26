@@ -18,7 +18,7 @@ function getText(id: string, t: TFunction) {
           "Please note that parts of mORTEX (i.e. the list of plugins for TES games) will only " +
           'reflect the "deployed" state.',
       );
-    // The modern layout's wording for "deployment": the user applies, Vortex deploys.
+    // The modern layout's wording for "deployment": the user applies, mORTEX deploys.
     case "deploymentmethod":
       return t(
         "When you install a mod through mORTEX, its files are stored separately and don't " +

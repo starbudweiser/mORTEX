@@ -1,6 +1,17 @@
 import * as path from "path";
 import * as util from "util";
 
+import {
+  NexusGameDomain,
+  NexusGameId,
+  getErrorCode,
+  getErrorMessage,
+  getErrorMessageOrDefault,
+  getErrorStatusCode,
+  unknownToError,
+} from "@mortex/shared";
+import { redactUrlForLog, MortexError } from "@mortex/shared";
+import { AlreadyDownloaded } from "@mortex/shared/errors";
 import type {
   EndorsedStatus,
   ICollectionQuery,
@@ -23,17 +34,6 @@ import type {
 } from "@nexusmods/nexus-api";
 import type Nexus from "@nexusmods/nexus-api";
 import { GraphError, NexusError, TimeoutError } from "@nexusmods/nexus-api";
-import {
-  NexusGameDomain,
-  NexusGameId,
-  getErrorCode,
-  getErrorMessage,
-  getErrorMessageOrDefault,
-  getErrorStatusCode,
-  unknownToError,
-} from "@vortex/shared";
-import { redactUrlForLog, VortexError } from "@vortex/shared";
-import { AlreadyDownloaded } from "@vortex/shared/errors";
 import BluebirdPromise from "bluebird";
 import type { TFunction } from "i18next";
 import jwt from "jsonwebtoken";
@@ -60,7 +60,7 @@ import {
 } from "../../util/CustomErrors";
 import { contextify } from "../../util/errorHandling";
 import * as fs from "../../util/fs";
-import getVortexPath from "../../util/getVortexPath";
+import getMortexPath from "../../util/getMortexPath";
 import { RateLimitExceeded } from "../../util/github";
 import { calcDuration, showError } from "../../util/message";
 import { jsonRequest } from "../../util/network";
@@ -179,7 +179,7 @@ function genId() {
 function legacyConnect(api: IExtensionApi, callback: (err: Error) => void) {
   const loginMessage: INexusLoginMessage = {
     id: genId(),
-    appid: 'Vortex',
+    appid: 'mORTEX',
     protocol: 2,
   };
 
@@ -395,7 +395,7 @@ export function startDownload(
   if (["vortex", "site"].includes(url.gameId) && url.view) {
     api.events.emit("show-extension-page", url.modId);
     return BluebirdPromise.reject(
-      new VortexError("Server returned an HTML page instead of a file", {
+      new MortexError("Server returned an HTML page instead of a file", {
         kind: "download:is-html",
         url: nxmurl,
       }),
@@ -2194,7 +2194,7 @@ let onCacheLoaded: () => void;
 const cachePromise = new BluebirdPromise((resolve) => (onCacheLoaded = resolve));
 
 function cachePath() {
-  return path.join(getVortexPath("temp"), "nexus_gamelist.json");
+  return path.join(getMortexPath("temp"), "nexus_gamelist.json");
 }
 
 export function retrieveNexusGames(nexus: Nexus) {

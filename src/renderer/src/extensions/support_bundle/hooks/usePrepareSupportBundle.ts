@@ -1,4 +1,4 @@
-import { getErrorMessageOrDefault } from "@vortex/shared";
+import { getErrorMessageOrDefault } from "@mortex/shared";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useStore } from "react-redux";
 

@@ -98,7 +98,7 @@ const releases = JSON.parse(readFileSync(fixturePath, "utf8"));
 const installerBytes =
   installerPath != null
     ? readFileSync(installerPath)
-    : Buffer.from(`mock vortex installer ${Date.now()}`);
+    : Buffer.from(`mock mORTEX installer ${Date.now()}`);
 const installerSha512 = createHash("sha512").update(installerBytes).digest("base64");
 
 function installerNameForTag(tag) {
@@ -242,7 +242,7 @@ server.listen(port, "127.0.0.1", () => {
   console.log(`mock update feed on http://localhost:${port}`);
   console.log(`  fixture: ${fixturePath} (${releases.length} releases)`);
   console.log(`  installer: ${installerPath ?? "generated dummy bytes"}`);
-  console.log("run Vortex with:");
+  console.log("run mORTEX with:");
   console.log(`  VORTEX_UPDATER_API_BASE=http://localhost:${port}`);
   console.log(`  VORTEX_UPDATER_DOWNLOAD_BASE=http://localhost:${port}`);
 });

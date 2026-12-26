@@ -5,7 +5,7 @@ import { expect, type ElectronApplication, type Page } from "@playwright/test";
 
 import { SDV_MOD_URL, SDV_VINTAGE_INTERFACE_MOD_URL } from "../constants";
 import { GAME_CONFIGS } from "../fixtures/game-setup/fake-game";
-import { test } from "../fixtures/vortex-app";
+import { test } from "../fixtures/mortex-app";
 import { MOD_STATUS, ModsPage, type ModStatus } from "../selectors/modsPage";
 import { NavBar } from "../selectors/navbar";
 import { downloadModViaModManager } from "./modDownload";
@@ -17,58 +17,58 @@ export const TARGET_MOD_NAME = /Vintage Interface/i;
 
 export async function installStardewTestMods(
   nexusPage: Page,
-  vortexApp: ElectronApplication,
-  vortexWindow: Page,
+  mortexApp: ElectronApplication,
+  mortexWindow: Page,
 ): Promise<void> {
-  await downloadModViaModManager(nexusPage, vortexApp, SDV_MOD_URL);
-  await downloadModViaModManager(nexusPage, vortexApp, SDV_VINTAGE_INTERFACE_MOD_URL);
+  await downloadModViaModManager(nexusPage, mortexApp, SDV_MOD_URL);
+  await downloadModViaModManager(nexusPage, mortexApp, SDV_VINTAGE_INTERFACE_MOD_URL);
 
   await test.step("Open the Mods page", async () => {
-    await expectModListed(vortexWindow, SMAPI_NAME);
+    await expectModListed(mortexWindow, SMAPI_NAME);
   });
 
   await test.step("The target mod is installed and enabled", async () => {
-    await expectModStatus(vortexWindow, TARGET_MOD_NAME, MOD_STATUS.enabled, {
+    await expectModStatus(mortexWindow, TARGET_MOD_NAME, MOD_STATUS.enabled, {
       timeout: Timeouts.MOD_INSTALL,
     });
   });
 }
 
 export async function clickRemoveInRow(
-  vortexWindow: Page,
+  mortexWindow: Page,
   modName: string | RegExp,
 ): Promise<void> {
-  const modsPage = new ModsPage(vortexWindow);
+  const modsPage = new ModsPage(mortexWindow);
   await modsPage.removeButtonInRow(modName).click();
 }
 
-export async function expectModListed(vortexWindow: Page, modName: string | RegExp): Promise<void> {
-  const navbar = new NavBar(vortexWindow);
+export async function expectModListed(mortexWindow: Page, modName: string | RegExp): Promise<void> {
+  const navbar = new NavBar(mortexWindow);
   await navbar.modsLink.click();
-  const modsPage = new ModsPage(vortexWindow);
+  const modsPage = new ModsPage(mortexWindow);
   // Callers reach this straight after starting a download, so the row only
   // appears once the download and install have both finished.
   await expect(modsPage.row(modName)).toBeVisible({ timeout: Timeouts.MOD_INSTALL });
 }
 
 export async function expectModStatus(
-  vortexWindow: Page,
+  mortexWindow: Page,
   modName: string | RegExp,
   status: ModStatus,
   options?: { timeout?: number },
 ): Promise<void> {
-  const modsPage = new ModsPage(vortexWindow);
+  const modsPage = new ModsPage(mortexWindow);
   await expect(modsPage.statusButtonInRow(modName)).toHaveText(status, options);
 }
 
 export async function expectArchiveOnDisk(
-  vortexUserDataDir: string,
+  mortexUserDataDir: string,
   gameId: string,
   archiveName: RegExp,
   present: boolean,
   options?: { timeout?: number },
 ): Promise<void> {
-  const downloadsDir = path.join(vortexUserDataDir, "userData", "downloads", gameId);
+  const downloadsDir = path.join(mortexUserDataDir, "userData", "downloads", gameId);
   await expect
     .poll(() => {
       if (!fs.existsSync(downloadsDir)) return false;

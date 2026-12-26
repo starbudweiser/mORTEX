@@ -23,7 +23,7 @@ import type { IExtensionApi } from "../../types/IExtensionContext";
 import type { IGameStore, IGameStoreSnapshot } from "../../types/IGameStore";
 import { GameEntryNotFound } from "../../types/IGameStore";
 import type { IGameStoreEntry } from "../../types/IGameStoreEntry";
-import getVortexPath from "../getVortexPath";
+import getMortexPath from "../getMortexPath";
 import {
   configureBottles,
   isDir,
@@ -38,7 +38,7 @@ import {
 
 export * from "./bottlesCore";
 
-configureBottles({ statePath: () => path.join(getVortexPath("userData"), "bottles.json"), log });
+configureBottles({ statePath: () => path.join(getMortexPath("userData"), "bottles.json"), log });
 
 const STORE_ID = "wine";
 

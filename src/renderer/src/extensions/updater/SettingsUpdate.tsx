@@ -1,4 +1,4 @@
-import type { UpdaterSnapshot } from "@vortex/shared/ipc";
+import type { UpdaterSnapshot } from "@mortex/shared/ipc";
 import * as React from "react";
 import { FormGroup } from "react-bootstrap";
 import type * as Redux from "redux";
@@ -8,7 +8,7 @@ import { ComponentEx, connect, translate } from "../../controls/ComponentEx";
 import More from "../../controls/More";
 import type { UpdateChannel, IState } from "../../types/IState";
 import { UPDATE_CHANNELS, toUpdateChannel } from "../../types/IState";
-import type { VortexInstallType } from "../../types/VortexInstallType";
+import type { MortexInstallType } from "../../types/MortexInstallType";
 import { Button } from "../../ui/components/button/Button";
 import { Picker } from "../../ui/components/picker/Picker";
 import { Typography } from "../../ui/components/typography/Typography";
@@ -19,7 +19,7 @@ import { getUpdaterStatus } from "./updaterStatus";
 
 interface IConnectedProps {
   updateChannel: UpdateChannel;
-  installType: VortexInstallType;
+  installType: MortexInstallType;
   updaterActive: boolean;
   // what the updater is doing right now, if anything; the button waits it out
   busy: "checking" | "downloading" | null;
@@ -187,7 +187,7 @@ class SettingsUpdate extends ComponentEx<IProps, ISettingsUpdateState> {
           "question",
           "Switching to Beta update channel",
           {
-            text: `Development versions of Vortex can be unstable and cause irreparable damage to your modding environment. 
+            text: `Development versions of mORTEX can be unstable and cause irreparable damage to your modding environment. 
 
 We recommend using the Beta channel only if you are comfortable with the risks and are willing to report any issues you encounter. We don't recommend downgrading back from beta to stable.
 
@@ -213,7 +213,7 @@ Are you sure you want to switch to the Beta update channel?`,
           "question",
           "Turning off updates",
           {
-            text: `This will stop notifications about Vortex updates.
+            text: `This will stop notifications about mORTEX updates.
 
 This is not recommended as important security and stability updates are released regularly.
 

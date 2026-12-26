@@ -10,7 +10,7 @@ import { queryClient } from "@/util/queryClient";
 const mocks = vi.hoisted(() => ({ mods: {} as Record<string, unknown> }));
 
 vi.mock("@/extensions/nexus_integration/nexusV3Client", () => ({
-  createVortexNexusV3Client: () => ({
+  createMortexNexusV3Client: () => ({
     getModById: (id: string) =>
       id in mocks.mods ? Promise.resolve(mocks.mods[id]) : new Promise(() => undefined),
   }),

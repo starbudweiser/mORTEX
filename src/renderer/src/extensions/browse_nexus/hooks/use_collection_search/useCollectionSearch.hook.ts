@@ -1,10 +1,10 @@
+import type { NexusGameDomain } from "@mortex/shared";
 import type {
   ICollectionSearchOptions,
   CollectionSortField,
   SortDirection,
 } from "@nexusmods/nexus-api";
 import { keepPreviousData, skipToken, useQuery, useQueryClient } from "@tanstack/react-query";
-import type { NexusGameDomain } from "@vortex/shared";
 import { useEffect, useState } from "react";
 
 import {

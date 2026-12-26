@@ -13,10 +13,10 @@ if (url.searchParams.get("disableGPU") === "1") {
 // Textes du splash dans la langue du système : fr, en, es, it, anglais par repli.
 // La fenêtre de lancement s'affiche avant i18next, d'où ce petit dictionnaire local.
 const TEXTS: Record<string, { subtitle: string; footer: string }> = {
-  fr: { subtitle: "GESTIONNAIRE DE MODS", footer: "Non officiel · basé sur Vortex" },
-  en: { subtitle: "MODS MANAGER", footer: "Unofficial · based on Vortex" },
-  es: { subtitle: "GESTOR DE MODS", footer: "No oficial · basado en Vortex" },
-  it: { subtitle: "GESTORE DI MOD", footer: "Non ufficiale · basato su Vortex" },
+  fr: { subtitle: "GESTIONNAIRE DE MODS", footer: "Non officiel · basé sur mORTEX" },
+  en: { subtitle: "MODS MANAGER", footer: "Unofficial · based on mORTEX" },
+  es: { subtitle: "GESTOR DE MODS", footer: "No oficial · basado en mORTEX" },
+  it: { subtitle: "GESTORE DI MOD", footer: "Non ufficiale · basato su mORTEX" },
 };
 const lang = (navigator.language || "en").slice(0, 2).toLowerCase();
 const texts = TEXTS[lang] ?? TEXTS.en;

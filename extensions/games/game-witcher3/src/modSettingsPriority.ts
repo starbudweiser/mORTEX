@@ -1,6 +1,6 @@
 /**
  * Priority assignment for mods.settings, kept free of imports so it can be unit
- * tested without the Vortex API.
+ * tested without the mORTEX API.
  *
  * The game orders mod folders by the Priority value, so two mods sharing one
  * number leaves their relative order down to however the file happens to be

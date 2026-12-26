@@ -1,6 +1,6 @@
-# Game Art Assets in Vortex
+# Game Art Assets in mORTEX
 
-This document explains where game art (logos, tiles, thumbnails) comes from, how Vortex chooses which image to show on each surface, and the conventions game extensions should follow. It reflects the state after the Games page was migrated to the Nexus **tile** artwork.
+This document explains where game art (logos, tiles, thumbnails) comes from, how mORTEX chooses which image to show on each surface, and the conventions game extensions should follow. It reflects the state after the Games page was migrated to the Nexus **tile** artwork.
 
 ---
 
@@ -48,7 +48,7 @@ https://images.nexusmods.com/images/games/v2/{numericId}/thumbnail.jpg  // 1:1 s
 - **`tile.jpg`** matches the game tiles on the Nexus Mods website. Used on the **Games page**.
 - **`thumbnail.jpg`** is a small square icon. Used in the **Spine** sidebar (modern layout).
 
-Neither is bundled by Vortex; both are fetched from Nexus at runtime.
+Neither is bundled by mORTEX; both are fetched from Nexus at runtime.
 
 The `tile.jpg` URL is built by the shared helper `gameTileImageURL()`
 (`src/renderer/src/extensions/nexus_integration/util/gameImageURLs.ts`), which returns `undefined`
@@ -116,7 +116,7 @@ There are two very different caching stories:
 - **New extensions should author `gameart.jpg` at 2:3 (400×600)** so the local fallback matches the Nexus tile
   shape on the Games page. Existing 16:9 assets keep working — they are cover-cropped in the 2:3 box — and can
   convert over time; there is no bulk migration.
-- Keep the background transparent and avoid embedding the game name (Vortex renders the name as text near the art).
+- Keep the background transparent and avoid embedding the game name (mORTEX renders the name as text near the art).
 
 ### Known, accepted downside
 

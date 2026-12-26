@@ -4,7 +4,7 @@
  * 10 minutes, et à la demande ; la page « Time Machine » les montre sur une frise
  * et les restaure. Conservation façon Time Machine (util/macos/timeMachine).
  */
-import { getErrorMessageOrDefault } from "@vortex/shared";
+import { getErrorMessageOrDefault } from "@mortex/shared";
 
 import { log } from "../../logging";
 import { SnapshotsPage } from "../../mortex/pages/SnapshotsPage";

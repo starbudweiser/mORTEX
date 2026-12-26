@@ -1,6 +1,6 @@
-# Vortex Documentation
+# mORTEX Documentation
 
-Project and coding documentation. To set up and build Vortex, start with
+Project and coding documentation. To set up and build mORTEX, start with
 [CONTRIBUTING.md](../CONTRIBUTING.md). For code style, see
 [CODESTYLE.md](../CODESTYLE.md). Agents should also read
 [AGENTS.md](../AGENTS.md).
@@ -33,7 +33,7 @@ Project and coding documentation. To set up and build Vortex, start with
 - [mod-management/EXTERNAL-CHANGES.md](mod-management/EXTERNAL-CHANGES.md) - The External Changes dialog: change types, actions, auto-resolution
 - [analytics.md](analytics.md) - Mixpanel super properties, ID-to-name lookup tables, and how to add tracking to an extension
 - [rust-chantier.md](rust-chantier.md) - Chantier Rust sur macOS : mesures, briques retenues ou écartées, principe « rien ne casse », lot 1 (parcours de dossier)
-- [game-folder-check.md](game-folder-check.md) - How Vortex measures whether a Steam game folder was dirty when the game was managed, and what it sends
+- [game-folder-check.md](game-folder-check.md) - How mORTEX measures whether a Steam game folder was dirty when the game was managed, and what it sends
 - [updater.md](updater.md) - How updates are detected, downloaded and applied; install types, the state machine, channels and the analytics funnel
 - [updater-testing.md](updater-testing.md) - Exercising the update cycle offline with the mock feed
 - [updater-rehearsal.md](updater-rehearsal.md) - Signed end-to-end rehearsal against a real GitHub repo
@@ -63,7 +63,7 @@ Project and coding documentation. To set up and build Vortex, start with
 ## Research
 
 These describe other products, as prior art. They are not documentation of
-Vortex itself.
+mORTEX itself.
 
 - [investigation/vscode.md](investigation/vscode.md) - How VS Code's extension system works
 - [investigation/obsidian.md](investigation/obsidian.md) - How Obsidian's plugin system works

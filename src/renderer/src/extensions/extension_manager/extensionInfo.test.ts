@@ -6,7 +6,7 @@ import { parseExtensionInfo } from "./extensionInfo";
 vi.mock("../../logging", () => ({ log: vi.fn() }));
 
 describe("parseExtensionInfo", () => {
-  const base = { name: "Cyberpunk 2077 Vortex Support", version: "0.13.0" };
+  const base = { name: "Cyberpunk 2077 mORTEX Support", version: "0.13.0" };
 
   beforeEach(() => {
     vi.mocked(log).mockClear();

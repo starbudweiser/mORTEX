@@ -1,9 +1,9 @@
 import { spawn } from "child_process";
 import * as path from "path";
 
-import { getErrorCode, parseError } from "@vortex/shared";
-import { ArgumentInvalid } from "@vortex/shared/errors";
-import { QualifiedPath } from "@vortex/shared/filesystem";
+import { getErrorCode, parseError } from "@mortex/shared";
+import { ArgumentInvalid } from "@mortex/shared/errors";
+import { QualifiedPath } from "@mortex/shared/filesystem";
 import * as winapi from "winapi-bindings";
 import { parseStringPromise } from "xml2js";
 

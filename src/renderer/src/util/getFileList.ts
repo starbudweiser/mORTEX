@@ -1,6 +1,6 @@
 import type * as fs from "fs";
 
-import { getErrorCode } from "@vortex/shared";
+import { getErrorCode } from "@mortex/shared";
 
 import walk from "./walk";
 

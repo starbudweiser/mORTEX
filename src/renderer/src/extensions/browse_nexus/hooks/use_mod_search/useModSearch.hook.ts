@@ -1,11 +1,11 @@
+import { V3ApiError } from "@mortex/nexus-api-v3";
+import type { NexusGameDomain } from "@mortex/shared";
 import {
   keepPreviousData,
   skipToken,
   useInfiniteQuery,
   useQueryClient,
 } from "@tanstack/react-query";
-import { V3ApiError } from "@vortex/nexus-api-v3";
-import type { NexusGameDomain } from "@vortex/shared";
 import { useMemo, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 
@@ -80,7 +80,7 @@ interface IModsSearch {
 
 /**
  * The search for a game's mods, sorted and filtered, and by name given a query; none outside a
- * game. Only mods that can be installed with a mod manager, as Vortex can't install the rest.
+ * game. Only mods that can be installed with a mod manager, as mORTEX can't install the rest.
  */
 const searchFor = ({
   gameDomainName,

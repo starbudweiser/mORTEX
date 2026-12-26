@@ -29,25 +29,30 @@ function init(context: IExtensionContext): boolean {
     props: () => ({}),
   });
   context.once(() => {
-    // l'index suit le déploiement et le jeu actif
-    // fichiers abîmés : après chaque déploiement, et une fois au démarrage (le cache rend la
-    // relecture rapide : seuls les fichiers changés sont relus)
+    // l'index suit le déploiement et le jeu actif ; la vérification des fichiers et la recherche
+    // de patchs n'ont chacune qu'un rendez-vous : un nouvel événement le repousse
+    const timers = new Map<string, ReturnType<typeof setTimeout>>();
+    const later = (task: string, delay: number, run: () => void) => {
+      clearTimeout(timers.get(task));
+      timers.set(task, setTimeout(run, delay));
+    };
+    const schedule = (check: number, patches: number) => {
+      later("check", check, () => void runCheck(api));
+      later("patches", patches, () => void scanPatches(api));
+    };
     api.events.on("did-deploy", () => {
       invalidateFileIndex();
       invalidateWeight();
-      setTimeout(() => void runCheck(api), 2000);
-      setTimeout(() => void scanPatches(api), 3000);
+      schedule(2000, 3000);
     });
     api.events.on("gamemode-activated", () => {
       invalidateFileIndex();
       invalidateWeight();
       resetCheck();
       resetPatches();
-      setTimeout(() => void runCheck(api), 20000);
-      setTimeout(() => void scanPatches(api), 22000);
+      schedule(20000, 22000);
     });
-    setTimeout(() => void runCheck(api), 30000);
-    setTimeout(() => void scanPatches(api), 35000);
+    schedule(30000, 35000);
   });
   return true;
 }

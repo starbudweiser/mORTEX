@@ -244,7 +244,7 @@ describe("getFailedOptionalMods", () => {
 
 describe("getCollectionModByReference", () => {
   // build a session keyed by ruleId; each entry gives the rule's reference and optionally an
-  // installed Vortex mod id or a bundled localPath
+  // installed mORTEX mod id or a bundled localPath
   function sessionWith(
     entries: Record<
       string,
@@ -289,8 +289,8 @@ describe("getCollectionModByReference", () => {
     ).toBeUndefined();
   });
 
-  it("matches on reference identity, never the installed Vortex mod id", () => {
-    // the entry's modId is the installed Vortex id; a lookup carrying that value (but not the
+  it("matches on reference identity, never the installed mORTEX mod id", () => {
+    // the entry's modId is the installed mORTEX id; a lookup carrying that value (but not the
     // rule's reference) must NOT match - the removed fast-path used to compare exactly this
     const state = sessionWith({ r1: { reference: { tag: "tag-1" }, modId: "12345" } });
     expect(

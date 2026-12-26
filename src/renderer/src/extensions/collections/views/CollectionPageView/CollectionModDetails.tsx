@@ -1,5 +1,5 @@
+import { NexusGameDomain } from "@mortex/shared";
 import type { ICollectionRevisionMod } from "@nexusmods/nexus-api";
-import { NexusGameDomain } from "@vortex/shared";
 import React, { useCallback, useMemo } from "react";
 
 import { BBCode } from "@/ui/components/prose/bbcode/BBCode";

@@ -196,7 +196,7 @@ async function moveFiles(src: string, dest: string, props: IBaseProps) {
 
 function backupPath(profile: types.IProfile): string {
   return path.join(
-    util.getVortexPath("userData"),
+    util.getMortexPath("userData"),
     profile.gameId,
     "profiles",
     profile.id,

@@ -1,4 +1,4 @@
-# **Vortex code standards and style guides**
+# **mORTEX code standards and style guides**
 
 ### **Clean Code: The Boy Scout Rule**
 
@@ -32,7 +32,7 @@ Use `async` and `await`, and avoid having long promise chains.
 
 Avoid using Bluebird. Use ES6 promises instead; when vortex was written, ES Promises were incomplete, so we used Bluebird; this is not the case anymore.
 
-To get rid of `Bluebird` we have to avoid certain constructs that are widely in use in Vortex but are Bluebird extensions:
+To get rid of `Bluebird` we have to avoid certain constructs that are widely in use in mORTEX but are Bluebird extensions:
 
 ```
 somethingAsync().catch(ExceptionType, err => { … }) // NO

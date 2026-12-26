@@ -2,9 +2,9 @@ import * as nodeFs from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
-import { VortexError } from "@vortex/shared";
-import { QualifiedPath } from "@vortex/shared/filesystem";
-import { NativePathResolver } from "@vortex/shared/filesystem";
+import { MortexError } from "@mortex/shared";
+import { QualifiedPath } from "@mortex/shared/filesystem";
+import { NativePathResolver } from "@mortex/shared/filesystem";
 import { afterEach, assert, beforeEach, describe, expect, it } from "vitest";
 
 import { NodeFileSystemBackendImpl } from "./backend";
@@ -49,7 +49,7 @@ describe("NodeFileSystemImpl", () => {
   });
 
   it("throws VortexError for missing files via readFile", async () => {
-    await expect(fs.readFile(rootQP.join("nope"))).rejects.toBeInstanceOf(VortexError);
+    await expect(fs.readFile(rootQP.join("nope"))).rejects.toBeInstanceOf(MortexError);
   });
 
   it("enumerates a directory yielding QualifiedPath entries", async () => {

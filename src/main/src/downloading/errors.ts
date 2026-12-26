@@ -1,5 +1,5 @@
-import { VortexError, parseError } from "@vortex/shared";
-import type { ResolvedEndpoint } from "@vortex/shared/download";
+import { MortexError, parseError } from "@mortex/shared";
+import type { ResolvedEndpoint } from "@mortex/shared/download";
 import { HTTPError, RequestError, TimeoutError } from "got";
 
 /**
@@ -10,12 +10,12 @@ import { HTTPError, RequestError, TimeoutError } from "got";
  * a URL context collapse to `http:generic`, everything else to `os:generic`
  * or `unknown`).
  */
-export function toNetworkError(endpoint: URL | ResolvedEndpoint, err: unknown): VortexError {
+export function toNetworkError(endpoint: URL | ResolvedEndpoint, err: unknown): MortexError {
   const url = endpoint instanceof URL ? endpoint : endpoint.url;
   const urlString = url.toString();
 
   if (err instanceof TimeoutError) {
-    return new VortexError(
+    return new MortexError(
       "Request timed out",
       { kind: "http:timeout", url: urlString },
       { cause: err },
@@ -24,14 +24,14 @@ export function toNetworkError(endpoint: URL | ResolvedEndpoint, err: unknown): 
 
   if (err instanceof HTTPError) {
     if (err.response.statusCode === 412) {
-      return new VortexError(
+      return new MortexError(
         "Server returned 412 Precondition Failed due to a resource change",
         { kind: "http:precondition-failed", url: urlString },
         { cause: err },
       );
     }
 
-    return new VortexError(
+    return new MortexError(
       `Server returned ${err.response.statusCode}`,
       { kind: "http:bad-status", url: urlString, statusCode: err.response.statusCode },
       { cause: err },
@@ -48,7 +48,7 @@ export function toNetworkError(endpoint: URL | ResolvedEndpoint, err: unknown): 
 
     // got's own codes (ERR_READING_RESPONSE_STREAM, ...) have no POSIX mapping; the retry
     // strategy decides by `originalCode`
-    return new VortexError(
+    return new MortexError(
       "Network request failed",
       { kind: "http:generic", url: urlString, originalCode: err.code },
       { cause: err },

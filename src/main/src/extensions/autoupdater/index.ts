@@ -11,7 +11,7 @@
  * verification (publisherName from the packaged app-update.yml), and install.
  *
  * The updater is modeled as an explicit state machine (UpdaterState in
- * @vortex/shared/ipc, patterned on VS Code's updater): exactly one state at a
+ * @mortex/shared/ipc, patterned on VS Code's updater): exactly one state at a
  * time, every transition goes through setState, and the renderer renders
  * purely from the broadcast state. electron-updater's own events never drive
  * the state directly, we already resolved what "latest" means; the library
@@ -19,13 +19,13 @@
  * failures of an active download).
  */
 
-import { getErrorMessageOrDefault, unknownToError } from "@vortex/shared";
+import { getErrorMessageOrDefault, unknownToError } from "@mortex/shared";
 import type {
   UpdateKind,
   UpdaterSnapshot,
   UpdaterState,
   UpdaterStatusResponse,
-} from "@vortex/shared/ipc";
+} from "@mortex/shared/ipc";
 import { app } from "electron";
 import type { CancellationToken, UpdateInfo } from "electron-updater";
 import { autoUpdater } from "electron-updater";
@@ -275,7 +275,7 @@ export function setupAutoUpdater(installType: string): void {
     },
   );
 
-  // Surface "Vortex was updated" on the first launch after an update: the
+  // Surface "mORTEX was updated" on the first launch after an update: the
   // renderer store persists appVersion each run, so at startup it still holds
   // the previous run's version. Not in dev, where the version is a moving
   // placeholder.
@@ -309,12 +309,12 @@ export function setupAutoUpdater(installType: string): void {
   autoUpdater.allowDowngrade = false;
   autoUpdater.autoDownload = false;
   autoUpdater.autoInstallOnAppQuit = false;
-  // Vortex ships full NSIS installers only; refuse web-installer files (which
+  // mORTEX ships full NSIS installers only; refuse web-installer files (which
   // can lack signature verification).
   autoUpdater.disableWebInstaller = true;
 
   // Route the library's own log lines (differential-download fallbacks,
-  // signature verification, cache decisions) into vortex.log, by default
+  // signature verification, cache decisions) into mortex.log, by default
   // they only reach the console and are invisible in the field.
   autoUpdater.logger = {
     info: (message: unknown) => log("info", "electron-updater", { message }),

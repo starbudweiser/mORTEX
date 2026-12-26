@@ -1,9 +1,9 @@
+import type { components } from "@mortex/nexus-api-v3";
 import { infiniteQueryOptions, skipToken } from "@tanstack/react-query";
-import type { components } from "@vortex/nexus-api-v3";
 
 import type { IExtensionApi } from "@/types/IExtensionContext";
 
-import { createVortexNexusV3Client } from "../../nexusV3Client";
+import { createMortexNexusV3Client } from "../../nexusV3Client";
 
 /** A mod search, as the v3 API takes it. */
 export type ModsSearchRequest = components["schemas"]["ModsSearchRequest"];
@@ -42,7 +42,7 @@ export const modSearchQuery = (
       search === skipToken
         ? skipToken
         : ({ pageParam }) =>
-            createVortexNexusV3Client(api).searchMods({
+            createMortexNexusV3Client(api).searchMods({
               ...search,
               pagination: { type: "cursor", cursor: pageParam, page_size: pageSize },
             }),

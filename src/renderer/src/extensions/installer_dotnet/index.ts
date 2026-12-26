@@ -5,7 +5,7 @@ import { promisify } from "util";
 import Bluebird from "bluebird";
 
 import type { ITestResult, IExtensionApi, IExtensionContext } from "../../types/api";
-import { getVortexPath, UserCanceled } from "../../util/api";
+import { getMortexPath, UserCanceled } from "../../util/api";
 import { log } from "../../util/log";
 import { delayed, toPromise } from "../../util/util";
 import { downloadPathForGame } from "../download_management/selectors";
@@ -196,9 +196,9 @@ async function checkNetInstall(api: IExtensionApi, dotnetVersion: number): Promi
   let probeExecutable: string;
 
   if (process.platform === "win32") {
-    probeExecutable = path.join(getVortexPath("assets_unpacked"), "dotnetprobe.exe");
+    probeExecutable = path.join(getMortexPath("assets_unpacked"), "dotnetprobe.exe");
   } else if (process.platform === "linux") {
-    probeExecutable = path.join(getVortexPath("assets_unpacked"), "dotnetprobe");
+    probeExecutable = path.join(getMortexPath("assets_unpacked"), "dotnetprobe");
   } else if (process.platform === "darwin") {
     // mORTEX: le FOMOD XML passe par l'addon NativeAOT (sans runtime .NET). Le runtime ne
     // servirait qu'aux scripts C# (fomod-installer-ipc), non portés.

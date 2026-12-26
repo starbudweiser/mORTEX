@@ -1,6 +1,6 @@
 /**
  * Combines Steam's file list, the folder listing and the verification into the state of the
- * folder when the game was managed. Where Vortex has deployed since, that state is rebuilt:
+ * folder when the game was managed. Where mORTEX has deployed since, that state is rebuilt:
  * deployed files are left out, a deployed Steam file's backup stands in for the original,
  * and a deployed Steam path with no backup was missing.
  */
@@ -12,7 +12,7 @@ import {
   LEGACY_FOLDER_TAG_NAME,
   LEGACY_FOLDER_TAG_NAME_HIDDEN,
   OLD_FOLDER_TAG_NAME,
-} from "@vortex/shared";
+} from "@mortex/shared";
 import type {
   IGameFolderFolderCount,
   IGameFolderReportedFile,
@@ -20,14 +20,14 @@ import type {
   IGameFolderFileCount,
   GameFolderFileKind,
   IGameFolderFileReport,
-} from "@vortex/shared/ipc";
+} from "@mortex/shared/ipc";
 
 import type { IBaseline } from "./baseline";
 import type { IListing } from "./listing";
 import { DEPLOYMENT_MANIFEST } from "./listing";
 import { BACKUP_SUFFIX, type IVerification } from "./verify";
 
-// every spelling, whichever platform or Vortex version deployed the folder
+// every spelling, whichever platform or mORTEX version deployed the folder
 const FOLDER_MARKERS = new Set([
   FOLDER_TAG_NAME,
   FOLDER_TAG_NAME_HIDDEN,
@@ -61,9 +61,9 @@ function emptyCounts(verification: IVerification, fullVerify: boolean): IGameFol
     fileSampleMissed: fullVerify ? 0 : null,
     hashSample: verification.hashSample,
     unknown: zero(),
-    unknownInVortexFolder: zero(),
+    unknownInMortexFolder: zero(),
     vortex: zero(),
-    vortexChangedSinceDeploy: zero(),
+    mortexChangedSinceDeploy: zero(),
   };
 }
 
@@ -124,7 +124,7 @@ function reconcileSteamFiles(
   }
 }
 
-function isVortexOwnFile(relPath: string): boolean {
+function isMortexOwnFile(relPath: string): boolean {
   const name = path.basename(relPath);
   return DEPLOYMENT_MANIFEST.test(name) || FOLDER_MARKERS.has(name.toLowerCase());
 }
@@ -132,8 +132,8 @@ function isVortexOwnFile(relPath: string): boolean {
 /** The folder part of a `pathKey`; "" for the game folder itself. */
 const parentKey = (key: string): string => key.slice(0, Math.max(0, key.lastIndexOf("\\")));
 
-/** Folders, as `pathKey`s, that hold a Vortex folder marker. */
-function vortexFolders(listing: IListing): Set<string> {
+/** Folders, as `pathKey`s, that hold a mORTEX folder marker. */
+function mortexFolders(listing: IListing): Set<string> {
   const folders = new Set<string>();
   for (const [key, file] of listing.files) {
     if (FOLDER_MARKERS.has(path.basename(file.relPath).toLowerCase())) folders.add(parentKey(key));
@@ -141,8 +141,8 @@ function vortexFolders(listing: IListing): Set<string> {
   return folders;
 }
 
-/** Whether the file sits in a folder Vortex created, or anywhere below one. */
-function inVortexFolder(key: string, folders: ReadonlySet<string>): boolean {
+/** Whether the file sits in a folder mORTEX created, or anywhere below one. */
+function inMortexFolder(key: string, folders: ReadonlySet<string>): boolean {
   if (folders.size === 0) return false;
   for (let folder = parentKey(key); ; folder = parentKey(folder)) {
     if (folders.has(folder)) return true;
@@ -156,13 +156,13 @@ function reconcileOtherFiles(
   counts: IGameFolderCheckCounts,
   files: IGameFolderFileReport[],
 ): void {
-  const markedFolders = vortexFolders(listing);
+  const markedFolders = mortexFolders(listing);
   const addUnknown = (key: string, relPath: string, size: number): void => {
     add(counts.unknown, size);
     const report: IGameFolderFileReport = { relPath, kind: "unknown", size };
-    if (inVortexFolder(key, markedFolders)) {
-      add(counts.unknownInVortexFolder, size);
-      report.inVortexFolder = true;
+    if (inMortexFolder(key, markedFolders)) {
+      add(counts.unknownInMortexFolder, size);
+      report.inMortexFolder = true;
     }
     files.push(report);
   };
@@ -171,7 +171,7 @@ function reconcileOtherFiles(
     if (deployedAt !== undefined) {
       const changed = Math.abs(file.mtimeMs - deployedAt) >= DEPLOY_TIME_TOLERANCE_MS;
       add(counts.vortex, file.size);
-      if (changed) add(counts.vortexChangedSinceDeploy, file.size);
+      if (changed) add(counts.mortexChangedSinceDeploy, file.size);
       files.push({
         relPath: file.relPath,
         kind: "vortex",
@@ -185,7 +185,7 @@ function reconcileOtherFiles(
       if (!baseline.files.has(key.slice(0, -BACKUP_SUFFIX.length))) {
         addUnknown(key, file.relPath, file.size);
       }
-    } else if (isVortexOwnFile(file.relPath)) {
+    } else if (isMortexOwnFile(file.relPath)) {
       add(counts.vortex, file.size);
       files.push({ relPath: file.relPath, kind: "vortex", size: file.size });
     } else {
@@ -264,14 +264,14 @@ export function reportedFiles(
     .slice(0, take)
     .map((file) => ({
       path: slashPath(file.relPath),
-      inVortexFolder: file.inVortexFolder === true,
+      inMortexFolder: file.inMortexFolder === true,
     }))
     .toSorted((lhs, rhs) => (lhs.path < rhs.path ? -1 : lhs.path > rhs.path ? 1 : 0));
   for (const file of sample) {
     reported.push({
       path: file.path,
       status: "unknown",
-      ...(file.inVortexFolder && { inVortexFolder: true as const }),
+      ...(file.inMortexFolder && { inMortexFolder: true as const }),
     });
   }
   return {

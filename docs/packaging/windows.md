@@ -19,7 +19,7 @@ which holds the placeholder `1.0.0`. To package a specific version, inject it
 first and restore afterwards:
 
 ```bash
-pnpm -F "@vortex/main" version 2.7.0 --no-git-tag-version --no-git-checks --allow-same-version
+pnpm -F "@mortex/main" version 2.7.0 --no-git-tag-version --no-git-checks --allow-same-version
 pnpm package:nosign
 git restore src/main/package.json
 ```
@@ -32,7 +32,7 @@ script.
 ## What the pipeline does
 
 1. The root script sets `NODE_ENV=production` and runs the full build.
-2. Nx runs `@vortex/main:package:nosign`, which depends on `publish`: it
+2. Nx runs `@mortex/main:package:nosign`, which depends on `publish`: it
    wipes `src/main/dist`, runs `pnpm deploy` to materialize a standalone
    package there, and `prepare-dist-package.mjs` resolves the `catalog:` and
    `workspace:` dependency specifiers.
@@ -67,7 +67,7 @@ CI action additionally:
 
 - sanitizes the requested version and falls back to
   `<package version>-nightly.<date>` when none is given,
-- bumps both `@vortex/main` and `@nexusmods/vortex-api`,
+- bumps both `@mortex/main` and `@nexusmods/vortex-api`,
 - reuses a cached `electron-rebuild` (`VORTEX_ELECTRON_REBUILD=skip`),
 - signs when secrets are available and falls back to nosign otherwise,
 - validates the produced artifacts, including the asar dependency check

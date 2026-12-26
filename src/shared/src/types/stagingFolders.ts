@@ -4,7 +4,7 @@ import { type Brand, type Brander, make, validateNonEmptyString } from "./brand"
  * The folder a game's mods are staged in, resolved from `settings.mods.installPath`.
  *
  * @public */
-export type VortexStagingFolder = Brand<string, "VortexStagingFolder">;
+export type MortexStagingFolder = Brand<string, "MortexStagingFolder">;
 
 /**
  * Brands a string as a {@link VortexStagingFolder}.
@@ -12,15 +12,15 @@ export type VortexStagingFolder = Brand<string, "VortexStagingFolder">;
  * @throws {@link VortexError} with kind `argument-invalid` for an empty string.
  *
  * @public */
-export const VortexStagingFolder: Brander<VortexStagingFolder> =
-  make<VortexStagingFolder>(validateNonEmptyString);
+export const MortexStagingFolder: Brander<MortexStagingFolder> =
+  make<MortexStagingFolder>(validateNonEmptyString);
 
 /**
  * A mod's folder inside the {@link VortexStagingFolder}: its `installationPath`, and the `source` of its deployed
  * files. Not its {@link VortexModId}.
  *
  * @public */
-export type VortexModStagingFolder = Brand<string, "VortexModStagingFolder">;
+export type MortexModStagingFolder = Brand<string, "MortexModStagingFolder">;
 
 /**
  * Brands a string as a {@link VortexModStagingFolder}.
@@ -28,5 +28,5 @@ export type VortexModStagingFolder = Brand<string, "VortexModStagingFolder">;
  * @throws {@link VortexError} with kind `argument-invalid` for an empty string.
  *
  * @public */
-export const VortexModStagingFolder: Brander<VortexModStagingFolder> =
-  make<VortexModStagingFolder>(validateNonEmptyString);
+export const MortexModStagingFolder: Brander<MortexModStagingFolder> =
+  make<MortexModStagingFolder>(validateNonEmptyString);

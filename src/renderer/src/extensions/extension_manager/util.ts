@@ -1,7 +1,7 @@
 import * as path from "node:path";
 
+import { NexusGameDomain, getErrorMessageOrDefault } from "@mortex/shared";
 import type { IGameListEntry } from "@nexusmods/nexus-api";
-import { NexusGameDomain, getErrorMessageOrDefault } from "@vortex/shared";
 
 import { log } from "@/logging";
 

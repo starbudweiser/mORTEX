@@ -178,9 +178,9 @@ export interface IGameStore {
   /**
    * Some launchers may support Posix paths when attempting to launch a
    *  game, if set, the launcher will be expected to generate a valid
-   *  posix path which Vortex can use to start the game.
+   *  posix path which mORTEX can use to start the game.
    *
-   * Please note that Vortex will not be able to tell if the game
+   * Please note that mORTEX will not be able to tell if the game
    *  actually launched successfully when using Posix Paths; reason
    *  why this should only be used as a last resort.
    *
@@ -216,7 +216,7 @@ export interface IGameStore {
 
   /**
    * determine if the specified game is managed by/installed through this store.
-   * Stores don't have to implement this, as a fallback Vortex will go through
+   * Stores don't have to implement this, as a fallback mORTEX will go through
    * allGames from this store and see if one matches the path.
    * This function should only be implemented if there is a more reliable way to
    * connect this store to the game, like every gog game contains a gog.ico file

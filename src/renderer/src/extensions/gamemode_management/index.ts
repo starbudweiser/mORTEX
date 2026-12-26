@@ -5,8 +5,8 @@ import {
   getErrorMessageOrDefault,
   type NexusGameId,
   unknownToError,
-  VortexGameId,
-} from "@vortex/shared";
+  MortexGameId,
+} from "@mortex/shared";
 import PromiseBB from "bluebird";
 import * as fsExtra from "fs-extra";
 import React from "react";
@@ -111,7 +111,7 @@ interface IProvider {
 declare module "@/types/IExtensionContext" {
   interface ApiEvents {
     /** `store` limits discovery to that store's install, for a game the user picked from it */
-    "discover-game": (gameId: VortexGameId, store?: string) => string[];
+    "discover-game": (gameId: MortexGameId, store?: string) => string[];
     "discover-tools": (gameId: string) => void;
     "register-tier-zero-game": (entry: ITierZeroGame) => void;
     "remove-tier-zero-game": (gameId: NexusGameId) => void;
@@ -1217,7 +1217,7 @@ function init(context: IExtensionContext): boolean {
             // ProcessCanceled are intentionally silent for the user, but
             // they still cause setNextProfile(undefined) below, so log
             // here. Otherwise the resulting profile clear is invisible
-            // when diagnosing reports of "Vortex bounced me back to the
+            // when diagnosing reports of "mORTEX bounced me back to the
             // dashboard".
             log("info", "game mode change canceled", {
               newGameId,
@@ -1383,7 +1383,7 @@ function init(context: IExtensionContext): boolean {
         commandLine.game === undefined &&
         commandLine.profile === undefined
       ) {
-        const gameMode = VortexGameId(profile.gameId);
+        const gameMode = MortexGameId(profile.gameId);
         const discovery = store.getState().settings.gameMode.discovered[gameMode];
         if (discovery !== undefined && discovery.path !== undefined && isGameRegistered(gameMode)) {
           changeGameMode(undefined, gameMode, profile.id).then(() => null);

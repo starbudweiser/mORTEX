@@ -1,8 +1,8 @@
 import type { Pattern } from "@nexusmods/paths";
 import type { QualifiedPath } from "@nexusmods/paths";
 
-import type { VortexErrorData, VortexErrorKind } from "../errors/base";
-import { VortexError } from "../errors/base";
+import type { MortexErrorData, MortexErrorKind } from "../errors/base";
+import { MortexError } from "../errors/base";
 import type { FileSystem, StatResult, Status } from "./filesystem";
 
 /**
@@ -13,7 +13,7 @@ import type { FileSystem, StatResult, Status } from "./filesystem";
  * with payloads ChaosFS cannot synthesize (domain kinds like
  * `user-canceled`) are not injectable.
  */
-export type ChaosFaultKind = Extract<VortexErrorKind, `fs:${string}`> | "os:generic";
+export type ChaosFaultKind = Extract<MortexErrorKind, `fs:${string}`> | "os:generic";
 
 export type ChaosRule = {
   fault: {
@@ -211,7 +211,7 @@ export class ChaosFS implements FileSystem {
   }
 }
 
-function faultError(rule: ChaosRule, paths: QualifiedPath[]): VortexError {
+function faultError(rule: ChaosRule, paths: QualifiedPath[]): MortexError {
   const fault = rule.fault;
   const message = fault.message ?? `Injected fault '${fault.kind}'`;
   const matched = paths.find((path) => rule.path?.(path) ?? true);
@@ -221,10 +221,10 @@ function faultError(rule: ChaosRule, paths: QualifiedPath[]): VortexError {
       ? ({
           kind: "os:generic",
           originalCode: fault.originalCode ?? "EIO",
-        } satisfies VortexErrorData)
-      : ({ kind: fault.kind, path: matched?.value ?? "" } satisfies VortexErrorData);
+        } satisfies MortexErrorData)
+      : ({ kind: fault.kind, path: matched?.value ?? "" } satisfies MortexErrorData);
 
-  return new VortexError(message, data, {
+  return new MortexError(message, data, {
     isTransient: fault.transient ?? false,
   });
 }
@@ -236,7 +236,7 @@ function throwFault(rule: ChaosRule, paths: QualifiedPath[]): never {
 async function* failAfterEntries(
   iterator: AsyncIterator<QualifiedPath | [QualifiedPath, Status], undefined>,
   failAfter: number,
-  fault: () => VortexError,
+  fault: () => MortexError,
 ): AsyncGenerator<QualifiedPath | [QualifiedPath, Status], undefined, undefined> {
   let yielded = 0;
   for (;;) {
@@ -251,7 +251,7 @@ async function* failAfterEntries(
 function failAfterStream(
   stream: ReadableStream | WritableStream,
   failAfter: number,
-  fault: () => VortexError,
+  fault: () => MortexError,
 ): ReadableStream | WritableStream {
   if ("getWriter" in stream) {
     const writer = stream.getWriter();

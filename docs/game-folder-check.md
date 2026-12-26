@@ -1,6 +1,6 @@
 # Game Folder Check
 
-When a user starts managing a Steam game in Vortex, their game folder might
+When a user starts managing a Steam game in mORTEX, their game folder might
 already be "dirty"—containing manually installed mods, modified executables, or
 missing vanilla files. The Game Folder Check scans the game directory in the
 background once per game and sends a `game_folder_state` telemetry event
@@ -20,13 +20,13 @@ sequenceDiagram
 
     Note over R: User manages Steam game (manageGameDiscovered)
     R->>R: queueGameFolderCheck (marker = "pending")
-    R->>R: Wait settleMs, then wait until Vortex is idle
+    R->>R: Wait settleMs, then wait until mORTEX is idle
 
     R->>M: game-folder-check:start
     activate M
     M->>M: 1. loadBaseline (read depot .manifest files)
     par Walk and Verify
-        M->>M: 2a. listGameFolder (turbowalk + Vortex manifests)
+        M->>M: 2a. listGameFolder (turbowalk + mORTEX manifests)
     and
         M->>M: 2b. verifySteamFiles (stat all, hash sample)
     end
@@ -45,7 +45,7 @@ sequenceDiagram
 
 Work is split between the renderer and main processes:
 
-- **Renderer** decides _when_ to run the check (since Vortex's activity state
+- **Renderer** decides _when_ to run the check (since mORTEX's activity state
   and running tools live in the renderer store) and _sends_ the telemetry event
   at the end (since Nexus OAuth authentication and the v3 API client live in
   `src/renderer/src/extensions/nexus_integration/nexusV3Client.ts`).
@@ -61,7 +61,7 @@ game:
 1. **Queueing:** `queueGameFolderCheck` runs alongside `emitGameManaged` in
    `src/renderer/src/extensions/profile_management/index.ts`, which every
    path for managing a game passes through. If the game hasn't been checked yet,
-   the feature flag is enabled, and the game meets all preconditions, Vortex
+   the feature flag is enabled, and the game meets all preconditions, mORTEX
    writes a `pending` marker with a `managedAt` timestamp.
 2. **Preconditions (Gates):** Uses the same gates as `store_game_version`,
    restricted to Steam on Windows:
@@ -70,14 +70,14 @@ game:
     - Game has a numeric Nexus `GameId`
     - Game was discovered via Steam
 3. **Waiting for idle:** The scheduler waits for a settle period (`settleMs`
-   after `managedAt`) and then waits until Vortex is idle—meaning no `mods`,
+   after `managedAt`) and then waits until mORTEX is idle—meaning no `mods`,
    `dependencies`, or `plugins` activity in `session.base.activity`, and nothing
    in `session.base.toolsRunning`.
 4. **Cancellation on activity:** If any of those activities or tools start while
    a check is in progress, the renderer sends `game-folder-check:cancel`. Main
    aborts the check and discards any partial or completed result so nothing is
    submitted. The marker remains `pending` and the scheduler retries the next
-   time Vortex is idle.
+   time mORTEX is idle.
 
 Markers are persisted in `persistent.analyticsTelemetry.gameFolderChecks` (keyed
 by `VortexGameId`), so a pending check survives app restarts. If a check errors
@@ -108,7 +108,7 @@ parses `<steam>/depotcache/<depot>_<manifest>.manifest`.
 Each depot manifest provides the expected file list, file sizes, full-file SHA1
 hashes, and chunk metadata (SHA1, offset, and size for chunks up to 1 MiB).
 
-If Vortex cannot load a complete baseline (for example, if Steam is mid-update
+If mORTEX cannot load a complete baseline (for example, if Steam is mid-update
 or a `.manifest` file is missing), it cannot tell vanilla Steam files apart from
 unknown files, so the check stops early and reports status `no_baseline`.
 
@@ -217,34 +217,34 @@ nine buckets:
 | Steam: unreadable   | Present on disk, but couldn't be opened or read                                                                            |
 | Steam: not compared | Marked in the depot manifest as a user config or symlink (Steam's own "Verify integrity" skips these too)                  |
 | Steam: unchecked    | Not reached before a time or byte limit stopped verification                                                               |
-| Unknown             | Not in Steam's manifest and not deployed by Vortex. Tagged `in_vortex_folder` if located inside a directory Vortex created |
-| Vortex              | Deployed mod files, `vortex.deployment*.json` manifests, and folder markers. Tracks deployed files modified since deploy   |
+| Unknown             | Not in Steam's manifest and not deployed by Vortex. Tagged `in_vortex_folder` if located inside a directory mORTEX created |
+| mORTEX              | Deployed mod files, `vortex.deployment*.json` manifests, and folder markers. Tracks deployed files modified since deploy   |
 
 > [!NOTE]
 > Unknown files inside Vortex-created directories (`in_vortex_folder`) are
 > typically generated at runtime by mods (logs, caches, config files, databases).
-> Because Vortex cannot reliably distinguish mod runtime output from files a user
+> Because mORTEX cannot reliably distinguish mod runtime output from files a user
 > dropped in manually, they are still reported and tagged so game-specific noise
 > can be filtered out in ClickHouse rather than hardcoded in the client.
 
-### Reconstructing State After a Vortex Deploy
+### Reconstructing State After a mORTEX Deploy
 
 Ideally, the check runs before the user deploys any mods. However, if a deploy
-happens before Vortex becomes idle, the check reconstructs what the folder
-looked like _before_ Vortex deployed by inspecting backups and deployment
+happens before mORTEX becomes idle, the check reconstructs what the folder
+looked like _before_ mORTEX deployed by inspecting backups and deployment
 manifests:
 
-- **Steam path with a `.vortex_backup`:** When Vortex deploys over an existing
+- **Steam path with a `.vortex_backup`:** When mORTEX deploys over an existing
   file, it renames the original to `<file>.vortex_backup` (`backUpGameFile` in
   `src/renderer/src/extensions/mod_management/LinkingDeployment.ts`). The check
   verifies the backup file instead of the deployed mod file on disk.
-- **Steam path deployed by Vortex, with no backup:** If Vortex deployed a file
+- **Steam path deployed by mORTEX, with no backup:** If mORTEX deployed a file
   at a Steam path without creating a backup, the original Steam file wasn't on
   disk when deployment ran—so the Steam file is counted as **Steam: missing**.
 - **Non-Steam path with a `.vortex_backup`:** A backup at a path not in Steam's
-  manifest means a non-Steam file was already there before Vortex overwrote it,
+  manifest means a non-Steam file was already there before mORTEX overwrote it,
   so it is counted as **Unknown**.
-- **Files listed in `vortex.deployment*.json`:** Counted under **Vortex**.
+- **Files listed in `vortex.deployment*.json`:** Counted under **mORTEX**.
 
 Results reconstructed this way have `deployed_before_check: true`. Any other
 changes made between managing the game and running the check (for example,
@@ -374,7 +374,7 @@ Running it manually:
 - Uses the feature flag's config limits if the flag is enabled, or the default
   limits otherwise.
 - Writes a full JSON report to `game-folder-check/<gameId>-<timestamp>.json` in
-  Vortex's temp directory (`%APPDATA%\@vortex\main\temp` in dev) and reveals the
+  mORTEX's temp directory (`%APPDATA%\@vortex\main\temp` in dev) and reveals the
   file in Explorer. The report contains both the telemetry payload that would
   have been sent and the complete per-file classification list.
 
@@ -390,7 +390,7 @@ Main process (`src/main/src/gameFolderCheck/`):
 
 - `depotManifest.ts` - Parses Steam `.manifest` protobuf sections
 - `baseline.ts` - Builds the expected file list for installed depots, or returns a `no_baseline` reason
-- `listing.ts` - Walks the game folder with `turbowalk` and reads Vortex deployment manifests
+- `listing.ts` - Walks the game folder with `turbowalk` and reads mORTEX deployment manifests
 - `verify.ts` - Performs `stat` size checks, file sampling, chunk hashing, and limit enforcement
 - `reconcile.ts` - Classifies every file into a bucket and selects file paths for the payload
 - `run.ts` - Orchestrates a single check: loads baseline, then runs listing and verification in parallel

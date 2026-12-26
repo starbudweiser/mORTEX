@@ -1,5 +1,5 @@
-import { VortexError } from "@vortex/shared";
-import { toWireError } from "@vortex/shared/errors";
+import { MortexError } from "@mortex/shared";
+import { toWireError } from "@mortex/shared/errors";
 import { describe, expect, it, vi } from "vitest";
 
 // Capture the listener registered via ipcRenderer.on so the test can invoke it
@@ -35,7 +35,7 @@ const fakeEvent = {};
 // Build a wire form the way main would, going through the boundary entry
 // point. This is the only way the test can produce a ref-tagged wire form
 // without reaching into the serialization module's private ref key.
-const buildWireError = (err: VortexError): unknown => toWireError(err, errorOriginTracker);
+const buildWireError = (err: MortexError): unknown => toWireError(err, errorOriginTracker);
 
 describe("rendererInvoke envelope", () => {
   it("resolves with the channel's value when the reply carries { data }", async () => {
@@ -47,7 +47,7 @@ describe("rendererInvoke envelope", () => {
   });
 
   it("rejects with a reconstructed VortexError when the reply carries { error }", async () => {
-    const original = new VortexError("Download cancelled", {
+    const original = new MortexError("Download cancelled", {
       kind: "user-canceled",
       skipped: false,
     });
@@ -57,7 +57,7 @@ describe("rendererInvoke envelope", () => {
   });
 
   it("rejects with a live VortexError preserving its identity and data", async () => {
-    const original = new VortexError("nope", { kind: "data-invalid" });
+    const original = new MortexError("nope", { kind: "data-invalid" });
     nextInvokeReply = { error: buildWireError(original) };
 
     await expect(rendererInvoke("app:getName")).rejects.toBe(original);
@@ -101,7 +101,7 @@ describe("rendererCallback envelope", () => {
   it("sends { error } carrying the VortexError wire form on handler reject", async () => {
     sentPayloads.length = 0;
     rendererCallback("example:ping", async (_collationId, _ping) => {
-      throw new VortexError("cancelled", { kind: "user-canceled", skipped: false });
+      throw new MortexError("cancelled", { kind: "user-canceled", skipped: false });
     });
     const listener = invokeListeners.get("example:ping");
     if (listener === undefined) throw new Error("listener not registered");

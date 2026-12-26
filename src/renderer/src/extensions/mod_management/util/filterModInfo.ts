@@ -1,4 +1,4 @@
-import { getErrorMessageOrDefault, unknownToError } from "@vortex/shared";
+import { getErrorMessageOrDefault, unknownToError } from "@mortex/shared";
 
 import type { AttributeExtractor } from "../../../types/IExtensionContext";
 import { log } from "../../../util/log";

@@ -348,6 +348,7 @@ async function build(api: IExtensionApi): Promise<ISaveIndex> {
     saves[0] !== undefined && saves[0].attributes.corrupted !== true
       ? String(saves[0].attributes.name ?? "")
       : undefined;
+  let published = Date.now();
   publish({ ...index, reading: true, done: 0, total: saves.length, current });
 
   const providers = new Map<string, IModProvider | undefined>();
@@ -384,7 +385,8 @@ async function build(api: IExtensionApi): Promise<ISaveIndex> {
       groups: [],
       cosave: cosaves.has(save.id.replace(/\.ess$/i, "").toLowerCase()),
     };
-    if (i % 4 === 3 || i === saves.length - 1) {
+    if (Date.now() - published > 250 || i === saves.length - 1) {
+      published = Date.now();
       publish({
         ...index,
         reading: true,

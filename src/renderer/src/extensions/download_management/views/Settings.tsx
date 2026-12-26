@@ -1,6 +1,6 @@
 import * as path from "path";
 
-import { getErrorMessageOrDefault } from "@vortex/shared";
+import { getErrorMessageOrDefault } from "@mortex/shared";
 import PromiseBB from "bluebird";
 import * as React from "react";
 import {
@@ -45,8 +45,8 @@ import {
 } from "../../../util/CustomErrors";
 import { withTrackedActivity } from "../../../util/errorHandling";
 import * as fs from "../../../util/fs";
+import getMortexPath from "../../../util/getMortexPath";
 import getNormalizeFunc from "../../../util/getNormalizeFunc";
-import getVortexPath from "../../../util/getVortexPath";
 import { adoptLegacyDirTag } from "../../../util/legacyDirTag";
 import { log } from "../../../util/log";
 import { showError } from "../../../util/message";
@@ -355,7 +355,7 @@ class Settings extends ComponentEx<IProps, IComponentState> {
       };
     }
 
-    if (isChildPath(input, getVortexPath("application"))) {
+    if (isChildPath(input, getMortexPath("application"))) {
       return {
         state: "error",
         reason: "Download folder can't be a subdirectory of the mORTEX application folder.",
@@ -455,7 +455,7 @@ class Settings extends ComponentEx<IProps, IComponentState> {
     const newPath: string = getDownloadPath(this.state.downloadPath);
     const oldPath: string = getDownloadPath(this.props.downloadPath);
 
-    const vortexPath = getVortexPath("application");
+    const mortexPath = getMortexPath("application");
 
     try {
       const statNew = fs.statSync(newPath, { bigint: true });
@@ -489,13 +489,13 @@ class Settings extends ComponentEx<IProps, IComponentState> {
       );
     }
 
-    if (!path.isAbsolute(newPath) || isChildPath(newPath, vortexPath, normalize)) {
+    if (!path.isAbsolute(newPath) || isChildPath(newPath, mortexPath, normalize)) {
       return onShowDialog(
         "error",
         "Invalid path selected",
         {
           text:
-            "You can not put downloads into the vortex application directory. " +
+            "You can not put downloads into the mORTEX application directory. " +
             "This directory gets removed during updates so you would lose all your " +
             "files on the next update.",
         },
@@ -607,7 +607,7 @@ class Settings extends ComponentEx<IProps, IComponentState> {
                 onShowError("Invalid path", err.message, false);
               } else if (err.code === "EIO") {
                 // Input/Output file operations have been interrupted.
-                //  this is not a bug in Vortex but rather a hardware/networking
+                //  this is not a bug in mORTEX but rather a hardware/networking
                 //  issue (depending on the user's setup).
                 onShowError(
                   "File operations interrupted",

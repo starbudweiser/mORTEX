@@ -78,31 +78,18 @@ const tile = (file: string) =>
     .slice(0, 2)
     .toUpperCase();
 
-export const SkseSheet: FC = () => {
+const SkseSheetBody: FC<{ onClose: () => void }> = ({ onClose }) => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const profile = useSelector((state: IState) => activeProfile(state));
-  const [open, setOpen] = useState(false);
   const [filter, setFilter] = useState<"fix" | "all">("fix");
   const { view, refresh } = useSkse();
-
-  useEffect(() => {
-    const show = () => {
-      setOpen(true);
-      setFilter("fix");
-      refresh();
-    };
-    window.addEventListener(OPEN_SKSE_EVENT, show);
-    return () => window.removeEventListener(OPEN_SKSE_EVENT, show);
-  }, [refresh]);
-
-  if (!open) return null;
 
   const showMod = (row: ISksePluginRow) => {
     if (row.provider === undefined) return;
     requestModSelection(row.provider.modId);
     dispatch(setOpenMainPage("Mods", false));
-    setOpen(false);
+    onClose();
   };
   const disableMod = (row: ISksePluginRow) => {
     if (row.provider === undefined || profile === undefined) return;
@@ -115,9 +102,9 @@ export const SkseSheet: FC = () => {
 
   return (
     <div className="mx-own mx-layer">
-      <div className="mx-scrim" onClick={() => setOpen(false)} />
+      <div className="mx-scrim" onClick={() => onClose()} />
       <div className="mx-sheet mx-flo" role="dialog" aria-label={t("SKSE plugins")}>
-        <SheetChrome onClose={() => setOpen(false)} />
+        <SheetChrome onClose={() => onClose()} />
         <h3>{t("SKSE plugins")}</h3>
         <div className="mx-help">
           {view === undefined
@@ -211,9 +198,20 @@ export const SkseSheet: FC = () => {
           )}
         </div>
         <div className="mx-foot">
-          <Button onClick={() => setOpen(false)}>{t("Close")}</Button>
+          <Button onClick={() => onClose()}>{t("Close")}</Button>
         </div>
       </div>
     </div>
   );
+};
+
+/** montée seulement ouverte : son analyse (dossier Data, DLL) ne tourne pas sinon */
+export const SkseSheet: FC = () => {
+  const [opened, setOpened] = useState(0);
+  useEffect(() => {
+    const show = () => setOpened((n) => n + 1);
+    window.addEventListener(OPEN_SKSE_EVENT, show);
+    return () => window.removeEventListener(OPEN_SKSE_EVENT, show);
+  }, []);
+  return opened > 0 ? <SkseSheetBody key={opened} onClose={() => setOpened(0)} /> : null;
 };

@@ -1,11 +1,11 @@
-import { VortexGameId } from "@vortex/shared";
+import { MortexGameId } from "@mortex/shared";
 import { describe, expect, it } from "vitest";
 
 import { makeMod } from "@/test-utils/builders";
 
 import { modAttributeActions } from "./modAttributeActions";
 
-const GAME = VortexGameId("skyrimse");
+const GAME = MortexGameId("skyrimse");
 
 describe("modAttributeActions", () => {
   it("sets an installed mod's attribute on the mod", () => {

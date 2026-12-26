@@ -6,8 +6,8 @@ import Promise from "bluebird";
 
 import { IListEntry, IQBMSOpProps, IQBMSOptions, QuickBMSError } from "./types";
 
-const FILTER_FILE_PATH = path.join(util.getVortexPath("userData"), "temp", "qbms", "filters.txt");
-const LOG_FILE_PATH = path.join(util.getVortexPath("userData"), "quickbms.log");
+const FILTER_FILE_PATH = path.join(util.getMortexPath("userData"), "temp", "qbms", "filters.txt");
+const LOG_FILE_PATH = path.join(util.getMortexPath("userData"), "quickbms.log");
 const TIMEOUT_MSEC = 15000;
 const CHECK_TIME_MSEC = 5000;
 

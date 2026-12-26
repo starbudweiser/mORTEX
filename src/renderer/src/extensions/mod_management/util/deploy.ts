@@ -1,9 +1,9 @@
 import {
   getErrorCode,
-  VortexModStagingFolder,
-  VortexProfileId,
-  VortexStagingFolder,
-} from "@vortex/shared";
+  MortexModStagingFolder,
+  MortexProfileId,
+  MortexStagingFolder,
+} from "@mortex/shared";
 import { generate as shortid } from "shortid";
 
 import { startActivity, stopActivity } from "../../../actions/session";
@@ -81,18 +81,18 @@ export interface ISingleModActivation {
   modPath: string;
   subDir: string;
   /** staging folders a full deployment activates after `mod` */
-  laterSources: Set<VortexModStagingFolder>;
+  laterSources: Set<MortexModStagingFolder>;
 }
 
 /** The mods sorted after `mod`, then its type's merged output. */
-export function laterStagingFolders(sortedMods: IMod[], mod: IMod): Set<VortexModStagingFolder> {
+export function laterStagingFolders(sortedMods: IMod[], mod: IMod): Set<MortexModStagingFolder> {
   const position = sortedMods.findIndex((entry) => entry.id === mod.id);
   const laterMods = sortedMods
     .slice(position + 1)
     .filter((entry) => entry.installationPath !== undefined && entry.installationPath !== "");
   return new Set([
-    ...laterMods.map((entry) => VortexModStagingFolder(entry.installationPath)),
-    VortexModStagingFolder(mergedSourceName(mod.type)),
+    ...laterMods.map((entry) => MortexModStagingFolder(entry.installationPath)),
+    MortexModStagingFolder(mergedSourceName(mod.type)),
   ]);
 }
 
@@ -313,8 +313,8 @@ async function purgeModsImpl(
         await dealWithExternalChanges(
           api,
           activator,
-          VortexProfileId(profile.id),
-          VortexStagingFolder(stagingPath),
+          MortexProfileId(profile.id),
+          MortexStagingFolder(stagingPath),
           modPaths,
           lastDeployment,
         );

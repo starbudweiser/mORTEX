@@ -1,5 +1,5 @@
 /**
- * Nothing on the website pushes a membership change to Vortex, so every read of
+ * Nothing on the website pushes a membership change to mORTEX, so every read of
  * `persistent.nexus.userInfo` is potentially stale. This module is the one place that decides when
  * to go and ask again, so the triggers scattered across the UI share a single request.
  */

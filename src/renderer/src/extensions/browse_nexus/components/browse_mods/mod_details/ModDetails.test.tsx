@@ -17,7 +17,7 @@ const mocks = vi.hoisted(() => ({
 vi.mock("react-redux", () => ({ useSelector: () => undefined }));
 vi.mock("@/extensions/nexus_integration/selectors", () => ({ userInfo: () => undefined }));
 vi.mock("@/extensions/nexus_integration/nexusV3Client", () => ({
-  createVortexNexusV3Client: () => ({
+  createMortexNexusV3Client: () => ({
     getModById: () => new Promise((resolve, reject) => mocks.pending.push({ resolve, reject })),
   }),
 }));

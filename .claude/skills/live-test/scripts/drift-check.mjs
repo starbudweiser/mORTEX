@@ -1,4 +1,4 @@
-// Checks that what the live-test helpers take from the Vortex source is still there: the action
+// Checks that what the live-test helpers take from the mORTEX source is still there: the action
 // types attach.js dispatches by name, the events and api calls it uses, and the labels the docs
 // click. A rename in the app otherwise only shows as a helper that silently does nothing.
 //

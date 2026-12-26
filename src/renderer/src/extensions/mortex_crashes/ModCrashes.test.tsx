@@ -1,5 +1,5 @@
+import type { CrashEvent } from "@mortex/shared/ipc";
 import { render, screen } from "@testing-library/react";
-import type { CrashEvent } from "@vortex/shared/ipc";
 import React from "react";
 import { describe, expect, it, vi } from "vitest";
 

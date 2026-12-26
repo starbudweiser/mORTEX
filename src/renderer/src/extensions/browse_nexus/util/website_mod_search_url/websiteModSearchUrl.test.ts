@@ -1,4 +1,4 @@
-import { NexusGameDomain } from "@vortex/shared";
+import { NexusGameDomain } from "@mortex/shared";
 import { describe, expect, it } from "vitest";
 
 import { NEXUS_BASE_URL } from "@/extensions/nexus_integration/constants";

@@ -1,4 +1,4 @@
-import type { VortexProfileId } from "@vortex/shared";
+import type { MortexProfileId } from "@mortex/shared";
 
 import type { IProfile } from "./IProfile";
 
@@ -19,9 +19,9 @@ export const ProfileSwitchStep = {
 } as const;
 export type ProfileSwitchStep = (typeof ProfileSwitchStep)[keyof typeof ProfileSwitchStep];
 
-declare module "@vortex/shared/errors" {
-  interface VortexErrorKindMap {
+declare module "@mortex/shared/errors" {
+  interface MortexErrorKindMap {
     /** A deployment the profile switch ran failed, so the switch was cancelled. */
-    "profile-switch:deploy-failed": { step: ProfileSwitchStep; profileId: VortexProfileId };
+    "profile-switch:deploy-failed": { step: ProfileSwitchStep; profileId: MortexProfileId };
   }
 }

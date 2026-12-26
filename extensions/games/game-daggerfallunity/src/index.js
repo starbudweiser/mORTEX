@@ -2,7 +2,7 @@ const path = require("path");
 const { fs, util } = require("@nexusmods/vortex-api");
 
 const LOCAL_LOW = path.resolve(
-  util.getVortexPath("appData"),
+  util.getMortexPath("appData"),
   "..",
   "LocalLow",
   "Daggerfall Workshop",

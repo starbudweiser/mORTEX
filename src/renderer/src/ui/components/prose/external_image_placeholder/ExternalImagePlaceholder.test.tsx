@@ -41,7 +41,7 @@ describe("ExternalImagePlaceholder", () => {
 
     expect(screen.getByText("“Lanterns of the North banner”")).toBeInTheDocument();
     expect(
-      screen.getByText("External image from i.imgur.com · not shown in Vortex"),
+      screen.getByText("External image from i.imgur.com · not shown in mORTEX"),
     ).toBeInTheDocument();
   });
 
@@ -49,7 +49,7 @@ describe("ExternalImagePlaceholder", () => {
     renderPlaceholder([{ host: "i.imgur.com" }]);
 
     expect(screen.getByText("External image")).toBeInTheDocument();
-    expect(screen.getByText("From i.imgur.com · not shown in Vortex")).toBeInTheDocument();
+    expect(screen.getByText("From i.imgur.com · not shown in mORTEX")).toBeInTheDocument();
   });
 
   it("counts a run of images, naming up to three hosts and how many more", () => {
@@ -64,7 +64,7 @@ describe("ExternalImagePlaceholder", () => {
     expect(screen.getByText("5 external images")).toBeInTheDocument();
     expect(screen.getByText("+4")).toBeInTheDocument();
     expect(
-      screen.getByText("From i.imgur.com, imgsli.com, i.postimg.cc, +1 more · not shown in Vortex"),
+      screen.getByText("From i.imgur.com, imgsli.com, i.postimg.cc, +1 more · not shown in mORTEX"),
     ).toBeInTheDocument();
   });
 
@@ -139,7 +139,7 @@ describe("ExternalImagePlaceholder", () => {
     expect(props.onWhyOpened).toHaveBeenCalled();
     const dialog = await screen.findByRole("dialog");
     expect(dialog).toHaveTextContent("Why isn't this image shown?");
-    expect(dialog).toHaveTextContent("Vortex only loads images stored on Nexus Mods.");
+    expect(dialog).toHaveTextContent("mORTEX only loads images stored on Nexus Mods.");
 
     await userEvent.click(screen.getByRole("button", { name: "View on website", hidden: false }));
 

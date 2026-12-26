@@ -1,7 +1,7 @@
 import * as path from "node:path";
 
-import type { components, NexusV3Client } from "@vortex/nexus-api-v3";
-import { getErrorMessageOrDefault } from "@vortex/shared";
+import type { components, NexusV3Client } from "@mortex/nexus-api-v3";
+import { getErrorMessageOrDefault } from "@mortex/shared";
 import { z } from "zod";
 
 import { fetchVersionDetailRows } from "@/extensions/health_check/utils/fileRequirements/fileDependencyPorts";

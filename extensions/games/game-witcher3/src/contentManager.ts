@@ -1,10 +1,10 @@
 /**
  * The Remastered edition gained a `[ContentManager/Mods]` section in
  * `dx12user.settings` holding master switches for mod loading. With either of
- * them off the game ignores everything Vortex deploys, and nothing surfaces on
- * the Vortex side, so it has to be checked explicitly.
+ * them off the game ignores everything mORTEX deploys, and nothing surfaces on
+ * the mORTEX side, so it has to be checked explicitly.
  *
- * Kept free of Vortex API imports so it can be unit tested.
+ * Kept free of mORTEX API imports so it can be unit tested.
  */
 
 export const CONTENT_MANAGER_MODS_SECTION = "ContentManager/Mods";

@@ -39,7 +39,7 @@ describe("openFile", () => {
     );
   });
 
-  // An empty path would resolve to the working directory and open Vortex's own folder.
+  // An empty path would resolve to the working directory and open mORTEX's own folder.
   it("drops an empty path", () => {
     openFile("");
 

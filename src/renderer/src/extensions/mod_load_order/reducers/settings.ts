@@ -1,4 +1,4 @@
-import type { VortexGameId } from "@vortex/shared";
+import type { MortexGameId } from "@mortex/shared";
 
 import { actionsToReducerSpec } from "../../../reducers/builder";
 import * as actions from "../actions/settings";
@@ -7,7 +7,7 @@ import type { IItemRendererOptions } from "../types/types";
 /** settings.loadOrder: options of the legacy load order page */
 export interface ISettingsLoadOrder {
   // absent until a game's options are first set
-  rendererOptions?: Record<VortexGameId, IItemRendererOptions>;
+  rendererOptions?: Record<MortexGameId, IItemRendererOptions>;
 }
 
 declare module "@/types/IState" {

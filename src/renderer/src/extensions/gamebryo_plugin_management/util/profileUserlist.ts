@@ -1,16 +1,16 @@
 import { copyFile, mkdir } from "node:fs/promises";
 import * as path from "node:path";
 
-import { getErrorCode } from "@vortex/shared";
+import { getErrorCode } from "@mortex/shared";
 
-import getVortexPath from "../../../util/getVortexPath";
+import getMortexPath from "../../../util/getMortexPath";
 import type { IProfile } from "../../profile_management/types/IProfile";
 import { profilePath } from "../../profile_management/util/manage";
 import { listPaths } from "./metadataLists";
 
 /** Where a game's LOOT userlist, its global backup and its per-profile copies live. */
 export function userlistPaths(gameId: string) {
-  const active = listPaths(getVortexPath("userData"), gameId).userlist;
+  const active = listPaths(getMortexPath("userData"), gameId).userlist;
   return {
     active,
     globalBackup: `${active}.global`,

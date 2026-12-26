@@ -102,7 +102,7 @@ async function notifyUpdate(
                 {
                   label: "Ignore",
                   action: () => {
-                    // Ignore this update until Vortex is restarted.
+                    // Ignore this update until mORTEX is restarted.
                     ignoreNotifications(gameSupport);
                     reject(new util.UserCanceled());
                     dismiss();

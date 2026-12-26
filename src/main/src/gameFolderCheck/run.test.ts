@@ -3,8 +3,8 @@ import { mkdirSync, mkdtempSync, utimesSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 
-import { VortexGameId } from "@vortex/shared";
-import type { IGameFolderCheckInput, GameFolderCheckResult } from "@vortex/shared/ipc";
+import { MortexGameId } from "@mortex/shared";
+import type { IGameFolderCheckInput, GameFolderCheckResult } from "@mortex/shared/ipc";
 import { describe, expect, it, vi } from "vitest";
 
 vi.mock("../logging", () => ({ log: vi.fn<() => void>() }));
@@ -50,7 +50,7 @@ function makeInstall(
     writeFileSync(full, content);
   }
   const input: IGameFolderCheckInput = {
-    gameId: VortexGameId("game"),
+    gameId: MortexGameId("game"),
     appId: 100,
     buildId: 5,
     targetBuildId: 5,
@@ -141,10 +141,10 @@ describe("runGameFolderCheck", () => {
     // the backup stands in for the deployed exe
     expect(found.steamFiles.verified.files).toBe(2);
     expect(found.steamFiles.modified.files).toBe(0);
-    // the backed-up readme was the user's; the deployed files and the manifest are Vortex's
+    // the backed-up readme was the user's; the deployed files and the manifest are mORTEX's
     expect(found.unknown.files).toBe(1);
     expect(found.vortex.files).toBe(5);
-    expect(found.vortexChangedSinceDeploy.files).toBe(0);
+    expect(found.mortexChangedSinceDeploy.files).toBe(0);
   });
 
   it("treats a deployed Steam path with no backup as missing", async () => {
@@ -168,7 +168,7 @@ describe("runGameFolderCheck", () => {
       JSON.stringify({ files: [{ relPath: "mods\\settings.json", source: "mod", time: 0 }] }),
     );
     const { result } = await run(input);
-    expect(counts(result).vortexChangedSinceDeploy.files).toBe(1);
+    expect(counts(result).mortexChangedSinceDeploy.files).toBe(1);
   });
 
   it("has no baseline without the depot manifest", async () => {

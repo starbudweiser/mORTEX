@@ -1,4 +1,4 @@
-import { VortexError } from "@vortex/shared";
+import { MortexError } from "@mortex/shared";
 import { describe, it, expect } from "vitest";
 
 import { toUploadError } from "./errors";
@@ -7,7 +7,7 @@ describe("toUploadError", () => {
   it("classifies an unrecognised failure as unknown", () => {
     const err = toUploadError("https://s3.example.com/upload", new Error("something odd"));
 
-    expect(err).toBeInstanceOf(VortexError);
+    expect(err).toBeInstanceOf(MortexError);
     expect(err.data.kind).toBe("unknown");
   });
 

@@ -1,4 +1,4 @@
-import type { VortexGameId } from "@vortex/shared";
+import type { MortexGameId } from "@mortex/shared";
 import { createAction } from "redux-act";
 
 export const setSource = createAction(
@@ -13,7 +13,7 @@ export const setTarget = createAction(
 
 export const setCreateTransfer = createAction(
   "SET_PROFILE_TRANSFER",
-  (gameId: VortexGameId, source: string, target: string) => ({
+  (gameId: MortexGameId, source: string, target: string) => ({
     gameId,
     source,
     target,

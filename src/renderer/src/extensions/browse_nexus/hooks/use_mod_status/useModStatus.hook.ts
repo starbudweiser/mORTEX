@@ -1,5 +1,5 @@
+import { NexusGameDomain } from "@mortex/shared";
 import { useIsMutating } from "@tanstack/react-query";
-import { NexusGameDomain } from "@vortex/shared";
 
 import { useModInstallState } from "@/extensions/browse_nexus/hooks/use_mod_install_state/useModInstallState.hook";
 import type { ModInstallState } from "@/extensions/browse_nexus/util/mod_install_state/modInstallState";

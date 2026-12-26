@@ -6,7 +6,7 @@ import Promise from "bluebird";
 import { ILoadOrder } from "./types";
 
 const poe2Path = path.resolve(
-  util.getVortexPath("appData"),
+  util.getMortexPath("appData"),
   "..",
   "LocalLow",
   "Obsidian Entertainment",

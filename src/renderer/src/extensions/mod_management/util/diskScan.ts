@@ -1,3 +1,5 @@
+import { parseError, MortexError } from "@mortex/shared";
+import { QualifiedPath, type Status } from "@mortex/shared/filesystem";
 import {
   DiskEntryKind,
   folderKeyOf,
@@ -5,8 +7,6 @@ import {
   type DiskEntry,
   type DiskScan,
 } from "@nexusmods/mod-pipeline";
-import { parseError, VortexError } from "@vortex/shared";
-import { QualifiedPath, type Status } from "@vortex/shared/filesystem";
 
 /** Combine the folders of mods and folders destination paths. The mod paths and the folder of any destination outside them, none nested. */
 function combineRootsFromPaths(
@@ -68,7 +68,7 @@ async function addEntriesUnder(
   for await (const [entryPath, status] of listing) {
     // only a native path's .path is its path on disk
     if (entryPath.scheme !== "native") {
-      throw new VortexError(`${entryPath.value} is not a native path`, {
+      throw new MortexError(`${entryPath.value} is not a native path`, {
         kind: "fs:invalid-path",
         path: entryPath.value,
       });

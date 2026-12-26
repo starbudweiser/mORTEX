@@ -8,9 +8,9 @@ import { makeTempDir } from "../../../test-utils/tempDir";
 import type { IProfile } from "../../profile_management/types/IProfile";
 import { profilePath } from "../../profile_management/util/manage";
 
-// the userlist lives under Vortex's userData folder; point it at a per-test directory
-const vortexPaths = vi.hoisted(() => ({ userData: "" }));
-vi.mock("../../../util/getVortexPath", () => ({ default: () => vortexPaths.userData }));
+// the userlist lives under mORTEX's userData folder; point it at a per-test directory
+const mortexPaths = vi.hoisted(() => ({ userData: "" }));
+vi.mock("../../../util/getMortexPath", () => ({ default: () => mortexPaths.userData }));
 
 import { swapUserlistForProfile, userlistPaths } from "./profileUserlist";
 
@@ -27,8 +27,8 @@ const missing = (file: string) => expect(stat(file)).rejects.toMatchObject({ cod
 
 // a userData folder holding the given files, keyed by path relative to the game folder
 async function arrange(files: Record<string, string> = {}) {
-  vortexPaths.userData = await makeTempDir("vortex-userlist-");
-  const gameDir = path.join(vortexPaths.userData, GAME_ID);
+  mortexPaths.userData = await makeTempDir("vortex-userlist-");
+  const gameDir = path.join(mortexPaths.userData, GAME_ID);
   for (const [relative, content] of Object.entries(files)) {
     const file = path.join(gameDir, relative);
     await mkdir(path.dirname(file), { recursive: true });

@@ -1,5 +1,5 @@
-import { InMemoryFS, QualifiedPath } from "@vortex/shared/filesystem";
-import type { Api } from "@vortex/shared/preload";
+import { InMemoryFS, QualifiedPath } from "@mortex/shared/filesystem";
+import type { Api } from "@mortex/shared/preload";
 import { beforeEach, describe, expect, it, vi, assert } from "vitest";
 
 import { installInMemoryFS } from "./fsApi";

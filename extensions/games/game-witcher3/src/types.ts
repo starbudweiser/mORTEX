@@ -35,7 +35,7 @@ export interface IItemRendererProps {
   invalidEntries?: any[];
 
   // Function components cannot be given refs, which means that DnD
-  //  will not work when using the Vortex API's DraggableItem without
+  //  will not work when using the mORTEX API's DraggableItem without
   //  forwarding the ref to the itemRenderer.
   setRef?: (ref: any) => void;
 }

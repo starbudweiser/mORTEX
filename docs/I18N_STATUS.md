@@ -44,7 +44,7 @@ Other points:
 
 ## Namespaced keys: how they are resolved
 
-`i18n.ts` sets `nsSeparator: ":::"` and `keySeparator: "::"` (old Vortex format, e.g. `t("dialog::title")`).
+`i18n.ts` sets `nsSeparator: ":::"` and `keySeparator: "::"` (old mORTEX format, e.g. `t("dialog::title")`).
 The newer pages use the standard `namespace:section.key` format. `api.translate(..., { isNamespaceKey: true })`
 (`ExtensionManager.ts`) handles this: for that call it switches the separators to `:` and `.`, so
 `t("collection:browse.title")` resolves to namespace `collection`, nested key `browse.title`.

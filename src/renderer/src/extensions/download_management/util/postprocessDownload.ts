@@ -1,6 +1,6 @@
 import path from "path";
 
-import { getErrorMessageOrDefault } from "@vortex/shared";
+import { getErrorMessageOrDefault } from "@mortex/shared";
 import type { IHashResult } from "modmeta-db";
 
 import type { IExtensionApi } from "../../../types/IExtensionContext";

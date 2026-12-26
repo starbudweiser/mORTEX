@@ -50,7 +50,7 @@
     "shortid": "catalog:",
     "turbowalk": "catalog:",
     "@nexusmods/vortex-api": "workspace:*",
-    "@vortex/shared": "workspace:*"
+    "@mortex/shared": "workspace:*"
   },
   "nx": {
     "tags": [

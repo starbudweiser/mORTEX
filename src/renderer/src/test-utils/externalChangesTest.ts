@@ -1,7 +1,7 @@
 import { mkdir } from "node:fs/promises";
 import * as path from "node:path";
 
-import { type VortexModId, VortexProfileId, VortexStagingFolder } from "@vortex/shared";
+import { type MortexModId, MortexProfileId, MortexStagingFolder } from "@mortex/shared";
 
 import { confirmExternalChanges } from "../extensions/mod_management/actions/session";
 import { sessionReducer } from "../extensions/mod_management/reducers/session";
@@ -38,7 +38,7 @@ export interface IExternalChangesFixtures {
   makeExternalChanges: (
     changes: IFileChange[],
     // the game's installed mods
-    mods?: Record<VortexModId, IMod>,
+    mods?: Record<MortexModId, IMod>,
   ) => Promise<IExternalChangesHarness>;
 }
 
@@ -62,7 +62,7 @@ export function confirmExternalChangesDialogs(harness: IApiHarness): IFileEntry[
 
 async function makeExternalChangesHarness(
   changes: IFileChange[],
-  mods: Record<VortexModId, IMod> = {},
+  mods: Record<MortexModId, IMod> = {},
 ): Promise<IExternalChangesHarness> {
   const root = await makeTempDir("vortex-external-changes-");
   const stagingDir = path.join(root, "staging");
@@ -90,8 +90,8 @@ async function makeExternalChangesHarness(
       dealWithExternalChanges(
         harness.api,
         activator,
-        VortexProfileId(harness.profileId),
-        VortexStagingFolder(stagingDir),
+        MortexProfileId(harness.profileId),
+        MortexStagingFolder(stagingDir),
         { "": gameDir },
         { "": lastDeployment },
         recentChanges,

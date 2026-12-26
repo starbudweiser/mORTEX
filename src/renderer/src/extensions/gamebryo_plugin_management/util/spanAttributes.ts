@@ -45,7 +45,7 @@ export const SpanAttribute = {
   CollectionsEnabled: "collections.enabled",
   CollectionsCount: "collections.count",
 
-  /** What Vortex was doing at the time, per activity group. */
+  /** What mORTEX was doing at the time, per activity group. */
   ActivityMods: "activity.mods",
   ActivityPlugins: "activity.plugins",
 } as const;

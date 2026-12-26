@@ -1,4 +1,4 @@
-import { VortexGameId } from "@vortex/shared";
+import { MortexGameId } from "@mortex/shared";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 vi.mock("@/logging", () => ({ log: vi.fn() }));
@@ -7,9 +7,9 @@ vi.mock("@/logging", () => ({ log: vi.fn() }));
 // that constructor resolves a Steam install from the home directory via getVortexPath, and there is
 // no initialised ApplicationData to read paths from here -- so the import throws on the Linux CI
 // runner while passing locally on Windows, which takes the registry branch instead.
-vi.mock("../../util/getVortexPath", () => ({
+vi.mock("../../util/getMortexPath", () => ({
   default: vi.fn(() => "/tmp"),
-  getVortexQualifiedPath: vi.fn(),
+  getMortexQualifiedPath: vi.fn(),
 }));
 
 // The discovery pass is the input here. Script extenders are `relative` tools: discoverRelativeTools
@@ -63,8 +63,8 @@ import { settingsReducer } from "./reducers/settings/settings";
 
 const discoveredTools: IDiscoveredTool[] = [];
 
-const GAME = VortexGameId("skyrimse");
-const OTHER_GAME = VortexGameId("fallout4");
+const GAME = MortexGameId("skyrimse");
+const OTHER_GAME = MortexGameId("fallout4");
 const SCRIPT_EXTENDER = "skse64";
 // a tool the game extension declares as its default launcher
 const SCRIPT_EXTENDER_TOOL: Partial<IDiscoveredTool> = {

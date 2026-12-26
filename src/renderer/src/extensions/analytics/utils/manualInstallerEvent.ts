@@ -1,4 +1,4 @@
-import type { VortexGameId } from "@vortex/shared";
+import type { MortexGameId } from "@mortex/shared";
 
 import type { IExtensionApi } from "../../../types/IExtensionContext";
 import type { IModReference } from "../../mod_management/types/IMod";
@@ -8,7 +8,7 @@ const MAX_DESTINATION_LENGTH = 256;
 
 export interface ManualInstallerEventContext {
   /** the internally managed game id of the game the mod installed into */
-  gameId: VortexGameId;
+  gameId: MortexGameId;
   /** the folder the mod installed to, relative to the game root: "" is the game
    *  root, and the separators are the platform's */
   destination: string;
@@ -17,7 +17,7 @@ export interface ManualInstallerEventContext {
 }
 
 /**
- * The event's destination for a Vortex staging-relative folder: forward slashes with a
+ * The event's destination for a mORTEX staging-relative folder: forward slashes with a
  * leading and a trailing one, the empty folder being the game root. Values longer than
  * 256 characters are truncated, which drops the trailing slash and is how a truncated
  * value is told apart.

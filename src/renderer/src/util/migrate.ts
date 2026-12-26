@@ -1,7 +1,7 @@
 import { mkdir, readdir, rename, rmdir, stat } from "node:fs/promises";
 import * as path from "path";
 
-import { getErrorCode } from "@vortex/shared";
+import { getErrorCode } from "@mortex/shared";
 import PromiseBB from "bluebird";
 import type * as Redux from "redux";
 import * as semver from "semver";
@@ -160,7 +160,7 @@ function moveDownloads_0_16(store: Redux.Store<IState>): PromiseBB<void> {
     "info",
     "Moving Downloads",
     "On the next screen, please select an empty directory where all your " +
-      "downloads from vortex (for all games) will be placed",
+      "downloads from mORTEX (for all games) will be placed",
     ["Next"],
   )
     .then(() => selectDirectory(state.settings.downloads.path))

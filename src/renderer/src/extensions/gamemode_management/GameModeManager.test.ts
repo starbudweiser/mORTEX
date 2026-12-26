@@ -1,4 +1,4 @@
-import { NexusGameDomain, NexusGameId, VortexGameId } from "@vortex/shared";
+import { NexusGameDomain, NexusGameId, MortexGameId } from "@mortex/shared";
 import { describe, it, expect, vi } from "vitest";
 
 import type { IGame } from "@/types/IGame";
@@ -11,11 +11,11 @@ import { makeTierZeroGame } from "./tiered/tierZero";
 import type { IGameStored } from "./types/IGameStored";
 
 // util/Steam reads paths at import time and there is no ApplicationData here
-vi.mock("../../util/getVortexPath", () => ({ default: vi.fn(() => "/tmp") }));
+vi.mock("../../util/getMortexPath", () => ({ default: vi.fn(() => "/tmp") }));
 
 function makeKnownGame(id: string, overrides: Partial<IGame> = {}): IGame {
   return {
-    id: VortexGameId(id),
+    id: MortexGameId(id),
     name: `Game ${id}`,
     queryModPath: () => ".",
     executable: () => "game.exe",
@@ -173,7 +173,7 @@ describe("GameModeManager removeGames", () => {
     const registry: IGame[] = [makeKnownGame("existing"), game];
     const { manager } = makeManager(registry);
 
-    manager.removeGames([VortexGameId("removable")]);
+    manager.removeGames([MortexGameId("removable")]);
 
     expect(manager.games.some((iter) => iter.id === "removable")).toBe(false);
     expect(registry.some((iter) => iter.id === "removable")).toBe(false);
@@ -185,7 +185,7 @@ describe("GameModeManager removeGames", () => {
       makeKnownGame("removable"),
     ]);
 
-    manager.removeGames([VortexGameId("removable")]);
+    manager.removeGames([MortexGameId("removable")]);
 
     expect(dispatchedKnownGames(dispatched).map((iter) => iter.id)).toEqual(["existing"]);
   });
@@ -193,7 +193,7 @@ describe("GameModeManager removeGames", () => {
   it("does not dispatch for unknown domains", () => {
     const { manager, dispatched } = makeManager([makeKnownGame("existing")]);
 
-    manager.removeGames([VortexGameId("unknown")]);
+    manager.removeGames([MortexGameId("unknown")]);
 
     expect(dispatched).toHaveLength(1);
     expect(manager.games).toHaveLength(1);

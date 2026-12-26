@@ -3,16 +3,16 @@ import { readdir, readFile, rename, stat, unlink, utimes } from "node:fs/promise
 import * as path from "node:path";
 import { inspect } from "node:util";
 
-import { OTLPTraceExporter } from "@opentelemetry/exporter-trace-otlp-http";
-import { BasicTracerProvider, SimpleSpanProcessor } from "@opentelemetry/sdk-trace-base";
 import {
   computeIdentityFingerprint,
   getErrorCode,
   getErrorMessageOrDefault,
   sanitizeFramePath,
-} from "@vortex/shared";
-import type { CrashType, ReportableError } from "@vortex/shared/errors";
-import { recordErrorOnSpan, SanitizingSpanExporter } from "@vortex/shared/telemetry";
+} from "@mortex/shared";
+import type { CrashType, ReportableError } from "@mortex/shared/errors";
+import { recordErrorOnSpan, SanitizingSpanExporter } from "@mortex/shared/telemetry";
+import { OTLPTraceExporter } from "@opentelemetry/exporter-trace-otlp-http";
+import { BasicTracerProvider, SimpleSpanProcessor } from "@opentelemetry/sdk-trace-base";
 import { app } from "electron";
 
 import { log } from "./logging";
@@ -28,7 +28,7 @@ import {
   loadPreviousCrashContext,
   restoreTelemetryIdentity,
 } from "./telemetry/crashContext";
-import { createVortexResource } from "./telemetry/resources";
+import { createMortexResource } from "./telemetry/resources";
 import { COLLECTOR_URL, OTLP_HEADERS } from "./telemetry/setup";
 import { isTelemetryEnabled, lateResourceAttributes } from "./telemetry/state";
 
@@ -165,7 +165,7 @@ export async function sendPendingCrashReport(): Promise<void> {
  * crashinfo.json. Each dump gets its own crash.report span so child-process
  * diagnostics survive alongside main-process crashes. The live process-gone
  * reports contain exit details, not the native crash site. The dump folder outlives installs,
- * so dumps written by another Vortex version are discarded rather than
+ * so dumps written by another mORTEX version are discarded rather than
  * reported as this version's crashes. Dumps are only deleted once the report
  * is sent, so a failed send retries on the next startup.
  *
@@ -208,7 +208,7 @@ export async function sendPendingNativeCrashReport(): Promise<void> {
     }
   }
   if (stale > 0) {
-    log("info", "discarded crash dumps left by other Vortex versions", { count: stale });
+    log("info", "discarded crash dumps left by other mORTEX versions", { count: stale });
   }
 }
 
@@ -501,7 +501,7 @@ export async function reportCrash(
   // reports raised before persistence is read (early crashes, the --report
   // helper) take the instance id from the previous session
   await restoreTelemetryIdentity();
-  const resource = createVortexResource("report");
+  const resource = createMortexResource("report");
 
   const exporter = new SanitizingSpanExporter(
     new OTLPTraceExporter({

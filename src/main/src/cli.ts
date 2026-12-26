@@ -1,11 +1,11 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 
-import type { IParameters, ISetItem } from "@vortex/shared/cli";
+import type { IParameters, ISetItem } from "@mortex/shared/cli";
 import program from "commander";
 import { app, BrowserWindow } from "electron";
 
-import { getVortexPath } from "./getVortexPath";
+import { getMortexPath } from "./getMortexPath";
 import { log } from "./logging";
 
 const ARG_COUNTS: Record<string, number> = {
@@ -154,7 +154,9 @@ function collect(value: string, prev: string[]): string[] {
 }
 
 function getStartupSettingsPath(): string {
-  return path.join(getVortexPath("appData"), app.name, "startup.json");
+  return process.platform === "darwin"
+    ? path.join(getMortexPath("userData"), "startup.json")
+    : path.join(getMortexPath("appData"), app.name, "startup.json");
 }
 
 export function getStartupSettings(): IParameters {
@@ -195,7 +197,7 @@ export function parseCommandline(argv: string[], electronIsShitHack: boolean): I
 
   let version: string = "1.0.0";
   try {
-    // won't happen in regular operation but lets us test this function outside vortex
+    // won't happen in regular operation but lets us test this function outside mORTEX
     version = app.getVersion();
   } catch {
     // nop

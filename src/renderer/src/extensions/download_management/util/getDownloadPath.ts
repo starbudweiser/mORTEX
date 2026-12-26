@@ -3,7 +3,7 @@ import * as path from "path";
 
 import format from "string-template";
 
-import getVortexPath from "../../../util/getVortexPath";
+import getMortexPath from "../../../util/getMortexPath";
 import makeCI from "../../../util/makeCaseInsensitive";
 
 let userData: string;
@@ -14,7 +14,7 @@ export function getDownloadPathPattern(pattern: string): string {
 
 function getDownloadPath(pattern: string, gameId?: string): string {
   if (userData === undefined) {
-    userData = getVortexPath("userData");
+    userData = getMortexPath("userData");
   }
   const formatKeys = makeCI({
     userdata: userData,
@@ -33,7 +33,7 @@ function getDownloadPath(pattern: string, gameId?: string): string {
     (process.platform === "win32" && result[0] === "\\" && result[1] !== "\\") ||
     (result[0] === "/" && result[1] !== "/")
   ) {
-    result = path.resolve(getVortexPath("userData"), result);
+    result = path.resolve(getMortexPath("userData"), result);
   }
 
   return result;

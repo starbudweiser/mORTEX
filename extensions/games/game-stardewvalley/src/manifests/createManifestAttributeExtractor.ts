@@ -1,6 +1,6 @@
+import { getErrorMessageOrDefault } from "@mortex/shared";
 import { log, selectors } from "@nexusmods/vortex-api";
 import type { types } from "@nexusmods/vortex-api";
-import { getErrorMessageOrDefault } from "@vortex/shared";
 /**
  * Creates the manifest-based mod attribute extractor used during installation.
  */

@@ -1,6 +1,6 @@
 import * as path from "node:path";
 
-import type { NexusGameDomain, NexusGameId, VortexGameId } from "@vortex/shared";
+import type { NexusGameDomain, NexusGameId, MortexGameId } from "@mortex/shared";
 import PromiseBB from "bluebird";
 
 import type { IGame } from "@/types/IGame";
@@ -24,14 +24,14 @@ export function isTierZeroGame(gameId: NexusGameId): boolean {
 
 /** Whether the internally managed game is one managed without an extension. Managed
  * tier 0 games register under the id derived from their persisted entry's numeric id. */
-export function isTierZeroManagedGame(state: IState, gameId: VortexGameId): boolean {
+export function isTierZeroManagedGame(state: IState, gameId: MortexGameId): boolean {
   const entry = tierZeroGameFor(state, gameId);
   return entry !== undefined && isTierZeroGame(entry.gameId);
 }
 
 /** The persisted entry of an internally managed game, joined through the id it was
  * registered under. Returns the stored object, so the reference is stable. */
-export function tierZeroGameFor(state: IState, gameId: VortexGameId): ITierZeroGame | undefined {
+export function tierZeroGameFor(state: IState, gameId: MortexGameId): ITierZeroGame | undefined {
   return Object.values(state.persistent.gameMode?.tier0 ?? {}).find(
     (entry) => tierZeroGameId(entry.gameId) === gameId,
   );

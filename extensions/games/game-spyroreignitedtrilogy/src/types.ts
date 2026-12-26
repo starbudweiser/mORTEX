@@ -29,7 +29,7 @@ export interface ILoadOrderEntry {
   //  in the load order page.
   name: string;
 
-  // The modId as stored by Vortex in its application state. Remember, in
+  // The modId as stored by mORTEX in its application state. Remember, in
   //  other games, 1 modId could have several mod entries in the load order
   //  page that are tied to it. That's why we have two separate id properties.
   modId?: string;

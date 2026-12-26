@@ -11,8 +11,8 @@ const config = createConfig(INPUT, OUTPUT, "cjs", [], (id) => {
   if (id.startsWith(".")) return false;
   if (path.isAbsolute(id)) return false;
 
-  // TODO: inline @vortex/shared when enabling contextIsolation
-  return id === "electron" || id.startsWith("@vortex/shared");
+  // TODO: inline @mortex/shared when enabling contextIsolation
+  return id === "electron" || id.startsWith("@mortex/shared");
 });
 
 const bundle = await rolldown(config);

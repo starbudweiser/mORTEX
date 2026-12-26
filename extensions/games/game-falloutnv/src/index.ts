@@ -3,11 +3,11 @@ import * as nodeFs from "fs";
 import path from "path";
 
 import { IFileInfo } from "@nexusmods/nexus-api";
-import { actions, fs, log, types, selectors, util, VortexGameId } from "@nexusmods/vortex-api";
+import { actions, fs, log, types, selectors, util, MortexGameId } from "@nexusmods/vortex-api";
 import * as semver from "semver";
 import * as winapi from "winapi-bindings";
 
-// List of folders in the various languages on Xbox, for now we default to English but this could be enhanced to select a folder based on the Vortex locale.
+// List of folders in the various languages on Xbox, for now we default to English but this could be enhanced to select a folder based on the mORTEX locale.
 // It's possible that some mods don't work with the non-English variant.
 // Structure is {GAME FOLDER}\Content\{LANGUAGE FOLDER}
 const localeFoldersXbox = {
@@ -18,7 +18,7 @@ const localeFoldersXbox = {
   es: "Fallout New Vegas Spanish",
 };
 
-const GAME_ID = VortexGameId("falloutnv");
+const GAME_ID = MortexGameId("falloutnv");
 const NEXUS_DOMAIN_NAME = "newvegas";
 const STEAMAPP_ID = "22380";
 const STEAMAPP_ID2 = "22490";

@@ -1,6 +1,6 @@
 import * as path from "path";
 
-import type { SerializableMenuItem } from "@vortex/shared/preload";
+import type { SerializableMenuItem } from "@mortex/shared/preload";
 import { webFrame } from "electron";
 
 import { setZoomFactor } from "./actions/window";
@@ -9,7 +9,7 @@ import { requestZoom } from "./extensions/settings_interface/utils/initializeZoo
 import { zoomFromState } from "./extensions/settings_interface/utils/zoom";
 import type { IMainPageOptions } from "./types/IExtensionContext";
 import { getApplication } from "./util/application";
-import getVortexPath from "./util/getVortexPath";
+import getMortexPath from "./util/getMortexPath";
 import { debugTranslations, getMissingTranslations } from "./util/i18n";
 import { log } from "./util/log";
 import { getWindowId } from "./util/preloadAccess";
@@ -277,7 +277,7 @@ export function initApplicationMenu(extensions: ExtensionManager) {
 
     let profiling: boolean = false;
     const stopProfiling = () => {
-      const outPath = path.join(getVortexPath("temp"), "profile.dat");
+      const outPath = path.join(getMortexPath("temp"), "profile.dat");
       window.api.contentTracing
         .stopRecording(outPath)
         .then(() => {

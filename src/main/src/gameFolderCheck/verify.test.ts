@@ -3,7 +3,7 @@ import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 
-import type { IGameFolderCheckLimits } from "@vortex/shared/ipc";
+import type { IGameFolderCheckLimits } from "@mortex/shared/ipc";
 import { describe, expect, it } from "vitest";
 
 import { pathKey, type IBaseline } from "./baseline";
@@ -171,7 +171,7 @@ describe("verifySteamFiles", () => {
     });
   });
 
-  it("checks the backup Vortex made instead of the deployed file", async () => {
+  it("checks the backup mORTEX made instead of the deployed file", async () => {
     const { gamePath, baseline } = setup(
       { "a.bsa": ORIGINAL },
       { "a.bsa": "a mod's file", "a.bsa.vortex_backup": ORIGINAL },

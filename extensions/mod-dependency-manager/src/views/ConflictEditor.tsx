@@ -1,5 +1,5 @@
 import {
-  actions as vortexActions,
+  actions as mortexActions,
   ComponentEx,
   EmptyPlaceholder,
   FlexLayout,
@@ -339,7 +339,7 @@ class ConflictEditor extends ComponentEx<IProps, IComponentState> {
             const batchedActions: Redux.Action[] = [];
             for (const modId of modIds || []) {
               if (Array.isArray(this.props.mods[modId]?.fileOverrides)) {
-                batchedActions.push(vortexActions.setFileOverride(this.props.gameId, modId, []));
+                batchedActions.push(mortexActions.setFileOverride(this.props.gameId, modId, []));
               }
             }
             if (batchedActions.length > 0) {
@@ -951,12 +951,12 @@ class ConflictEditor extends ComponentEx<IProps, IComponentState> {
         );
 
         if (origRule !== undefined) {
-          actions.push(vortexActions.removeModRule(gameId, modId, origRule));
+          actions.push(mortexActions.removeModRule(gameId, modId, origRule));
         }
 
         if (rules[modId][otherId].type !== undefined) {
           actions.push(
-            vortexActions.addModRule(gameId, modId, {
+            mortexActions.addModRule(gameId, modId, {
               reference: {
                 id: otherId,
                 versionMatch: this.translateModVersion(
@@ -999,7 +999,7 @@ function mapStateToProps(state): IConnectedProps {
 function mapDispatchToProps(dispatch: ThunkDispatch<any, null, Redux.Action>): IActionProps {
   return {
     onClose: () => dispatch(setConflictDialog(undefined, undefined, undefined)),
-    onAddRule: (gameId, modId, rule) => dispatch(vortexActions.addModRule(gameId, modId, rule)),
+    onAddRule: (gameId, modId, rule) => dispatch(mortexActions.addModRule(gameId, modId, rule)),
     onOverrideDialog: (gameId: string, modId: string) =>
       dispatch(setFileOverrideDialog(gameId, modId)),
     onBatchDispatch: (actions: Redux.Action[]) => dispatch(batch(actions)),

@@ -8,7 +8,7 @@ import { copyFile, mkdir, mkdtemp, open, readFile, rm, stat, writeFile } from "n
 import { homedir, tmpdir } from "node:os";
 import * as path from "node:path";
 
-import { VortexGameId } from "@vortex/shared";
+import { MortexGameId } from "@mortex/shared";
 
 import {
   gameDataPath,
@@ -42,7 +42,7 @@ export const FILES_GAMES = SAVE_SCRIPT_GAMES;
 export const EXTRACTED_MOD_ID = "mortex-fichiers-extraits";
 
 interface IFilesContext {
-  gameId: VortexGameId;
+  gameId: MortexGameId;
   gamePath: string;
   dataPath: string;
 }
@@ -59,7 +59,7 @@ export function filesContext(api: IExtensionApi): IFilesContext | undefined {
   } catch {
     // chemin par défaut
   }
-  return { gameId: VortexGameId(gameId), gamePath, dataPath };
+  return { gameId: MortexGameId(gameId), gamePath, dataPath };
 }
 
 // ---- index, gardé jusqu'au prochain déploiement

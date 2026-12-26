@@ -1,5 +1,5 @@
+import { NexusGameDomain, MortexGameId } from "@mortex/shared";
 import type { IFileInfo } from "@nexusmods/nexus-api";
-import { NexusGameDomain, VortexGameId } from "@vortex/shared";
 import { describe, expect, it } from "vitest";
 
 import type { IDownload } from "@/extensions/download_management/types/IDownload";
@@ -9,7 +9,7 @@ import type { IProfileMod } from "@/extensions/profile_management/types/IProfile
 import { downloadKeysOf, groupedModInstallState, groupModInstallSources } from "./modInstallGroups";
 import { type IModInstallSources, modInstallState } from "./modInstallState";
 
-const GAME = VortexGameId("enderalspecialedition");
+const GAME = MortexGameId("enderalspecialedition");
 const DOMAIN = NexusGameDomain("enderalspecialedition");
 const SKYRIM = NexusGameDomain("skyrimspecialedition");
 const SKYUI = 3863;

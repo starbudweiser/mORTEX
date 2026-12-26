@@ -1,4 +1,4 @@
-import { VortexGameId } from "@vortex/shared";
+import { MortexGameId } from "@mortex/shared";
 import * as _ from "lodash";
 import * as React from "react";
 import { Panel } from "react-bootstrap";
@@ -66,7 +66,7 @@ interface IConnectedProps {
 }
 
 interface IActionProps {
-  onSetLoadOrderRendererOptions: (gameId: VortexGameId, options: IItemRendererOptions) => void;
+  onSetLoadOrderRendererOptions: (gameId: MortexGameId, options: IItemRendererOptions) => void;
   onSetDeploymentNecessary: (gameId: string, necessary: boolean) => void;
   onSetOrder: (profileId: string, loadOrder: ILoadOrder) => void;
 }
@@ -348,7 +348,7 @@ class LoadOrderPage extends ComponentEx<IProps, IComponentState> {
     }
 
     const useDefault = (gameEntry: IGameLoadOrderEntry) => {
-      onSetLoadOrderRendererOptions(VortexGameId(profile.gameId), {
+      onSetLoadOrderRendererOptions(MortexGameId(profile.gameId), {
         displayCheckboxes: gameEntry?.displayCheckboxes === false ? false : true,
         listViewType: !!itemRendererOptions?.listViewType
           ? itemRendererOptions.listViewType
@@ -458,7 +458,7 @@ class LoadOrderPage extends ComponentEx<IProps, IComponentState> {
       listViewType: itemRendererOptions.listViewType === "full" ? "compact" : "full",
     };
 
-    onSetLoadOrderRendererOptions(VortexGameId(profile.gameId), newOpts);
+    onSetLoadOrderRendererOptions(MortexGameId(profile.gameId), newOpts);
   };
 
   private onRefreshList = () => {

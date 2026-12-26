@@ -1,4 +1,4 @@
-import { getErrorMessageOrDefault } from "@vortex/shared";
+import { getErrorMessageOrDefault } from "@mortex/shared";
 import type I18next from "i18next";
 import * as React from "react";
 import { Button, Overlay, Popover } from "react-bootstrap";

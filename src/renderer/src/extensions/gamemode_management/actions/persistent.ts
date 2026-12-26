@@ -1,4 +1,4 @@
-import type { NexusGameDomain, NexusGameId } from "@vortex/shared";
+import type { NexusGameDomain, NexusGameId } from "@mortex/shared";
 import { createAction } from "redux-act";
 
 import type {

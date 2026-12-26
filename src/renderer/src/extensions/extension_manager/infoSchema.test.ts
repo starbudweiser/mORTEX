@@ -22,8 +22,8 @@ const validateSchema = ajv.compile(infoSchema);
 
 const schemaAccepts = (info: unknown) => validateSchema(info);
 
-/** What Vortex does with the file: loads it in manifest mode, or not at all, or in legacy mode. */
-function vortexAccepts(info: unknown): boolean {
+/** What mORTEX does with the file: loads it in manifest mode, or not at all, or in legacy mode. */
+function mortexAccepts(info: unknown): boolean {
   try {
     const parsed = parseExtensionInfo(info);
     const raw = (info as { contributes?: unknown }).contributes;
@@ -41,7 +41,7 @@ const enhancing = (...entries: unknown[]) => ({
   contributes: { gameEnhancements: entries },
 });
 
-describe("info.json schema and Vortex agree on shape", () => {
+describe("info.json schema and mORTEX agree on shape", () => {
   const wrongShape: [string, unknown][] = [
     ["missing name", { version: "1.0.0" }],
     ["missing version", { name: "x" }],
@@ -79,11 +79,11 @@ describe("info.json schema and Vortex agree on shape", () => {
   ];
 
   it.each(wrongShape)("both reject %s", (_label, info) => {
-    expect(vortexAccepts(info)).toBe(false);
+    expect(mortexAccepts(info)).toBe(false);
     expect(schemaAccepts(info)).toBe(false);
   });
 
-  // The schema leaves these to the field descriptions, so it passes what Vortex rejects.
+  // The schema leaves these to the field descriptions, so it passes what mORTEX rejects.
   const wrongValue: [string, unknown][] = [
     [
       "a vortex- game key",
@@ -105,8 +105,8 @@ describe("info.json schema and Vortex agree on shape", () => {
     ["an empty enhancement gameUid", enhancing({ gameUid: "" })],
   ];
 
-  it.each(wrongValue)("Vortex rejects but the schema passes %s", (_label, info) => {
-    expect(vortexAccepts(info)).toBe(false);
+  it.each(wrongValue)("mORTEX rejects but the schema passes %s", (_label, info) => {
+    expect(mortexAccepts(info)).toBe(false);
     expect(
       ContributesSchema.safeParse((info as { contributes: unknown }).contributes).success,
     ).toBe(false);
@@ -145,19 +145,19 @@ describe("info.json schema and Vortex agree on shape", () => {
     ["unknown keys in a game", game({ nexusGameId: 1, name: "Made-up", somethingNew: true })],
     ["unknown keys in an enhancement", enhancing({ nexusGameId: 130, somethingNew: true })],
     ["a $schema key", { ...base, $schema: "https://example.invalid/info.schema.json" }],
-    ["any modId, which is Vortex's own", { ...base, modId: 196 }],
-    ["an unusable modId, which Vortex ignores", { ...base, modId: "196" }],
+    ["any modId, which is mORTEX's own", { ...base, modId: 196 }],
+    ["an unusable modId, which mORTEX ignores", { ...base, modId: "196" }],
     ["a null modId", { ...base, modId: null }],
   ];
 
   it.each(accepted)("both accept %s", (_label, info) => {
-    expect(vortexAccepts(info)).toBe(true);
+    expect(mortexAccepts(info)).toBe(true);
     expect(schemaAccepts(info)).toBe(true);
   });
 });
 
 describe("info.json schema gameId", () => {
-  // Vortex has no parser for gameId. These follow the data platform's parse_game_id
+  // mORTEX has no parser for gameId. These follow the data platform's parse_game_id
   // (ingestion/sources/gamedata/tests/test_vortex_parse.py in the data repository), by hand.
   const passes: [string, unknown][] = [
     ["a number", 2304],
@@ -204,10 +204,10 @@ describe("info.json schema examples", () => {
   });
 
   it.each(infoSchema.examples.map((example, index) => [index, example] as const))(
-    "example %i validates, and Vortex accepts it",
+    "example %i validates, and mORTEX accepts it",
     (_index, example) => {
       expect(schemaAccepts(example)).toBe(true);
-      expect(vortexAccepts(example)).toBe(true);
+      expect(mortexAccepts(example)).toBe(true);
     },
   );
 });

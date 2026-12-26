@@ -119,7 +119,7 @@ function prepare(api, discovery) {
     type: "info",
     title: "ESL Support",
     message:
-      "Skyrim VR requires a mod to enable ESL support. Mod must be installed through Vortex for ESL support to work.",
+      "Skyrim VR requires a mod to enable ESL support. Mod must be installed through mORTEX for ESL support to work.",
     actions: [
       {
         title: "Download",

@@ -2,11 +2,11 @@ import { existsSync, rmSync } from "node:fs";
 import * as path from "node:path";
 
 import {
-  VortexModId,
-  VortexModStagingFolder,
-  VortexProfileId,
-  VortexStagingFolder,
-} from "@vortex/shared";
+  MortexModId,
+  MortexModStagingFolder,
+  MortexProfileId,
+  MortexStagingFolder,
+} from "@mortex/shared";
 import { describe, expect, it, vi } from "vitest";
 
 import {
@@ -32,9 +32,9 @@ vi.mock("../../../logging", () => {
   return { default: log, log };
 });
 
-const MOD_A = VortexModId("mod-a");
-const MOD_A_FOLDER = VortexModStagingFolder("mod-a-folder");
-const REMOVED_FOLDER = VortexModStagingFolder("removed-folder");
+const MOD_A = MortexModId("mod-a");
+const MOD_A_FOLDER = MortexModStagingFolder("mod-a-folder");
+const REMOVED_FOLDER = MortexModStagingFolder("removed-folder");
 const MODS_WITH_A = { [MOD_A]: makeMod({ id: MOD_A, installationPath: MOD_A_FOLDER }) };
 // each mod's subfolder, for games that don't merge mods (mergeMods off)
 const MOD_A_TARGET = "AAA-mod-a";
@@ -123,8 +123,8 @@ describe("dealWithExternalChanges", () => {
     const [resolved] = await dealWithExternalChanges(
       h.api,
       h.method,
-      VortexProfileId(profile.id),
-      VortexStagingFolder(h.stagingDir),
+      MortexProfileId(profile.id),
+      MortexStagingFolder(h.stagingDir),
       { "": h.gameDir },
       { "": manifest },
       new Set(),
@@ -253,10 +253,10 @@ describe("dealWithExternalChanges", () => {
       [makeFileChange({ changeType: "srcdeleted", source: MOD_A_FOLDER, filePath: "plugin.esp" })],
       MODS_WITH_A,
     );
-    const checked: Array<[string, Record<VortexModId, string[]>]> = [];
+    const checked: Array<[string, Record<MortexModId, string[]>]> = [];
     h.api.events.on(
       "check-file-override-redundancies",
-      (gameId: string, deletedFiles: Record<VortexModId, string[]>) => {
+      (gameId: string, deletedFiles: Record<MortexModId, string[]>) => {
         checked.push([gameId, deletedFiles]);
       },
     );
@@ -312,7 +312,7 @@ describe("dealWithExternalChanges", () => {
   // flight), its installation path is not in the local recentChanges seen
   // by the current dealWithExternalChanges call. A refchange attributed to
   // that just-installed mod therefore surfaces to the user, even though
-  // Vortex did install it. This is correct behavior given the input; the
+  // mORTEX did install it. This is correct behavior given the input; the
   // upstream concern is whether two install/deploy flows should overlap at
   // all. Locks in the snapshot-at-consume-time contract between
   // InstallManager and dealWithExternalChanges.

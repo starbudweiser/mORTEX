@@ -1,13 +1,13 @@
 import * as path from "path";
 
-import { getErrorCode, getErrorMessageOrDefault } from "@vortex/shared";
+import { getErrorCode, getErrorMessageOrDefault } from "@mortex/shared";
 import PromiseBB from "bluebird";
 
 import type { IExtensionApi, IExtensionContext } from "../../types/IExtensionContext";
 import type { IGame } from "../../types/IGame";
 import { UserCanceled } from "../../util/CustomErrors";
 import * as fs from "../../util/fs";
-import getVortexPath from "../../util/getVortexPath";
+import getMortexPath from "../../util/getMortexPath";
 import type { TFunction } from "../../util/i18n";
 import { log } from "../../util/log";
 import { activeGameId, gameName } from "../../util/selectors";
@@ -233,7 +233,7 @@ class DeploymendMethod extends LinkingDeployment {
   }
 
   private ensureAdmin(): boolean {
-    const userData = getVortexPath("userData");
+    const userData = getMortexPath("userData");
     // any file we know exists
     const srcFile = path.join(userData, "Cookies");
     const destFile = path.join(userData, "__link_test");

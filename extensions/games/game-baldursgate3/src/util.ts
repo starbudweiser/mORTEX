@@ -35,7 +35,7 @@ export function getGameDataPath(api) {
 }
 
 export function documentsPath() {
-  return path.join(util.getVortexPath("localAppData"), "Larian Studios", "Baldur's Gate 3");
+  return path.join(util.getMortexPath("localAppData"), "Larian Studios", "Baldur's Gate 3");
 }
 
 export function modsPath() {
@@ -398,7 +398,7 @@ export async function extractMeta(
   pakPath: string,
   mod: types.IMod,
 ): Promise<IModSettings> {
-  const metaPath = path.join(util.getVortexPath("temp"), "lsmeta", shortid());
+  const metaPath = path.join(util.getMortexPath("temp"), "lsmeta", shortid());
   await fs.ensureDirAsync(metaPath);
   try {
     await extractPak(api, pakPath, metaPath, "*/meta.lsx");

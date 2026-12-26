@@ -1,11 +1,11 @@
 import * as path from "node:path";
 
 import type { DuckDBConnection, DuckDBResultReader } from "@duckdb/node-api";
-import { unknownToError } from "@vortex/shared";
-import { DataInvalid, VortexError } from "@vortex/shared/errors";
-import type { IPersistor } from "@vortex/shared/state";
+import { unknownToError } from "@mortex/shared";
+import { DataInvalid, MortexError } from "@mortex/shared/errors";
+import type { IPersistor } from "@mortex/shared/state";
 
-import { getVortexPath } from "../getVortexPath";
+import { getMortexPath } from "../getMortexPath";
 import { log } from "../logging";
 import DuckDBSingleton from "./DuckDBSingleton";
 
@@ -25,9 +25,9 @@ function traceWritesEnabled(): boolean {
 }
 
 // Database kinds are main-process-specific, declared next to their throw sites.
-declare module "@vortex/shared/errors" {
-  interface VortexErrorKindMap {
-    /** Another process holds the database lock (usually a second Vortex instance). */
+declare module "@mortex/shared/errors" {
+  interface MortexErrorKindMap {
+    /** Another process holds the database lock (usually a second mORTEX instance). */
     // eslint-disable-next-line @typescript-eslint/no-empty-object-type -- kinds without payload use {} like the core catalog
     "database:locked": {};
     /** Opening the database failed for a reason other than lock contention. */
@@ -62,7 +62,7 @@ class LevelPersist implements IPersistor {
     }
     try {
       const singleton = DuckDBSingleton.getInstance();
-      const extensionDir = path.join(getVortexPath("base_unpacked"), "duckdb-extensions");
+      const extensionDir = path.join(getMortexPath("base_unpacked"), "duckdb-extensions");
       await singleton.initialize(extensionDir);
 
       const alias = singleton.nextAlias();
@@ -84,7 +84,7 @@ class LevelPersist implements IPersistor {
           message: err.message,
           path: persistPath,
         });
-        throw new VortexError(
+        throw new MortexError(
           `Failed to open database at ${persistPath}: ${err.message}`,
           { kind: "database:open-failed", path: persistPath },
           { cause: err },
@@ -96,7 +96,7 @@ class LevelPersist implements IPersistor {
         path: persistPath,
       });
       if (tries === 0) {
-        throw new VortexError(
+        throw new MortexError(
           "Database is locked",
           { kind: "database:locked" },
           { isTransient: true, cause: err },
@@ -132,7 +132,7 @@ class LevelPersist implements IPersistor {
   // success, warns when the call exceeded SLOW_WRITE_THRESHOLD_MS. With
   // VORTEX_TRACE_DB_WRITES=1 set in the environment, also emits an enter
   // line before the await and an exit line after - so an indefinite hang
-  // (where the exit line never appears in vortex.log) pinpoints the
+  // (where the exit line never appears in mortex.log) pinpoints the
   // wedged call.
   private async timedWrite<T>(method: string, count: number, op: () => Promise<T>): Promise<T> {
     const trace = traceWritesEnabled();

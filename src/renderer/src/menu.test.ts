@@ -1,4 +1,4 @@
-import type { SerializableMenuItem } from "@vortex/shared/preload";
+import type { SerializableMenuItem } from "@mortex/shared/preload";
 import { webFrame } from "electron";
 import { createStore, type AnyAction } from "redux";
 import { beforeEach, describe, expect, it, vi } from "vitest";
@@ -20,7 +20,7 @@ vi.mock("electron", () => ({
   },
 }));
 vi.mock("./util/application", () => ({ getApplication: vi.fn() }));
-vi.mock("./util/getVortexPath", () => ({ default: vi.fn(() => "") }));
+vi.mock("./util/getMortexPath", () => ({ default: vi.fn(() => "") }));
 vi.mock("./util/i18n", () => ({ debugTranslations: vi.fn(), getMissingTranslations: vi.fn() }));
 vi.mock("./util/log", () => ({ log: vi.fn() }));
 vi.mock("./util/preloadAccess", () => ({ getWindowId: vi.fn() }));

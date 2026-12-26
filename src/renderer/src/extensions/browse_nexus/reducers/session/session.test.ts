@@ -1,4 +1,4 @@
-import { VortexGameId } from "@vortex/shared";
+import { MortexGameId } from "@mortex/shared";
 import { describe, expect, it } from "vitest";
 
 import { setCurrentProfile } from "@/extensions/profile_management/actions/settings";
@@ -17,7 +17,7 @@ describe("sessionReducer", () => {
     const state = reduce(searching("skyui"), setCurrentProfile("fallout4", "p2"));
 
     expect(state.modSearchText).toBeUndefined();
-    expect(state.activeGameId).toBe(VortexGameId("fallout4"));
+    expect(state.activeGameId).toBe(MortexGameId("fallout4"));
   });
 
   it("keeps the search text when another profile of the same game becomes active", () => {

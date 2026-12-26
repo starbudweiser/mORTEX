@@ -51,7 +51,7 @@ export interface IPremiumUpsellModalProps {
 
 /**
  * Upsell for a Premium-only 1-click action, offering a free fallback beside the Premium page.
- * Stays open while the user buys on the website, refreshing their membership when Vortex regains
+ * Stays open while the user buys on the website, refreshing their membership when mORTEX regains
  * focus, and runs `onPremiumUnlocked` once it shows they're Premium.
  */
 export const PremiumUpsellModal = ({

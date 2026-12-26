@@ -1,4 +1,4 @@
-import { createNexusV3Client, type components } from "@vortex/nexus-api-v3";
+import { createNexusV3Client, type components } from "@mortex/nexus-api-v3";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 
 import { makeArchiveManifestFile, makeModFileVersionDetail } from "@/test-utils/builders";

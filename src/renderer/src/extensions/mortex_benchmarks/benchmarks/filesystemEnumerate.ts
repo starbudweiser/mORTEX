@@ -1,4 +1,4 @@
-import { QualifiedPath } from "@vortex/shared/filesystem";
+import { QualifiedPath } from "@mortex/shared/filesystem";
 
 import { avg, q50 } from "../stats";
 import type { IBenchmark, IBenchmarkContext } from "../types";

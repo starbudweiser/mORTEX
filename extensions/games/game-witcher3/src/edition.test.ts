@@ -88,7 +88,7 @@ describe("determineExecutableFrom", () => {
   });
 
   it("falls back to the DirectX 11 binary when nothing is found", () => {
-    // Vortex calls the game's executable() with no arguments to establish a
+    // mORTEX calls the game's executable() with no arguments to establish a
     // default, and that default is what every pre-remaster install launches
     // through - changing it would break the Play button for existing users.
     expect(determineExecutableFrom(install())).toBe(DX11_EXECUTABLE);

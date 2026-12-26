@@ -9,7 +9,7 @@
  *
  * Assertions use the strings the app actually ships (locales/en/health_check.json).
  */
-import { test, expect } from "../fixtures/vortex-app";
+import { test, expect } from "../fixtures/mortex-app";
 import { navigateToHealthCheck, navigateToSettings } from "../helpers/navigation";
 import { Timeouts } from "../helpers/timeouts";
 import { freeUser, premiumUser } from "../helpers/users";
@@ -22,13 +22,13 @@ test.describe("Health Check - screen behaviour and settings", () => {
     test.use({ nexusUser: freeUser });
 
     test("Check the passed state is shown when there are no issues", async ({
-      vortexWindow,
+      mortexWindow,
       managedGame: _game,
     }) => {
-      const hc = new HealthCheckPage(vortexWindow);
+      const hc = new HealthCheckPage(mortexWindow);
 
       await test.step("Open the Health Check page", async () => {
-        await navigateToHealthCheck(vortexWindow);
+        await navigateToHealthCheck(mortexWindow);
         await expect(hc.title).toBeVisible();
       });
 
@@ -42,13 +42,13 @@ test.describe("Health Check - screen behaviour and settings", () => {
     });
 
     test("Check the header shows the title, subtitle, beta badge and controls", async ({
-      vortexWindow,
+      mortexWindow,
       managedGame: _game,
     }) => {
-      const hc = new HealthCheckPage(vortexWindow);
+      const hc = new HealthCheckPage(mortexWindow);
 
       await test.step("Open the Health Check page", async () => {
-        await navigateToHealthCheck(vortexWindow);
+        await navigateToHealthCheck(mortexWindow);
         await expect(hc.title).toBeVisible();
       });
 
@@ -70,13 +70,13 @@ test.describe("Health Check - screen behaviour and settings", () => {
     });
 
     test("Check refresh re-runs the check and shows the last-updated time", async ({
-      vortexWindow,
+      mortexWindow,
       managedGame: _game,
     }) => {
-      const hc = new HealthCheckPage(vortexWindow);
+      const hc = new HealthCheckPage(mortexWindow);
 
       await test.step("Open the Health Check page", async () => {
-        await navigateToHealthCheck(vortexWindow);
+        await navigateToHealthCheck(mortexWindow);
         await expect(hc.refreshButton).toBeVisible();
       });
 
@@ -87,32 +87,32 @@ test.describe("Health Check - screen behaviour and settings", () => {
     });
 
     test("Check the settings gear opens Settings at the Health Check section", async ({
-      vortexWindow,
+      mortexWindow,
       managedGame: _game,
     }) => {
-      const hc = new HealthCheckPage(vortexWindow);
+      const hc = new HealthCheckPage(mortexWindow);
 
       await test.step("Open the Health Check page", async () => {
-        await navigateToHealthCheck(vortexWindow);
+        await navigateToHealthCheck(mortexWindow);
         await expect(hc.settingsButton).toBeVisible();
       });
 
       await test.step("Click the settings gear", async () => {
         await hc.settingsButton.click();
-        await expect(new HealthCheckSettings(vortexWindow).sectionTitle).toBeVisible();
+        await expect(new HealthCheckSettings(mortexWindow).sectionTitle).toBeVisible();
       });
     });
 
     // The banner only sells 1-click installs when there is something to install;
     // it's shown alongside a warning in health-check-file-requirement.spec.ts.
     test("Check the premium banner is hidden when there are no issues", async ({
-      vortexWindow,
+      mortexWindow,
       managedGame: _game,
     }) => {
-      const hc = new HealthCheckPage(vortexWindow);
+      const hc = new HealthCheckPage(mortexWindow);
 
       await test.step("Open the Health Check page", async () => {
-        await navigateToHealthCheck(vortexWindow);
+        await navigateToHealthCheck(mortexWindow);
         await expect(hc.emptyStateTitle).toBeVisible({ timeout: Timeouts.NETWORK });
       });
 
@@ -122,15 +122,15 @@ test.describe("Health Check - screen behaviour and settings", () => {
     });
 
     test("Check the settings expose the mod- and file-requirement toggles", async ({
-      vortexWindow,
+      mortexWindow,
     }) => {
-      await test.step("Open Settings and switch to the Vortex tab", async () => {
-        await navigateToSettings(vortexWindow);
-        await new SettingsPage(vortexWindow).vortexTab.click();
-        await expect(new HealthCheckSettings(vortexWindow).sectionTitle).toBeVisible();
+      await test.step("Open Settings and switch to the mORTEX tab", async () => {
+        await navigateToSettings(mortexWindow);
+        await new SettingsPage(mortexWindow).mortexTab.click();
+        await expect(new HealthCheckSettings(mortexWindow).sectionTitle).toBeVisible();
       });
 
-      const settings = new HealthCheckSettings(vortexWindow);
+      const settings = new HealthCheckSettings(mortexWindow);
 
       await test.step("Mod-requirements toggle is shown", async () => {
         await expect(settings.modRequirementsToggle).toBeVisible();
@@ -142,15 +142,15 @@ test.describe("Health Check - screen behaviour and settings", () => {
     });
 
     test("Check the file-requirements toggle flips and persists within the session", async ({
-      vortexWindow,
+      mortexWindow,
     }) => {
-      await test.step("Open Settings and switch to the Vortex tab", async () => {
-        await navigateToSettings(vortexWindow);
-        await new SettingsPage(vortexWindow).vortexTab.click();
-        await expect(new HealthCheckSettings(vortexWindow).fileRequirementsToggle).toBeVisible();
+      await test.step("Open Settings and switch to the mORTEX tab", async () => {
+        await navigateToSettings(mortexWindow);
+        await new SettingsPage(mortexWindow).mortexTab.click();
+        await expect(new HealthCheckSettings(mortexWindow).fileRequirementsToggle).toBeVisible();
       });
 
-      const settings = new HealthCheckSettings(vortexWindow);
+      const settings = new HealthCheckSettings(mortexWindow);
 
       await test.step("Toggle starts enabled", async () => {
         await expect(settings.fileRequirementsToggle).toHaveClass(/toggle-on/);
@@ -162,13 +162,13 @@ test.describe("Health Check - screen behaviour and settings", () => {
       });
 
       await test.step("Leave to the Interface tab", async () => {
-        await new SettingsPage(vortexWindow).interfaceTab.click();
-        await expect(new HealthCheckSettings(vortexWindow).sectionTitle).toBeHidden();
+        await new SettingsPage(mortexWindow).interfaceTab.click();
+        await expect(new HealthCheckSettings(mortexWindow).sectionTitle).toBeHidden();
       });
 
-      await test.step("Return to the Vortex tab and confirm the toggle is still off", async () => {
-        await new SettingsPage(vortexWindow).vortexTab.click();
-        await expect(new HealthCheckSettings(vortexWindow).fileRequirementsToggle).toHaveClass(
+      await test.step("Return to the mORTEX tab and confirm the toggle is still off", async () => {
+        await new SettingsPage(mortexWindow).mortexTab.click();
+        await expect(new HealthCheckSettings(mortexWindow).fileRequirementsToggle).toHaveClass(
           /toggle-off/,
         );
       });
@@ -179,18 +179,18 @@ test.describe("Health Check - screen behaviour and settings", () => {
     test.use({ nexusUser: premiumUser });
 
     test("Check the premium indicator is shown and the banner is hidden", async ({
-      vortexWindow,
+      mortexWindow,
       managedGame: _game,
     }) => {
-      const hc = new HealthCheckPage(vortexWindow);
+      const hc = new HealthCheckPage(mortexWindow);
 
       await test.step("Open the Health Check page", async () => {
-        await navigateToHealthCheck(vortexWindow);
+        await navigateToHealthCheck(mortexWindow);
         await expect(hc.title).toBeVisible();
       });
 
       await test.step("Premium indicator is shown in the top bar", async () => {
-        await expect(new Header(vortexWindow).premiumIndicator).toBeVisible();
+        await expect(new Header(mortexWindow).premiumIndicator).toBeVisible();
       });
 
       await test.step("Premium banner is not shown", async () => {

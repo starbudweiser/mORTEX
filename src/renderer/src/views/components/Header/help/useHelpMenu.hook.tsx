@@ -12,7 +12,7 @@ import type { IMenuAction } from "@/ui/components/popover/popover_menu/PopoverMe
 
 import { useGlobalIconActions } from "./useGlobalIconActions";
 
-// Actions from built-in extensions that should render among Vortex's own help rows
+// Actions from built-in extensions that should render among mORTEX's own help rows
 // with their own icons, rather than under the "extension provided" puzzle section.
 const builtInActionIcons: Record<string, IIconSource> = {
   feedback: "thumbs_up_down",
@@ -20,7 +20,7 @@ const builtInActionIcons: Record<string, IIconSource> = {
 };
 
 /**
- * The help rows, in two groups: whatever extensions have contributed, then Vortex's
+ * The help rows, in two groups: whatever extensions have contributed, then mORTEX's
  * own. The first group is empty unless a third-party extension has registered a
  * `global-icons` action, and `PopoverMenu` drops an empty group rather than drawing
  * a rule with nothing under it.

@@ -48,7 +48,7 @@ vi.mock("../../../util/application", () => ({
   getApplication: () => ({ quit }),
 }));
 
-import { VortexError } from "@vortex/shared";
+import { MortexError } from "@mortex/shared";
 
 import { makeApiHarness, makeDownload, makeMod } from "../../../test-utils/builders";
 import { removeMod } from "../actions/mods";
@@ -180,8 +180,8 @@ describe("refreshMods", () => {
     };
 
     const err = await run(mods, undefined).catch((e: unknown) => e);
-    expect(err).toBeInstanceOf(VortexError);
-    expect((err as VortexError).data).toMatchObject({ kind: "fs:not-found", path: STAGING });
+    expect(err).toBeInstanceOf(MortexError);
+    expect((err as MortexError).data).toMatchObject({ kind: "fs:not-found", path: STAGING });
     expect(createdDirs).toEqual([]);
   });
 

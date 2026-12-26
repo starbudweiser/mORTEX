@@ -1,6 +1,6 @@
 // Schema for the file-level requirements check (LAZ-552 / LAZ-473).
 
-// Server-facing rows returned by the injected ports. camelCase; the Vortex
+// Server-facing rows returned by the injected ports. camelCase; the mORTEX
 // implementation maps the snake_case V3 responses onto these.
 
 export interface CandidateRow {

@@ -5,7 +5,7 @@ import type {
 } from "@nexusmods/file-dependency-resolver";
 import { describe, expect, it } from "vitest";
 
-import { VORTEX_MOD_UID } from "@/extensions/nexus_integration/util/UIDs";
+import { MORTEX_MOD_UID } from "@/extensions/nexus_integration/util/UIDs";
 
 import { mapRequirementsReport, type HydrateFile } from "./mapRequirementsReport";
 
@@ -45,11 +45,11 @@ function report(branches: DependencyBranch[]): FileRequirementsReport {
 }
 
 describe("mapRequirementsReport", () => {
-  it("drops a dependency whose only branch targets the Vortex mod page", () => {
+  it("drops a dependency whose only branch targets the mORTEX mod page", () => {
     const branch: DependencyBranch = {
       ...emptyBranch,
       modFileId: "group-1",
-      recommended: candidate(VORTEX_MOD_UID, "group-1"),
+      recommended: candidate(MORTEX_MOD_UID, "group-1"),
     };
 
     const result = mapRequirementsReport(report([branch]), noopHydrate, {
@@ -61,20 +61,20 @@ describe("mapRequirementsReport", () => {
     expect(result.fileRequirements).toEqual({});
   });
 
-  it("drops the whole OR when one alternative targets the Vortex mod page", () => {
+  it("drops the whole OR when one alternative targets the mORTEX mod page", () => {
     const realAlternative: DependencyBranch = {
       ...emptyBranch,
       modFileId: "group-1",
       recommended: candidate("other-mod-uid", "group-1"),
     };
-    const vortexAlternative: DependencyBranch = {
+    const mortexAlternative: DependencyBranch = {
       ...emptyBranch,
       modFileId: "group-2",
-      recommended: candidate(VORTEX_MOD_UID, "group-2"),
+      recommended: candidate(MORTEX_MOD_UID, "group-2"),
     };
 
     const result = mapRequirementsReport(
-      report([realAlternative, vortexAlternative]),
+      report([realAlternative, mortexAlternative]),
       noopHydrate,
       {
         gameId: "skyrimse",
@@ -86,7 +86,7 @@ describe("mapRequirementsReport", () => {
     expect(result.fileRequirements).toEqual({});
   });
 
-  it("still surfaces a missing requirement that does not target the Vortex mod page", () => {
+  it("still surfaces a missing requirement that does not target the mORTEX mod page", () => {
     const branch: DependencyBranch = {
       ...emptyBranch,
       modFileId: "group-1",

@@ -1,4 +1,4 @@
-# @vortex/e2e — Playwright End-to-End Tests
+# @mortex/e2e — Playwright End-to-End Tests
 
 Automated E2E tests for Vortex using [Playwright for Electron](https://playwright.dev/docs/api/class-electron).
 
@@ -7,7 +7,7 @@ Automated E2E tests for Vortex using [Playwright for Electron](https://playwrigh
 **Install Playwright browsers** (one-time):
 
 ```bash
-pnpm -F @vortex/e2e exec playwright install chromium
+pnpm -F @mortex/e2e exec playwright install chromium
 ```
 
 ## Setup Environment
@@ -41,13 +41,13 @@ pnpm e2e:headed
 pnpm e2e:debug
 
 # Run a specific test file
-pnpm -F @vortex/e2e exec playwright test smoke.spec.ts
+pnpm -F @mortex/e2e exec playwright test smoke.spec.ts
 
 # Run tests matching a tag
-pnpm -F @vortex/e2e exec playwright test --grep @smoke
+pnpm -F @mortex/e2e exec playwright test --grep @smoke
 
 # Run tests matching a name pattern
-pnpm -F @vortex/e2e exec playwright test -g "Settings"
+pnpm -F @mortex/e2e exec playwright test -g "Settings"
 ```
 
 Examples above assume `.env` has needed creds.

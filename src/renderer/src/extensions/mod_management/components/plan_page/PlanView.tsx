@@ -1,10 +1,10 @@
+import { QualifiedPath } from "@mortex/shared/filesystem";
 import {
   OperationKind,
   sameOrigin,
   type NexusFileId,
   type PlannedDestination,
 } from "@nexusmods/mod-pipeline";
-import { QualifiedPath } from "@vortex/shared/filesystem";
 import React, { useMemo, useState } from "react";
 
 import { Button } from "@/ui/components/button/Button";

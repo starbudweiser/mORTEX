@@ -17,7 +17,7 @@
     },
     "modsComingSoon": {
       "title": "La recherche de mods arrive bientôt",
-      "description": "Vous pourrez bientôt parcourir les mods directement dans Vortex. En attendant, rendez-vous sur Nexus Mods pour découvrir et télécharger des mods.",
+      "description": "Vous pourrez bientôt parcourir les mods directement dans mORTEX. En attendant, rendez-vous sur Nexus Mods pour découvrir et télécharger des mods.",
       "openWebsite": "Ouvrir le site Nexus Mods"
     },
     "resultsCount_plural": "{{total}} résultats"
@@ -161,7 +161,7 @@
   "Your collection must be installed first and then cloned to make edits.": "Votre collection doit d'abord être installée, puis clonée pour être modifiée.",
   "I have tried the above steps and confirm this collection does not work.": "J'ai essayé les étapes ci-dessus et je confirme que cette collection ne fonctionne pas.",
   "The below settings can optionally be changed to customize this collection": "Les réglages ci-dessous peuvent être modifiés pour personnaliser cette collection",
-  "This screen lets you include tools you manually configured to be run from Vortex.": "Cet écran vous permet d'inclure des outils que vous avez configurés vous-même pour être lancés depuis Vortex.",
+  "This screen lets you include tools you manually configured to be run from Vortex.": "Cet écran vous permet d'inclure des outils que vous avez configurés vous-même pour être lancés depuis mORTEX.",
   "Select (click, shift-click, ...) installed mods you want to add to your collection below:": "Sélectionnez ci-dessous (clic, Maj-clic…) les mods installés à ajouter à votre collection :",
   "You can also add mods to a collection from the mods screen: Right-click > Add to Collection": "Vous pouvez aussi ajouter des mods à une collection depuis l'écran Mods : clic droit > Ajouter à la collection",
   "The sources \"Browse a website\" and \"Direct download\" require that you provide a URL to download from.": "Les sources « Parcourir un site web » et « Téléchargement direct » exigent une URL de téléchargement.",

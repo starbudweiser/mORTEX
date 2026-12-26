@@ -5,11 +5,11 @@ import type { IInstallationDetails } from "../mod_management/types/InstallFunc";
 import type { ITestSupportedDetails } from "../mod_management/types/TestSupported";
 import { install } from "./installer";
 import { testSupported } from "./tester";
-import { VortexModInstallerFileSystem } from "./utils/VortexModInstallerFileSystem";
-import { VortexModInstallerLogger } from "./utils/VortexModInstallerLogger";
+import { MortexModInstallerFileSystem } from "./utils/MortexModInstallerFileSystem";
+import { MortexModInstallerLogger } from "./utils/MortexModInstallerLogger";
 
-let logger: VortexModInstallerLogger | null = null;
-let fileSystem: VortexModInstallerFileSystem | null = null;
+let logger: MortexModInstallerLogger | null = null;
+let fileSystem: MortexModInstallerFileSystem | null = null;
 
 const main = (context: IExtensionContext): boolean => {
   context.registerInstaller(
@@ -91,12 +91,12 @@ const main = (context: IExtensionContext): boolean => {
       "will-install-mod",
       async (_gameId: string, _archiveId: string, _modId: string) => {
         if (logger != null) {
-          logger = new VortexModInstallerLogger();
-          logger.useVortexFunctions();
+          logger = new MortexModInstallerLogger();
+          logger.useMortexFunctions();
         }
         if (fileSystem != null) {
-          fileSystem = new VortexModInstallerFileSystem();
-          fileSystem.useVortexFunctions();
+          fileSystem = new MortexModInstallerFileSystem();
+          fileSystem.useMortexFunctions();
         }
       },
     );

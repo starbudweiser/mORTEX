@@ -1,10 +1,10 @@
 import type { ElectronApplication } from "@playwright/test";
 
 export async function stubOpenDialog(
-  vortexApp: ElectronApplication,
+  mortexApp: ElectronApplication,
   filePath: string,
 ): Promise<void> {
-  await vortexApp.evaluate(({ dialog }, path) => {
+  await mortexApp.evaluate(({ dialog }, path) => {
     dialog.showOpenDialog = () => Promise.resolve({ canceled: false, filePaths: [path] });
   }, filePath);
 }

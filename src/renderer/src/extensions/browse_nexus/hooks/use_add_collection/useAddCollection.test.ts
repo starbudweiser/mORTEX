@@ -1,6 +1,6 @@
+import { MortexError } from "@mortex/shared";
 import type { ICollection } from "@nexusmods/nexus-api";
 import { renderHook, waitFor } from "@testing-library/react";
-import { VortexError } from "@vortex/shared";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const mocks = vi.hoisted(() => ({ adult: undefined as boolean | undefined }));
@@ -122,7 +122,7 @@ describe("useAddCollection", () => {
     add(collection());
 
     downloadCallback()(
-      new VortexError("canceled by user", { kind: "user-canceled", skipped: false }),
+      new MortexError("canceled by user", { kind: "user-canceled", skipped: false }),
     );
 
     expect(showErrorNotification).not.toHaveBeenCalled();

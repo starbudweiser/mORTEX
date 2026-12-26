@@ -1,5 +1,5 @@
-import type { components, NexusV3Client } from "@vortex/nexus-api-v3";
-import type { WireUploadHeaders } from "@vortex/shared/ipc";
+import type { components, NexusV3Client } from "@mortex/nexus-api-v3";
+import type { WireUploadHeaders } from "@mortex/shared/ipc";
 
 import { log } from "../../../logging";
 
@@ -73,7 +73,7 @@ export type UploadProgressHandler = (transferred: number, total: number) => void
 export type UploadOptions = {
   /**
    * Headers the presigned URL's signature covers. Build them with
-   * `uploadHeadersFor` from `@vortex/nexus-api-v3`, which knows what the v3
+   * `uploadHeadersFor` from `@mortex/nexus-api-v3`, which knows what the v3
    * upload session was signed with.
    */
   headers?: WireUploadHeaders;

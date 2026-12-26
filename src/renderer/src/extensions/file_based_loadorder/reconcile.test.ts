@@ -10,18 +10,18 @@ const entry = (id: string, overrides: Partial<ILoadOrderEntry> = {}) =>
 
 const ids = (loadOrder: readonly ILoadOrderEntry[]) => loadOrder.map((item) => item.id);
 
-// the game's mods keyed by Vortex mod id, each with the Nexus attributes given
-const modsByVortexModId = (
-  attributesByVortexModId: Record<string, IModAttributes>,
+// the game's mods keyed by mORTEX mod id, each with the Nexus attributes given
+const modsByMortexModId = (
+  attributesByMortexModId: Record<string, IModAttributes>,
 ): Record<string, IMod> =>
   Object.fromEntries(
-    Object.entries(attributesByVortexModId).map(([vortexModId, attributes]) => [
-      vortexModId,
-      makeMod({ id: vortexModId, attributes }),
+    Object.entries(attributesByMortexModId).map(([mortexModId, attributes]) => [
+      mortexModId,
+      makeMod({ id: mortexModId, attributes }),
     ]),
   );
 
-const noMods = modsByVortexModId({});
+const noMods = modsByMortexModId({});
 
 describe("reconcileLoadOrder", () => {
   it("puts entries the game reports back in their stored order", () => {
@@ -57,7 +57,7 @@ describe("reconcileLoadOrder", () => {
     expect(reconcileLoadOrder(stored, fromGame, noMods)).toEqual(fromGame);
   });
 
-  it("matches an entry by id when its mod was reinstalled under a new Vortex id", () => {
+  it("matches an entry by id when its mod was reinstalled under a new mORTEX id", () => {
     const stored = [entry("b.pak", { modId: "mod-b" }), entry("a.pak", { modId: "mod-old" })];
     const fromGame = [entry("a.pak", { modId: "mod-new" }), entry("b.pak", { modId: "mod-b" })];
 
@@ -80,7 +80,7 @@ describe("reconcileLoadOrder", () => {
   });
 
   it("keeps an updated mod's paks where they were when the update renames their entries", () => {
-    // an update keeps the Vortex mod id, so a manual mod with no Nexus id still matches by name
+    // an update keeps the mORTEX mod id, so a manual mod with no Nexus id still matches by name
     const stored = [
       entry("a-1.0", { name: "A", modId: "manual" }),
       entry("x.pak"),
@@ -96,8 +96,8 @@ describe("reconcileLoadOrder", () => {
   });
 
   it("keeps an updated Nexus mod's paks where they were when their ids change", () => {
-    // a newer version of mod 42 installed by hand under a new Vortex id
-    const mods = modsByVortexModId({
+    // a newer version of mod 42 installed by hand under a new mORTEX id
+    const mods = modsByMortexModId({
       "mod-old": { modId: 42, fileId: 1 },
       "mod-new": { modId: 42, fileId: 2 },
     });
@@ -116,7 +116,7 @@ describe("reconcileLoadOrder", () => {
   });
 
   it("matches a mod whose Nexus id is stored as a string to one stored as a number", () => {
-    const mods = modsByVortexModId({
+    const mods = modsByMortexModId({
       "mod-old": { modId: "42" as unknown as number },
       "mod-new": { modId: 42 },
     });
@@ -127,8 +127,8 @@ describe("reconcileLoadOrder", () => {
   });
 
   it("keeps each file of one mod page at its own position when their entries share a name", () => {
-    // a main and an optional file from one page, installed as two Vortex mods
-    const mods = modsByVortexModId({
+    // a main and an optional file from one page, installed as two mORTEX mods
+    const mods = modsByMortexModId({
       "mod-main": { modId: 42, fileId: 5 },
       "mod-optional": { modId: 42, fileId: 7 },
     });
@@ -150,9 +150,9 @@ describe("reconcileLoadOrder", () => {
     ]);
   });
 
-  it("keeps a file of one mod page at its position when it comes back under a new Vortex id", () => {
-    // both files of page 42 ship "patch"; the optional file is reinstalled as a new Vortex mod
-    const mods = modsByVortexModId({
+  it("keeps a file of one mod page at its position when it comes back under a new mORTEX id", () => {
+    // both files of page 42 ship "patch"; the optional file is reinstalled as a new mORTEX mod
+    const mods = modsByMortexModId({
       "mod-main": { modId: 42, fileId: 5 },
       "mod-optional": { modId: 42, fileId: 7 },
       "mod-optional-2": { modId: 42, fileId: 7 },
@@ -176,7 +176,7 @@ describe("reconcileLoadOrder", () => {
   });
 
   it("does not guess between two files of one mod page when one comes back without a file id", () => {
-    const mods = modsByVortexModId({
+    const mods = modsByMortexModId({
       "mod-main": { modId: 42 },
       "mod-optional": { modId: 42 },
       "mod-optional-2": { modId: 42 },
@@ -199,9 +199,9 @@ describe("reconcileLoadOrder", () => {
     ]);
   });
 
-  it("does not guess between two installs of one file when both come back under new Vortex ids", () => {
+  it("does not guess between two installs of one file when both come back under new mORTEX ids", () => {
     // two variants installed from the same Nexus file, each shipping "patch"
-    const mods = modsByVortexModId({
+    const mods = modsByMortexModId({
       "variant-1": { modId: 42, fileId: 7 },
       "variant-2": { modId: 42, fileId: 7 },
       "variant-1-new": { modId: 42, fileId: 7 },
@@ -226,7 +226,7 @@ describe("reconcileLoadOrder", () => {
   });
 
   it("does not match paks of different Nexus mods that share a name", () => {
-    const mods = modsByVortexModId({ "mod-1": { modId: 1 }, "mod-2": { modId: 2 } });
+    const mods = modsByMortexModId({ "mod-1": { modId: 1 }, "mod-2": { modId: 2 } });
     const stored = [entry("x.pak"), entry("one", { name: "patch", modId: "mod-1" })];
     const fromGame = [entry("two", { name: "patch", modId: "mod-2" }), entry("x.pak")];
 

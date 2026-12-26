@@ -1,6 +1,6 @@
 import path from "path";
 
-import type { Level } from "@vortex/shared";
+import type { Level } from "@mortex/shared";
 import winston from "winston";
 
 import { betterIpcMain } from "./ipc";
@@ -57,7 +57,7 @@ const consoleFormatter = (options: unknown) => customFormatter(options as Format
 
 function createFileTransport(basePath: string): winston.FileTransportInstance {
   return new winston.transports.File({
-    filename: path.join(basePath, "vortex.log"),
+    filename: path.join(basePath, "mortex.log"),
     json: false,
     level: "debug",
     maxsize: LOG_MAX_SIZE,
@@ -153,7 +153,7 @@ export function changeLogPath(newBasePath: string): void {
 
   logger.remove(winston.transports.File);
   logger.add(winston.transports.File, {
-    filename: path.join(newBasePath, "vortex.log"),
+    filename: path.join(newBasePath, "mortex.log"),
     json: false,
     level: "debug",
     maxsize: LOG_MAX_SIZE,

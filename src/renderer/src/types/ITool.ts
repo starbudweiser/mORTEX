@@ -42,7 +42,7 @@ export interface ITool {
    * For game logos consider this:
    *  - it is especially important to consider distinguishability between different
    *    games of the same series.
-   *  - Preferably the logo should *not* contain the game name because Vortex will display
+   *  - Preferably the logo should *not* contain the game name because mORTEX will display
    *    the name as text near the logo. This way the name can be localised.
    *  - Background should be transparent. The logo will be resized preserving aspect
    *    ratio, the canvas has a 2:3 (portrait) ratio (400x600). This image also serves
@@ -85,7 +85,7 @@ export interface ITool {
 
   /**
    * list of files that have to exist in the directory of this tool.
-   * This is used by the discovery to identify the tool/game. Vortex will only accept
+   * This is used by the discovery to identify the tool/game. mORTEX will only accept
    * a directory as the tool directory if all these files exist.
    * Please make sure the files listed here uniquely identify the tool, something
    * like 'rpg_rt.exe' would not suffice (rpg_rt.exe is the binary name of a game
@@ -96,7 +96,7 @@ export interface ITool {
    *
    * Each file can be specified as a relative path (i.e. binaries/UT3.exe), the path
    * is then assumed to be relative to the base directory of the application. It's important
-   * this is the case so that Vortex can correctly identify the base directory.
+   * this is the case so that mORTEX can correctly identify the base directory.
    *
    * You can actually use a directory name for this as well.
    *
@@ -133,13 +133,13 @@ export interface ITool {
   shell?: boolean;
 
   /**
-   * if true, running this tool will block any other applications be run from vortex until it's
+   * if true, running this tool will block any other applications be run from mORTEX until it's
    * done. Defaults to false
    */
   exclusive?: boolean;
 
   /**
-   * if set to true the process tool will be launched detached, that is: not part of Vortex's
+   * if set to true the process tool will be launched detached, that is: not part of mORTEX's
    * process hierarchy
    */
   detach?: boolean;
@@ -153,8 +153,8 @@ export interface ITool {
   defaultPrimary?: boolean;
 
   /**
-   * what to do with Vortex when starting the tool. Default is to do nothing. 'hide' will minimize
-   * Vortex and 'close' will make Vortex quit as soon as the tool is started.
+   * what to do with mORTEX when starting the tool. Default is to do nothing. 'hide' will minimize
+   * mORTEX and 'close' will make mORTEX quit as soon as the tool is started.
    */
   onStart?: "hide" | "hide_recover" | "close";
 }

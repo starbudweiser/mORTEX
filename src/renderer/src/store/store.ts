@@ -7,9 +7,9 @@ import type { IState } from "../types/IState";
 import { DataInvalid } from "../util/CustomErrors";
 import * as fs from "../util/fs";
 import { writeFileAtomic } from "../util/fsAtomic";
-import getVortexPath from "../util/getVortexPath";
+import getMortexPath from "../util/getMortexPath";
 import { log } from "../util/log";
-export { currentStatePath } from "@vortex/shared/state";
+export { currentStatePath } from "@mortex/shared/state";
 
 export const FULL_BACKUP_PATH = "state_backups_full";
 
@@ -48,7 +48,7 @@ export async function createFullStateBackup(
   const before = Date.now();
   const serialized = serializeState(store, BACKUP_HIVES);
 
-  const basePath = path.join(getVortexPath("userData"), "temp", FULL_BACKUP_PATH);
+  const basePath = path.join(getMortexPath("userData"), "temp", FULL_BACKUP_PATH);
 
   const backupFilePath = path.join(basePath, backupName + ".json");
 

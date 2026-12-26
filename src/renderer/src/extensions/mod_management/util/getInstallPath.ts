@@ -3,7 +3,7 @@ import * as path from "path";
 
 import format from "string-template";
 
-import getVortexPath from "../../../util/getVortexPath";
+import getMortexPath from "../../../util/getMortexPath";
 import makeCI from "../../../util/makeCaseInsensitive";
 
 export function getInstallPathPattern(pattern: string): string {
@@ -12,7 +12,7 @@ export function getInstallPathPattern(pattern: string): string {
 
 export function resolveInstallPath(input: string, gameId: string) {
   const formatKeys = makeCI({
-    userdata: getVortexPath("userData"),
+    userdata: getMortexPath("userData"),
     username: os.userInfo().username,
     game: gameId,
   });
@@ -35,7 +35,7 @@ function getInstallPath(pattern: string, gameId: string): string {
     (process.platform === "win32" && result[0] === "\\" && result[1] !== "\\") ||
     (result[0] === "/" && result[1] !== "/")
   ) {
-    result = path.resolve(getVortexPath("userData"), result);
+    result = path.resolve(getMortexPath("userData"), result);
   }
 
   return result;

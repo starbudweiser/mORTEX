@@ -18,7 +18,7 @@ import { useMainContext } from "@/contexts";
 import { installPathForGame } from "@/extensions/mod_management/selectors";
 import type { IExtensionApi } from "@/types/IExtensionContext";
 import type { IState } from "@/types/IState";
-import getVortexPath from "@/util/getVortexPath";
+import getMortexPath from "@/util/getMortexPath";
 import { activeGameId } from "@/util/selectors";
 
 import { cleanPlugin, type ICleanReport } from "./cleaner/clean";
@@ -79,7 +79,7 @@ async function replaceFile(target: string, content: Buffer): Promise<void> {
 }
 
 const backupRoot = (gameId: string) =>
-  path.join(getVortexPath("userData"), gameId, "mortex-cleaner");
+  path.join(getMortexPath("userData"), gameId, "mortex-cleaner");
 
 /** Le fichier à réécrire : la copie du mod si le plugin en vient, sinon celle du dossier Data. */
 async function sourceOf(
@@ -100,7 +100,7 @@ async function sourceOf(
 /**
  * Redéploie le seul mod dont on vient de réécrire un plugin. Un déploiement complet vérifierait
  * d'abord les changements externes : la copie déployée (clone APFS ou lien physique) ne
- * correspond plus au fichier du mod, et Vortex ouvrirait « External Changes ». Le redéploiement
+ * correspond plus au fichier du mod, et mORTEX ouvrirait « External Changes ». Le redéploiement
  * d'un seul mod remplace le fichier déployé sans cette vérification. Sans mod identifiable
  * (sauvegarde ancienne), on retombe sur le déploiement complet.
  */

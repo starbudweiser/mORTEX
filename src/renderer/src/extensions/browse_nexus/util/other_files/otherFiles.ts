@@ -1,5 +1,5 @@
+import { MortexModId } from "@mortex/shared";
 import type { IFileInfo } from "@nexusmods/nexus-api";
-import { VortexModId } from "@vortex/shared";
 
 import type { XOr } from "@/ui/utils/types";
 
@@ -28,7 +28,7 @@ export type OtherFile = {
 } & XOr<
   {
     /** The mod it's installed as. */
-    modId: VortexModId;
+    modId: MortexModId;
   },
   {
     /** Its download, for one that isn't installed. */
@@ -76,7 +76,7 @@ export const otherFilesOf = (
 
       return {
         file: {
-          modId: VortexModId(mod.id),
+          modId: MortexModId(mod.id),
           name: file?.name ?? storedNameOf(owned),
         },
         fileId,

@@ -1,14 +1,14 @@
 import * as path from "path";
 import { pathToFileURL } from "url";
 
-import type * as nexusApi from "@nexusmods/nexus-api";
-import type { IRevision } from "@nexusmods/nexus-api";
 import {
   getErrorMessageOrDefault,
   unknownToError,
-  VortexGameId,
-  VortexProfileId,
-} from "@vortex/shared";
+  MortexGameId,
+  MortexProfileId,
+} from "@mortex/shared";
+import type * as nexusApi from "@nexusmods/nexus-api";
+import type { IRevision } from "@nexusmods/nexus-api";
 import Bluebird from "bluebird";
 import * as _ from "lodash";
 import memoize from "memoize-one";
@@ -32,7 +32,7 @@ import type { ITableAttribute } from "../../types/ITableAttribute";
 import { nxmCollectionOutline } from "../../ui/icon-paths";
 import { ProcessCanceled, UserCanceled } from "../../util/CustomErrors";
 import Debouncer from "../../util/Debouncer";
-import getVortexPath from "../../util/getVortexPath";
+import getMortexPath from "../../util/getMortexPath";
 import type { TFunction } from "../../util/i18n";
 import makeReactive from "../../util/makeReactive";
 import * as selectors from "../../util/selectors";
@@ -129,7 +129,7 @@ function profileCollectionExists(api: IExtensionApi, profileId: string) {
   const state: IState = api.store.getState();
   const gameMode = selectors.activeGameId(state);
   return (
-    findLinkedCollection(selectors.modsForGame(state, gameMode), VortexProfileId(profileId)) !==
+    findLinkedCollection(selectors.modsForGame(state, gameMode), MortexProfileId(profileId)) !==
     undefined
   );
 }
@@ -301,7 +301,7 @@ async function cloneInstalledCollection(api: IExtensionApi, collectionId: string
 
 async function createNewCollection(api: IExtensionApi, profile: IProfile, name: string) {
   const id = makeCollectionId(shortid());
-  await createCollection(api, VortexGameId(profile.gameId), id, name, []);
+  await createCollection(api, MortexGameId(profile.gameId), id, name, []);
 
   const state = api.store.getState();
   const game = selectors.gameById(state, profile.gameId);
@@ -1062,12 +1062,12 @@ function register(context: IExtensionContext, collectionsCB: ICallbackMap) {
     {},
     "Link Collection",
     (profileIds: string[]) => {
-      linkProfileToCollection(context.api, VortexProfileId(profileIds[0])).catch((err: unknown) =>
+      linkProfileToCollection(context.api, MortexProfileId(profileIds[0])).catch((err: unknown) =>
         context.api.showErrorNotification("Failed to link collection", unknownToError(err)),
       );
     },
     (profileIds: string[]) =>
-      canLinkProfile(context.api.getState(), VortexProfileId(profileIds[0])),
+      canLinkProfile(context.api.getState(), MortexProfileId(profileIds[0])),
   );
 
   context.registerAction(
@@ -1533,7 +1533,7 @@ function once(api: IExtensionApi, collectionsCB: () => ICallbackMap) {
       // "installed" is recorded on the session by InstallManager (the single lifecycle writer)
       // when the dependency loop installs or reuses the mod; here we only put the collection's
       // mod rules onto the freshly installed mod.
-      const vortexGameId = VortexGameId(gameId);
+      const vortexGameId = MortexGameId(gameId);
 
       if (driver.collection !== undefined) {
         // while a collection installs, only its own members are checked: testing every install
@@ -1777,12 +1777,12 @@ function once(api: IExtensionApi, collectionsCB: () => ICallbackMap) {
 
   installIconSet(
     "collections",
-    path.join(getVortexPath("assets"), "fonts", "collections.svg"),
+    path.join(getMortexPath("assets"), "fonts", "collections.svg"),
   ).catch((err: unknown) =>
     api.showErrorNotification("failed to install icon set", unknownToError(err)),
   );
 
-  const iconPath = path.join(getVortexPath("assets"), "images", "collectionicon.svg");
+  const iconPath = path.join(getMortexPath("assets"), "images", "collectionicon.svg");
   document
     .getElementById("content")
     .style.setProperty("--collection-icon", `url(${pathToFileURL(iconPath).href})`);

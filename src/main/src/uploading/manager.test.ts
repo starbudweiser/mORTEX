@@ -1,4 +1,4 @@
-import { VortexError } from "@vortex/shared";
+import { MortexError } from "@mortex/shared";
 import { AbortError } from "got";
 import { assert, describe, it, expect, vi, beforeEach } from "vitest";
 
@@ -137,11 +137,11 @@ describe("UploadManager", () => {
       transfer.settle()(new AbortError({ options: {} } as never));
 
       const err = await promise.catch((e: unknown) => e);
-      assert(err instanceof VortexError && err.data.kind === "user-canceled");
+      assert(err instanceof MortexError && err.data.kind === "user-canceled");
     });
 
     it("leaves a genuine failure classified as it was", async () => {
-      const failure = new VortexError("Server returned 403", {
+      const failure = new MortexError("Server returned 403", {
         kind: "http:bad-status",
         url: "https://s3.example.com/upload",
         statusCode: 403,

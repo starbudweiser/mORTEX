@@ -7,7 +7,7 @@ import {
   isEnvironmentalError,
   sanitizeFramePath,
 } from "./errors";
-import { CAUSE_SEPARATOR, VortexError } from "./errors/base";
+import { CAUSE_SEPARATOR, MortexError } from "./errors/base";
 
 // ---------------------------------------------------------------------------
 // Helpers
@@ -133,7 +133,7 @@ describe("sanitizeFramePath", () => {
   // Cases are taken directly from observed ClickHouse rows.
   // -------------------------------------------------------------------------
 
-  describe("user-home redaction (no Vortex anchor)", () => {
+  describe("user-home redaction (no mORTEX anchor)", () => {
     it("redacts Windows C:\\Users\\<name> in a bare path", () => {
       expect(
         sanitizeFramePath(
@@ -416,10 +416,10 @@ const withCodeNoPath = (code: string): Error =>
 
 /** A classified error as it arrives after crossing IPC: rebuilt from `data`
  *  alone, so it carries a kind but no `code` property. */
-const classified = (kind: "fs:no-permissions" | "fs:not-found" | "os:generic"): VortexError =>
+const classified = (kind: "fs:no-permissions" | "fs:not-found" | "os:generic"): MortexError =>
   kind === "os:generic"
-    ? new VortexError("classified", { kind, originalCode: "EPERM", errno: -1, syscall: "kill" })
-    : new VortexError("classified", { kind, path: "C:/tmp/x", originalCode: "EPERM" });
+    ? new MortexError("classified", { kind, originalCode: "EPERM", errno: -1, syscall: "kill" })
+    : new MortexError("classified", { kind, path: "C:/tmp/x", originalCode: "EPERM" });
 
 describe("isEnvironmentalError", () => {
   it.each(["EPERM", "EACCES", "ENOSPC", "EROFS"])("returns true for %s naming a path", (code) => {
@@ -453,7 +453,7 @@ describe("isEnvironmentalError", () => {
 
   it("returns false for a VortexError carrying no code at all", () => {
     expect(
-      isEnvironmentalError(new VortexError("nope", { kind: "user-canceled", skipped: false })),
+      isEnvironmentalError(new MortexError("nope", { kind: "user-canceled", skipped: false })),
     ).toBe(false);
   });
 
@@ -519,7 +519,7 @@ describe("computeErrorFingerprint on a chained stack", () => {
 
   it("uses the throw site of a VortexError built from a raw error", () => {
     const raw = withFrames(new Error("EPERM"), CAUSE_FRAME);
-    const err = new VortexError("no permissions", { kind: "unknown" }, { cause: raw });
+    const err = new MortexError("no permissions", { kind: "unknown" }, { cause: raw });
 
     expect(computeErrorFingerprint(err.stack, VERSION)).toBe(
       computeErrorFingerprint(raw.stack, VERSION),

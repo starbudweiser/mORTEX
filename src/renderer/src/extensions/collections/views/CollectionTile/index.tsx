@@ -1,6 +1,6 @@
 import * as path from "path";
 
-import { unknownToError } from "@vortex/shared";
+import { unknownToError } from "@mortex/shared";
 import type { TFunction } from "i18next";
 import memoizeOne from "memoize-one";
 import * as React from "react";
@@ -21,7 +21,7 @@ import type { IProfile } from "../../../../extensions/profile_management/types/I
 import type { IActionDefinition } from "../../../../types/IActionDefinition";
 import type { IState } from "../../../../types/IState";
 import { UserCanceled } from "../../../../util/CustomErrors";
-import getVortexPath from "../../../../util/getVortexPath";
+import getMortexPath from "../../../../util/getMortexPath";
 import type { TFunction as TFunctionApi } from "../../../../util/i18n";
 import * as selectors from "../../../../util/selectors";
 import { getSafe } from "../../../../util/storeHelper";
@@ -148,7 +148,7 @@ class CollectionThumbnail extends ComponentEx<IProps, { updating: boolean }> {
   private imageURLs = memoizeOne((collection: IMod) =>
     [
       collection.attributes?.pictureUrl,
-      path.join(getVortexPath("assets"), "images", "collection_fallback_tile.png"),
+      path.join(getMortexPath("assets"), "images", "collection_fallback_tile.png"),
     ].filter((iter) => iter !== undefined),
   );
 

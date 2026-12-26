@@ -1,4 +1,4 @@
-import type { NexusGameId, RecordedGameUid, VortexGameId } from "@vortex/shared";
+import type { NexusGameId, RecordedGameUid, MortexGameId } from "@mortex/shared";
 import { describe, expect, expectTypeOf, it } from "vitest";
 
 import { ContributesSchema } from "./contributes";
@@ -13,7 +13,7 @@ describe("ContributesSchema", () => {
       gameEnhancements: [{ gameUid: "uid-2" }, { nexusGameId: 7 }],
     });
 
-    const game = result.games?.["made-up-game" as VortexGameId];
+    const game = result.games?.["made-up-game" as MortexGameId];
     expect(game).toEqual({ nexusGameId: 42, name: "Made Up", gameUid: "uid-1" });
     expect(result.gameEnhancements).toEqual([{ gameUid: "uid-2" }, { nexusGameId: 7 }]);
 

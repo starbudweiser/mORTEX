@@ -17,7 +17,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const paths = vi.hoisted(() => ({ documents: "" }));
 
-vi.mock("../../util/getVortexPath", () => ({ default: () => paths.documents }));
+vi.mock("../../util/getMortexPath", () => ({ default: () => paths.documents }));
 vi.mock("../mod_management/selectors", () => ({
   installPathForGame: () => "/staging",
   modsForActiveGame: () => ({}),

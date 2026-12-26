@@ -271,7 +271,7 @@ async function checkForFileChanges(
   const modPaths = game.getModPaths(discovery.path);
 
   const snapshotPath = path.join(
-    util.getVortexPath("userData" as any),
+    util.getMortexPath("userData" as any),
     game.id,
     "snapshots",
     "snapshot.json",
@@ -360,7 +360,7 @@ async function doPreRemoveModCheck(api: types.IExtensionApi, gameId: string, mod
   const modTypes = Object.keys(modPaths).filter((key) => !!modPaths[key]);
   const lastDeployment: IDeployment = {};
   const snapshotPath = path.join(
-    util.getVortexPath("userData" as any),
+    util.getMortexPath("userData" as any),
     game.id,
     "snapshots",
     "snapshot.json",
@@ -429,7 +429,7 @@ function makeOnDidDeploy(api: types.IExtensionApi) {
       return;
     }
     const snapshotPath = path.join(
-      util.getVortexPath("userData" as any),
+      util.getMortexPath("userData" as any),
       profile.gameId,
       "snapshots",
       "snapshot.json",
@@ -463,7 +463,7 @@ function makeOnDidPurge(api: types.IExtensionApi) {
       return;
     }
     const snapshotPath = path.join(
-      util.getVortexPath("userData" as any),
+      util.getMortexPath("userData" as any),
       profile.gameId,
       "snapshots",
       "snapshot.json",

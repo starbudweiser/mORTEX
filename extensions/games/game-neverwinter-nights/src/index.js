@@ -105,7 +105,7 @@ function modPath(context) {
 let _modsFolder;
 function modPathEE() {
   if (_modsFolder === undefined) {
-    _modsFolder = path.join(util.getVortexPath("documents"), "Neverwinter Nights");
+    _modsFolder = path.join(util.getMortexPath("documents"), "Neverwinter Nights");
   }
 
   return _modsFolder;
@@ -126,12 +126,12 @@ function prepareForModding(discovery, context) {
               "Multiple mod paths",
               {
                 text:
-                  'Vortex has detected multiple "viable" Neverwinter Nights mod paths on your system:\n\n' +
+                  'mORTEX has detected multiple "viable" Neverwinter Nights mod paths on your system:\n\n' +
                   "{{modPaths}}\n\n" +
-                  "Please note that Vortex will only deploy mods to the following mod path:\n\n" +
+                  "Please note that mORTEX will only deploy mods to the following mod path:\n\n" +
                   '"{{modsPath}}"\n\n' +
                   "We recommend you rename/remove the other mod paths to ensure the game uses " +
-                  "the same one that Vortex uses or your mods might not show correctly inside your game.",
+                  "the same one that mORTEX uses or your mods might not show correctly inside your game.",
                 parameters: {
                   modsPath: modPathEE(),
                   modPaths: candidates

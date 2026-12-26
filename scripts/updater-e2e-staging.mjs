@@ -1,8 +1,8 @@
 /**
  * Staging dress rehearsal for the auto-updater, against a real GitHub repo.
  *
- * Publishes fixture releases to a SCRATCH repo (never the live Vortex or
- * Vortex-Staging repos) so a packaged Vortex, pointed at it via
+ * Publishes fixture releases to a SCRATCH repo (never the live mORTEX or
+ * Vortex-Staging repos) so a packaged mORTEX, pointed at it via
  * VORTEX_UPDATER_REPO=owner/repo, exercises the GitHub-specific edges the
  * local mock feed can't: real API shapes, the objects.githubusercontent.com
  * CDN redirect, rate limiting, prerelease/draft semantics, and signature
@@ -88,9 +88,9 @@ function ensureRepoHasCommit() {
   const readme = [
     `# ${repo.split("/")[1]}`,
     "",
-    "Scratch repo for Vortex auto-updater rehearsals. Releases here are throwaway",
+    "Scratch repo for mORTEX auto-updater rehearsals. Releases here are throwaway",
     "test fixtures published by `scripts/updater-e2e-staging.mjs` in Nexus-Mods/Vortex;",
-    "they are not real Vortex builds.",
+    "they are not real mORTEX builds.",
     "",
   ].join("\n");
   gh(
@@ -159,7 +159,7 @@ function setup() {
     rmSync(dir, { recursive: true, force: true });
   }
 
-  console.log("\ndone. point a packaged Vortex at it with:");
+  console.log("\ndone. point a packaged mORTEX at it with:");
   console.log(`  [Environment]::SetEnvironmentVariable("VORTEX_UPDATER_REPO", "${repo}", "User")`);
   console.log("and make sure VORTEX_UPDATER_API_BASE / VORTEX_UPDATER_DOWNLOAD_BASE are cleared");
   console.log("(the rehearsal must hit real GitHub). Clear VORTEX_UPDATER_REPO when finished.");

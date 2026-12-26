@@ -13,10 +13,10 @@ const ONE_HOUR = 60 * ONE_MINUTE;
 // https://github.com/ModOrganizer2/modorganizer-script_extender_plugin_checker
 // by Silarn.
 const compatibleGames = {
-  skyrim: [path.join(util.getVortexPath("documents"), "My Games", "Skyrim", "SKSE", "skse.log")],
+  skyrim: [path.join(util.getMortexPath("documents"), "My Games", "Skyrim", "SKSE", "skse.log")],
   skyrimse: [
     path.join(
-      util.getVortexPath("documents"),
+      util.getMortexPath("documents"),
       "My Games",
       "Skyrim Special Edition",
       "SKSE",
@@ -24,11 +24,11 @@ const compatibleGames = {
     ),
   ],
   skyrimvr: [
-    path.join(util.getVortexPath("documents"), "My Games", "Skyrim VR", "SKSE", "sksevr.log"),
+    path.join(util.getMortexPath("documents"), "My Games", "Skyrim VR", "SKSE", "sksevr.log"),
   ],
-  enderal: [path.join(util.getVortexPath("documents"), "My Games", "Skyrim", "SKSE", "skse.log")],
+  enderal: [path.join(util.getMortexPath("documents"), "My Games", "Skyrim", "SKSE", "skse.log")],
   fallout4: [
-    path.join(util.getVortexPath("documents"), "My Games", "Fallout 4", "F4SE", "f4se.log"),
+    path.join(util.getMortexPath("documents"), "My Games", "Fallout 4", "F4SE", "f4se.log"),
   ],
   oblivion: [path.join("{GamePath}", "obse.log"), path.join("{GamePath}", "obse_editor.log")],
   falloutnv: [path.join("{GamePath}", "nvse.log"), path.join("{GamePath}", "nvse_editor.log")],

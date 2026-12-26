@@ -1,4 +1,4 @@
-import { types, util, type VortexGameId } from "@nexusmods/vortex-api";
+import { types, util, type MortexGameId } from "@nexusmods/vortex-api";
 
 import * as actions from "./actions";
 
@@ -7,7 +7,7 @@ declare module "@nexusmods/vortex-api" {
     /** The field of `persistent.gameMode` this extension owns; core owns the rest. */
     interface IStateGameMode {
       /** the game version last seen, per game */
-      versions: Record<VortexGameId, string>;
+      versions: Record<MortexGameId, string>;
     }
   }
 }

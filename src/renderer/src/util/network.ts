@@ -4,7 +4,7 @@ import { get as getHTTPS, request as requestHTTPS } from "https";
 import type { Readable } from "stream";
 import * as url from "url";
 
-import { redactUrlForLog } from "@vortex/shared";
+import { redactUrlForLog } from "@mortex/shared";
 
 import { APPLICATION_NAME } from "../extensions/nexus_integration/constants";
 import { getApplication } from "./application";

@@ -1,5 +1,5 @@
-import type { VortexGameId } from "@vortex/shared";
-import { VortexError } from "@vortex/shared/errors";
+import type { MortexGameId } from "@mortex/shared";
+import { MortexError } from "@mortex/shared/errors";
 
 import { startActivity, stopActivity } from "@/actions/session";
 import type { IExtensionApi } from "@/types/IExtensionContext";
@@ -20,7 +20,7 @@ export const UNINSTALLING_ACTIVITY = "mods-uninstalling";
  */
 export const uninstallMods = async (
   api: IExtensionApi,
-  gameId: VortexGameId,
+  gameId: MortexGameId,
   modIds: string[],
 ): Promise<boolean> => {
   modIds.forEach((modId) => api.store?.dispatch(startActivity(UNINSTALLING_ACTIVITY, modId)));
@@ -29,13 +29,13 @@ export const uninstallMods = async (
     await removeMods(api, gameId, modIds);
     return true;
   } catch (err) {
-    const isVortexError = err instanceof VortexError;
+    const isMortexError = err instanceof MortexError;
 
-    if (isVortexError && err.data.kind === "user-canceled") {
+    if (isMortexError && err.data.kind === "user-canceled") {
       return false;
     }
 
-    if (isVortexError && err.data.kind === "process-canceled") {
+    if (isMortexError && err.data.kind === "process-canceled") {
       api.sendNotification({
         id: "cant-remove-mod",
         type: "warning",

@@ -1,6 +1,6 @@
 {
   "$schema": "https://www.schemastore.org/package.json",
-  "name": "@vortex/nexus-api-v3",
+  "name": "@mortex/nexus-api-v3",
   "version": "1.0.0",
   "private": true,
   "type": "module",

@@ -3,7 +3,7 @@
  * problème ou proposer une idée : capture d'écran annotée, contexte choisi case par case, aperçu de
  * ce qui part, envoi chiffré. Raccourci ⌘⇧B, entrée « Send feedback » du menu Aide.
  *
- * Le code du module vit dans @vortex/shared (src/mloop) : le processus principal garde l'identité
+ * Le code du module vit dans @mortex/shared (src/mloop) : le processus principal garde l'identité
  * d'installation chiffrée (safeStorage), le préload expose le pont `window.mortexRetours`, et cette
  * extension monte l'interface dans le renderer. Rien ne part sans aperçu validé par la personne.
  */
@@ -14,7 +14,7 @@ import {
   creerModule,
   monterModule,
   type IRetoursModule,
-} from "@vortex/shared/mloop-renderer";
+} from "@mortex/shared/mloop-renderer";
 
 import type { IExtensionContext } from "../../types/IExtensionContext";
 import { getApplication } from "../../util/application";

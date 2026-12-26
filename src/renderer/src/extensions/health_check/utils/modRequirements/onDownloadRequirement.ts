@@ -1,4 +1,4 @@
-import { NexusGameDomain, VortexGameId } from "@vortex/shared";
+import { NexusGameDomain, MortexGameId } from "@mortex/shared";
 
 import { knownGames } from "@/extensions/gamemode_management/selectors";
 import { getGame } from "@/extensions/gamemode_management/util/getGame";
@@ -87,7 +87,7 @@ export async function onDownloadRequirement(
       async () => {
         await downloadAndInstallNexusFile(api, {
           gameDomain: NexusGameDomain(nexusDomainName),
-          gameId: VortexGameId(internalGameId),
+          gameId: MortexGameId(internalGameId),
           modId: String(modId),
           fileId: String(targetFile.fileId),
           name: targetFile.name,
